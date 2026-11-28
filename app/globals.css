@@ -8,6 +8,10 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Libre Baskerville", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* 4px base unit (Tailwind's spacing scale). Margin, padding, gap, radius and box sizes are
+     multiples of it: calc(var(--spacing) * n). Hairlines (1px/1.5px) and em-based optical
+     tweaks are exempt. */
+  --spacing: 0.25rem;
 }
 
 /* Tailwind's Preflight resets differ from the browser defaults this design was built on. */
@@ -59,7 +63,7 @@ body {
 main {
   max-width: 692px;
   margin: 0 auto;
-  padding: 4rem 1.5rem 6rem;
+  padding: calc(var(--spacing) * 16) calc(var(--spacing) * 6) calc(var(--spacing) * 24);
 }
 em,
 i,
@@ -78,8 +82,8 @@ code,
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  gap: 0.6rem;
-  margin-bottom: 2rem;
+  gap: calc(var(--spacing) * 2);
+  margin-bottom: calc(var(--spacing) * 8);
 }
 .avatar {
   position: relative;
@@ -146,12 +150,12 @@ code,
 p.lede {
   font-size: 1.08rem;
   color: var(--color-ink-faint);
-  margin: 0 0 1rem;
+  margin: 0 0 calc(var(--spacing) * 4);
 }
 p.status {
   font-size: 1.08rem;
   color: var(--color-ink);
-  margin: 0 0 3rem;
+  margin: 0 0 calc(var(--spacing) * 12);
 }
 p.status a {
   color: inherit;
@@ -197,7 +201,7 @@ p.lede em:hover {
 }
 
 section {
-  margin-bottom: 3.25rem;
+  margin-bottom: calc(var(--spacing) * 13);
 }
 section > h2 {
   font-family: "JetBrains Mono", monospace;
@@ -205,7 +209,7 @@ section > h2 {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-ink-faint);
-  margin: 0 0 1.1rem;
+  margin: 0 0 calc(var(--spacing) * 4);
   font-weight: 500;
   cursor: default;
   display: inline-block;
@@ -214,8 +218,8 @@ section > h2 {
 .item {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.9rem 0;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4) 0;
   border-bottom: 1px solid var(--color-rule);
 }
 .item:last-child {
@@ -231,10 +235,10 @@ section > h2 {
   content: "";
   position: absolute;
   z-index: 1;
-  inset: 3px;
+  inset: calc(var(--spacing) * 1);
   background: #f7f7f5;
   border: 1px solid var(--color-rule);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
 }
 .item-icon svg {
   width: 20px;
@@ -251,9 +255,9 @@ section > h2 {
 .item-icon-front {
   position: absolute;
   z-index: 2;
-  inset: 8px;
+  inset: calc(var(--spacing) * 2);
   border: 1px solid var(--color-rule);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   display: flex;
@@ -268,7 +272,7 @@ section > h2 {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: calc(var(--spacing) * 4);
 }
 .item a.title {
   color: var(--color-ink);
@@ -289,8 +293,9 @@ section > h2 {
   z-index: 50;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.05rem 0.5rem 0.6rem;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4) calc(var(--spacing) * 2)
+    calc(var(--spacing) * 2);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
   backdrop-filter: blur(12px) saturate(2.2);
   -webkit-backdrop-filter: blur(12px) saturate(2.2);
@@ -318,8 +323,8 @@ section > h2 {
     transform 0.15s ease;
 }
 .cursor-label svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 .cursor-label.active {
@@ -333,14 +338,14 @@ section > h2 {
   white-space: nowrap;
 }
 .item .desc {
-  margin: 0.3rem 0 0;
+  margin: calc(var(--spacing) * 1) 0 0;
   color: var(--color-ink-soft);
   font-size: 0.94rem;
 }
 
 footer {
-  margin-top: 4rem;
-  padding-top: 1.5rem;
+  margin-top: calc(var(--spacing) * 16);
+  padding-top: calc(var(--spacing) * 6);
   border-top: 1px solid var(--color-rule);
   font-family: "JetBrains Mono", monospace;
   font-size: 0.78rem;
@@ -392,7 +397,7 @@ footer a {
   --blur: 8px;
 }
 .edge-fade i:nth-child(3) {
-  height: 45px;
+  height: 44px;
   --blur: 4px;
 }
 .edge-fade.top {
@@ -423,7 +428,7 @@ footer a {
 
 @media (max-width: 560px) {
   main {
-    padding: 2.5rem 1.25rem 4rem;
+    padding: calc(var(--spacing) * 10) calc(var(--spacing) * 5) calc(var(--spacing) * 16);
   }
   .avatar {
     width: 84px;
@@ -451,13 +456,13 @@ footer a {
   footer {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.4rem;
+    gap: calc(var(--spacing) * 2);
   }
   .edge-fade {
-    height: 70px;
+    height: 72px;
   }
   .edge-fade i:nth-child(1) {
-    height: 70px;
+    height: 72px;
   }
   .edge-fade i:nth-child(2) {
     height: 48px;

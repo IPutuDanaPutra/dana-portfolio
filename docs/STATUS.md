@@ -23,6 +23,7 @@ _Last updated: 2026-11-29_
 - 2026-11-28: migrating to Next.js + React + TypeScript + Tailwind for DX and richer UX (UI SDK, command menu, MDX case studies). Next.js chosen over Vite/Astro; Tailwind chosen over keeping plain CSS (existing component CSS is kept in `globals.css` and converted gradually). `typescript` pinned to ~6.0 (typescript-eslint supports <6.1).
 - 2026-11-28: CSP stays strict via nonce, owner's explicit choice over static + `'unsafe-inline'`. Measured cost on Vercel (median TTFB, same `vercel curl` path): static 153 ms vs Next per-request 714 ms (default region) / 490 ms (`sin1`, spikes to ~1.8 s on cold start); no CDN cache. If Search Console Core Web Vitals or Lighthouse suffer, revisit: static + `'unsafe-inline'` for scripts brings TTFB back to ~150 ms.
 - 2026-11-29: removed the Currently Reading section (component, data, CSS, cover image, Amazon cursor icon); owner's call.
+- 2026-11-29: spacing scale is 4px (`--spacing`); margin/padding/gap/radius/box sizes are multiples of 4 (rule in CLAUDE.md). Fractional rem values were rounded (e.g. item padding 14.4→16px, item icon gap 14.4→12px), so the page is ~8–9px taller; no text re-wraps at 1280 or 390 px.
 - Professional email will move to the custom domain when it arrives (footer in `app/page.tsx`).
 
 ## Open / next
