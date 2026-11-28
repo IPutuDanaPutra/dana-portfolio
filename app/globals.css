@@ -49,7 +49,7 @@ footer a {
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(180deg, #ffffff 0%, #f1f1ee 100%);
+  background: #fff;
   color: var(--color-ink);
   font-family:
     "Inter",
@@ -130,7 +130,6 @@ code,
   bottom: 0;
   height: 40%;
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   mask-image: linear-gradient(to bottom, transparent, black 70%);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 70%);
 }
@@ -298,7 +297,6 @@ section > h2 {
     calc(var(--spacing) * 2);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
   backdrop-filter: blur(12px) saturate(2.2);
-  -webkit-backdrop-filter: blur(12px) saturate(2.2);
   color: #161616;
   font-family:
     "Inter",
@@ -363,7 +361,7 @@ footer a {
   position: fixed;
   left: 0;
   right: 0;
-  height: 120px;
+  height: 64px;
   z-index: 10;
   pointer-events: none;
 }
@@ -378,7 +376,6 @@ footer a {
   left: 0;
   right: 0;
   backdrop-filter: blur(var(--blur));
-  -webkit-backdrop-filter: blur(var(--blur));
   mask-image: linear-gradient(var(--dir), black, black 30%, transparent);
   -webkit-mask-image: linear-gradient(var(--dir), black, black 30%, transparent);
 }
@@ -389,30 +386,22 @@ footer a {
   bottom: 0;
 }
 .edge-fade i:nth-child(1) {
-  height: 120px;
-  --blur: 12px;
-}
-.edge-fade i:nth-child(2) {
-  height: 80px;
+  height: 64px;
   --blur: 8px;
 }
-.edge-fade i:nth-child(3) {
-  height: 44px;
+.edge-fade i:nth-child(2) {
+  height: 48px;
   --blur: 4px;
+}
+.edge-fade i:nth-child(3) {
+  height: 32px;
+  --blur: 2px;
 }
 .edge-fade.top {
   --dir: to bottom;
 }
 .edge-fade.bottom {
   --dir: to top;
-}
-.edge-fade::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 100%;
-  background: linear-gradient(var(--dir), rgba(252, 252, 252, 0.75), transparent);
 }
 
 /* touch devices have no hover/cursor, so the mouse-tracking pill and
@@ -459,15 +448,15 @@ footer a {
     gap: calc(var(--spacing) * 2);
   }
   .edge-fade {
-    height: 72px;
+    height: 40px;
   }
   .edge-fade i:nth-child(1) {
-    height: 72px;
+    height: 40px;
   }
   .edge-fade i:nth-child(2) {
-    height: 48px;
+    height: 32px;
   }
   .edge-fade i:nth-child(3) {
-    height: 28px;
+    height: 24px;
   }
 }
