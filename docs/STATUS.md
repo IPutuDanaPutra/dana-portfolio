@@ -26,7 +26,7 @@ _Last updated: 2026-11-29_
 - Professional email will move to the custom domain when it arrives (footer in `app/page.tsx`).
 
 ## Open / next
-1. UX with UI SDK (`@ui-sdk/react`, beta, pin exact): command menu (⌘K), project preview dialog. Use only where it earns its keep; mind the 136 KB JS baseline and the Performance gate.
+1. UX with UI SDK (`@ui-sdk/react` + `@ui-sdk/core` installed 2026-11-29, pinned exactly at `0.1.0-beta.17` = npm `latest`; `beta` tag is newer, upgrade deliberately; not imported anywhere yet): command menu (⌘K), project preview dialog. Use only where it earns its keep; mind the 136 KB JS baseline and the Performance gate.
 2. Recheck Search Console: sitemap status, and Core Web Vitals now that pages render per request.
 3. OG image (1200×630): owner is designing it. Then add `openGraph.images` in `app/layout.tsx`, switch `twitter.card` to `summary_large_image`.
 4. Content phase: per-project case studies (MDX), Experience & Skills, contact/CTA. Needs owner input: target role(s), provable impact numbers (Farmacare/Samsung/Uxcel), NDA limits, single page vs separate pages.
