@@ -16,7 +16,7 @@ Checks (all run in CI): `npm run typecheck`, `npm run lint`, `npm run format:che
 - `app/` — routes, layout/metadata, `globals.css` (Tailwind theme tokens + component styles), `robots.ts`, `sitemap.ts`
 - `components/` — UI. Server Components by default; only interactive ones (`avatar`, `cursor-label`, `section-heading`) are Client Components
 - `lib/site.ts` — the production URL and site metadata (one place to change on a domain move)
-- `lib/content.ts` — typed project/writing/book data
+- `lib/content.ts` — typed project/writing data
 - `proxy.ts` — per-request CSP nonce (strict `script-src`, no `unsafe-inline`)
 - `public/` — static assets served as-is: `assets/` (avatar frames, fonts, logos, favicon), `llms.txt`, the Search Console verification file (keep it)
 
