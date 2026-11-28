@@ -1,5 +1,4 @@
 import { Avatar } from "@/components/avatar";
-import { Book } from "@/components/book";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { EntryItem } from "@/components/entry-item";
@@ -54,11 +53,6 @@ export default function Home() {
           {writings.map((w) => (
             <EntryItem key={w.href} entry={w} />
           ))}
-        </section>
-
-        <section>
-          <SectionHeading>Currently Reading</SectionHeading>
-          <Book />
         </section>
 
         <footer>

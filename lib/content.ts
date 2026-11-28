@@ -1,5 +1,5 @@
 export type IconName = "figma" | "brain" | "file-braces" | "notebook-pen";
-export type CursorIcon = "figma" | "github" | "medium" | "amazon";
+export type CursorIcon = "figma" | "github" | "medium";
 
 export type Entry = {
   title: string;
@@ -63,11 +63,3 @@ export const writings: Entry[] = [
     cursor: { icon: "medium", text: "Read on Medium" },
   },
 ];
-
-export const currentlyReading = {
-  title: "Train Dreams",
-  author: "Denis Johnson",
-  href: "https://www.amazon.com/s?k=Train+Dreams+Denis+Johnson",
-  cover: "/assets/book-train-dreams.jpg",
-  cursor: { icon: "amazon", text: "Buy on Amazon" } as { icon: CursorIcon; text: string },
-};

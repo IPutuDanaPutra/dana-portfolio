@@ -2,7 +2,7 @@
 
 Living handoff for humans and agents. Keep under ~80 lines: prune done items, append decisions. Public repo: no secrets, tokens, account IDs, or private emails.
 
-_Last updated: 2026-11-28_
+_Last updated: 2026-11-29_
 
 ## Current state
 - **Stack (live since 2026-11-28, PR #13):** Next.js 16 App Router, React 19, TypeScript 6.0 strict, Tailwind 4, npm.
@@ -22,6 +22,7 @@ _Last updated: 2026-11-28_
 - 2026-11-28: STATUS.md is enforced by the `status-updated` check (required in the ruleset since 2026-11-28), because convention alone is not enforced.
 - 2026-11-28: migrating to Next.js + React + TypeScript + Tailwind for DX and richer UX (UI SDK, command menu, MDX case studies). Next.js chosen over Vite/Astro; Tailwind chosen over keeping plain CSS (existing component CSS is kept in `globals.css` and converted gradually). `typescript` pinned to ~6.0 (typescript-eslint supports <6.1).
 - 2026-11-28: CSP stays strict via nonce, owner's explicit choice over static + `'unsafe-inline'`. Measured cost on Vercel (median TTFB, same `vercel curl` path): static 153 ms vs Next per-request 714 ms (default region) / 490 ms (`sin1`, spikes to ~1.8 s on cold start); no CDN cache. If Search Console Core Web Vitals or Lighthouse suffer, revisit: static + `'unsafe-inline'` for scripts brings TTFB back to ~150 ms.
+- 2026-11-29: removed the Currently Reading section (component, data, CSS, cover image, Amazon cursor icon); owner's call.
 - Professional email will move to the custom domain when it arrives (footer in `app/page.tsx`).
 
 ## Open / next
