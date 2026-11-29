@@ -81,7 +81,7 @@ export const trusted: TrustedOrg[] = [
   {
     name: "Samsung Solve for Tomorrow",
     src: "/assets/logos/samsung-solve-for-tomorrow.svg",
-    width: 92,
+    width: 87,
     height: 36,
   },
 ];
