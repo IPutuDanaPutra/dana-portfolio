@@ -50,6 +50,13 @@ export function RolesTooltip({
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
+  // Mouse users get the glass loaded and compiled on their first move, before they reach the line.
+  useEffect(() => {
+    const warm = (e: globalThis.PointerEvent) => e.pointerType === "mouse" && setArmed(true);
+    addEventListener("pointermove", warm, { once: true, passive: true });
+    return () => removeEventListener("pointermove", warm);
+  }, []);
+
   // Where the card goes for a pointer at (x, y): beside it, flipped when it would leave the viewport.
   const place = (x: number, y: number) => {
     const el = tip.current;
@@ -59,6 +66,11 @@ export function RolesTooltip({
     const below = y + OFFSET_Y;
     target.current = { x: left, y: below + h + EDGE > innerHeight ? y - h - OFFSET_X : below };
   };
+
+  // The glass only re-reads the page behind it when it is told (or at most every 120 ms), so a
+  // card that slides under it needs this nudge every frame to stay in step with its picture.
+  const nudge = () =>
+    tip.current?.querySelector("[data-glass-host]")?.dispatchEvent(new Event("glass-measure"));
 
   const draw = (now: number, last: number) => {
     const el = tip.current;
@@ -73,6 +85,9 @@ export function RolesTooltip({
     if (Math.abs(t.x - c.x) > 0.1 || Math.abs(t.y - c.y) > 0.1) {
       frame.current = requestAnimationFrame((n) => draw(n, now));
     }
+    // After the next frame is queued, so the glass draws after this callback in that frame and
+    // reads the position just written, not the one before it.
+    nudge();
   };
 
   const follows = (e: PointerEvent) => {
