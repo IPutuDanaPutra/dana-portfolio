@@ -17,10 +17,6 @@
   --spacing: 0.25rem;
 }
 
-/* Tailwind's Preflight resets differ from the browser defaults this design was built on. */
-.brand-logo {
-  display: inline-block;
-}
 footer a {
   text-decoration: underline;
 }
@@ -157,56 +153,12 @@ code,
 }
 
 p.lede {
+  font-family: var(--font-system);
   font-size: 1.08rem;
-  color: var(--color-ink-faint);
-  margin: 0 0 calc(var(--spacing) * 4);
-}
-p.status {
-  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
   color: var(--color-ink);
   margin: 0 0 calc(var(--spacing) * 12);
-}
-p.status a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.brand-logo {
-  height: 1em;
-  width: auto;
-  vertical-align: middle;
-  filter: grayscale(1);
-  margin: 0 0.15em;
-}
-.brand-logo.uxcel {
-  height: 1.45em;
-  margin-left: 0.55em;
-  position: relative;
-  top: -1px;
-}
-.brand-logo.farmacare {
-  height: 1.15em;
-  position: relative;
-  top: -4px;
-}
-.brand-logo.samsung {
-  height: 0.85em;
-  margin-right: -0.15em;
-}
-p.lede em {
-  color: var(--color-ink);
-  font-weight: 400;
-  display: inline-block;
-  transition:
-    transform 0.25s ease,
-    filter 0.25s ease;
-}
-p.lede em:hover {
-  background: linear-gradient(90deg, #f0b078, #e8a49a, #c9a3c4, #a3aee0, #8fb8d9);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transform: translateY(-4px);
 }
 
 section {
@@ -446,12 +398,10 @@ footer a {
 /* Touch: grow the hit area of small links to ~44px without moving the layout. */
 @media (pointer: coarse) {
   .item a.title,
-  p.status a,
   footer a {
     position: relative;
   }
   .item a.title::after,
-  p.status a::after,
   footer a::after {
     content: "";
     position: absolute;
@@ -475,8 +425,7 @@ footer a {
   .avatar-inner {
     border-radius: calc(28px - 1.5px);
   }
-  p.lede,
-  p.status {
+  p.lede {
     font-size: 1rem;
   }
   .item-icon {

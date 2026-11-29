@@ -29,25 +29,11 @@ export default function Home() {
         </header>
 
         <p className="lede">
-          This is a running record of what I build and think about. I care about{" "}
-          <em>craft and quality</em> — small, well-made things over big, sloppy ones. Mostly
-          engineering, AI, and design experiments, written down as I go.
-        </p>
-
-        <p className="status">
-          Currently at
-          {/* eslint-disable-next-line @next/next/no-img-element -- svg brand marks */}
-          <img className="brand-logo farmacare" src="/assets/logos/farmacare.svg" alt="Farmacare" />
-          · Trusted by
-          {/* eslint-disable-next-line @next/next/no-img-element -- svg brand marks */}
-          <img className="brand-logo samsung" src="/assets/logos/samsung.svg" alt="Samsung" />,
-          {/* eslint-disable-next-line @next/next/no-img-element -- svg brand marks */}
-          <img className="brand-logo uxcel" src="/assets/logos/uxcel.svg" alt="Uxcel" />
-          &amp;{" "}
-          <a href="https://www.linkedin.com/in/iputudanaputra/" target="_blank" rel="noopener">
-            beyond
-          </a>
-          .
+          Dana transforms products, and the people who build them. From banking to government to
+          health, the work centers on clarity in complex, regulated environments. Beyond the
+          product, that work has reached more than 750 rising designers through mentoring; it has
+          also started and built communities in Bali where product design, research, and engineering
+          learn from one another.
         </p>
 
         <section>
