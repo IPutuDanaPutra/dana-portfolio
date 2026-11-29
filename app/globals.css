@@ -415,6 +415,22 @@ footer a {
   }
 }
 
+/* Touch: grow the hit area of small links to ~44px without moving the layout. */
+@media (pointer: coarse) {
+  .item a.title,
+  p.status a,
+  footer a {
+    position: relative;
+  }
+  .item a.title::after,
+  p.status a::after,
+  footer a::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--spacing) * -3) calc(var(--spacing) * -2);
+  }
+}
+
 @media (max-width: 560px) {
   main {
     padding: calc(var(--spacing) * 10) calc(var(--spacing) * 5) calc(var(--spacing) * 16);
