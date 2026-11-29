@@ -1,4 +1,13 @@
-import { ABOUT, PERSON_NAME, ROLES, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import {
+  ABOUT,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  PERSON_NAME,
+  ROLES,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 
 const home = `${SITE_URL}/`;
 const personId = `${home}#person`;
@@ -44,7 +53,7 @@ const graph = {
         "Design for regulated industries",
         "Design mentoring",
       ],
-      sameAs: ["https://www.linkedin.com/in/iputudanaputra/", "https://github.com/IPutuDanaPutra"],
+      sameAs: [LINKEDIN_URL, GITHUB_URL],
     },
   ],
 };

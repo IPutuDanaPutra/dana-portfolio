@@ -3,6 +3,7 @@ import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
+import { SiteFooter } from "@/components/site-footer";
 import { WorkItem } from "@/components/work-item";
 import { experiments, trusted, writings } from "@/lib/content";
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
@@ -75,12 +76,7 @@ export default function Home() {
           ))}
         </section>
 
-        <footer>
-          <span>
-            © {new Date().getFullYear()} {PERSON_NAME}
-          </span>
-          <a href="mailto:danaputu09@gmail.com">danaputu09@gmail.com</a>
-        </footer>
+        <SiteFooter />
 
         <CursorLabel />
       </main>

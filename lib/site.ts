@@ -1,6 +1,9 @@
 // Single source of truth for the production URL. Change it here when the custom domain arrives.
 export const SITE_URL = "https://dana-engineering-portfolio.vercel.app";
 export const SITE_NAME = "Dana";
+export const EMAIL = "danaputu09@gmail.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/iputudanaputra/";
+export const GITHUB_URL = "https://github.com/IPutuDanaPutra";
 export const PERSON_NAME = "I Putu Dana Putra";
 export const ROLES = [
   "Product Designer",
