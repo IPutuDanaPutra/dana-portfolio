@@ -15,7 +15,7 @@ export type Entry = {
 export type Experiment = {
   title: string;
   href: string;
-  icon: "exp-design-md" | "exp-illustration" | "exp-json";
+  icon: "component" | "wand-sparkles" | "file-braces";
   cursor: { icon: CursorIcon; text: string };
 };
 
@@ -23,19 +23,19 @@ export const experiments: Experiment[] = [
   {
     title: "DESIGN.md to Figma",
     href: "https://www.figma.com/community/plugin/1673736865256019639/design-md-to-figma",
-    icon: "exp-design-md",
+    icon: "component",
     cursor: { icon: "figma", text: "View on Figma" },
   },
   {
     title: "illustration-craft",
     href: "https://github.com/IPutuDanaPutra/illustration-craft",
-    icon: "exp-illustration",
+    icon: "wand-sparkles",
     cursor: { icon: "github", text: "View on GitHub" },
   },
   {
     title: "graphic-designer-json",
     href: "https://github.com/IPutuDanaPutra/graphic-designer-json",
-    icon: "exp-json",
+    icon: "file-braces",
     cursor: { icon: "github", text: "View on GitHub" },
   },
 ];

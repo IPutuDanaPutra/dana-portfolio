@@ -29,48 +29,52 @@ export function IconSprite() {
         <path d="M2 18h4"></path>
         <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path>
       </symbol>
-      {/* Experiment glyphs: 24 grid, 1.5 stroke, round caps and joins, one weight for all three. */}
+      {/* Experiment glyphs: Lucide, one 1.8 stroke (same as the roles sparkles). */}
       <symbol
-        id="icon-exp-design-md"
+        id="icon-component"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M7 3h7.5L19 7.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
-        <path d="M14.5 3v3.5a1 1 0 0 0 1 1H19"></path>
-        <circle cx="9.5" cy="15.25" r="1.75"></circle>
-        <path d="M13.5 14.5h2.25M13.5 17h2.25"></path>
+        <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"></path>
+        <path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"></path>
+        <path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"></path>
+        <path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"></path>
       </symbol>
       <symbol
-        id="icon-exp-illustration"
+        id="icon-wand-sparkles"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <g transform="rotate(45 12 12)">
-          <path d="M9.5 6a2.5 2.5 0 0 1 5 0v10.5L12 21l-2.5-4.5z"></path>
-          <path d="M9.5 9h5M9.5 16.5h5"></path>
-        </g>
-        <path d="M5.5 3v3.5M3.75 4.75h3.5"></path>
+        <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path>
+        <path d="m14 7 3 3"></path>
+        <path d="M5 6v4"></path>
+        <path d="M19 14v4"></path>
+        <path d="M10 2v2"></path>
+        <path d="M7 8H3"></path>
+        <path d="M21 16h-4"></path>
+        <path d="M11 3H9"></path>
       </symbol>
       <symbol
-        id="icon-exp-json"
+        id="icon-file-braces"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M8 3.5H7.5A2.5 2.5 0 0 0 5 6v2.5A2.5 2.5 0 0 1 2.5 11v2A2.5 2.5 0 0 1 5 15.5V18a2.5 2.5 0 0 0 2.5 2.5H8"></path>
-        <path d="M16 3.5h.5A2.5 2.5 0 0 1 19 6v2.5a2.5 2.5 0 0 0 2.5 2.5v2a2.5 2.5 0 0 0-2.5 2.5V18a2.5 2.5 0 0 1-2.5 2.5H16"></path>
-        <rect x="9.5" y="9.5" width="5" height="5" rx="1.25"></rect>
+        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
+        <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+        <path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"></path>
+        <path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"></path>
       </symbol>
       <symbol id="icon-github" viewBox="0 0 20 20" fill="currentColor">
         <path

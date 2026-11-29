@@ -395,12 +395,6 @@ section {
   filter: drop-shadow(0 -1px 0.5px rgba(0, 0, 0, 0.18))
     drop-shadow(0 1px 0.5px rgba(255, 255, 255, 0.9));
 }
-/* Experiment glyphs are drawn on a 24 grid at 1.5 stroke, so 24px renders them 1:1. */
-.exp-icon svg {
-  width: calc(var(--spacing) * 6);
-  height: calc(var(--spacing) * 6);
-  color: var(--color-ink-soft);
-}
 .item-icon-front {
   position: absolute;
   z-index: 2;
@@ -638,10 +632,6 @@ footer a {
   .item-icon svg {
     width: 16px;
     height: 16px;
-  }
-  .exp-icon svg {
-    width: calc(var(--spacing) * 5);
-    height: calc(var(--spacing) * 5);
   }
   .item-row {
     flex-wrap: wrap;

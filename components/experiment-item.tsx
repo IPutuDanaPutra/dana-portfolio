@@ -4,7 +4,7 @@ import { Icon } from "./icon";
 export function ExperimentItem({ experiment }: { experiment: Experiment }) {
   return (
     <div className="item">
-      <div className="item-icon exp-icon">
+      <div className="item-icon">
         <div className="item-icon-front">
           <Icon name={experiment.icon} />
         </div>
