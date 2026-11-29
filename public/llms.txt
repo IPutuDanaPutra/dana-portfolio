@@ -1,6 +1,12 @@
-# Dana (I Putu Dana Putra)
+# I Putu Dana Putra (Dana)
 
-> Product Designer, Design System Architect, DesignOps, and Design Engineer. Currently at Farmacare. Writes and builds small, well-made things at the intersection of engineering, AI, and design.
+> Dana is a product designer, design system architect, DesignOps practitioner and design engineer. The work centers on clarity in complex, regulated environments: banking, government and health. Dana also mentors designers and builds design communities in Bali.
+
+Roles: Product Designer, Design System Architect, DesignOps, Design Engineer. Design engineering is the newest step, currently AI-powered: prototypes that carry ideas toward engineering handoff.
+
+Dana has reached more than 750 rising designers through mentoring, and has started and built communities in Bali where product design, research, and engineering learn from one another.
+
+Site: https://dana-engineering-portfolio.vercel.app/
 
 ## Projects
 - [DESIGN.md to Figma](https://www.figma.com/community/plugin/1673736865256019639/design-md-to-figma): Figma plugin that turns a DESIGN.md file into Variables, Color Styles, Text Styles, and a documentation frame.

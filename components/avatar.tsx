@@ -76,7 +76,7 @@ export function Avatar() {
     <div className="avatar">
       <div className="avatar-inner">
         {/* eslint-disable-next-line @next/next/no-img-element -- frames swap per cursor move */}
-        <img ref={imgRef} src={`/assets/avatar/${frame}.png`} alt="Dana" />
+        <img ref={imgRef} src={`/assets/avatar/${frame}.png`} alt="Portrait of I Putu Dana Putra" />
       </div>
     </div>
   );
