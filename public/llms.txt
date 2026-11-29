@@ -1,6 +1,6 @@
 # Dana (I Putu Dana Putra)
 
-> Design Systems Architect, Design Engineer, Experience Designer, and DesignOps practitioner. Currently at Farmacare. Writes and builds small, well-made things at the intersection of engineering, AI, and design.
+> Product Designer, Design System Architect, DesignOps, and Design Engineer. Currently at Farmacare. Writes and builds small, well-made things at the intersection of engineering, AI, and design.
 
 ## Projects
 - [DESIGN.md to Figma](https://www.figma.com/community/plugin/1673736865256019639/design-md-to-figma): Figma plugin that turns a DESIGN.md file into Variables, Color Styles, Text Styles, and a documentation frame.

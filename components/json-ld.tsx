@@ -7,7 +7,7 @@ const person = {
   alternateName: "Dana",
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/assets/avatar/Center.png`,
-  jobTitle: "Design Systems Architect",
+  jobTitle: ["Product Designer", "Design System Architect", "DesignOps", "Design Engineer"],
   description: SITE_DESCRIPTION,
   worksFor: { "@type": "Organization", name: "Farmacare" },
   knowsAbout: [

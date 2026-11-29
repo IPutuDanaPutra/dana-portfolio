@@ -24,7 +24,7 @@ export default function Home() {
                 height={32}
               />
             </h1>
-            <p>Design Systems Architect · Design Engineer · Experience Designer · DesignOps</p>
+            <p>Product Designer, Design System Architect, DesignOps, Design Engineer</p>
           </div>
         </header>
 
