@@ -35,14 +35,14 @@ export const writings: Work[] = [
   {
     title: "How I turned a static design system into an AI teammate",
     href: "https://medium.com/design-bootcamp/how-i-turned-a-static-design-system-into-an-ai-teammate-a1e87feb43a9",
-    description: "A solo designer turns a design system into leverage.",
+    description: "A solo designer, a design system, and the leverage between them.",
     icon: "bot",
     cursor: "Read on Medium",
   },
   {
     title: "Optimize your design engine: getting started with DesignOps (even as a team of one)",
     href: "https://medium.com/optimize-your-design-engine-getting-started-with-designops-even-as-a-team-of-one-2df346595471",
-    description: "A practical guide to building scalable DesignOps as a team of one.",
+    description: "A practical start to scalable DesignOps.",
     icon: "cog",
     cursor: "Read on Medium",
   },
