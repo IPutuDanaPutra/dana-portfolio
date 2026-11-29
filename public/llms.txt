@@ -9,7 +9,7 @@ Dana has reached more than 750 rising designers through mentoring, and has start
 Site: https://dana-engineering-portfolio.vercel.app/
 
 ## Organizations that have trusted the work
-From government institutions and banks to technology companies, academies, and universities: Bank Indonesia, Bank BRI, BINUS Creates, Apple Professional Learning Specialist, Samsung Solve for Tomorrow, KAI Wisata, MediBuddy, EASY7 Science, Karwa, Wine Adore.
+From government institutions and banks to technology companies, academies, and universities: Bank Indonesia, Bank BRI, BINUS Creates, Apple Professional Learning Specialist, Samsung Solve for Tomorrow, KAI Wisata, MediBuddy, EASY7 Science, Karwa, Wine Adore, Farmacare, Kementerian Perindustrian Republik Indonesia, Binar Academy, Underdogs Korea, Uxcel.
 
 ## Projects
 - [DESIGN.md to Figma](https://www.figma.com/community/plugin/1673736865256019639/design-md-to-figma): Figma plugin that turns a DESIGN.md file into Variables, Color Styles, Text Styles, and a documentation frame.

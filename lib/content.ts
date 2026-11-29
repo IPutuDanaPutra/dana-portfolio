@@ -67,7 +67,7 @@ export const writings: Entry[] = [
 export type TrustedOrg = { name: string; src: string; width: number; height: number };
 
 /** Logos under "Organizations that have trusted the work", in reading order. The page lays them
- *  out on a grid of equal cells (5 columns, 2 on narrow screens) and centers each one. Display
+ *  out on a grid of equal cells (5 columns, 3 on narrow screens) and centers each one. Display
  *  size is tuned so they carry equal optical weight (heights are multiples of 4). */
 export const trusted: TrustedOrg[] = [
   { name: "Bank Indonesia", src: "/assets/logos/bank-indonesia.svg", width: 113, height: 20 },
@@ -90,4 +90,14 @@ export const trusted: TrustedOrg[] = [
   { name: "EASY7 Science", src: "/assets/logos/easy7-science.svg", width: 83, height: 36 },
   { name: "Karwa", src: "/assets/logos/karwa.svg", width: 89, height: 32 },
   { name: "Wine Adore", src: "/assets/logos/wine-adore.svg", width: 76, height: 36 },
+  { name: "Farmacare", src: "/assets/logos/farmacare.svg", width: 102, height: 16 },
+  {
+    name: "Kementerian Perindustrian Republik Indonesia",
+    src: "/assets/logos/kemenperin.svg",
+    width: 107,
+    height: 32,
+  },
+  { name: "Binar Academy", src: "/assets/logos/binar.svg", width: 91, height: 24 },
+  { name: "Underdogs Korea", src: "/assets/logos/underdogs.svg", width: 98, height: 16 },
+  { name: "Uxcel", src: "/assets/logos/uxcel.svg", width: 75, height: 28 },
 ];

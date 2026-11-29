@@ -298,12 +298,12 @@ section > h2 {
   margin: 0;
 }
 
-/* Logo wall: a grid of equal cells (2 columns, 5 from 36rem) with every logo centered in its
+/* Logo wall: a grid of equal cells (3 columns, 5 from 36rem) with every logo centered in its
    cell, so columns and rows line up and the layout is symmetrical at any width.
-   Gentle = grayscale at reduced opacity, so every mark shares one tone. */
+   Gentle = grayscale at reduced opacity; the original colors come back on hover. */
 .trusted-logos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(var(--spacing) * 4) 0;
   margin: calc(var(--spacing) * 8) 0 0;
   padding: 0;
@@ -319,7 +319,12 @@ section > h2 {
   align-items: center;
   justify-content: center;
   height: calc(var(--spacing) * 12);
-  padding: 0 calc(var(--spacing) * 2);
+  padding: 0 calc(var(--spacing) * 1);
+}
+@media (min-width: 36rem) {
+  .trusted-logos li {
+    padding: 0 calc(var(--spacing) * 2);
+  }
 }
 .trusted-logos img {
   display: block;
@@ -327,6 +332,20 @@ section > h2 {
   height: auto;
   filter: grayscale(1);
   opacity: 0.55;
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease;
+}
+@media (hover: hover) {
+  .trusted-logos li:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trusted-logos img {
+    transition: none;
+  }
 }
 
 .item {
