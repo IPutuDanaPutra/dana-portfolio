@@ -63,3 +63,25 @@ export const writings: Entry[] = [
     cursor: { icon: "medium", text: "Read on Medium" },
   },
 ];
+
+export type TrustedOrg = { name: string; src: string; width: number; height: number };
+
+/** Logo row under "Organizations that have trusted the work". Display size per logo is
+ *  tuned so they carry equal optical weight (heights are multiples of 4). */
+export const trusted: TrustedOrg[] = [
+  { name: "Bank Indonesia", src: "/assets/logos/bank-indonesia.svg", width: 113, height: 20 },
+  { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 64, height: 24 },
+  { name: "BINUS Creates", src: "/assets/logos/binus-creates.svg", width: 59, height: 40 },
+  {
+    name: "Apple Professional Learning Specialist",
+    src: "/assets/logos/apple-professional-learning-specialist.svg",
+    width: 89,
+    height: 32,
+  },
+  {
+    name: "Samsung Solve for Tomorrow",
+    src: "/assets/logos/samsung-solve-for-tomorrow.svg",
+    width: 92,
+    height: 36,
+  },
+];
