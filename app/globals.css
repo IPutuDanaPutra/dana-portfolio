@@ -264,20 +264,11 @@ p.lede {
 section {
   margin-bottom: calc(var(--spacing) * 13);
 }
-section > h2 {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-ink-faint);
-  margin: 0 0 calc(var(--spacing) * 4);
-  font-weight: 500;
-  cursor: default;
-  display: inline-block;
+/* Section header (all home sections): sentence-case system-font title over a softer description. */
+.section-head {
+  margin-bottom: calc(var(--spacing) * 8);
 }
-
-/* Trusted-by header: sentence-case system-font title over a softer description. */
-.trusted > h2 {
+.section-head h2 {
   font-family: var(--font-system);
   font-size: 1.0625rem;
   font-weight: 600;
@@ -288,7 +279,7 @@ section > h2 {
   margin: 0 0 calc(var(--spacing) * 1);
   display: block;
 }
-.trusted > p {
+.section-head p {
   font-family: var(--font-system);
   font-size: 0.95rem;
   letter-spacing: -0.01em;
@@ -305,7 +296,7 @@ section > h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(var(--spacing) * 4) 0;
-  margin: calc(var(--spacing) * 8) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -374,6 +365,10 @@ section > h2 {
 }
 .item:last-child {
   border-bottom: none;
+}
+/* The header already supplies the gap above the first entry. */
+.section-head + .item {
+  padding-top: 0;
 }
 .item-icon {
   position: relative;

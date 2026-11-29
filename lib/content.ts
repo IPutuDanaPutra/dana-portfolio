@@ -12,7 +12,7 @@ export type Entry = {
   cursor: { icon: CursorIcon; text: string };
 };
 
-export const projects: Entry[] = [
+export const experiments: Entry[] = [
   {
     title: "DESIGN.md to Figma",
     href: "https://www.figma.com/community/plugin/1673736865256019639/design-md-to-figma",

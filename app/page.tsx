@@ -3,8 +3,8 @@ import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { EntryItem } from "@/components/entry-item";
 import { RolesTooltip } from "@/components/roles-tooltip";
-import { SectionHeading } from "@/components/section-heading";
-import { projects, trusted, writings } from "@/lib/content";
+import { SectionHeader } from "@/components/section-header";
+import { experiments, trusted, writings } from "@/lib/content";
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
 
 export default function Home() {
@@ -36,12 +36,11 @@ export default function Home() {
 
         <p className="lede">{ABOUT}</p>
 
-        <section className="trusted">
-          <h2>Organizations that have trusted the work</h2>
-          <p>
-            From government institutions and banks to technology companies, academies, and
-            universities.
-          </p>
+        <section>
+          <SectionHeader
+            title="Organizations that have trusted the work"
+            description="From government institutions and banks to technology companies, academies, and universities."
+          />
           <ul className="trusted-logos">
             {trusted.map((org) => (
               <li key={org.name}>
@@ -60,14 +59,17 @@ export default function Home() {
         </section>
 
         <section>
-          <SectionHeading>Projects</SectionHeading>
-          {projects.map((p) => (
+          <SectionHeader title="Experiments" description="Where ideas become working things." />
+          {experiments.map((p) => (
             <EntryItem key={p.href} entry={p} />
           ))}
         </section>
 
         <section>
-          <SectionHeading>Writings</SectionHeading>
+          <SectionHeader
+            title="Writings"
+            description="Notes on how design works in practice, and how it can work better."
+          />
           {writings.map((w) => (
             <EntryItem key={w.href} entry={w} />
           ))}
