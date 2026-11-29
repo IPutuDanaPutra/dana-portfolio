@@ -66,31 +66,28 @@ export const writings: Entry[] = [
 
 export type TrustedOrg = { name: string; src: string; width: number; height: number };
 
-/** Logo rows under "Organizations that have trusted the work", one array per row. Display
- *  size per logo is tuned so they carry equal optical weight (heights are multiples of 4). */
-export const trusted: TrustedOrg[][] = [
-  [
-    { name: "Bank Indonesia", src: "/assets/logos/bank-indonesia.svg", width: 113, height: 20 },
-    { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 64, height: 24 },
-    { name: "BINUS Creates", src: "/assets/logos/binus-creates.svg", width: 59, height: 40 },
-    {
-      name: "Apple Professional Learning Specialist",
-      src: "/assets/logos/apple-professional-learning-specialist.svg",
-      width: 90,
-      height: 32,
-    },
-    {
-      name: "Samsung Solve for Tomorrow",
-      src: "/assets/logos/samsung-solve-for-tomorrow.svg",
-      width: 87,
-      height: 36,
-    },
-  ],
-  [
-    { name: "KAI Wisata", src: "/assets/logos/kai-wisata.svg", width: 67, height: 32 },
-    { name: "MediBuddy", src: "/assets/logos/medibuddy.svg", width: 107, height: 20 },
-    { name: "EASY7 Science", src: "/assets/logos/easy7-science.svg", width: 83, height: 36 },
-    { name: "Karwa", src: "/assets/logos/karwa.svg", width: 89, height: 32 },
-    { name: "Wine Adore", src: "/assets/logos/wine-adore.svg", width: 129, height: 16 },
-  ],
+/** Logos under "Organizations that have trusted the work", in reading order. The page lays them
+ *  out on a grid of equal cells (5 columns, 2 on narrow screens) and centers each one. Display
+ *  size is tuned so they carry equal optical weight (heights are multiples of 4). */
+export const trusted: TrustedOrg[] = [
+  { name: "Bank Indonesia", src: "/assets/logos/bank-indonesia.svg", width: 113, height: 20 },
+  { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 64, height: 24 },
+  { name: "BINUS Creates", src: "/assets/logos/binus-creates.svg", width: 59, height: 40 },
+  {
+    name: "Apple Professional Learning Specialist",
+    src: "/assets/logos/apple-professional-learning-specialist.svg",
+    width: 90,
+    height: 32,
+  },
+  {
+    name: "Samsung Solve for Tomorrow",
+    src: "/assets/logos/samsung-solve-for-tomorrow.svg",
+    width: 87,
+    height: 36,
+  },
+  { name: "KAI Wisata", src: "/assets/logos/kai-wisata.svg", width: 67, height: 32 },
+  { name: "MediBuddy", src: "/assets/logos/medibuddy.svg", width: 107, height: 20 },
+  { name: "EASY7 Science", src: "/assets/logos/easy7-science.svg", width: 83, height: 36 },
+  { name: "Karwa", src: "/assets/logos/karwa.svg", width: 89, height: 32 },
+  { name: "Wine Adore", src: "/assets/logos/wine-adore.svg", width: 76, height: 36 },
 ];

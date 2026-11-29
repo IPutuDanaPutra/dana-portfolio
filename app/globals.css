@@ -298,31 +298,33 @@ section > h2 {
   margin: 0;
 }
 
-/* Logo row: first and last logo sit flush with the text column, equal gaps between.
+/* Logo wall: a grid of equal cells (2 columns, 5 from 36rem) with every logo centered in its
+   cell, so columns and rows line up and the layout is symmetrical at any width.
    Gentle = grayscale at reduced opacity, so every mark shares one tone. */
 .trusted-logos {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 6);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4) 0;
   margin: calc(var(--spacing) * 8) 0 0;
-}
-.trusted-logos ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--spacing) * 6);
-  margin: 0;
   padding: 0;
   list-style: none;
+}
+@media (min-width: 36rem) {
+  .trusted-logos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 .trusted-logos li {
   display: flex;
   align-items: center;
-  height: calc(var(--spacing) * 10);
+  justify-content: center;
+  height: calc(var(--spacing) * 12);
+  padding: 0 calc(var(--spacing) * 2);
 }
 .trusted-logos img {
   display: block;
+  max-width: 100%;
+  height: auto;
   filter: grayscale(1);
   opacity: 0.55;
 }
@@ -578,14 +580,6 @@ footer a {
   }
   p.lede {
     font-size: 1rem;
-  }
-  .trusted-logos ul {
-    justify-content: center;
-    gap: calc(var(--spacing) * 6) calc(var(--spacing) * 8);
-  }
-  .trusted-logos img {
-    max-width: calc(var(--spacing) * 24);
-    height: auto;
   }
   .item-icon {
     width: 48px;
