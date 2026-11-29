@@ -42,21 +42,25 @@ export default function Home() {
             From government institutions and banks to technology companies, academies, and
             universities.
           </p>
-          <ul className="trusted-logos">
-            {trusted.map((org) => (
-              <li key={org.name}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, next/image does not optimize it */}
-                <img
-                  src={org.src}
-                  alt={org.name}
-                  width={org.width}
-                  height={org.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </li>
+          <div className="trusted-logos">
+            {trusted.map((row, r) => (
+              <ul key={r}>
+                {row.map((org) => (
+                  <li key={org.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, next/image does not optimize it */}
+                    <img
+                      src={org.src}
+                      alt={org.name}
+                      width={org.width}
+                      height={org.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </section>
 
         <section>

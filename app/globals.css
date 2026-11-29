@@ -302,11 +302,17 @@ section > h2 {
    Gentle = grayscale at reduced opacity, so every mark shares one tone. */
 .trusted-logos {
   display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * 8) 0 0;
+}
+.trusted-logos ul {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: calc(var(--spacing) * 6) calc(var(--spacing) * 6);
-  margin: calc(var(--spacing) * 8) 0 0;
+  gap: calc(var(--spacing) * 6);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -573,7 +579,7 @@ footer a {
   p.lede {
     font-size: 1rem;
   }
-  .trusted-logos {
+  .trusted-logos ul {
     justify-content: center;
     gap: calc(var(--spacing) * 6) calc(var(--spacing) * 8);
   }

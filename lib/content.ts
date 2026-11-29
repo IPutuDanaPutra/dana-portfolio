@@ -66,22 +66,30 @@ export const writings: Entry[] = [
 
 export type TrustedOrg = { name: string; src: string; width: number; height: number };
 
-/** Logo row under "Organizations that have trusted the work". Display size per logo is
- *  tuned so they carry equal optical weight (heights are multiples of 4). */
-export const trusted: TrustedOrg[] = [
-  { name: "Bank Indonesia", src: "/assets/logos/bank-indonesia.svg", width: 113, height: 20 },
-  { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 64, height: 24 },
-  { name: "BINUS Creates", src: "/assets/logos/binus-creates.svg", width: 59, height: 40 },
-  {
-    name: "Apple Professional Learning Specialist",
-    src: "/assets/logos/apple-professional-learning-specialist.svg",
-    width: 89,
-    height: 32,
-  },
-  {
-    name: "Samsung Solve for Tomorrow",
-    src: "/assets/logos/samsung-solve-for-tomorrow.svg",
-    width: 87,
-    height: 36,
-  },
+/** Logo rows under "Organizations that have trusted the work", one array per row. Display
+ *  size per logo is tuned so they carry equal optical weight (heights are multiples of 4). */
+export const trusted: TrustedOrg[][] = [
+  [
+    { name: "Bank Indonesia", src: "/assets/logos/bank-indonesia.svg", width: 113, height: 20 },
+    { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 64, height: 24 },
+    { name: "BINUS Creates", src: "/assets/logos/binus-creates.svg", width: 59, height: 40 },
+    {
+      name: "Apple Professional Learning Specialist",
+      src: "/assets/logos/apple-professional-learning-specialist.svg",
+      width: 90,
+      height: 32,
+    },
+    {
+      name: "Samsung Solve for Tomorrow",
+      src: "/assets/logos/samsung-solve-for-tomorrow.svg",
+      width: 87,
+      height: 36,
+    },
+  ],
+  [
+    { name: "KAI Wisata", src: "/assets/logos/kai-wisata.svg", width: 67, height: 32 },
+    { name: "MediBuddy", src: "/assets/logos/medibuddy.svg", width: 111, height: 24 },
+    { name: "EASY7 Science", src: "/assets/logos/easy7-science.svg", width: 83, height: 36 },
+    { name: "Wine Adore", src: "/assets/logos/wine-adore.svg", width: 129, height: 16 },
+  ],
 ];
