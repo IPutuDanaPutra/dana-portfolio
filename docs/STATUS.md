@@ -26,6 +26,7 @@ _Last updated: 2026-11-29_
 - 2026-11-29: spacing scale is 4px (`--spacing`); margin/padding/gap/radius/box sizes are multiples of 4 (rule in CLAUDE.md). Fractional rem values were rounded (e.g. item padding 14.4→16px, item icon gap 14.4→12px), so the page is ~8–9px taller; no text re-wraps at 1280 or 390 px.
 - 2026-11-29: page background is plain white (no gradient). The white veil over the fixed top/bottom edges is gone; the edges use gentle progressive blur only (3 `backdrop-filter` layers, 8/4/2 px, at most 64 px tall so the avatar stays sharp at scroll 0).
 - 2026-11-29: on touch (`pointer: coarse`) small links get a ~44px hit area via an invisible `::after` (title, "beyond", footer email); layout unchanged. Visible link sizes were 20-26px tall.
+- 2026-11-29: the "Dana" text under the photo is now the owner's signature (`public/assets/signature.png`, cropped from the transparent source, 352x128 for 88x32 display, 80x28 on mobile). It sits inside the `<h1>` with `alt="Dana"`, so the heading text is unchanged for SEO and screen readers.
 - Professional email will move to the custom domain when it arrives (footer in `app/page.tsx`).
 
 ## Open / next
