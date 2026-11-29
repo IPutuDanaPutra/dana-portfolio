@@ -1,46 +1,79 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icon";
+import { useFollow } from "./use-follow";
 
-type Label = { icon: string; text: string };
+const GLASS_CLASS = "cursor-glass rounded-full";
 
-/** Glass pill that follows the mouse over links carrying data-cursor-icon / data-cursor-text. */
+// Same glass as the roles tooltip: the kit chunk is shared, loaded on the first mouse move.
+const GlassCard = dynamic(() => import("./liquid-glass/glass-card"), {
+  ssr: false,
+  loading: () => <div className={`${GLASS_CLASS} glass-css`} />,
+});
+
+const OFFSET_X = 16; // px right of the pointer
+const OFFSET_Y = 20; // px below the pointer
+
+/** Glass pill that trails the mouse over links carrying data-cursor-text. The native cursor stays. */
 export function CursorLabel() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [label, setLabel] = useState<Label | null>(null);
+  const pill = useRef<HTMLDivElement>(null);
+  const pointer = useFollow(pill, OFFSET_X, OFFSET_Y);
+  const [text, setText] = useState(""); // kept after leaving, so the label does not blank while fading
+  const [open, setOpen] = useState(false);
+  const [armed, setArmed] = useState(false);
+  const isOpen = useRef(false);
 
   useEffect(() => {
-    const move = (e: MouseEvent) => {
-      const el = ref.current;
+    const link = (t: EventTarget | null) =>
+      t instanceof Element ? t.closest<HTMLElement>("[data-cursor-text]") : null;
+    const show = (on: boolean) => {
+      isOpen.current = on;
+      setOpen(on);
+    };
+    const over = (e: PointerEvent) => {
+      const el = e.pointerType === "mouse" ? link(e.target) : null;
       if (!el) return;
-      el.style.left = `${e.clientX}px`;
-      el.style.top = `${e.clientY}px`;
+      setText(el.dataset.cursorText ?? "");
+      // Appear at the pointer; moving between links keeps gliding instead of re-appearing.
+      if (!isOpen.current) pointer.snap(e.clientX, e.clientY);
+      show(true);
     };
-    const target = (e: Event) =>
-      e.target instanceof Element ? e.target.closest<HTMLElement>("[data-cursor-icon]") : null;
-    const over = (e: MouseEvent) => {
-      const el = target(e);
-      if (el) setLabel({ icon: el.dataset.cursorIcon ?? "", text: el.dataset.cursorText ?? "" });
+    const move = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && isOpen.current) pointer.move(e.clientX, e.clientY);
     };
-    const out = (e: MouseEvent) => {
-      const el = target(e);
-      if (el && !el.contains(e.relatedTarget as Node | null)) setLabel(null);
+    const out = (e: PointerEvent) => {
+      if (link(e.target) && !link(e.relatedTarget)) show(false);
     };
-    document.addEventListener("mousemove", move);
-    document.addEventListener("mouseover", over);
-    document.addEventListener("mouseout", out);
+    const warm = (e: PointerEvent) => e.pointerType === "mouse" && setArmed(true);
+    document.addEventListener("pointerover", over);
+    document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerout", out);
+    addEventListener("pointermove", warm, { once: true, passive: true });
     return () => {
-      document.removeEventListener("mousemove", move);
-      document.removeEventListener("mouseover", over);
-      document.removeEventListener("mouseout", out);
+      document.removeEventListener("pointerover", over);
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerout", out);
+      removeEventListener("pointermove", warm);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pointer's methods only read refs
   }, []);
 
+  const content = (
+    <>
+      <Icon name="arrow-up-right" />
+      <span>{text}</span>
+    </>
+  );
+
   return (
-    <div className={`cursor-label${label ? " active" : ""}`} ref={ref} aria-hidden="true">
-      <Icon name={label?.icon ?? "medium"} />
-      <span>{label?.text ?? ""}</span>
+    <div className="cursor-label" data-open={open} ref={pill} aria-hidden="true">
+      {armed ? (
+        <GlassCard className={GLASS_CLASS}>{content}</GlassCard>
+      ) : (
+        <div className={`${GLASS_CLASS} glass-css`}>{content}</div>
+      )}
     </div>
   );
 }
