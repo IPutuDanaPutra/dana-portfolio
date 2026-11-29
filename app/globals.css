@@ -391,11 +391,6 @@ section {
   height: 20px;
   color: var(--color-ink-faint);
 }
-.item-icon svg use[href="#icon-notebook-pen"] {
-  color: #d4d3cf;
-  filter: drop-shadow(0 -1px 0.5px rgba(0, 0, 0, 0.18))
-    drop-shadow(0 1px 0.5px rgba(255, 255, 255, 0.9));
-}
 .item-icon-front {
   position: absolute;
   z-index: 2;
@@ -412,27 +407,15 @@ section {
   flex: 1 1 auto;
   min-width: 0;
 }
-.item-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: calc(var(--spacing) * 4);
-}
-.item a.title {
-  color: var(--color-ink);
-  text-decoration: none;
-  font-weight: 500;
-}
 /* The link covers its whole row (above the icon tile), so the hover and the click target are
    the row, not just the words. */
-.item a.title::after,
-.item a.exp-title::after {
+.item a.item-title::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 3;
 }
-.item a.exp-title {
+.item a.item-title {
   font-family: var(--font-system);
   font-size: 1rem;
   font-weight: 500;
@@ -443,7 +426,7 @@ section {
   display: block;
   width: fit-content;
 }
-.item .exp-desc {
+.item .item-desc {
   margin: calc(var(--spacing) * 1) 0 0;
   font-family: var(--font-system);
   font-size: 0.875rem;
@@ -452,8 +435,7 @@ section {
   text-wrap: pretty;
   color: var(--color-ink-faint);
 }
-.item:hover a.exp-title,
-.item:hover a.title {
+.item:hover a.item-title {
   text-decoration: underline;
 }
 
@@ -510,17 +492,6 @@ section {
     transform: none;
     transition: opacity 0.01s;
   }
-}
-.item .date {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.78rem;
-  color: var(--color-ink-faint);
-  white-space: nowrap;
-}
-.item .desc {
-  margin: calc(var(--spacing) * 1) 0 0;
-  color: var(--color-ink-soft);
-  font-size: 0.94rem;
 }
 
 footer {
@@ -642,9 +613,6 @@ footer a {
   .item-icon svg {
     width: 16px;
     height: 16px;
-  }
-  .item-row {
-    flex-wrap: wrap;
   }
   footer {
     flex-direction: column;

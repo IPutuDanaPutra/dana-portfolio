@@ -13,22 +13,6 @@ export function IconSprite() {
         <line x1="5" y1="12" x2="19" y2="12"></line>
         <line x1="5" y1="16" x2="14" y2="16"></line>
       </symbol>
-      <symbol
-        id="icon-notebook-pen"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path>
-        <path d="M2 6h4"></path>
-        <path d="M2 10h4"></path>
-        <path d="M2 14h4"></path>
-        <path d="M2 18h4"></path>
-        <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path>
-      </symbol>
       {/* Experiment glyphs: Lucide, one 1.8 stroke (same as the roles sparkles). */}
       <symbol
         id="icon-component"
@@ -75,6 +59,46 @@ export function IconSprite() {
         <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
         <path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"></path>
         <path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"></path>
+      </symbol>
+      <symbol
+        id="icon-bot"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M12 8V4H8"></path>
+        <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+        <path d="M2 14h2"></path>
+        <path d="M20 14h2"></path>
+        <path d="M15 13v2"></path>
+        <path d="M9 13v2"></path>
+      </symbol>
+      <symbol
+        id="icon-cog"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M11 10.27 7 3.34"></path>
+        <path d="m11 13.73-4 6.93"></path>
+        <path d="M12 22v-2"></path>
+        <path d="M12 2v2"></path>
+        <path d="M14 12h8"></path>
+        <path d="m17 20.66-1-1.73"></path>
+        <path d="m17 3.34-1 1.73"></path>
+        <path d="M2 12h2"></path>
+        <path d="m20.66 17-1.73-1"></path>
+        <path d="m20.66 7-1.73 1"></path>
+        <path d="m3.34 17 1.73-1"></path>
+        <path d="m3.34 7 1.73 1"></path>
+        <circle cx="12" cy="12" r="2"></circle>
+        <circle cx="12" cy="12" r="8"></circle>
       </symbol>
       <symbol
         id="icon-arrow-up-right"

@@ -1,25 +1,13 @@
-export type IconName = "notebook-pen";
-
-export type Entry = {
-  title: string;
-  href: string;
-  /** Display date and machine-readable month for <time datetime>. */
-  date: string;
-  dateTime: string;
-  description: string;
-  icon: IconName;
-  cursor: string;
-};
-
-export type Experiment = {
+/** A linked piece of work shown as a row; `cursor` is the label on the hover pill. */
+export type Work = {
   title: string;
   href: string;
   description: string;
-  icon: "component" | "wand-sparkles" | "file-braces";
+  icon: "component" | "wand-sparkles" | "file-braces" | "bot" | "cog";
   cursor: string;
 };
 
-export const experiments: Experiment[] = [
+export const experiments: Work[] = [
   {
     title: "DESIGN.md to Figma",
     href: "https://www.figma.com/community/plugin/1673736865256019639/design-md-to-figma",
@@ -43,23 +31,19 @@ export const experiments: Experiment[] = [
   },
 ];
 
-export const writings: Entry[] = [
+export const writings: Work[] = [
   {
     title: "How I turned a static design system into an AI teammate",
     href: "https://medium.com/design-bootcamp/how-i-turned-a-static-design-system-into-an-ai-teammate-a1e87feb43a9",
-    date: "Jul 2026",
-    dateTime: "2026-07",
     description: "A solo designer turns a design system into leverage.",
-    icon: "notebook-pen",
+    icon: "bot",
     cursor: "Read on Medium",
   },
   {
     title: "Optimize your design engine: getting started with DesignOps (even as a team of one)",
     href: "https://medium.com/optimize-your-design-engine-getting-started-with-designops-even-as-a-team-of-one-2df346595471",
-    date: "Apr 2025",
-    dateTime: "2025-04",
     description: "A practical guide to building scalable DesignOps as a team of one.",
-    icon: "notebook-pen",
+    icon: "cog",
     cursor: "Read on Medium",
   },
 ];

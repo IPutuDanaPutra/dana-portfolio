@@ -1,10 +1,9 @@
 import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
-import { EntryItem } from "@/components/entry-item";
-import { ExperimentItem } from "@/components/experiment-item";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
+import { WorkItem } from "@/components/work-item";
 import { experiments, trusted, writings } from "@/lib/content";
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
 
@@ -62,7 +61,7 @@ export default function Home() {
         <section>
           <SectionHeader title="Experiments" description="Where ideas become working things." />
           {experiments.map((e) => (
-            <ExperimentItem key={e.href} experiment={e} />
+            <WorkItem key={e.href} work={e} />
           ))}
         </section>
 
@@ -72,7 +71,7 @@ export default function Home() {
             description="Notes on how design works in practice, and how it can work better."
           />
           {writings.map((w) => (
-            <EntryItem key={w.href} entry={w} />
+            <WorkItem key={w.href} work={w} />
           ))}
         </section>
 
