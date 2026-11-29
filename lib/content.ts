@@ -1,5 +1,4 @@
 export type IconName = "notebook-pen";
-export type CursorIcon = "figma" | "github" | "medium";
 
 export type Entry = {
   title: string;
@@ -9,14 +8,14 @@ export type Entry = {
   dateTime: string;
   description: string;
   icon: IconName;
-  cursor: { icon: CursorIcon; text: string };
+  cursor: string;
 };
 
 export type Experiment = {
   title: string;
   href: string;
   icon: "component" | "wand-sparkles" | "file-braces";
-  cursor: { icon: CursorIcon; text: string };
+  cursor: string;
 };
 
 export const experiments: Experiment[] = [
@@ -24,19 +23,19 @@ export const experiments: Experiment[] = [
     title: "DESIGN.md to Figma",
     href: "https://www.figma.com/community/plugin/1673736865256019639/design-md-to-figma",
     icon: "component",
-    cursor: { icon: "figma", text: "View on Figma" },
+    cursor: "View on Figma",
   },
   {
     title: "illustration-craft",
     href: "https://github.com/IPutuDanaPutra/illustration-craft",
     icon: "wand-sparkles",
-    cursor: { icon: "github", text: "View on GitHub" },
+    cursor: "View on GitHub",
   },
   {
     title: "graphic-designer-json",
     href: "https://github.com/IPutuDanaPutra/graphic-designer-json",
     icon: "file-braces",
-    cursor: { icon: "github", text: "View on GitHub" },
+    cursor: "View on GitHub",
   },
 ];
 
@@ -48,7 +47,7 @@ export const writings: Entry[] = [
     dateTime: "2026-07",
     description: "A solo designer turns a design system into leverage.",
     icon: "notebook-pen",
-    cursor: { icon: "medium", text: "Read on Medium" },
+    cursor: "Read on Medium",
   },
   {
     title: "Optimize your design engine: getting started with DesignOps (even as a team of one)",
@@ -57,7 +56,7 @@ export const writings: Entry[] = [
     dateTime: "2025-04",
     description: "A practical guide to building scalable DesignOps as a team of one.",
     icon: "notebook-pen",
-    cursor: { icon: "medium", text: "Read on Medium" },
+    cursor: "Read on Medium",
   },
 ];
 

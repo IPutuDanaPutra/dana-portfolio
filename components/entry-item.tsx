@@ -16,8 +16,7 @@ export function EntryItem({ entry }: { entry: Entry }) {
             href={entry.href}
             target="_blank"
             rel="noopener"
-            data-cursor-icon={entry.cursor.icon}
-            data-cursor-text={entry.cursor.text}
+            data-cursor-text={entry.cursor}
           >
             {entry.title}
           </a>

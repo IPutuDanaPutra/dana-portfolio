@@ -202,7 +202,7 @@ p.lede {
   padding: calc(var(--spacing) * 4);
   font-family: var(--font-system);
 }
-.roles-glass-css {
+.glass-css {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.5));
   backdrop-filter: blur(24px) saturate(1.8);
   border: 1px solid rgba(255, 255, 255, 0.6);
@@ -255,7 +255,7 @@ p.lede {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .roles-glass-css {
+  .glass-css {
     background: #fff;
     backdrop-filter: none;
   }
@@ -357,6 +357,7 @@ section {
 }
 
 .item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: calc(var(--spacing) * 3);
@@ -422,6 +423,15 @@ section {
   text-decoration: none;
   font-weight: 500;
 }
+/* The link covers its whole row (above the icon tile), so the hover and the click target are
+   the row, not just the words. */
+.item a.title::after,
+.item a.exp-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
 .item a.exp-title {
   font-family: var(--font-system);
   font-size: 1rem;
@@ -432,58 +442,59 @@ section {
   text-decoration: none;
   min-width: 0;
 }
-.item a.exp-title:hover,
-.item a.title:hover {
+.item:hover a.exp-title,
+.item:hover a.title {
   text-decoration: underline;
 }
-.item a.title[target="_blank"],
-.item a.exp-title[target="_blank"] {
-  cursor: none;
-}
 
+/* Link pill: Liquid Glass like the roles tooltip, trailing the mouse (position set by
+   use-follow.ts through `translate`); the native cursor stays. */
 .cursor-label {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.96);
+  transform-origin: top left;
+  transition:
+    opacity 0.16s ease,
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.16s;
+}
+.cursor-label[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.cursor-glass {
   display: flex;
   align-items: center;
   gap: calc(var(--spacing) * 2);
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4) calc(var(--spacing) * 2)
-    calc(var(--spacing) * 2);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
-  backdrop-filter: blur(12px) saturate(2.2);
-  color: #161616;
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
-  font-size: 0.82rem;
-  font-weight: 400;
+    calc(var(--spacing) * 3);
+  font-family: var(--font-system);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  line-height: 1.3;
   white-space: nowrap;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 8px 28px rgba(0, 0, 0, 0.14),
-    0 1px 2px rgba(0, 0, 0, 0.06),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.05);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.85);
-  transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
+  color: var(--color-ink);
 }
-.cursor-label svg {
-  width: 20px;
-  height: 20px;
+.cursor-glass svg {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
+  color: var(--color-ink-soft);
 }
-.cursor-label.active {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
+@media (prefers-reduced-motion: reduce) {
+  .cursor-label {
+    transform: none;
+    transition: opacity 0.01s;
+  }
 }
 .item .date {
   font-family: "JetBrains Mono", monospace;
@@ -578,27 +589,11 @@ footer a {
   }
 }
 
-/* touch devices have no hover/cursor, so the mouse-tracking pill and
-   avatar gaze effect never get a clean "off" state — disable them */
-@media (hover: none) {
-  .cursor-label {
-    display: none !important;
-  }
-  .item a.title[target="_blank"],
-  .item a.exp-title[target="_blank"] {
-    cursor: pointer;
-  }
-}
-
 /* Touch: grow the hit area of small links to ~44px without moving the layout. */
 @media (pointer: coarse) {
-  .item a.title,
-  .item a.exp-title,
   footer a {
     position: relative;
   }
-  .item a.title::after,
-  .item a.exp-title::after,
   footer a::after {
     content: "";
     position: absolute;

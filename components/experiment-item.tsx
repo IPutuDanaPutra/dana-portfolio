@@ -14,8 +14,7 @@ export function ExperimentItem({ experiment }: { experiment: Experiment }) {
         href={experiment.href}
         target="_blank"
         rel="noopener"
-        data-cursor-icon={experiment.cursor.icon}
-        data-cursor-text={experiment.cursor.text}
+        data-cursor-text={experiment.cursor}
       >
         {experiment.title}
       </a>
