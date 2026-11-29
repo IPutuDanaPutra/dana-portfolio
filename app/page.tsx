@@ -2,6 +2,7 @@ import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { EntryItem } from "@/components/entry-item";
+import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeading } from "@/components/section-heading";
 import { projects, writings } from "@/lib/content";
 
@@ -24,7 +25,11 @@ export default function Home() {
                 height={32}
               />
             </h1>
-            <p>Product Designer, Design System Architect, DesignOps, Design Engineer</p>
+            <RolesTooltip
+              roles="Product Designer, Design System Architect, DesignOps, Design Engineer"
+              title="Designer across the product lifecycle"
+              text="Fluent in product design, design systems, and design operations. Design engineering is the next step, currently AI-powered: prototypes that carry ideas toward engineering handoff."
+            />
           </div>
         </header>
 
