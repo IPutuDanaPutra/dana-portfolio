@@ -33,6 +33,7 @@ const graph = {
       url: home,
       image: `${SITE_URL}/assets/avatar/Center.png`,
       jobTitle: [...ROLES],
+      address: { "@type": "PostalAddress", addressRegion: "Bali", addressCountry: "ID" },
       description: ABOUT,
       knowsAbout: [
         "Product design",
