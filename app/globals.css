@@ -176,21 +176,7 @@ p.lede {
   top: calc(100% + var(--spacing) * 2);
   left: 0;
   z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 2);
   width: min(calc(var(--spacing) * 80), calc(100vw - var(--spacing) * 10));
-  padding: calc(var(--spacing) * 4);
-  font-family: var(--font-system);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.5));
-  backdrop-filter: blur(24px) saturate(1.8);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: calc(var(--spacing) * 5);
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.12),
-    0 2px 6px rgba(0, 0, 0, 0.06),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.05);
   opacity: 0;
   visibility: hidden;
   transform: translateY(calc(var(--spacing) * -1)) scale(0.98);
@@ -199,6 +185,24 @@ p.lede {
     opacity 0.18s ease,
     transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.18s;
+}
+/* the card: GlassCard (WebGL) once loaded, this CSS glass before that and without WebGL2 */
+.roles-glass {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 4);
+  font-family: var(--font-system);
+}
+.roles-glass-css {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.5));
+  backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.05);
 }
 /* bridges the gap to the roles line so moving the pointer onto the card keeps it open */
 .roles-tip::before {
@@ -243,7 +247,7 @@ p.lede {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .roles-tip {
+  .roles-glass-css {
     background: #fff;
     backdrop-filter: none;
   }
