@@ -440,7 +440,17 @@ section {
   line-height: 1.35;
   color: var(--color-ink);
   text-decoration: none;
-  min-width: 0;
+  display: block;
+  width: fit-content;
+}
+.item .exp-desc {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-family: var(--font-system);
+  font-size: 0.875rem;
+  letter-spacing: -0.006em;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--color-ink-faint);
 }
 .item:hover a.exp-title,
 .item:hover a.title {
@@ -463,6 +473,11 @@ section {
     opacity 0.16s ease,
     transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.16s;
+}
+/* Moved by JS every frame, so it gets its own layer: no re-raster of the shadow per frame. */
+.cursor-label,
+.roles-tip[data-follow="true"] {
+  will-change: translate, opacity;
 }
 .cursor-label[data-open="true"] {
   opacity: 1;

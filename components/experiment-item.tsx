@@ -9,15 +9,18 @@ export function ExperimentItem({ experiment }: { experiment: Experiment }) {
           <Icon name={experiment.icon} />
         </div>
       </div>
-      <a
-        className="exp-title"
-        href={experiment.href}
-        target="_blank"
-        rel="noopener"
-        data-cursor-text={experiment.cursor}
-      >
-        {experiment.title}
-      </a>
+      <div className="item-body">
+        <a
+          className="exp-title"
+          href={experiment.href}
+          target="_blank"
+          rel="noopener"
+          data-cursor-text={experiment.cursor}
+        >
+          {experiment.title}
+        </a>
+        <p className="exp-desc">{experiment.description}</p>
+      </div>
     </div>
   );
 }
