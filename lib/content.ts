@@ -88,8 +88,9 @@ export const trusted: TrustedOrg[][] = [
   ],
   [
     { name: "KAI Wisata", src: "/assets/logos/kai-wisata.svg", width: 67, height: 32 },
-    { name: "MediBuddy", src: "/assets/logos/medibuddy.svg", width: 111, height: 24 },
+    { name: "MediBuddy", src: "/assets/logos/medibuddy.svg", width: 107, height: 20 },
     { name: "EASY7 Science", src: "/assets/logos/easy7-science.svg", width: 83, height: 36 },
+    { name: "Karwa", src: "/assets/logos/karwa.svg", width: 89, height: 32 },
     { name: "Wine Adore", src: "/assets/logos/wine-adore.svg", width: 129, height: 16 },
   ],
 ];
