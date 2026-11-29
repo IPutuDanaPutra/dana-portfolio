@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
+    "check:csp": "node scripts/check-csp-hash.mjs",
     "format:check": "prettier --check ."
   },
   "dependencies": {

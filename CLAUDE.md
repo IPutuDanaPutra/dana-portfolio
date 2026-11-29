@@ -17,7 +17,7 @@ Next.js (App Router) + React 19 + TypeScript strict + Tailwind 4, npm. Vercel de
 - Never commit secrets. `.env*` and `.vercel` are gitignored; keep it that way.
 - Run `npm run typecheck && npm run lint && npm run format:check && npm run build` before pushing. TypeScript stays `strict`; no `any`, no `@ts-ignore`.
 - Server Components by default; add `"use client"` only for interactivity. Keep client JS small (Lighthouse Performance gate is 90).
-- CSP is strict (nonce in `proxy.ts`, no `unsafe-inline`). Never add inline `style=""`, inline scripts, or external hosts; self-host assets under `public/assets/`. Only `<a href>` links go off-site.
+- CSP is strict (nonce in `proxy.ts`, no `unsafe-inline`). Owner-approved exceptions, nothing else: `img-src data:` and one style hash for the vendored Liquid Glass CSS (`npm run check:csp` guards it). Never add inline `style=""`, inline scripts, or external hosts; self-host assets under `public/assets/`. Only `<a href>` links go off-site.
 - Pin versions of beta/fast-moving libraries exactly (`@ui-sdk/*`). Keep `typescript` at `~6.0` until typescript-eslint supports 7.
 - Spacing scale is 4px (`--spacing` in `app/globals.css`): margin, padding, gap, radius and box sizes are multiples of 4, written `calc(var(--spacing) * n)` or `--radius-*`/Tailwind utilities. Exempt: 1px/1.5px hairlines, em-based optical tweaks, font sizes.
 - The production URL lives only in `lib/site.ts`.
