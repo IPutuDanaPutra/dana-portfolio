@@ -1,23 +1,52 @@
-import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
+import { ABOUT, PERSON_NAME, ROLES, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-const person = {
+const home = `${SITE_URL}/`;
+const personId = `${home}#person`;
+const websiteId = `${home}#website`;
+
+// One graph: the page is a ProfilePage about the Person, on a WebSite the Person publishes.
+const graph = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "I Putu Dana Putra",
-  alternateName: "Dana",
-  url: `${SITE_URL}/`,
-  image: `${SITE_URL}/assets/avatar/Center.png`,
-  jobTitle: ["Product Designer", "Design System Architect", "DesignOps", "Design Engineer"],
-  description: SITE_DESCRIPTION,
-  worksFor: { "@type": "Organization", name: "Farmacare" },
-  knowsAbout: [
-    "Design systems",
-    "Design engineering",
-    "DesignOps",
-    "Experience design",
-    "AI-assisted design",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: home,
+      name: SITE_NAME,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${home}#profile`,
+      url: home,
+      name: SITE_TITLE,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: PERSON_NAME,
+      alternateName: SITE_NAME,
+      url: home,
+      image: `${SITE_URL}/assets/avatar/Center.png`,
+      jobTitle: [...ROLES],
+      address: { "@type": "PostalAddress", addressRegion: "Bali", addressCountry: "ID" },
+      description: ABOUT,
+      knowsAbout: [
+        "Product design",
+        "Design systems",
+        "DesignOps",
+        "Design engineering",
+        "AI-assisted design",
+        "Design for regulated industries",
+        "Design mentoring",
+      ],
+      sameAs: ["https://www.linkedin.com/in/iputudanaputra/", "https://github.com/IPutuDanaPutra"],
+    },
   ],
-  sameAs: ["https://www.linkedin.com/in/iputudanaputra/", "https://github.com/IPutuDanaPutra"],
 };
 
 // application/ld+json is a data block, so the strict CSP does not apply to it.
@@ -25,7 +54,7 @@ export function JsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
     />
   );
 }
