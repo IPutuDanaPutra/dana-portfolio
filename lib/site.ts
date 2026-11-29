@@ -4,6 +4,8 @@ export const SITE_NAME = "Dana";
 export const EMAIL = "danaputu09@gmail.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/iputudanaputra/";
 export const GITHUB_URL = "https://github.com/IPutuDanaPutra";
+export const MEDIUM_URL = "https://medium.com/@iputudanaputra";
+export const FIGMA_URL = "https://www.figma.com/@danaputra09";
 export const PERSON_NAME = "I Putu Dana Putra";
 export const ROLES = [
   "Product Designer",

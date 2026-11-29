@@ -1,7 +1,9 @@
 import {
   ABOUT,
+  FIGMA_URL,
   GITHUB_URL,
   LINKEDIN_URL,
+  MEDIUM_URL,
   PERSON_NAME,
   ROLES,
   SITE_NAME,
@@ -53,7 +55,7 @@ const graph = {
         "Design for regulated industries",
         "Design mentoring",
       ],
-      sameAs: [LINKEDIN_URL, GITHUB_URL],
+      sameAs: [LINKEDIN_URL, GITHUB_URL, MEDIUM_URL, FIGMA_URL],
     },
   ],
 };
