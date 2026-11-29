@@ -360,53 +360,71 @@ footer a {
   color: inherit;
 }
 
-/* progressive blur: stacked layers, each blurrier and shorter than the last,
-   so the blur ramps up smoothly toward the edge instead of cutting off */
+/* Progressive (variable) blur, like the iOS "scroll edge effect": six layers of
+   growing blur, each masked to a shorter band toward the edge. Layers compound,
+   so the blur ramps smoothly from nothing to its strongest at the very edge
+   with no visible steps and no tint. */
 .edge-fade {
+  --height: 64px;
+  --band: calc(100% / 6);
   position: fixed;
   left: 0;
   right: 0;
-  height: 64px;
+  height: var(--height);
   z-index: 10;
   pointer-events: none;
 }
 .edge-fade.top {
   top: 0;
-}
-.edge-fade.bottom {
-  bottom: 0;
-}
-.edge-fade i {
-  position: absolute;
-  left: 0;
-  right: 0;
-  backdrop-filter: blur(var(--blur));
-  mask-image: linear-gradient(var(--dir), black, black 30%, transparent);
-  -webkit-mask-image: linear-gradient(var(--dir), black, black 30%, transparent);
-}
-.edge-fade.top i {
-  top: 0;
-}
-.edge-fade.bottom i {
-  bottom: 0;
-}
-.edge-fade i:nth-child(1) {
-  height: 64px;
-  --blur: 8px;
-}
-.edge-fade i:nth-child(2) {
-  height: 48px;
-  --blur: 4px;
-}
-.edge-fade i:nth-child(3) {
-  height: 32px;
-  --blur: 2px;
-}
-.edge-fade.top {
   --dir: to bottom;
 }
 .edge-fade.bottom {
+  bottom: 0;
   --dir: to top;
+}
+.edge-fade i {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(var(--blur));
+  mask-image: linear-gradient(
+    var(--dir),
+    black calc(var(--end) - var(--band)),
+    transparent var(--end)
+  );
+  -webkit-mask-image: linear-gradient(
+    var(--dir),
+    black calc(var(--end) - var(--band)),
+    transparent var(--end)
+  );
+}
+.edge-fade i:nth-child(1) {
+  --blur: 0.5px;
+  --end: 100%;
+}
+.edge-fade i:nth-child(2) {
+  --blur: 1px;
+  --end: calc(100% * 5 / 6);
+}
+.edge-fade i:nth-child(3) {
+  --blur: 2px;
+  --end: calc(100% * 4 / 6);
+}
+.edge-fade i:nth-child(4) {
+  --blur: 3px;
+  --end: calc(100% * 3 / 6);
+}
+.edge-fade i:nth-child(5) {
+  --blur: 5px;
+  --end: calc(100% * 2 / 6);
+}
+.edge-fade i:nth-child(6) {
+  --blur: 8px;
+  --end: calc(100% / 6);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .edge-fade {
+    display: none;
+  }
 }
 
 /* touch devices have no hover/cursor, so the mouse-tracking pill and
@@ -473,15 +491,6 @@ footer a {
     gap: calc(var(--spacing) * 2);
   }
   .edge-fade {
-    height: 40px;
-  }
-  .edge-fade i:nth-child(1) {
-    height: 40px;
-  }
-  .edge-fade i:nth-child(2) {
-    height: 32px;
-  }
-  .edge-fade i:nth-child(3) {
-    height: 24px;
+    --height: 40px;
   }
 }
