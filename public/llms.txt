@@ -27,3 +27,5 @@ Notes on how design works in practice, and how it can work better.
 ## Elsewhere
 - [LinkedIn](https://www.linkedin.com/in/iputudanaputra/)
 - [GitHub](https://github.com/IPutuDanaPutra)
+- [Medium](https://medium.com/@iputudanaputra)
+- [Figma](https://www.figma.com/@danaputra09)
