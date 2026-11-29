@@ -27,11 +27,14 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary", title: SITE_TITLE, description: SITE_DESCRIPTION },
   icons: {
+    // ?v= busts browsers' long-lived favicon caches when the artwork changes; bump it then.
     icon: [
-      { url: "/assets/favicon/favicon-light.png", media: "(prefers-color-scheme: light)" },
-      { url: "/assets/favicon/favicon-dark.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/assets/favicon/favicon-light.png?v=2", media: "(prefers-color-scheme: light)" },
+      { url: "/assets/favicon/favicon-dark.png?v=2", media: "(prefers-color-scheme: dark)" },
+      // opaque 192px (a multiple of 48, which Google Search asks for) that reads on any background
+      { url: "/assets/favicon/icon-192.png?v=2", sizes: "192x192", type: "image/png" },
     ],
-    apple: "/assets/favicon/apple-touch-icon.png",
+    apple: "/assets/favicon/apple-touch-icon.png?v=2",
   },
 };
 
