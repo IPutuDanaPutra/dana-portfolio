@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Icon } from "./icon";
 
 const GLASS_CLASS = "roles-glass rounded-[calc(var(--spacing)*5)]";
@@ -13,7 +13,13 @@ const GlassCard = dynamic(() => import("./liquid-glass/glass-card"), {
   loading: () => <div className="roles-glass roles-glass-css" />,
 });
 
-/** Roles line with a glass tooltip on hover or keyboard focus; Escape dismisses it. */
+const OFFSET_X = 16; // px right of the pointer
+const OFFSET_Y = 24; // px below the pointer
+const EDGE = 8; // px kept clear of the viewport edge
+const FOLLOW_MS = 60; // time constant of the smoothing: larger trails the pointer more
+
+/** Roles line with a glass tooltip that follows the pointer (anchored under the line for keyboard
+ *  and touch focus); Escape dismisses it. */
 export function RolesTooltip({
   roles,
   title,
@@ -28,6 +34,11 @@ export function RolesTooltip({
   const [focus, setFocus] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [armed, setArmed] = useState(false);
+  const [follow, setFollow] = useState(false); // sticky, so the card does not jump while fading out
+  const tip = useRef<HTMLDivElement>(null);
+  const target = useRef({ x: 0, y: 0 });
+  const current = useRef({ x: 0, y: 0 });
+  const frame = useRef(0);
   const open = (hover || focus) && !dismissed;
 
   useEffect(() => {
@@ -36,6 +47,39 @@ export function RolesTooltip({
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  // Where the card goes for a pointer at (x, y): beside it, flipped when it would leave the viewport.
+  const place = (x: number, y: number) => {
+    const el = tip.current;
+    if (!el) return;
+    const { offsetWidth: w, offsetHeight: h } = el;
+    const left = Math.max(EDGE, Math.min(x + OFFSET_X, innerWidth - w - EDGE));
+    const below = y + OFFSET_Y;
+    target.current = { x: left, y: below + h + EDGE > innerHeight ? y - h - OFFSET_X : below };
+  };
+
+  const draw = (now: number, last: number) => {
+    const el = tip.current;
+    if (!el) return;
+    const t = target.current;
+    const c = current.current;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const k = reduce ? 1 : 1 - Math.exp(-(now - last) / FOLLOW_MS);
+    c.x += (t.x - c.x) * k;
+    c.y += (t.y - c.y) * k;
+    el.style.translate = `${c.x}px ${c.y}px`;
+    if (Math.abs(t.x - c.x) > 0.1 || Math.abs(t.y - c.y) > 0.1) {
+      frame.current = requestAnimationFrame((n) => draw(n, now));
+    }
+  };
+
+  const follows = (e: PointerEvent) => {
+    place(e.clientX, e.clientY);
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame((n) => draw(n, n - 16));
+  };
 
   const content: ReactNode = (
     <>
@@ -53,9 +97,15 @@ export function RolesTooltip({
       // touch taps focus the line instead, so a tap does not flash the tooltip on pointer-up
       onPointerEnter={(e) => {
         if (e.pointerType === "touch") return;
+        place(e.clientX, e.clientY);
+        current.current = { ...target.current }; // appear at the pointer, do not fly in
+        if (tip.current)
+          tip.current.style.translate = `${current.current.x}px ${current.current.y}px`;
+        setFollow(true);
         setHover(true);
         setArmed(true);
       }}
+      onPointerMove={(e) => e.pointerType !== "touch" && follows(e)}
       onPointerLeave={() => {
         setHover(false);
         setDismissed(false);
@@ -65,6 +115,10 @@ export function RolesTooltip({
         tabIndex={0}
         aria-describedby={id}
         onFocus={() => {
+          if (!hover) {
+            setFollow(false);
+            if (tip.current) tip.current.style.translate = ""; // inline would beat the stylesheet
+          }
           setFocus(true);
           setArmed(true);
         }}
@@ -75,7 +129,14 @@ export function RolesTooltip({
       >
         {roles}
       </p>
-      <div id={id} role="tooltip" className="roles-tip" data-open={open}>
+      <div
+        id={id}
+        ref={tip}
+        role="tooltip"
+        className="roles-tip"
+        data-open={open}
+        data-follow={follow}
+      >
         {armed ? (
           <GlassCard className={GLASS_CLASS}>{content}</GlassCard>
         ) : (

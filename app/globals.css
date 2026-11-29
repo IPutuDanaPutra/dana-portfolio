@@ -186,6 +186,14 @@ p.lede {
     transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.18s;
 }
+/* pointer mode: the card trails the cursor (position set by roles-tooltip.tsx through the
+   `translate` property, which composes with the show animation's `transform`) */
+.roles-tip[data-follow="true"] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
 /* the card: GlassCard (WebGL) once loaded, this CSS glass before that and without WebGL2 */
 .roles-glass {
   display: flex;
