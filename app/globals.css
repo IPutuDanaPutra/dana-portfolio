@@ -336,6 +336,23 @@ section > h2 {
     filter 0.35s ease,
     opacity 0.35s ease;
 }
+@media (max-width: 35.99rem) {
+  /* Smaller marks and shorter cells on phones; zoom scales the attribute sizes proportionally. */
+  .trusted-logos {
+    gap: calc(var(--spacing) * 4) 0;
+  }
+  .trusted-logos li {
+    height: calc(var(--spacing) * 10);
+  }
+  .trusted-logos img {
+    zoom: 0.78;
+  }
+}
+@media (max-width: 22.5rem) {
+  .trusted-logos img {
+    zoom: 0.66;
+  }
+}
 @media (hover: hover) {
   .trusted-logos li:hover img {
     filter: grayscale(0);
