@@ -6,6 +6,9 @@
   --color-ink-faint: #9a9a9a;
   --color-rule: #e6e4e0;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* SF Pro cannot be self-hosted (Apple's license), so use the system font: SF Pro on Apple
+     devices, Inter everywhere else. */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
   --font-serif: "Libre Baskerville", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   /* 4px base unit (Tailwind's spacing scale). Margin, padding, gap, radius and box sizes are
@@ -148,7 +151,9 @@ code,
 .intro p {
   margin: 0;
   color: var(--color-ink-faint);
+  font-family: var(--font-system);
   font-size: 0.95rem;
+  letter-spacing: -0.01em;
 }
 
 p.lede {
