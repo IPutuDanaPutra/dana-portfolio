@@ -82,7 +82,7 @@ code,
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--spacing) * 5);
   margin-bottom: calc(var(--spacing) * 8);
 }
 .avatar {
@@ -134,11 +134,16 @@ code,
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 70%);
 }
 .intro h1 {
-  font-family: "Libre Baskerville", Georgia, serif;
-  font-style: italic;
-  font-size: 1.15rem;
-  font-weight: 400;
-  margin: 0;
+  margin: 0 0 calc(var(--spacing) * 3);
+  line-height: 0;
+}
+.signature {
+  display: block;
+  width: calc(var(--spacing) * 22);
+  height: calc(var(--spacing) * 8);
+  object-fit: contain;
+  object-position: left;
+  opacity: 0.85;
 }
 .intro p {
   margin: 0;
@@ -434,6 +439,10 @@ footer a {
 @media (max-width: 560px) {
   main {
     padding: calc(var(--spacing) * 10) calc(var(--spacing) * 5) calc(var(--spacing) * 16);
+  }
+  .signature {
+    width: calc(var(--spacing) * 20);
+    height: calc(var(--spacing) * 7);
   }
   .avatar {
     width: 84px;

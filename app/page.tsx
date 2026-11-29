@@ -14,7 +14,16 @@ export default function Home() {
         <header className="intro">
           <Avatar />
           <div>
-            <h1>Dana</h1>
+            <h1>
+              {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size signature mark */}
+              <img
+                className="signature"
+                src="/assets/signature.png"
+                alt="Dana"
+                width={88}
+                height={32}
+              />
+            </h1>
             <p>Design Systems Architect · Design Engineer · Experience Designer · DesignOps</p>
           </div>
         </header>
