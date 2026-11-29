@@ -276,6 +276,28 @@ section > h2 {
   display: inline-block;
 }
 
+/* Trusted-by header: sentence-case system-font title over a softer description. */
+.trusted > h2 {
+  font-family: var(--font-system);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.35;
+  text-transform: none;
+  color: var(--color-ink);
+  margin: 0 0 calc(var(--spacing) * 1);
+  display: block;
+}
+.trusted > p {
+  font-family: var(--font-system);
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--color-ink-soft);
+  margin: 0;
+}
+
 .item {
   display: flex;
   align-items: center;

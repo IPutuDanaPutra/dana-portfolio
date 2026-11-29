@@ -36,6 +36,14 @@ export default function Home() {
 
         <p className="lede">{ABOUT}</p>
 
+        <section className="trusted">
+          <h2>Organizations that have trusted the work</h2>
+          <p>
+            From government institutions and banks to technology companies, academies, and
+            universities.
+          </p>
+        </section>
+
         <section>
           <SectionHeading>Projects</SectionHeading>
           {projects.map((p) => (
