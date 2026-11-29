@@ -1,4 +1,4 @@
-export type IconName = "figma" | "brain" | "file-braces" | "notebook-pen";
+export type IconName = "notebook-pen";
 export type CursorIcon = "figma" | "github" | "medium";
 
 export type Entry = {
@@ -12,33 +12,30 @@ export type Entry = {
   cursor: { icon: CursorIcon; text: string };
 };
 
-export const experiments: Entry[] = [
+export type Experiment = {
+  title: string;
+  href: string;
+  icon: "exp-design-md" | "exp-illustration" | "exp-json";
+  cursor: { icon: CursorIcon; text: string };
+};
+
+export const experiments: Experiment[] = [
   {
     title: "DESIGN.md to Figma",
     href: "https://www.figma.com/community/plugin/1673736865256019639/design-md-to-figma",
-    date: "Aug 2026",
-    dateTime: "2026-08",
-    description:
-      "Figma plugin that turns a DESIGN.md file into real Variables, Color Styles, Text Styles, and a documentation frame.",
-    icon: "figma",
+    icon: "exp-design-md",
     cursor: { icon: "figma", text: "View on Figma" },
   },
   {
     title: "illustration-craft",
     href: "https://github.com/IPutuDanaPutra/illustration-craft",
-    date: "Aug 2026",
-    dateTime: "2026-08",
-    description: "A guided illustration-generation skill for ChatGPT.",
-    icon: "brain",
+    icon: "exp-illustration",
     cursor: { icon: "github", text: "View on GitHub" },
   },
   {
     title: "graphic-designer-json",
     href: "https://github.com/IPutuDanaPutra/graphic-designer-json",
-    date: "Aug 2026",
-    dateTime: "2026-08",
-    description: "A JSON template for on-brand AI marketing designs.",
-    icon: "file-braces",
+    icon: "exp-json",
     cursor: { icon: "github", text: "View on GitHub" },
   },
 ];

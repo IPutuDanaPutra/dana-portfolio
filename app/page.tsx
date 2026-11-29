@@ -2,6 +2,7 @@ import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { EntryItem } from "@/components/entry-item";
+import { ExperimentItem } from "@/components/experiment-item";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { experiments, trusted, writings } from "@/lib/content";
@@ -60,8 +61,8 @@ export default function Home() {
 
         <section>
           <SectionHeader title="Experiments" description="Where ideas become working things." />
-          {experiments.map((p) => (
-            <EntryItem key={p.href} entry={p} />
+          {experiments.map((e) => (
+            <ExperimentItem key={e.href} experiment={e} />
           ))}
         </section>
 
