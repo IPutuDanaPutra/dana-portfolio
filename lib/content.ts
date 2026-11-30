@@ -115,31 +115,31 @@ export const communities: Work[] = [
   },
 ];
 
-/** Intro line and logos under the communities rows. They use the logo-wall cells: one row of five from
- *  36rem, three over two (the last row centered) below. Heights are multiples of 4. Build Club's mark is a
- *  raster tile, Telkom AI CoE's is the white lockup from its site recolored to ink (3 to 4x density WebP). */
+/** Intro line and logos under the communities rows. They use the logo-wall cells (one row of five from
+ *  36rem, three over two with the last row centered below) at a smaller size; heights are multiples of 4.
+ *  Telkom AI CoE's mark is the white lockup from its site recolored to ink (WebP at 4x density). */
 export const COLLABORATION =
   "Already collaborating with communities and organizations across Indonesia and abroad, to create impact together.";
 
 export const collaborators: OrgLogo[] = [
-  { name: "Fusecon Asia", src: "/assets/logos/fusecon-asia.svg", width: 106, height: 16 },
-  { name: "Build Club AI", src: "/assets/logos/build-club-ai.webp", width: 42, height: 40 },
+  { name: "Fusecon Asia", src: "/assets/logos/fusecon-asia.svg", width: 80, height: 12 },
+  { name: "Build Club AI", src: "/assets/logos/build-club-ai.svg", width: 83, height: 24 },
   {
     name: "Telkom AI Center of Excellence",
     src: "/assets/logos/telkom-ai-center-of-excellence.webp",
-    width: 85,
-    height: 36,
+    width: 76,
+    height: 32,
   },
   {
     name: "Service Design Indonesia",
     src: "/assets/logos/service-design-indonesia.svg",
-    width: 36,
-    height: 44,
+    width: 30,
+    height: 36,
   },
   {
     name: "Indonesia Design Research",
     src: "/assets/logos/indonesia-design-research.svg",
-    width: 84,
-    height: 36,
+    width: 64,
+    height: 28,
   },
 ];

@@ -347,9 +347,12 @@ section {
     opacity: 1;
   }
 }
-/* Collaborators: the wall's grid (5 columns from 36rem), but on phones the last row is centered
-   (3 over 2) so the block stays symmetrical. The note sits closer to the logos it introduces than to
-   the rows above. */
+/* Collaborators: the wall's grid (5 columns from 36rem), but smaller (they support the line above, they
+   are not the headline), and on phones the last row is centered (3 over 2) so the block stays
+   symmetrical. The note sits closer to the logos it introduces than to the rows above. */
+.trusted-logos.centered li {
+  height: calc(var(--spacing) * 10);
+}
 @media (max-width: 35.99rem) {
   .trusted-logos.centered {
     display: flex;
@@ -358,11 +361,12 @@ section {
   }
   .trusted-logos.centered li {
     width: 33.3333%;
+    height: calc(var(--spacing) * 9);
   }
 }
 .section-note {
   text-wrap: balance;
-  margin: calc(var(--spacing) * 6) 0 calc(var(--spacing) * 2);
+  margin: calc(var(--spacing) * 8) 0 calc(var(--spacing) * 6);
 }
 @media (prefers-reduced-motion: reduce) {
   .trusted-logos img {
