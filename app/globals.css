@@ -4,6 +4,7 @@
   --color-ink: #161616;
   --color-ink-soft: #5c5c5c;
   --color-ink-faint: #9a9a9a;
+  --color-link: #0066cc; /* Apple link blue, the hover response on tooltip links */
   --color-rule: #e6e4e0;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   /* SF Pro cannot be self-hosted (Apple's license), so use the system font: SF Pro on Apple
@@ -275,7 +276,8 @@ section {
   margin: 0 0 calc(var(--spacing) * 1);
   display: block;
 }
-.section-head p {
+.section-head p,
+.section-note {
   font-family: var(--font-system);
   font-size: 0.95rem;
   letter-spacing: -0.01em;
@@ -306,14 +308,8 @@ section {
   align-items: center;
   justify-content: center;
   height: calc(var(--spacing) * 12);
-  padding: 0 calc(var(--spacing) * 1);
 }
-@media (min-width: 36rem) {
-  .trusted-logos li {
-    padding: 0 calc(var(--spacing) * 2);
-  }
-}
-.trusted-logos img {
+.trusted-logos .org-logo {
   display: block;
   max-width: 100%;
   height: auto;
@@ -331,23 +327,233 @@ section {
   .trusted-logos li {
     height: calc(var(--spacing) * 10);
   }
-  .trusted-logos img {
+  .trusted-logos .org-logo {
     zoom: 0.78;
   }
 }
 @media (max-width: 22.5rem) {
-  .trusted-logos img {
+  .trusted-logos .org-logo {
     zoom: 0.66;
   }
 }
 @media (hover: hover) {
-  .trusted-logos li:hover img {
+  .trusted-logos li:hover .org-logo {
     filter: grayscale(0);
     opacity: 1;
   }
 }
+/* Logo links and their tooltip: a speech bubble above the logo with a caret pointing at it, flat white,
+   hairline gray border, soft shadow, no JavaScript. It does not follow the cursor and it is part of the
+   link, so the pointer can move into it (the gap is bridged by `.org-link::before` and the caret) and
+   a click opens the site. Its width follows its text, up to a cap, and long names wrap. `.org-tip` is a
+   zero-size point at the logo's top center that carries the fade and the caret, so the caret always
+   points at the logo; the box inside it is centered on that point, or aligned to the outer edge of the
+   first/last column (the cell is the `li` container, `cqw`) so it stays inside the viewport. Shown on
+   hover-capable devices or keyboard focus. */
+.trusted-logos {
+  --cell-pad: calc(var(--spacing) * 1);
+}
+@media (min-width: 36rem) {
+  .trusted-logos {
+    --cell-pad: calc(var(--spacing) * 2);
+  }
+}
+.trusted-logos li {
+  container-type: inline-size;
+  padding: 0 var(--cell-pad);
+}
+.trusted-logos li:hover,
+.trusted-logos li:focus-within {
+  position: relative;
+  z-index: 5;
+}
+.org-link {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  border-radius: calc(var(--spacing) * 1);
+}
+.org-link::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * -3) calc(var(--spacing) * -2);
+}
+.org-tip {
+  position: absolute;
+  bottom: calc(100% + var(--spacing) * 3);
+  left: 50%;
+  z-index: 10;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(var(--spacing) * 1);
+  transition:
+    opacity 0.16s ease,
+    translate 0.16s ease,
+    visibility 0s 0.16s;
+}
+.org-tip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  background: #fff;
+  border: solid var(--color-rule);
+  border-width: 0 1px 1px 0;
+  border-radius: 0 0 1.5px 0;
+  translate: -50% 50%;
+  rotate: 45deg;
+}
+.org-tip-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  translate: -50% 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2);
+  width: max-content;
+  max-width: min(calc(var(--spacing) * 68), 100vw - var(--spacing) * 10);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  background: #fff;
+  border: 1px solid var(--color-rule);
+  border-radius: calc(var(--spacing) * 3);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 8px 24px -8px rgb(0 0 0 / 0.12);
+  font-family: var(--font-system);
+  letter-spacing: -0.02em;
+}
+.org-tip-box img {
+  flex: none;
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+  border-radius: calc(var(--spacing) * 1);
+}
+.org-tip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  min-width: 0;
+  text-align: left;
+}
+.org-tip-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+  white-space: pre-line;
+  text-wrap: balance;
+}
+.org-tip-link {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-ink-faint);
+  overflow-wrap: anywhere;
+}
+.org-tip-link {
+  transition: color 0.18s ease;
+}
+.org-tip-link svg {
+  display: inline-block;
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3);
+  margin-left: calc(var(--spacing) * 1);
+  vertical-align: -1px;
+  transition: translate 0.18s ease;
+}
+@media (hover: hover) {
+  .org-tip-box:hover .org-tip-link {
+    color: var(--color-link);
+  }
+  .org-tip-box:hover .org-tip-link svg {
+    translate: 1px -1px;
+  }
+}
+.org-link:focus-visible .org-tip {
+  opacity: 1;
+  visibility: visible;
+  translate: 0;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .org-link:hover .org-tip {
+    opacity: 1;
+    visibility: visible;
+    translate: 0;
+    transition-delay: 0.08s, 0.08s, 0s;
+  }
+}
+@media (min-width: 36rem) {
+  .trusted-logos li:nth-child(5n + 1) .org-tip-box {
+    left: calc(-50cqw - var(--cell-pad));
+    translate: 0;
+  }
+  .trusted-logos li:nth-child(5n) .org-tip-box {
+    left: auto;
+    right: calc(-50cqw - var(--cell-pad));
+    translate: 0;
+  }
+}
+@media (max-width: 35.99rem) {
+  .trusted-logos li:nth-child(3n + 1) .org-tip-box {
+    left: calc(-50cqw - var(--cell-pad));
+    translate: 0;
+  }
+  .trusted-logos li:nth-child(3n) .org-tip-box {
+    left: auto;
+    right: calc(-50cqw - var(--cell-pad));
+    translate: 0;
+  }
+}
+/* The collaborators' second row (two logos) is centered, so its cells sit half a cell in from the
+   edges: pull their bubbles out to the content edge. */
+@media (max-width: 35.99rem) {
+  .trusted-logos.centered li:nth-child(4) .org-tip-box {
+    left: calc(-100cqw - var(--cell-pad) * 2);
+  }
+  .trusted-logos.centered li:nth-child(5) .org-tip-box {
+    left: auto;
+    right: calc(-100cqw - var(--cell-pad) * 2);
+    translate: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .trusted-logos img {
+  .org-tip,
+  .org-tip-link,
+  .org-tip-link svg {
+    transition: none;
+  }
+}
+/* Collaborators: the wall's grid (5 columns from 36rem), but smaller (they support the line above, they
+   are not the headline), and on phones the last row is centered (3 over 2) so the block stays
+   symmetrical. The note sits closer to the logos it introduces than to the rows above. */
+.trusted-logos.centered li {
+  height: calc(var(--spacing) * 10);
+}
+@media (max-width: 35.99rem) {
+  .trusted-logos.centered {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .trusted-logos.centered li {
+    width: 33.3333%;
+    height: calc(var(--spacing) * 9);
+  }
+}
+.section-note {
+  text-wrap: balance;
+  margin: calc(var(--spacing) * 8) 0 calc(var(--spacing) * 6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trusted-logos .org-logo {
     transition: none;
   }
 }
@@ -360,7 +566,7 @@ section {
   padding: calc(var(--spacing) * 4) 0;
   border-bottom: 1px solid var(--color-rule);
 }
-.item:last-child {
+.item:last-of-type {
   border-bottom: none;
 }
 /* The header already supplies the gap above the first entry. */

@@ -9,13 +9,35 @@ Dana has reached more than 750 rising designers through mentoring, and has start
 Site: https://dana-engineering-portfolio.vercel.app/
 
 ## Organizations that have trusted the work
-From government institutions and banks to technology companies, academies, and universities: Bank Indonesia, Bank BRI, BINUS Creates, Apple Professional Learning Specialist, Samsung Solve for Tomorrow, KAI Wisata, MediBuddy, EASY7 Science, Karwa, Wine Adore, Farmacare, Kementerian Perindustrian Republik Indonesia, Binar Academy, Underdogs Korea, Uxcel.
+From government institutions and banks to technology companies, academies, and universities.
+- [Bank Indonesia](https://www.bi.go.id/)
+- [Bank BRI](https://bri.co.id/)
+- [BINUS Creates](https://binus.edu/createsgroup/)
+- [Apple Professional Learning Specialist](https://education.apple.com/tag/apls)
+- [Samsung Solve for Tomorrow](https://www.samsung.com/id/solvefortomorrow/)
+- [KAI Wisata](https://kaiwisata.id/)
+- [MediBuddy](https://medibuddy.co.uk/)
+- [EASY7 Science](https://www.easy7ibsciences.com/)
+- [Karwa](https://www.karwa.qa/)
+- [Wine Adore](https://wineadore.com/)
+- [Farmacare](https://www.farmacare.id/)
+- [Kementerian Perindustrian Republik Indonesia](https://www.kemenperin.go.id/)
+- [Binar Academy](https://www.binar.co.id/)
+- [Underdogs Global](https://underdogs.global/)
+- [Uxcel](https://uxcel.com/)
 
 ## Communities I built and co-initiated
 Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total.
 - [ADPList Chapter Bali](https://www.instagram.com/adplist.bali/): Mentorship made open to everyone in Bali.
 - [Friends of Figma Bali](https://www.instagram.com/fofbali/): Bringing Bali's designers closer to Figma's global network.
 - [Swift Developer Community Bali](https://www.instagram.com/helloswiftbali/): A home for Swift developers in Bali, part of the global Swift movement.
+
+Already collaborating with communities and organizations across Indonesia and abroad, to create impact together:
+- [Fusecon Asia](https://www.fusecon.asia/)
+- [Build Club AI](https://buildclub.ai/)
+- Telkom AI Center of Excellence
+- [Service Design Indonesia](https://servicedesign.id/)
+- [Indonesia Design Research](https://www.instagram.com/indonesiadesignresearch/)
 
 ## Experiments
 Where ideas become working things.
