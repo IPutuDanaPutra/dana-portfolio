@@ -4,6 +4,7 @@
   --color-ink: #161616;
   --color-ink-soft: #5c5c5c;
   --color-ink-faint: #9a9a9a;
+  --color-link: #0066cc; /* Apple link blue, the hover response on tooltip links */
   --color-rule: #e6e4e0;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   /* SF Pro cannot be self-hosted (Apple's license), so use the system font: SF Pro on Apple
@@ -456,12 +457,24 @@ section {
   color: var(--color-ink-faint);
   overflow-wrap: anywhere;
 }
+.org-tip-link {
+  transition: color 0.18s ease;
+}
 .org-tip-link svg {
   display: inline-block;
   width: calc(var(--spacing) * 3);
   height: calc(var(--spacing) * 3);
   margin-left: calc(var(--spacing) * 1);
   vertical-align: -1px;
+  transition: translate 0.18s ease;
+}
+@media (hover: hover) {
+  .org-tip-box:hover .org-tip-link {
+    color: var(--color-link);
+  }
+  .org-tip-box:hover .org-tip-link svg {
+    translate: 1px -1px;
+  }
 }
 .org-link:focus-visible .org-tip {
   opacity: 1;
@@ -512,7 +525,9 @@ section {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .org-tip {
+  .org-tip,
+  .org-tip-link,
+  .org-tip-link svg {
     transition: none;
   }
 }

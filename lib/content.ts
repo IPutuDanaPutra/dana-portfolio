@@ -109,7 +109,7 @@ export const trusted: OrgLogo[] = [
   {
     name: "Apple Professional Learning Specialist",
     tipName: "Apple Professional\nLearning Specialist",
-    href: "https://www.apple.com/education/k12/",
+    href: "https://education.apple.com/tag/apls",
     icon: fav("apple"),
     src: "/assets/logos/apple-professional-learning-specialist.svg",
     width: 90,
