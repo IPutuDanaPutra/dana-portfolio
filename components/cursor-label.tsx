@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { hoverSound } from "./hover-sound";
 import { Icon } from "./icon";
 import { useFollow } from "./use-follow";
 
@@ -24,6 +25,7 @@ export function CursorLabel() {
   const [open, setOpen] = useState(false);
   const [armed, setArmed] = useState(false);
   const isOpen = useRef(false);
+  const current = useRef<Element | null>(null);
 
   useEffect(() => {
     const link = (t: EventTarget | null) =>
@@ -35,6 +37,8 @@ export function CursorLabel() {
     const over = (e: PointerEvent) => {
       const el = e.pointerType === "mouse" ? link(e.target) : null;
       if (!el) return;
+      if (el !== current.current) hoverSound();
+      current.current = el;
       setText(el.dataset.cursorText ?? "");
       // Appear at the pointer; moving between links keeps gliding instead of re-appearing.
       if (!isOpen.current) pointer.snap(e.clientX, e.clientY);
@@ -44,7 +48,10 @@ export function CursorLabel() {
       if (e.pointerType === "mouse" && isOpen.current) pointer.move(e.clientX, e.clientY);
     };
     const out = (e: PointerEvent) => {
-      if (link(e.target) && !link(e.relatedTarget)) show(false);
+      if (link(e.target) && !link(e.relatedTarget)) {
+        current.current = null;
+        show(false);
+      }
     };
     const warm = (e: PointerEvent) => e.pointerType === "mouse" && setArmed(true);
     document.addEventListener("pointerover", over);
