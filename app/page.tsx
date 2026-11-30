@@ -5,7 +5,7 @@ import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WorkItem } from "@/components/work-item";
-import { experiments, trusted, writings } from "@/lib/content";
+import { communities, experiments, trusted, writings } from "@/lib/content";
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
 
 export default function Home() {
@@ -57,6 +57,16 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section>
+          <SectionHeader
+            title="Communities I built and co-initiated"
+            description="Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total."
+          />
+          {communities.map((c) => (
+            <WorkItem key={c.href} work={c} />
+          ))}
         </section>
 
         <section>

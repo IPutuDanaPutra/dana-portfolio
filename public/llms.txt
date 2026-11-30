@@ -11,6 +11,12 @@ Site: https://dana-engineering-portfolio.vercel.app/
 ## Organizations that have trusted the work
 From government institutions and banks to technology companies, academies, and universities: Bank Indonesia, Bank BRI, BINUS Creates, Apple Professional Learning Specialist, Samsung Solve for Tomorrow, KAI Wisata, MediBuddy, EASY7 Science, Karwa, Wine Adore, Farmacare, Kementerian Perindustrian Republik Indonesia, Binar Academy, Underdogs Korea, Uxcel.
 
+## Communities I built and co-initiated
+Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total.
+- [ADPList Chapter Bali](https://www.instagram.com/adplist.bali/): Mentorship made open to everyone in Bali.
+- [Friends of Figma Bali](https://www.instagram.com/fofbali/): Bringing Bali's designers closer to Figma's global network.
+- [Swift Developer Community Bali](https://www.instagram.com/helloswiftbali/): A home for Swift developers in Bali, part of the global Swift movement.
+
 ## Experiments
 Where ideas become working things.
 

@@ -1,13 +1,27 @@
 import type { Work } from "@/lib/content";
 import { Icon } from "./icon";
 
-/** One row of Experiments or Writings: glyph tile, title, one-line description; the link covers the row. */
+/** One row of Experiments, Writings or Communities: glyph or photo tile, title, one-line description;
+ *  the link covers the row. */
 export function WorkItem({ work }: { work: Work }) {
   return (
     <div className="item">
       <div className="item-icon">
-        <div className="item-icon-front">
-          <Icon name={work.icon} />
+        <div className={work.photo ? "item-icon-front has-photo" : "item-icon-front"}>
+          {work.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- 150px WebP, already the smallest sensible size
+            <img
+              className="item-photo"
+              src={work.photo.src}
+              alt=""
+              width={work.photo.width}
+              height={work.photo.height}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <Icon name={work.icon} />
+          )}
         </div>
       </div>
       <div className="item-body">
