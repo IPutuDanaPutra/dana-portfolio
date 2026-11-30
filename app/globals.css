@@ -307,12 +307,6 @@ section {
   align-items: center;
   justify-content: center;
   height: calc(var(--spacing) * 12);
-  padding: 0 calc(var(--spacing) * 1);
-}
-@media (min-width: 36rem) {
-  .trusted-logos li {
-    padding: 0 calc(var(--spacing) * 2);
-  }
 }
 .trusted-logos .org-logo {
   display: block;
@@ -348,9 +342,27 @@ section {
   }
 }
 /* Logo links and their tooltip: anchored above the logo (it does not follow the cursor), flat white with
-   a hairline gray border and a soft shadow, no JavaScript. Edge columns align the tooltip to the logo's
-   edge instead of centering it, so it never leaves the viewport. Only shown on hover-capable devices
-   or keyboard focus. */
+   a hairline gray border and a soft shadow, no JavaScript. One fixed width for all of them, text wraps
+   instead of being cut. The width never exceeds the content column on phones, and the first and last
+   column align the tooltip to the cell's outer edge (the cell is the `li` container, `cqw`) instead of
+   centering it, so it stays inside the viewport. Shown on hover-capable devices or keyboard focus. */
+.trusted-logos {
+  --cell-pad: calc(var(--spacing) * 1);
+}
+@media (min-width: 36rem) {
+  .trusted-logos {
+    --cell-pad: calc(var(--spacing) * 2);
+  }
+}
+.trusted-logos li {
+  container-type: inline-size;
+  padding: 0 var(--cell-pad);
+}
+.trusted-logos li:hover,
+.trusted-logos li:focus-within {
+  position: relative;
+  z-index: 5;
+}
 .org-link {
   position: relative;
   display: flex;
@@ -369,10 +381,11 @@ section {
   left: 50%;
   z-index: 10;
   display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-  max-width: calc(100vw - var(--spacing) * 10);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 3);
+  box-sizing: border-box;
+  width: min(calc(var(--spacing) * 70), 100vw - var(--spacing) * 10);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
   background: #fff;
   border: 1px solid var(--color-rule);
   border-radius: calc(var(--spacing) * 3);
@@ -380,12 +393,7 @@ section {
     0 1px 2px rgb(0 0 0 / 0.04),
     0 8px 24px -8px rgb(0 0 0 / 0.12);
   font-family: var(--font-system);
-  font-size: 0.8125rem;
-  font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--color-ink-soft);
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -397,13 +405,38 @@ section {
 }
 .org-tip img {
   flex: none;
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
   border-radius: calc(var(--spacing) * 1);
 }
-.org-tip span {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.org-tip-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  min-width: 0;
+  text-align: left;
+}
+.org-tip-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.org-tip-link {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-ink-faint);
+  overflow-wrap: anywhere;
+}
+.org-tip-link svg {
+  display: inline-block;
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3);
+  margin-left: calc(var(--spacing) * 1);
+  vertical-align: -1px;
 }
 .org-link:focus-visible .org-tip {
   opacity: 1;
@@ -422,23 +455,35 @@ section {
 @media (min-width: 36rem) {
   .trusted-logos li:nth-child(5n + 1) .org-tip {
     --tip-x: 0;
-    left: 0;
+    left: calc(50% - 50cqw - var(--cell-pad));
   }
   .trusted-logos li:nth-child(5n) .org-tip {
     --tip-x: 0;
     left: auto;
-    right: 0;
+    right: calc(50% - 50cqw - var(--cell-pad));
   }
 }
 @media (max-width: 35.99rem) {
   .trusted-logos li:nth-child(3n + 1) .org-tip {
     --tip-x: 0;
-    left: 0;
+    left: calc(50% - 50cqw - var(--cell-pad));
   }
   .trusted-logos li:nth-child(3n) .org-tip {
     --tip-x: 0;
     left: auto;
-    right: 0;
+    right: calc(50% - 50cqw - var(--cell-pad));
+  }
+}
+/* The collaborators' second row (two logos) is centered, so its cells sit half a cell in from the
+   edges: pull their tooltips out to the content edge. */
+@media (max-width: 35.99rem) {
+  .trusted-logos.centered li:nth-child(4) .org-tip {
+    left: calc(50% - 100cqw - var(--cell-pad) * 2);
+  }
+  .trusted-logos.centered li:nth-child(5) .org-tip {
+    --tip-x: 0;
+    left: auto;
+    right: calc(50% - 100cqw - var(--cell-pad) * 2);
   }
 }
 @media (prefers-reduced-motion: reduce) {
