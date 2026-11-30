@@ -275,7 +275,8 @@ section {
   margin: 0 0 calc(var(--spacing) * 1);
   display: block;
 }
-.section-head p {
+.section-head p,
+.section-note {
   font-family: var(--font-system);
   font-size: 0.95rem;
   letter-spacing: -0.01em;
@@ -346,6 +347,15 @@ section {
     opacity: 1;
   }
 }
+/* Collaborators: always one row of four equal cells. The note sits closer to the logos it introduces
+   than to the rows above. */
+.trusted-logos.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.section-note {
+  text-wrap: balance;
+  margin: calc(var(--spacing) * 6) 0 calc(var(--spacing) * 2);
+}
 @media (prefers-reduced-motion: reduce) {
   .trusted-logos img {
     transition: none;
@@ -360,7 +370,7 @@ section {
   padding: calc(var(--spacing) * 4) 0;
   border-bottom: 1px solid var(--color-rule);
 }
-.item:last-child {
+.item:last-of-type {
   border-bottom: none;
 }
 /* The header already supplies the gap above the first entry. */

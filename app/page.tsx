@@ -5,7 +5,14 @@ import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WorkItem } from "@/components/work-item";
-import { communities, experiments, trusted, writings } from "@/lib/content";
+import {
+  collaborators,
+  communities,
+  COLLABORATION,
+  experiments,
+  trusted,
+  writings,
+} from "@/lib/content";
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
 
 export default function Home() {
@@ -67,6 +74,22 @@ export default function Home() {
           {communities.map((c) => (
             <WorkItem key={c.href} work={c} />
           ))}
+          <p className="section-note">{COLLABORATION}</p>
+          <ul className="trusted-logos four">
+            {collaborators.map((org) => (
+              <li key={org.name}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG/WebP, next/image does not help */}
+                <img
+                  src={org.src}
+                  alt={org.name}
+                  width={org.width}
+                  height={org.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section>

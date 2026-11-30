@@ -53,12 +53,12 @@ export const writings: Work[] = [
   },
 ];
 
-export type TrustedOrg = { name: string; src: string; width: number; height: number };
+export type OrgLogo = { name: string; src: string; width: number; height: number };
 
 /** Logos under "Organizations that have trusted the work", in reading order. The page lays them
  *  out on a grid of equal cells (5 columns, 3 on narrow screens) and centers each one. Display
  *  size is tuned so they carry equal optical weight (heights are multiples of 4). */
-export const trusted: TrustedOrg[] = [
+export const trusted: OrgLogo[] = [
   { name: "Bank Indonesia", src: "/assets/logos/bank-indonesia.svg", width: 113, height: 20 },
   { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 64, height: 24 },
   { name: "BINUS Creates", src: "/assets/logos/binus-creates.svg", width: 59, height: 40 },
@@ -112,5 +112,28 @@ export const communities: Work[] = [
     description: "A home for Swift developers in Bali, part of the global Swift movement.",
     photo: { src: "/assets/communities/swift-bali.webp", width: 150, height: 150 },
     cursor: "See social media page",
+  },
+];
+
+/** Intro line and logos under the communities rows. One row of four equal cells (see `.trusted-logos.four`),
+ *  sizes tuned like `trusted` (heights are multiples of 4). Telkom's mark is the parent brand's official
+ *  logo (the AI Center of Excellence has no published logo file); Build Club's is a raster tile. */
+export const COLLABORATION =
+  "Already collaborating with communities and organizations across Indonesia and abroad, to create impact together.";
+
+export const collaborators: OrgLogo[] = [
+  { name: "Fusecon Asia", src: "/assets/logos/fusecon-asia.svg", width: 106, height: 16 },
+  { name: "Build Club AI", src: "/assets/logos/build-club-ai.webp", width: 42, height: 40 },
+  {
+    name: "Telkom AI Center of Excellence",
+    src: "/assets/logos/telkom-ai-center-of-excellence.svg",
+    width: 108,
+    height: 24,
+  },
+  {
+    name: "Service Design Indonesia",
+    src: "/assets/logos/service-design-indonesia.svg",
+    width: 36,
+    height: 44,
   },
 ];
