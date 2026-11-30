@@ -387,28 +387,6 @@ section {
   height: 20px;
   color: var(--color-ink-faint);
 }
-/* Community logos: gentle like the logo wall (gray, soft), original colors on row hover. */
-.item-logo {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  filter: grayscale(1);
-  opacity: 0.6;
-  transition:
-    filter 0.35s ease,
-    opacity 0.35s ease;
-}
-@media (hover: hover) {
-  .item:hover .item-logo {
-    filter: none;
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .item-logo {
-    transition: none;
-  }
-}
 .item-icon-front {
   position: absolute;
   z-index: 2;
@@ -420,6 +398,46 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+/* Community photos fill the white tile (the tile's overflow clips them to its rounded corners).
+   On row hover a soft glint sweeps once across the tile and the photo eases in a touch: both are
+   transforms only, so no layout or paint cost. The glint starts and ends off-tile, so it needs no
+   transition on the way back. */
+.item-icon-front.has-photo {
+  overflow: hidden;
+}
+.item-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.item-icon-front.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.16) 43%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(255, 255, 255, 0.16) 57%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .item-photo {
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .item:hover .item-photo {
+    transform: scale(1.05);
+  }
+  .item:hover .item-icon-front.has-photo::after {
+    transform: translateX(130%);
+    transition: transform 0.9s cubic-bezier(0.25, 0.6, 0.2, 1);
+  }
 }
 .item-body {
   flex: 1 1 auto;
@@ -648,9 +666,6 @@ footer {
   .item-icon svg {
     width: 16px;
     height: 16px;
-  }
-  .item-logo {
-    zoom: 0.75;
   }
   .edge-fade {
     --height: 40px;

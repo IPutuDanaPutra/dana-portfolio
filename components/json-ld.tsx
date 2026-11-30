@@ -65,6 +65,7 @@ const graph = {
       name: c.title,
       description: c.description,
       url: c.href,
+      image: `${SITE_URL}${c.photo?.src}`,
       sameAs: [c.href],
       areaServed: "Bali",
       founder: { "@id": personId },

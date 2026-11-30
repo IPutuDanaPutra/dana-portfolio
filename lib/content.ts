@@ -1,6 +1,6 @@
-type Logo = { src: string; width: number; height: number };
+type Photo = { src: string; width: number; height: number };
 
-/** A linked piece of work shown as a row: a Lucide glyph or a logo image, title and a one-line
+/** A linked piece of work shown as a row: a Lucide glyph or a profile photo, title and a one-line
  *  description. `cursor` is the label on the hover pill. */
 export type Work = {
   title: string;
@@ -8,8 +8,8 @@ export type Work = {
   description: string;
   cursor: string;
 } & (
-  | { icon: "component" | "wand-sparkles" | "file-braces" | "bot" | "cog"; logo?: never }
-  | { logo: Logo; icon?: never }
+  | { icon: "component" | "wand-sparkles" | "file-braces" | "bot" | "cog"; photo?: never }
+  | { photo: Photo; icon?: never }
 );
 
 export const experiments: Work[] = [
@@ -96,21 +96,21 @@ export const communities: Work[] = [
     title: "ADPList Chapter Bali",
     href: "https://www.instagram.com/adplist.bali/",
     description: "Mentorship made open to everyone in Bali.",
-    logo: { src: "/assets/communities/adplist-bali.svg", width: 32, height: 32 },
+    photo: { src: "/assets/communities/adplist-bali.webp", width: 150, height: 150 },
     cursor: "See social media page",
   },
   {
     title: "Friends of Figma Bali",
     href: "https://www.instagram.com/fofbali/",
     description: "Bringing Bali's designers closer to Figma's global network.",
-    logo: { src: "/assets/communities/fof-bali.svg", width: 19.5, height: 28 },
+    photo: { src: "/assets/communities/fof-bali.webp", width: 150, height: 150 },
     cursor: "See social media page",
   },
   {
     title: "Swift Developer Community Bali",
     href: "https://www.instagram.com/helloswiftbali/",
     description: "A home for Swift developers in Bali, part of the global Swift movement.",
-    logo: { src: "/assets/communities/swift-bali.svg", width: 29.8, height: 28 },
+    photo: { src: "/assets/communities/swift-bali.webp", width: 150, height: 150 },
     cursor: "See social media page",
   },
 ];

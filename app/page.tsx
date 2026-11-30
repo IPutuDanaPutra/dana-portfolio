@@ -60,6 +60,16 @@ export default function Home() {
         </section>
 
         <section>
+          <SectionHeader
+            title="Communities I built and co-initiated"
+            description="Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total."
+          />
+          {communities.map((c) => (
+            <WorkItem key={c.href} work={c} />
+          ))}
+        </section>
+
+        <section>
           <SectionHeader title="Experiments" description="Where ideas become working things." />
           {experiments.map((e) => (
             <WorkItem key={e.href} work={e} />
@@ -73,16 +83,6 @@ export default function Home() {
           />
           {writings.map((w) => (
             <WorkItem key={w.href} work={w} />
-          ))}
-        </section>
-
-        <section>
-          <SectionHeader
-            title="Communities I built and co-initiated"
-            description="Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total."
-          />
-          {communities.map((c) => (
-            <WorkItem key={c.href} work={c} />
           ))}
         </section>
 
