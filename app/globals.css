@@ -314,7 +314,7 @@ section {
     padding: 0 calc(var(--spacing) * 2);
   }
 }
-.trusted-logos img {
+.trusted-logos .org-logo {
   display: block;
   max-width: 100%;
   height: auto;
@@ -332,19 +332,118 @@ section {
   .trusted-logos li {
     height: calc(var(--spacing) * 10);
   }
-  .trusted-logos img {
+  .trusted-logos .org-logo {
     zoom: 0.78;
   }
 }
 @media (max-width: 22.5rem) {
-  .trusted-logos img {
+  .trusted-logos .org-logo {
     zoom: 0.66;
   }
 }
 @media (hover: hover) {
-  .trusted-logos li:hover img {
+  .trusted-logos li:hover .org-logo {
     filter: grayscale(0);
     opacity: 1;
+  }
+}
+/* Logo links and their tooltip: anchored above the logo (it does not follow the cursor), flat white with
+   a hairline gray border and a soft shadow, no JavaScript. Edge columns align the tooltip to the logo's
+   edge instead of centering it, so it never leaves the viewport. Only shown on hover-capable devices
+   or keyboard focus. */
+.org-link {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  border-radius: calc(var(--spacing) * 1);
+}
+.org-link::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * -3) calc(var(--spacing) * -2);
+}
+.org-tip {
+  --tip-x: -50%;
+  position: absolute;
+  bottom: calc(100% + var(--spacing) * 3);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  max-width: calc(100vw - var(--spacing) * 10);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  background: #fff;
+  border: 1px solid var(--color-rule);
+  border-radius: calc(var(--spacing) * 3);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 8px 24px -8px rgb(0 0 0 / 0.12);
+  font-family: var(--font-system);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-ink-soft);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: var(--tip-x) calc(var(--spacing) * 1);
+  transition:
+    opacity 0.16s ease,
+    translate 0.16s ease,
+    visibility 0s 0.16s;
+}
+.org-tip img {
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  border-radius: calc(var(--spacing) * 1);
+}
+.org-tip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.org-link:focus-visible .org-tip {
+  opacity: 1;
+  visibility: visible;
+  translate: var(--tip-x) 0;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .org-link:hover .org-tip {
+    opacity: 1;
+    visibility: visible;
+    translate: var(--tip-x) 0;
+    transition-delay: 0.08s, 0.08s, 0s;
+  }
+}
+@media (min-width: 36rem) {
+  .trusted-logos li:nth-child(5n + 1) .org-tip {
+    --tip-x: 0;
+    left: 0;
+  }
+  .trusted-logos li:nth-child(5n) .org-tip {
+    --tip-x: 0;
+    left: auto;
+    right: 0;
+  }
+}
+@media (max-width: 35.99rem) {
+  .trusted-logos li:nth-child(3n + 1) .org-tip {
+    --tip-x: 0;
+    left: 0;
+  }
+  .trusted-logos li:nth-child(3n) .org-tip {
+    --tip-x: 0;
+    left: auto;
+    right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .org-tip {
+    transition: none;
   }
 }
 /* Collaborators: the wall's grid (5 columns from 36rem), but smaller (they support the line above, they
@@ -369,7 +468,7 @@ section {
   margin: calc(var(--spacing) * 8) 0 calc(var(--spacing) * 6);
 }
 @media (prefers-reduced-motion: reduce) {
-  .trusted-logos img {
+  .trusted-logos .org-logo {
     transition: none;
   }
 }

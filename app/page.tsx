@@ -1,6 +1,7 @@
 import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
+import { OrgLogos } from "@/components/org-logos";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -49,21 +50,7 @@ export default function Home() {
             title="Organizations that have trusted the work"
             description="From government institutions and banks to technology companies, academies, and universities."
           />
-          <ul className="trusted-logos">
-            {trusted.map((org) => (
-              <li key={org.name}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, next/image does not optimize it */}
-                <img
-                  src={org.src}
-                  alt={org.name}
-                  width={org.width}
-                  height={org.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </li>
-            ))}
-          </ul>
+          <OrgLogos logos={trusted} />
         </section>
 
         <section>
@@ -75,21 +62,7 @@ export default function Home() {
             <WorkItem key={c.href} work={c} />
           ))}
           <p className="section-note">{COLLABORATION}</p>
-          <ul className="trusted-logos centered">
-            {collaborators.map((org) => (
-              <li key={org.name}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG/WebP, next/image does not help */}
-                <img
-                  src={org.src}
-                  alt={org.name}
-                  width={org.width}
-                  height={org.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </li>
-            ))}
-          </ul>
+          <OrgLogos logos={collaborators} className="centered" />
         </section>
 
         <section>
