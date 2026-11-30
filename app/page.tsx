@@ -75,7 +75,7 @@ export default function Home() {
             <WorkItem key={c.href} work={c} />
           ))}
           <p className="section-note">{COLLABORATION}</p>
-          <ul className="trusted-logos four">
+          <ul className="trusted-logos centered">
             {collaborators.map((org) => (
               <li key={org.name}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- static SVG/WebP, next/image does not help */}

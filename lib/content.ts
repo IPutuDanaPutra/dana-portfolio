@@ -115,9 +115,9 @@ export const communities: Work[] = [
   },
 ];
 
-/** Intro line and logos under the communities rows. One row of four equal cells (see `.trusted-logos.four`),
- *  sizes tuned like `trusted` (heights are multiples of 4). Telkom's mark is the parent brand's official
- *  logo (the AI Center of Excellence has no published logo file); Build Club's is a raster tile. */
+/** Intro line and logos under the communities rows. They use the logo-wall cells: one row of five from
+ *  36rem, three over two (the last row centered) below. Heights are multiples of 4. Build Club's mark is a
+ *  raster tile, Telkom AI CoE's is the white lockup from its site recolored to ink (3 to 4x density WebP). */
 export const COLLABORATION =
   "Already collaborating with communities and organizations across Indonesia and abroad, to create impact together.";
 
@@ -126,14 +126,20 @@ export const collaborators: OrgLogo[] = [
   { name: "Build Club AI", src: "/assets/logos/build-club-ai.webp", width: 42, height: 40 },
   {
     name: "Telkom AI Center of Excellence",
-    src: "/assets/logos/telkom-ai-center-of-excellence.svg",
-    width: 108,
-    height: 24,
+    src: "/assets/logos/telkom-ai-center-of-excellence.webp",
+    width: 85,
+    height: 36,
   },
   {
     name: "Service Design Indonesia",
     src: "/assets/logos/service-design-indonesia.svg",
     width: 36,
     height: 44,
+  },
+  {
+    name: "Indonesia Design Research",
+    src: "/assets/logos/indonesia-design-research.svg",
+    width: 84,
+    height: 36,
   },
 ];

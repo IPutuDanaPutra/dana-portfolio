@@ -347,10 +347,18 @@ section {
     opacity: 1;
   }
 }
-/* Collaborators: always one row of four equal cells. The note sits closer to the logos it introduces
-   than to the rows above. */
-.trusted-logos.four {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Collaborators: the wall's grid (5 columns from 36rem), but on phones the last row is centered
+   (3 over 2) so the block stays symmetrical. The note sits closer to the logos it introduces than to
+   the rows above. */
+@media (max-width: 35.99rem) {
+  .trusted-logos.centered {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .trusted-logos.centered li {
+    width: 33.3333%;
+  }
 }
 .section-note {
   text-wrap: balance;
