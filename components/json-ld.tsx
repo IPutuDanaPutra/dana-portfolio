@@ -1,3 +1,4 @@
+import { communities } from "@/lib/content";
 import {
   ABOUT,
   FIGMA_URL,
@@ -57,6 +58,17 @@ const graph = {
       ],
       sameAs: [LINKEDIN_URL, GITHUB_URL, MEDIUM_URL, FIGMA_URL],
     },
+    // The communities the Person built and co-initiated (same data as the visible section).
+    ...communities.map((c) => ({
+      "@type": "Organization",
+      "@id": `${home}#${c.href.split("/").filter(Boolean).pop()}`,
+      name: c.title,
+      description: c.description,
+      url: c.href,
+      sameAs: [c.href],
+      areaServed: "Bali",
+      founder: { "@id": personId },
+    })),
   ],
 };
 

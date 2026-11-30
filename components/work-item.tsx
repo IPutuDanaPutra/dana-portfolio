@@ -1,13 +1,27 @@
 import type { Work } from "@/lib/content";
 import { Icon } from "./icon";
 
-/** One row of Experiments or Writings: glyph tile, title, one-line description; the link covers the row. */
+/** One row of Experiments, Writings or Communities: glyph or logo tile, title, one-line description;
+ *  the link covers the row. */
 export function WorkItem({ work }: { work: Work }) {
   return (
     <div className="item">
       <div className="item-icon">
         <div className="item-icon-front">
-          <Icon name={work.icon} />
+          {work.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- static SVG, next/image does not optimize it
+            <img
+              className="item-logo"
+              src={work.logo.src}
+              alt=""
+              width={work.logo.width}
+              height={work.logo.height}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <Icon name={work.icon} />
+          )}
         </div>
       </div>
       <div className="item-body">

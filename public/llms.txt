@@ -24,6 +24,12 @@ Notes on how design works in practice, and how it can work better.
 - [How I turned a static design system into an AI teammate](https://medium.com/design-bootcamp/how-i-turned-a-static-design-system-into-an-ai-teammate-a1e87feb43a9): A solo designer turns a design system into leverage.
 - [Optimize your design engine: getting started with DesignOps (even as a team of one)](https://medium.com/optimize-your-design-engine-getting-started-with-designops-even-as-a-team-of-one-2df346595471): A practical guide to building scalable DesignOps as a team of one.
 
+## Communities I built and co-initiated
+Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total.
+- [ADPList Chapter Bali](https://www.instagram.com/adplist.bali/): Mentorship made open to everyone in Bali.
+- [Friends of Figma Bali](https://www.instagram.com/fofbali/): Bringing Bali's designers closer to Figma's global network.
+- [Swift Developer Community Bali](https://www.instagram.com/helloswiftbali/): A home for Swift developers in Bali, part of the global Swift movement.
+
 ## Elsewhere
 - [LinkedIn](https://www.linkedin.com/in/iputudanaputra/)
 - [GitHub](https://github.com/IPutuDanaPutra)
