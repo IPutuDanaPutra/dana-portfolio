@@ -341,11 +341,14 @@ section {
     opacity: 1;
   }
 }
-/* Logo links and their tooltip: anchored above the logo (it does not follow the cursor), flat white with
-   a hairline gray border and a soft shadow, no JavaScript. One fixed width for all of them, text wraps
-   instead of being cut. The width never exceeds the content column on phones, and the first and last
-   column align the tooltip to the cell's outer edge (the cell is the `li` container, `cqw`) instead of
-   centering it, so it stays inside the viewport. Shown on hover-capable devices or keyboard focus. */
+/* Logo links and their tooltip: a speech bubble above the logo with a caret pointing at it, flat white,
+   hairline gray border, soft shadow, no JavaScript. It does not follow the cursor and it is part of the
+   link, so the pointer can move into it (the gap is bridged by `.org-link::before` and the caret) and
+   a click opens the site. Its width follows its text, up to a cap, and long names wrap. `.org-tip` is a
+   zero-size point at the logo's top center that carries the fade and the caret, so the caret always
+   points at the logo; the box inside it is centered on that point, or aligned to the outer edge of the
+   first/last column (the cell is the `li` container, `cqw`) so it stays inside the viewport. Shown on
+   hover-capable devices or keyboard focus. */
 .trusted-logos {
   --cell-pad: calc(var(--spacing) * 1);
 }
@@ -375,17 +378,46 @@ section {
   inset: calc(var(--spacing) * -3) calc(var(--spacing) * -2);
 }
 .org-tip {
-  --tip-x: -50%;
   position: absolute;
   bottom: calc(100% + var(--spacing) * 3);
   left: 50%;
   z-index: 10;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(var(--spacing) * 1);
+  transition:
+    opacity 0.16s ease,
+    translate 0.16s ease,
+    visibility 0s 0.16s;
+}
+.org-tip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  background: #fff;
+  border: solid var(--color-rule);
+  border-width: 0 1px 1px 0;
+  border-radius: 0 0 1.5px 0;
+  translate: -50% 50%;
+  rotate: 45deg;
+}
+.org-tip-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  translate: -50% 0;
+  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
-  gap: calc(var(--spacing) * 3);
-  box-sizing: border-box;
-  width: min(calc(var(--spacing) * 70), 100vw - var(--spacing) * 10);
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  gap: calc(var(--spacing) * 2);
+  width: max-content;
+  max-width: min(calc(var(--spacing) * 68), 100vw - var(--spacing) * 10);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
   background: #fff;
   border: 1px solid var(--color-rule);
   border-radius: calc(var(--spacing) * 3);
@@ -394,16 +426,8 @@ section {
     0 8px 24px -8px rgb(0 0 0 / 0.12);
   font-family: var(--font-system);
   letter-spacing: -0.02em;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  translate: var(--tip-x) calc(var(--spacing) * 1);
-  transition:
-    opacity 0.16s ease,
-    translate 0.16s ease,
-    visibility 0s 0.16s;
 }
-.org-tip img {
+.org-tip-box img {
   flex: none;
   width: calc(var(--spacing) * 5);
   height: calc(var(--spacing) * 5);
@@ -412,7 +436,7 @@ section {
 .org-tip-text {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 1);
+  gap: 0.15em;
   min-width: 0;
   text-align: left;
 }
@@ -421,6 +445,7 @@ section {
   font-weight: 600;
   line-height: 1.3;
   color: var(--color-ink);
+  white-space: pre-line;
   text-wrap: balance;
 }
 .org-tip-link {
@@ -441,49 +466,49 @@ section {
 .org-link:focus-visible .org-tip {
   opacity: 1;
   visibility: visible;
-  translate: var(--tip-x) 0;
+  translate: 0;
   transition-delay: 0s;
 }
 @media (hover: hover) {
   .org-link:hover .org-tip {
     opacity: 1;
     visibility: visible;
-    translate: var(--tip-x) 0;
+    translate: 0;
     transition-delay: 0.08s, 0.08s, 0s;
   }
 }
 @media (min-width: 36rem) {
-  .trusted-logos li:nth-child(5n + 1) .org-tip {
-    --tip-x: 0;
-    left: calc(50% - 50cqw - var(--cell-pad));
+  .trusted-logos li:nth-child(5n + 1) .org-tip-box {
+    left: calc(-50cqw - var(--cell-pad));
+    translate: 0;
   }
-  .trusted-logos li:nth-child(5n) .org-tip {
-    --tip-x: 0;
+  .trusted-logos li:nth-child(5n) .org-tip-box {
     left: auto;
-    right: calc(50% - 50cqw - var(--cell-pad));
+    right: calc(-50cqw - var(--cell-pad));
+    translate: 0;
   }
 }
 @media (max-width: 35.99rem) {
-  .trusted-logos li:nth-child(3n + 1) .org-tip {
-    --tip-x: 0;
-    left: calc(50% - 50cqw - var(--cell-pad));
+  .trusted-logos li:nth-child(3n + 1) .org-tip-box {
+    left: calc(-50cqw - var(--cell-pad));
+    translate: 0;
   }
-  .trusted-logos li:nth-child(3n) .org-tip {
-    --tip-x: 0;
+  .trusted-logos li:nth-child(3n) .org-tip-box {
     left: auto;
-    right: calc(50% - 50cqw - var(--cell-pad));
+    right: calc(-50cqw - var(--cell-pad));
+    translate: 0;
   }
 }
 /* The collaborators' second row (two logos) is centered, so its cells sit half a cell in from the
-   edges: pull their tooltips out to the content edge. */
+   edges: pull their bubbles out to the content edge. */
 @media (max-width: 35.99rem) {
-  .trusted-logos.centered li:nth-child(4) .org-tip {
-    left: calc(50% - 100cqw - var(--cell-pad) * 2);
+  .trusted-logos.centered li:nth-child(4) .org-tip-box {
+    left: calc(-100cqw - var(--cell-pad) * 2);
   }
-  .trusted-logos.centered li:nth-child(5) .org-tip {
-    --tip-x: 0;
+  .trusted-logos.centered li:nth-child(5) .org-tip-box {
     left: auto;
-    right: calc(50% - 100cqw - var(--cell-pad) * 2);
+    right: calc(-100cqw - var(--cell-pad) * 2);
+    translate: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

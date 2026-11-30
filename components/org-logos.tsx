@@ -1,7 +1,7 @@
 import { Icon } from "./icon";
 import { orgLabel, type OrgLogo } from "@/lib/content";
 
-/** A wall of organization logos. Each logo links to the organization and shows a CSS-only tooltip
+/** A wall of organization logos. Each logo links to the organization and shows a CSS-only tooltip (a speech bubble you can move into and click)
  *  (favicon, name and site, or @handle on Instagram) on hover or keyboard focus; no JavaScript. */
 export function OrgLogos({ logos, className = "" }: { logos: OrgLogo[]; className?: string }) {
   return (
@@ -20,13 +20,15 @@ export function OrgLogos({ logos, className = "" }: { logos: OrgLogo[]; classNam
               decoding="async"
             />
             <span className="org-tip" aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element -- 20px favicon */}
-              <img src={org.icon} alt="" width={20} height={20} loading="lazy" decoding="async" />
-              <span className="org-tip-text">
-                <span className="org-tip-name">{org.name}</span>
-                <span className="org-tip-link">
-                  {orgLabel(org.href)}
-                  <Icon name="arrow-up-right" />
+              <span className="org-tip-box">
+                {/* eslint-disable-next-line @next/next/no-img-element -- 20px favicon */}
+                <img src={org.icon} alt="" width={20} height={20} loading="lazy" decoding="async" />
+                <span className="org-tip-text">
+                  <span className="org-tip-name">{org.tipName ?? org.name}</span>
+                  <span className="org-tip-link">
+                    {orgLabel(org.href)}
+                    <Icon name="arrow-up-right" />
+                  </span>
                 </span>
               </span>
             </span>

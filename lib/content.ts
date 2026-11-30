@@ -62,6 +62,9 @@ export type OrgLogo = {
   height: number;
   href: string;
   icon: string;
+  /** Tooltip title with an explicit line break, for long names: the bubble then hugs the two lines
+   *  instead of stretching to its maximum width. Falls back to `name`. */
+  tipName?: string;
 };
 
 const fav = (slug: string) => `/assets/favicons/${slug}.webp`;
@@ -105,6 +108,7 @@ export const trusted: OrgLogo[] = [
   },
   {
     name: "Apple Professional Learning Specialist",
+    tipName: "Apple Professional\nLearning Specialist",
     href: "https://www.apple.com/education/k12/",
     icon: fav("apple"),
     src: "/assets/logos/apple-professional-learning-specialist.svg",
@@ -169,6 +173,7 @@ export const trusted: OrgLogo[] = [
   },
   {
     name: "Kementerian Perindustrian Republik Indonesia",
+    tipName: "Kementerian Perindustrian\nRepublik Indonesia",
     href: "https://www.kemenperin.go.id/",
     icon: fav("kemenperin"),
     src: "/assets/logos/kemenperin.svg",
@@ -184,7 +189,7 @@ export const trusted: OrgLogo[] = [
     height: 24,
   },
   {
-    name: "Underdogs Korea",
+    name: "Underdogs Global",
     href: "https://underdogs.global/",
     icon: fav("underdogs"),
     src: "/assets/logos/underdogs.svg",
