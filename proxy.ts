@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 // Hash of GLASS_CSS in components/liquid-glass/glass-layer.tsx (the vendored Liquid Glass kit
 // injects it as one <style> tag). `npm run check:csp` fails when a kit upgrade changes it.
-const GLASS_CSS_HASH = "sha256-GWeObv09aBkdNxifaWEbG2sl2RQp5O9BJknAT0OqCnw=";
+const GLASS_CSS_HASH = "sha256-nDYEIMhJMg8GaCYb7EaHvvmnxELgeZ85U5B54Rd+tuY=";
 
 // Per-request nonce keeps script-src free of 'unsafe-inline'. Next.js applies the nonce
 // from the request's CSP header to its own inline and external scripts.

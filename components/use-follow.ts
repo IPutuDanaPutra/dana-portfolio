@@ -7,8 +7,7 @@ const FOLLOW_MS = 60; // time constant of the smoothing: larger trails the point
 
 /** Makes a fixed-position element trail the pointer: beside it, flipped when it would leave the
  *  viewport, smoothed per frame through the `translate` property (which composes with the
- *  element's own `transform` animation). The Liquid Glass kit re-reads the page behind it only
- *  when told (or every 120 ms), so each frame also dispatches `glass-measure` on its host. */
+ *  element's own `transform` animation). */
 export function useFollow(
   ref: RefObject<HTMLElement | null>,
   offsetX: number, // px right of the pointer
@@ -29,9 +28,6 @@ export function useFollow(
     target.current = { x: left, y: below + h + EDGE > innerHeight ? y - h - offsetX : below };
   };
 
-  const nudge = () =>
-    ref.current?.querySelector("[data-glass-host]")?.dispatchEvent(new Event("glass-measure"));
-
   const draw = (now: number, last: number) => {
     const el = ref.current;
     if (!el) return;
@@ -45,9 +41,6 @@ export function useFollow(
     if (Math.abs(t.x - c.x) > 0.1 || Math.abs(t.y - c.y) > 0.1) {
       frame.current = requestAnimationFrame((n) => draw(n, now));
     }
-    // After the next frame is queued, so the glass draws after this callback in that frame and
-    // reads the position just written, not the one before it.
-    nudge();
   };
 
   return {

@@ -43,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Next.js attach the CSP nonce from proxy.ts to its scripts.
   await headers();
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light">
       <head>
         <link
           rel="preload"

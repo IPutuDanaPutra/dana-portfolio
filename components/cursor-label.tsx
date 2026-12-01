@@ -8,8 +8,8 @@ import { useFollow } from "./use-follow";
 
 const GLASS_CLASS = "cursor-glass rounded-full";
 
-// Same glass as the roles tooltip: the kit chunk is shared, loaded on the first mouse move.
-const GlassCard = dynamic(() => import("./liquid-glass/glass-card"), {
+// Same glass as the roles tooltip: the chunk is shared, loaded on the first mouse move.
+const Glass = dynamic(() => import("glisse").then((m) => m.Glass), {
   ssr: false,
   loading: () => <div className={`${GLASS_CLASS} glass-css`} />,
 });
@@ -77,7 +77,7 @@ export function CursorLabel() {
   return (
     <div className="cursor-label" data-open={open} ref={pill} aria-hidden="true">
       {armed ? (
-        <GlassCard className={GLASS_CLASS}>{content}</GlassCard>
+        <Glass className={GLASS_CLASS}>{content}</Glass>
       ) : (
         <div className={`${GLASS_CLASS} glass-css`}>{content}</div>
       )}

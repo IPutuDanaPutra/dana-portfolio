@@ -7,9 +7,9 @@ import { useFollow } from "./use-follow";
 
 const GLASS_CLASS = "roles-glass rounded-[calc(var(--spacing)*5)]";
 
-// Liquid Glass (WebGL) is fetched on the first hover or focus, never on page load. Until it
-// arrives, and without WebGL2, the same card is plain CSS glass.
-const GlassCard = dynamic(() => import("./liquid-glass/glass-card"), {
+// Liquid Glass (Glisse) is fetched on the first hover or focus, never on page load. Until it
+// arrives, the same card is plain CSS glass.
+const Glass = dynamic(() => import("glisse").then((m) => m.Glass), {
   ssr: false,
   loading: () => <div className="roles-glass glass-css" />,
 });
@@ -106,7 +106,7 @@ export function RolesTooltip({
         data-follow={follow}
       >
         {armed ? (
-          <GlassCard className={GLASS_CLASS}>{content}</GlassCard>
+          <Glass className={GLASS_CLASS}>{content}</Glass>
         ) : (
           <div className={`${GLASS_CLASS} glass-css`}>{content}</div>
         )}

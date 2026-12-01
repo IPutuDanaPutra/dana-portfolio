@@ -174,12 +174,10 @@ p.lede {
   left: 0;
   z-index: 20;
   width: min(calc(var(--spacing) * 80), calc(100vw - var(--spacing) * 10));
-  opacity: 0;
   visibility: hidden;
   transform: translateY(calc(var(--spacing) * -1)) scale(0.98);
   transform-origin: top left;
   transition:
-    opacity 0.18s ease,
     transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.18s;
 }
@@ -217,7 +215,6 @@ p.lede {
   height: calc(var(--spacing) * 2);
 }
 .roles-tip[data-open="true"] {
-  opacity: 1;
   visibility: visible;
   transform: none;
   transition-delay: 0.12s;
@@ -689,22 +686,17 @@ section {
   left: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0;
+  /* no opacity or will-change here: either makes this a backdrop root, and the glass inside could
+     then no longer see the page behind it */
   visibility: hidden;
   transform: scale(0.96);
   transform-origin: top left;
   transition:
-    opacity 0.16s ease,
     transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.16s;
 }
 /* Moved by JS every frame, so it gets its own layer: no re-raster of the shadow per frame. */
-.cursor-label,
-.roles-tip[data-follow="true"] {
-  will-change: translate, opacity;
-}
 .cursor-label[data-open="true"] {
-  opacity: 1;
   visibility: visible;
   transform: none;
   transition-delay: 0s;
