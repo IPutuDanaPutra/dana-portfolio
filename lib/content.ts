@@ -234,7 +234,7 @@ export const communities: Work[] = [
  *  36rem, three over two with the last row centered below) at a smaller size; heights are multiples of 4.
  *  Telkom AI CoE's mark is the white lockup from its site recolored to ink (WebP at 4x density). */
 export const COLLABORATION =
-  "Already collaborating with communities and organizations across Indonesia and abroad, to create impact together.";
+  "Already collaborating with other communities and organizations across Indonesia and abroad, to create impact together.";
 
 export const collaborators: OrgLogo[] = [
   {
