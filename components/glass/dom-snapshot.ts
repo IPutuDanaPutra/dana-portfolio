@@ -518,9 +518,17 @@ function drawText(
     // block): then the line box is wider than its words, and the text starts further in.
     const lead = i === 0 && !rtl && /^\s/.test(raw) && rect.width - ctx.measureText(line).width > space * 0.5 ? space : 0
     const baseline = rect.top - originY + (rect.height - (ascent + descent)) / 2 + ascent
+    // Canvas text lays down about a fifth more ink than the page's own text (measured against a
+    // browser screenshot), which a blurred backdrop would show as a darker smear.
+    const alpha = ctx.globalAlpha
+    ctx.globalAlpha = alpha * TEXT_INK
     ctx.fillText(line, rect.left - originX + lead, baseline)
+    ctx.globalAlpha = alpha
   })
 }
+
+/** How much of its colour canvas text is painted with, to weigh as much as the page's text. */
+const TEXT_INK = 0.83
 
 let scratch: HTMLCanvasElement | undefined
 

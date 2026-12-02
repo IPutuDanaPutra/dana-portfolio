@@ -1,0 +1,146 @@
+import {
+  covers,
+  currentPage,
+  dropPage,
+  isStale,
+  markStale,
+  MARGIN,
+  paintPage,
+} from "./page-picture";
+import { GlassRenderer } from "./renderer";
+
+type Instance = { host: HTMLElement; renderer: GlassRenderer; radius: number; size: string };
+
+const instances = new Set<Instance>();
+let idle = 0;
+let frame = 0;
+let scrolling = 0;
+
+const later = (fn: () => void) =>
+  "requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 400 }) : setTimeout(fn, 60);
+
+// A picture that keeps reporting itself stale (an image that never finishes loading) must not repaint
+// forever: at most this many repaints from such reports in a window.
+const STALE_BUDGET = 4;
+const STALE_WINDOW = 10_000;
+let staleStamps: number[] = [];
+
+/** `onStale` of the painter: the page is painted again soon, but not endlessly. */
+function stale() {
+  const now = performance.now();
+  staleStamps = staleStamps.filter((t) => now - t < STALE_WINDOW);
+  if (staleStamps.length >= STALE_BUDGET) return;
+  staleStamps.push(now);
+  repaintLater();
+}
+
+function repaintLater() {
+  markStale();
+  cancelIdle();
+  idle = later(() => {
+    idle = 0;
+    if (instances.size) {
+      paintPage(stale, redrawAll);
+      redrawAll();
+    }
+  }) as number;
+}
+
+function cancelIdle() {
+  if (!idle) return;
+  if ("cancelIdleCallback" in window) cancelIdleCallback(idle);
+  else clearTimeout(idle);
+  idle = 0;
+}
+
+function visible(host: HTMLElement) {
+  return host.isConnected && host.offsetWidth > 0 && getComputedStyle(host).visibility !== "hidden";
+}
+
+function draw(instance: Instance) {
+  const { host, renderer } = instance;
+  if (renderer.lost || !host.offsetWidth) return;
+  // A stale picture is still drawn from (it is repainted when idle); only the very first is painted here.
+  const page = currentPage() ?? paintPage(stale, redrawAll);
+  const width = host.offsetWidth;
+  const height = host.offsetHeight;
+  const size = `${width}x${height}`;
+  if (size !== instance.size) {
+    instance.size = size;
+    instance.radius = parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0;
+  }
+  const rect = host.getBoundingClientRect();
+  const ok = renderer.draw(page, {
+    width,
+    height,
+    radius: instance.radius,
+    x: rect.left + scrollX - page.docX,
+    y: rect.top + scrollY - page.docY,
+    density: Math.min(devicePixelRatio || 1, 2),
+  });
+  if (ok) host.setAttribute("data-gl", "");
+}
+
+function redrawAll() {
+  for (const instance of instances) if (visible(instance.host)) draw(instance);
+}
+
+/** Redraws the glass inside (or equal to) `scope`: call it after moving it. */
+export function redrawGlass(scope: Element | null) {
+  if (!scope) return;
+  for (const instance of instances)
+    if (scope.contains(instance.host) || instance.host.contains(scope)) draw(instance);
+}
+
+const onScroll = () => {
+  if (!frame)
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (!covers()) markStale();
+      redrawAll();
+    });
+  clearTimeout(scrolling);
+  scrolling = window.setTimeout(() => {
+    if (isStale() || !covers(MARGIN / 3)) repaintLater();
+  }, 140);
+};
+const onResize = () => {
+  repaintLater();
+  redrawAll();
+};
+const onTransition = (e: Event) => {
+  if (e.target instanceof Element) redrawGlass(e.target);
+};
+
+/** Puts a glass element under the manager; returns what undoes it, or null without WebGL2. */
+export function registerGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
+  const renderer = GlassRenderer.create(canvas);
+  if (!renderer) return null;
+  const instance: Instance = { host, renderer, radius: 0, size: "" };
+  if (!instances.size) {
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onResize);
+    document.addEventListener("transitionend", onTransition, true);
+  }
+  instances.add(instance);
+  const watch = new ResizeObserver(() => draw(instance));
+  watch.observe(host);
+  // Painted while the page is idle, before the glass is first shown.
+  later(() => {
+    if (instances.has(instance) && (!currentPage() || isStale())) paintPage(stale, redrawAll);
+    if (visible(host)) draw(instance);
+  });
+  return () => {
+    watch.disconnect();
+    instances.delete(instance);
+    host.removeAttribute("data-gl");
+    renderer.destroy();
+    if (!instances.size) {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onResize);
+      document.removeEventListener("transitionend", onTransition, true);
+      cancelIdle();
+      dropPage();
+    }
+  };
+}
