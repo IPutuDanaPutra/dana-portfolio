@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { redrawGlass } from "./glass/manager";
+import { redrawGlass } from "./glass/redraw";
 import { Icon } from "./icon";
 import { useFollow } from "./use-follow";
 

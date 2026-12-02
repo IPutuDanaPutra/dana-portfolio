@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { redrawGlass } from "./glass/manager";
+import { redrawGlass } from "./glass/redraw";
 
 const EDGE = 8; // px kept clear of the viewport edge
 const FOLLOW_MS = 60; // time constant of the smoothing: larger trails the pointer more
