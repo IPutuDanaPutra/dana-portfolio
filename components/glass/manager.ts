@@ -40,7 +40,7 @@ function repaintLater() {
   idle = later(() => {
     idle = 0;
     if (instances.size) {
-      paintPage(stale);
+      paintPage(stale, redrawAll);
       redrawAll();
     }
   }) as number;
@@ -61,7 +61,7 @@ function draw(instance: Instance) {
   const { host, renderer } = instance;
   if (renderer.lost || !host.offsetWidth) return;
   // A stale picture is still drawn from (it is repainted when idle); only the very first is painted here.
-  const page = currentPage() ?? paintPage(stale);
+  const page = currentPage() ?? paintPage(stale, redrawAll);
   const width = host.offsetWidth;
   const height = host.offsetHeight;
   const size = `${width}x${height}`;
@@ -127,7 +127,7 @@ export function registerGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   watch.observe(host);
   // Painted while the page is idle, before the glass is first shown.
   later(() => {
-    if (instances.has(instance) && (!currentPage() || isStale())) paintPage(stale);
+    if (instances.has(instance) && (!currentPage() || isStale())) paintPage(stale, redrawAll);
     if (visible(host)) draw(instance);
   });
   return () => {

@@ -17,11 +17,20 @@ let picture: PagePicture | null = null;
 let stale = true;
 let version = 0;
 let painting = false;
+let pending = 0;
 
-const skip = (element: Element) => element.hasAttribute("data-glass");
+const isGlass = (element: Element) => element.hasAttribute("data-glass");
+const isPicture = (element: Element) =>
+  element instanceof HTMLImageElement || element instanceof SVGSVGElement;
+const later = (fn: () => void) =>
+  "requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 300 }) : setTimeout(fn, 30);
 
-/** Paints the page (viewport plus margin) now. */
-export function paintPage(onStale: () => void): PagePicture {
+/**
+ * Paints the page (viewport plus margin) now, without its images and icons: the first time each is
+ * drawn costs about ten milliseconds, 240 of 300 for this page, so they follow in idle time, one by
+ * one, and `onMore` is called when they are in (the picture is then a new version).
+ */
+export function paintPage(onStale: () => void, onMore?: () => void): PagePicture {
   const started = performance.now();
   const canvas = picture?.canvas ?? document.createElement("canvas");
   const width = document.documentElement.clientWidth + 2 * MARGIN;
@@ -46,17 +55,63 @@ export function paintPage(onStale: () => void): PagePicture {
       drawDom(ctx, document.body, {
         origin: { left: -MARGIN, top: -MARGIN },
         region: { left: -MARGIN, top: -MARGIN, right: width - MARGIN, bottom: height - MARGIN },
-        skip,
+        skip: (element) => isGlass(element) || isPicture(element),
         onStale,
       });
     } finally {
       painting = false;
     }
+    paintPictures(ctx, scale, width, height, onStale, onMore);
   }
   performance.measure("glass-paint", { start: started, end: performance.now() });
   stale = false;
   picture = { canvas, scale, version: ++version, docX: scrollX - MARGIN, docY: scrollY - MARGIN };
   return picture;
+}
+
+function paintPictures(
+  ctx: CanvasRenderingContext2D,
+  scale: number,
+  width: number,
+  height: number,
+  onStale: () => void,
+  onMore?: () => void,
+) {
+  const token = ++pending;
+  const region = { left: -MARGIN, top: -MARGIN, right: width - MARGIN, bottom: height - MARGIN };
+  const queue = [...document.querySelectorAll("img, svg")].filter((element) => {
+    if (isGlass(element) || element.closest("[data-glass]")) return false;
+    const rect = element.getBoundingClientRect();
+    return (
+      rect.width > 1 &&
+      rect.right > region.left &&
+      rect.left < region.right &&
+      rect.bottom > region.top &&
+      rect.top < region.bottom
+    );
+  });
+  const step = () => {
+    if (token !== pending) return;
+    const until = performance.now() + 12;
+    while (queue.length && performance.now() < until) {
+      const element = queue.shift();
+      if (!element) break;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      drawDom(ctx, element, {
+        origin: { left: -MARGIN, top: -MARGIN },
+        region,
+        skip: isGlass,
+        onStale,
+      });
+    }
+    if (queue.length) {
+      later(step);
+      return;
+    }
+    if (picture) picture = { ...picture, version: ++version };
+    onMore?.();
+  };
+  later(step);
 }
 
 /** The current picture, or null before the first one. */
@@ -80,6 +135,7 @@ export function covers(room = 0) {
 }
 
 export function dropPage() {
+  pending++;
   picture = null;
   stale = true;
 }
