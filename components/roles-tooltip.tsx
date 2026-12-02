@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { redrawGlass } from "./glass/manager";
 import { Icon } from "./icon";
 import { useFollow } from "./use-follow";
 
@@ -9,7 +10,7 @@ const GLASS_CLASS = "roles-glass rounded-[calc(var(--spacing)*5)]";
 
 // Liquid Glass (WebGL) is fetched on the first hover or focus, never on page load. Until it
 // arrives, and without WebGL2, the same card is plain CSS glass.
-const GlassCard = dynamic(() => import("./liquid-glass/glass-card"), {
+const Glass = dynamic(() => import("./glass/glass").then((m) => m.Glass), {
   ssr: false,
   loading: () => <div className="roles-glass glass-css" />,
 });
@@ -89,6 +90,7 @@ export function RolesTooltip({
           }
           setFocus(true);
           setArmed(true);
+          redrawGlass(tip.current);
         }}
         onBlur={() => {
           setFocus(false);
@@ -106,7 +108,7 @@ export function RolesTooltip({
         data-follow={follow}
       >
         {armed ? (
-          <GlassCard className={GLASS_CLASS}>{content}</GlassCard>
+          <Glass className={GLASS_CLASS}>{content}</Glass>
         ) : (
           <div className={`${GLASS_CLASS} glass-css`}>{content}</div>
         )}
