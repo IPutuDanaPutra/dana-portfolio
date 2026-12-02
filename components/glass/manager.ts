@@ -7,6 +7,7 @@ import {
   MARGIN,
   paintPage,
 } from "./page-picture";
+import { setRedraw } from "./redraw";
 import { GlassRenderer } from "./renderer";
 
 type Instance = { host: HTMLElement; renderer: GlassRenderer; radius: number; size: string };
@@ -85,8 +86,7 @@ function redrawAll() {
   for (const instance of instances) if (visible(instance.host)) draw(instance);
 }
 
-/** Redraws the glass inside (or equal to) `scope`: call it after moving it. */
-export function redrawGlass(scope: Element | null) {
+function redrawIn(scope: Element | null) {
   if (!scope) return;
   for (const instance of instances)
     if (scope.contains(instance.host) || instance.host.contains(scope)) draw(instance);
@@ -109,7 +109,7 @@ const onResize = () => {
   redrawAll();
 };
 const onTransition = (e: Event) => {
-  if (e.target instanceof Element) redrawGlass(e.target);
+  if (e.target instanceof Element) redrawIn(e.target);
 };
 
 /** Puts a glass element under the manager; returns what undoes it, or null without WebGL2. */
@@ -144,3 +144,5 @@ export function registerGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
     }
   };
 }
+
+setRedraw(redrawIn);
