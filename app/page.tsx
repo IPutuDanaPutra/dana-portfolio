@@ -5,12 +5,15 @@ import { OrgLogos } from "@/components/org-logos";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SpeakingStrip } from "@/components/speaking-strip";
 import { WorkItem } from "@/components/work-item";
 import {
   collaborators,
   communities,
   COLLABORATION,
   experiments,
+  SPEAKING_DESCRIPTION,
+  SPEAKING_TITLE,
   trusted,
   writings,
 } from "@/lib/content";
@@ -51,6 +54,11 @@ export default function Home() {
             description="From government institutions and banks to technology companies, academies, and universities."
           />
           <OrgLogos logos={trusted} />
+        </section>
+
+        <section>
+          <SectionHeader title={SPEAKING_TITLE} description={SPEAKING_DESCRIPTION} />
+          <SpeakingStrip />
         </section>
 
         <section>

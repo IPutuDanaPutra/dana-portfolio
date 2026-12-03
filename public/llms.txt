@@ -26,6 +26,18 @@ From government institutions and banks to technology companies, academies, and u
 - [Underdogs Global](https://underdogs.global/)
 - [Uxcel](https://uxcel.com/)
 
+## Where I've spoken and taught
+A few highlights from many invitations, on stages and in classrooms, online and offline, where practice meets designers, builders, and founders. On the page they are posters drifting sideways; each is listed here with what it prints.
+- FuseCon Insight Sessions (Indonesia Design Research), "How to Optimize AI to Support Product Design", online webinar in English, 16 September 2026, with Aaron Foo (Head of Product at Koppiku), hosted by Michelle Edithya.
+- underdogs class, "The Autonomous Blueprint: Architecting Design Systems via Claude Code, Agentic Skills, & Figma MCP", free virtual session, 28 April 2026, hosted by Dimas Fajrul (Arigatou Club), in collaboration with Arigatou Club, ADPList Bali and Build Club.
+- underdogs class, "Orchestrating AI to Build Products Faster", free virtual session, 21 April 2026, in collaboration with Garuda Spark, ADPList Bali and Build Club.
+- AI Clinic for Business, "Mastering The Art of Prompting", at Telkom AI Center Bali (Jalan Teuku Umar No. 6), 28 February 2026, with Teguh Permana (founder of Doublehouse, co-founder of RapiMedika); the poster shows Danantara Indonesia, AI Connect, Telkom AI Center of Excellence and Telkom Indonesia, with community partners indibiz, ADPList Bali, Learnly Society and Build Club.
+- "The Art of Prompting: Build Fast and Accurate!", Outpost Ubud Penestasan, Bali, 27 September 2025, with Putu Ayu Gayatri (Research Director at Stellar Insights); the poster shows Stellar, The Learning Club, ADPList Bali and Build Club.
+- Friends of Figma Bali workshop, "The 'Autonomous' Blueprint: Architecting Design System via Figma MCP, Agentic Skills, & Claude Code".
+- Build Club x Primakara Developers, "Build from Design to Code with AI", an AI builder co-working and show n' tell in Bali, with Adi Paramartha.
+- ADPList Bali Chapter Community Launch, Fireside Chat "Designing for Real Impact: Startup Myths, Product Truths, and the Power of Mentorship", 21 June 2025, with Felix Lee (Forbes 30 Under 30), Co-Founder and CEO of ADPList.
+- MyEduSolve free class (in Indonesian), "Meningkatkan Kemampuan Design Thinking dengan Framework D4D dari Intuit" (improving design thinking skills with Intuit's D4D framework), 10 June 2025.
+
 ## Communities I built and co-initiated
 Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total.
 - [ADPList Chapter Bali](https://www.instagram.com/adplist.bali/): Mentorship made open to everyone in Bali.

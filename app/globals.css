@@ -55,6 +55,8 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  /* the speaking strip is as wide as the viewport (100vw includes a classic scrollbar) */
+  overflow-x: clip;
 }
 main {
   max-width: 692px;
@@ -199,6 +201,87 @@ p.lede {
   padding: calc(var(--spacing) * 4);
   font-family: var(--font-system);
 }
+/* Speaking strip: posters (all one height, none cropped) drifting left, slowly. The strip is as wide as the
+   viewport (capped), centered on the text column. A CSS transform animation over two identical sets, so it
+   costs no JavaScript; hover, touch or keyboard focus pauses it (WCAG 2.2.2). 28px/s: the duration is the
+   width of one set (2828px at 256px high, 2327px at 208px) over that. */
+.marquee {
+  --poster-h: calc(var(--spacing) * 64);
+  --poster-gap: calc(var(--spacing) * 4);
+  --marquee-s: 100s;
+  position: relative;
+  width: min(100vw, 1920px);
+  margin-left: calc(50% - min(100vw, 1920px) / 2);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 calc(var(--spacing) * 12),
+    #000 calc(100% - var(--spacing) * 12),
+    transparent
+  );
+  outline-offset: calc(var(--spacing) * -1);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  padding-block: calc(var(--spacing) * 1);
+  animation: marquee var(--marquee-s) linear infinite;
+  will-change: transform;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-set {
+  display: flex;
+  flex: none;
+  gap: var(--poster-gap);
+  margin: 0;
+  padding: 0 var(--poster-gap) 0 0;
+  list-style: none;
+}
+.marquee-set li {
+  flex: none;
+}
+.marquee-set img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: var(--poster-h);
+  border-radius: calc(var(--spacing) * 3);
+  background: #f4f3f1;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+@media (max-width: 35.99rem) {
+  .marquee {
+    --poster-h: calc(var(--spacing) * 52);
+    --marquee-s: 84s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+    scrollbar-width: thin;
+  }
+  .marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+  .marquee-set[aria-hidden="true"] {
+    display: none;
+  }
+  .marquee-set {
+    padding-left: max(calc(var(--spacing) * 6), calc((100vw - 644px) / 2));
+  }
+}
+
 /* Liquid Glass (components/glass): the WebGL canvas sits under the content; plain CSS glass until the
    first draw and without WebGL2. */
 .glass {
