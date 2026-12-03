@@ -323,7 +323,7 @@ export const speaking: Poster[] = [
     caption: {
       emoji: "🌏",
       parts: [
-        "First Asia-level event, and first time as a speaker: AI for product design, with speed mentoring built in.",
+        "First time speaking at an Asia-level event: AI for product design, with speed mentoring built in.",
       ],
     },
     meta: "FUSECON × INDONESIA DESIGN RESEARCH · SEP 2026 · ONLINE",

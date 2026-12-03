@@ -1,4 +1,5 @@
 import { CaptionText } from "@/components/caption-text";
+import { MarqueeEase } from "@/components/marquee-ease";
 import { POSTER_HEIGHT, speaking, SPEAKING_TITLE, type Poster } from "@/lib/content";
 
 const base = (slug: string) => `/assets/speaking/${slug}`;
@@ -66,7 +67,7 @@ function Set({ copy = false }: { copy?: boolean }) {
  *  at low priority instead (about 80 KB of AVIF at 1x for all nine).
  *
  *  The motion is a CSS-only transform animation over two identical sets (the second is a hidden copy,
- *  so the loop has no seam). Hover, touch or keyboard focus pauses it; with reduced motion it is a
+ *  so the loop has no seam). Hover, touch or keyboard focus slows it to a stop (MarqueeEase); with reduced motion it is a
  *  plain scrollable strip of the first set. */
 export function SpeakingStrip() {
   return (
@@ -75,6 +76,7 @@ export function SpeakingStrip() {
         <Set />
         <Set copy />
       </div>
+      <MarqueeEase />
     </div>
   );
 }

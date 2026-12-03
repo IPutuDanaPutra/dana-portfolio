@@ -237,8 +237,9 @@ p.lede {
     transform: translate3d(-50%, 0, 0);
   }
 }
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
+/* Without script the strip stops at once; components/marquee-ease.tsx slows it to a stop instead. */
+.marquee:not([data-ease]):hover .marquee-track,
+.marquee:not([data-ease]):focus-within .marquee-track {
   animation-play-state: paused;
 }
 .marquee-set {
@@ -277,6 +278,17 @@ p.lede {
   opacity: 0;
   transition: opacity 0.5s ease;
 }
+/* A soft gray hairline around the poster, over the image (inside, so the figure's clip keeps it), a touch
+   stronger on hover. */
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(128 128 136 / 0.32);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color 0.5s ease;
+}
 /* A soft sheen that sweeps once across the poster on hover (transform only, like the community photos). */
 .poster figure::after {
   content: "";
@@ -309,6 +321,9 @@ p.lede {
   .poster:hover::before {
     opacity: 1;
   }
+  .poster:hover::after {
+    border-color: rgb(128 128 136 / 0.5);
+  }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .poster:hover {
@@ -321,7 +336,8 @@ p.lede {
 }
 @media (prefers-reduced-motion: reduce) {
   .poster,
-  .poster::before {
+  .poster::before,
+  .poster::after {
     transition: none;
   }
 }
@@ -332,7 +348,6 @@ p.lede {
   height: var(--poster-h);
   border-radius: calc(var(--spacing) * 3);
   background: #f4f3f1;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
 }
 @media (max-width: 35.99rem) {
   .marquee {
