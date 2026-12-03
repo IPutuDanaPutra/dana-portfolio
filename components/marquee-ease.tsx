@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { refreshGlass } from "./glass/redraw";
 
 const EASE_S = 0.45; // time constant: the strip is about 95% stopped (or back up to speed) after three of these
 
@@ -20,17 +19,14 @@ export function MarqueeEase() {
     let frame = 0;
     const step = (now: number) => {
       const target = marquee.matches(":hover, :focus-within") ? 0 : 1;
-      rate += (target - rate) * (1 - Math.exp(-(now - last) / 1000 / EASE_S));
+      // a frame's timestamp can precede the time `go` read (the main thread was busy): never a negative step,
+      // which would push the rate away from its target (it once reached 7x, a visible lurch)
+      const dt = Math.max(0, now - last) / 1000;
+      rate = Math.min(1, Math.max(0, rate + (target - rate) * (1 - Math.exp(-dt / EASE_S))));
       last = now;
       const settled = Math.abs(target - rate) < 0.003;
       animation.updatePlaybackRate(settled ? target : rate);
-      if (!settled) {
-        frame = requestAnimationFrame(step);
-        return;
-      }
-      frame = 0;
-      // The glass over the strip painted its backdrop while it still moved: read the settled posters.
-      if (target === 0) refreshGlass(marquee);
+      frame = settled ? 0 : requestAnimationFrame(step);
     };
     const go = () => {
       if (frame) return;

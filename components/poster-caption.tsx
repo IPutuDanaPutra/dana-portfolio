@@ -20,7 +20,7 @@ const OFFSET_X = 16; // px right of the pointer
 const OFFSET_Y = 20; // px below the pointer
 const TOUCH_MS = 2800; // a tap's caption stays this long
 
-/** The caption and meta line of the poster under the pointer, on a Liquid Glass card that trails the
+/** The caption of the poster under the pointer, on a Liquid Glass card that trails the
  *  mouse (shown at the touch point for a moment on touch). The text is also in the page, as each
  *  poster's figcaption, so this card is decoration. */
 export function PosterCaption() {
@@ -82,12 +82,9 @@ export function PosterCaption() {
 
   const poster = speaking.find((p) => p.slug === slug) ?? speaking[0];
   const content = poster && (
-    <>
-      <p className="poster-cap-text">
-        <CaptionText caption={poster.caption} visual />
-      </p>
-      <p className="poster-cap-meta">{poster.meta}</p>
-    </>
+    <p className="poster-cap-text">
+      <CaptionText caption={poster.caption} visual />
+    </p>
   );
 
   return (
