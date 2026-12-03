@@ -1,4 +1,11 @@
-import { communities } from "@/lib/content";
+import {
+  captionText,
+  communities,
+  POSTER_HEIGHT,
+  speaking,
+  SPEAKING_DESCRIPTION,
+  SPEAKING_TITLE,
+} from "@/lib/content";
 import {
   ABOUT,
   FIGMA_URL,
@@ -14,6 +21,7 @@ import {
 
 const home = `${SITE_URL}/`;
 const personId = `${home}#person`;
+const speakingId = `${home}#speaking`;
 const websiteId = `${home}#website`;
 
 // One graph: the page is a ProfilePage about the Person, on a WebSite the Person publishes.
@@ -36,6 +44,7 @@ const graph = {
       inLanguage: "en",
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
+      hasPart: { "@id": speakingId },
     },
     {
       "@type": "Person",
@@ -57,6 +66,30 @@ const graph = {
         "Design mentoring",
       ],
       sameAs: [LINKEDIN_URL, GITHUB_URL, MEDIUM_URL, FIGMA_URL],
+    },
+    // The posters of the talks and classes in the visible "Where I've spoken and taught" strip: one
+    // ImageObject each, named by what the poster prints (nothing is claimed beyond that).
+    {
+      "@type": "ItemList",
+      "@id": speakingId,
+      name: SPEAKING_TITLE,
+      description: SPEAKING_DESCRIPTION,
+      numberOfItems: speaking.length,
+      itemListElement: speaking.map((poster, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "ImageObject",
+          "@id": `${home}#speaking-${poster.slug}`,
+          contentUrl: `${SITE_URL}/assets/speaking/${poster.slug}-512.webp`,
+          encodingFormat: "image/webp",
+          width: poster.width * 2,
+          height: POSTER_HEIGHT * 2,
+          name: poster.title,
+          description: poster.alt,
+          caption: `${captionText(poster)} (${poster.meta})`,
+        },
+      })),
     },
     // The communities the Person built and co-initiated (same data as the visible section).
     ...communities.map((c) => ({

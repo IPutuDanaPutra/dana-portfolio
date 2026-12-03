@@ -6,6 +6,7 @@ import {
   markStale,
   MARGIN,
   paintPage,
+  paintRegion,
 } from "./page-picture";
 import { setRedraw } from "./redraw";
 import { GlassRenderer } from "./renderer";
@@ -92,6 +93,21 @@ function redrawIn(scope: Element | null) {
     if (scope.contains(instance.host) || instance.host.contains(scope)) draw(instance);
 }
 
+function refreshIn(scope: Element | null) {
+  if (!scope) return;
+  const box = scope.getBoundingClientRect();
+  paintRegion(
+    {
+      left: Math.max(0, box.left),
+      top: box.top,
+      right: Math.min(innerWidth, box.right),
+      bottom: box.bottom,
+    },
+    stale,
+  );
+  redrawAll();
+}
+
 const onScroll = () => {
   if (!frame)
     frame = requestAnimationFrame(() => {
@@ -145,4 +161,4 @@ export function registerGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   };
 }
 
-setRedraw(redrawIn);
+setRedraw(redrawIn, refreshIn);
