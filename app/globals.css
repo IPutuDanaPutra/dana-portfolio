@@ -221,11 +221,14 @@ p.lede {
     transparent
   );
   outline-offset: calc(var(--spacing) * -1);
+  /* the strip is 24px taller above and below the posters (room for the lift and its shadow); the negative
+     margin gives that back, so the posters sit 32px under the header and 52px above the next section */
+  margin-block: calc(var(--spacing) * -6);
 }
 .marquee-track {
   display: flex;
   width: max-content;
-  padding-block: calc(var(--spacing) * 1);
+  padding-block: calc(var(--spacing) * 6);
   animation: marquee var(--marquee-s) linear infinite;
   will-change: transform;
 }
@@ -248,6 +251,79 @@ p.lede {
 }
 .marquee-set li {
   flex: none;
+}
+.poster {
+  position: relative;
+  isolation: isolate;
+  border-radius: calc(var(--spacing) * 3);
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.poster figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden; /* clips the glint to the poster's corners */
+  border-radius: inherit;
+}
+/* The drop shadow is a layer of its own that only fades in (cheap), under the poster. */
+.poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow:
+    0 16px 28px -14px rgb(0 0 0 / 0.24),
+    0 6px 12px -6px rgb(0 0 0 / 0.1);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+/* A soft sheen that sweeps once across the poster on hover (transform only, like the community photos). */
+.poster figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 32%,
+    rgb(255 255 255 / 0.16) 43%,
+    rgb(255 255 255 / 0.5) 50%,
+    rgb(255 255 255 / 0.16) 57%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+}
+/* The caption's link, over the whole poster (a real link: the caption card cannot be clicked). */
+.poster-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.poster:has(.poster-hit:focus-visible) {
+  outline: 2px solid var(--color-ink-soft);
+  outline-offset: calc(var(--spacing) * 1);
+}
+@media (hover: hover) {
+  .poster:hover::before {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .poster:hover {
+    translate: 0 calc(var(--spacing) * -1);
+  }
+  .poster:hover figure::after {
+    transform: translateX(130%);
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster,
+  .poster::before {
+    transition: none;
+  }
 }
 .marquee-set img {
   display: block;
@@ -811,6 +887,7 @@ section {
 }
 /* Moved by JS every frame, so it gets its own layer: no re-raster of the shadow per frame. */
 .cursor-label,
+.poster-caption,
 .roles-tip[data-follow="true"] {
   will-change: translate, opacity;
 }
@@ -839,6 +916,78 @@ section {
   height: 16px;
   flex-shrink: 0;
   color: var(--color-ink-soft);
+}
+/* The poster caption: a Liquid Glass card that trails the cursor over a poster (components/poster-caption.tsx). */
+.poster-caption {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.96);
+  transform-origin: top left;
+  transition:
+    opacity 0.16s ease,
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.16s;
+}
+.poster-caption[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.poster-glass {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  width: max-content;
+  max-width: min(calc(var(--spacing) * 72), calc(100vw - var(--spacing) * 10));
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  font-family: var(--font-system);
+}
+.poster-cap-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+.poster-cap-meta {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-soft);
+  text-wrap: balance;
+}
+.poster-cap-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(22 22 22 / 0.3);
+  text-underline-offset: 0.2em;
+  vertical-align: bottom;
+}
+.poster-cap-link img {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: calc(var(--spacing) * 1);
+}
+.poster-cap-logo {
+  display: inline-block;
+  width: auto;
+  height: 1.05em;
+  margin-inline: 0.12em;
+  vertical-align: -0.1em;
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor-label {

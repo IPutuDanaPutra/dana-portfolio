@@ -2,6 +2,7 @@ import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { OrgLogos } from "@/components/org-logos";
+import { PosterCaption } from "@/components/poster-caption";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -93,6 +94,7 @@ export default function Home() {
         <SiteFooter />
 
         <CursorLabel />
+        <PosterCaption />
       </main>
     </>
   );

@@ -1,4 +1,5 @@
 import {
+  captionText,
   communities,
   POSTER_HEIGHT,
   speaking,
@@ -86,6 +87,7 @@ const graph = {
           height: POSTER_HEIGHT * 2,
           name: poster.title,
           description: poster.alt,
+          caption: `${captionText(poster)} (${poster.meta})`,
         },
       })),
     },

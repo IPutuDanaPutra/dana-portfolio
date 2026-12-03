@@ -114,6 +114,45 @@ function paintPictures(
   later(step);
 }
 
+/**
+ * Paints again just the part of the picture under `box` (a viewport rectangle, css px): for content
+ * that moves, like the poster strip, whose glass would otherwise read where its posters were when the
+ * picture was made. Images are drawn here too (by now they cost about 2 ms each). Returns the new
+ * version of the picture, or null if there is none.
+ */
+export function paintRegion(
+  box: { left: number; top: number; right: number; bottom: number },
+  onStale: () => void,
+): PagePicture | null {
+  if (!picture) return null;
+  const ctx = picture.canvas.getContext("2d", { alpha: false });
+  if (!ctx) return null;
+  const { scale } = picture;
+  // The viewport point that lands on the picture's origin, now (it moves when the page scrolls).
+  const origin = { left: picture.docX - scrollX, top: picture.docY - scrollY };
+  ctx.save();
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.beginPath();
+  ctx.rect(
+    box.left - origin.left,
+    box.top - origin.top,
+    box.right - box.left,
+    box.bottom - box.top,
+  );
+  ctx.clip();
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(
+    box.left - origin.left,
+    box.top - origin.top,
+    box.right - box.left,
+    box.bottom - box.top,
+  );
+  drawDom(ctx, document.body, { origin, region: box, skip: isGlass, onStale });
+  ctx.restore();
+  picture = { ...picture, version: ++version };
+  return picture;
+}
+
 /** The current picture, or null before the first one. */
 export const currentPage = () => picture;
 export const isStale = () => stale || painting;
