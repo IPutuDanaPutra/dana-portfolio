@@ -95,6 +95,7 @@ function redrawIn(scope: Element | null) {
 
 function refreshIn(scope: Element | null) {
   if (!scope) return;
+  const started = performance.now();
   const box = scope.getBoundingClientRect();
   paintRegion(
     {
@@ -105,7 +106,10 @@ function refreshIn(scope: Element | null) {
     },
     stale,
   );
+  const painted = performance.now();
   redrawAll();
+  performance.measure("glass-refresh-paint", { start: started, end: painted });
+  performance.measure("glass-refresh-draw", { start: painted, end: performance.now() });
 }
 
 const onScroll = () => {

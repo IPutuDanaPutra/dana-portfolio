@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+const MAX_STEP_MS = 64; // a hitch must not snap the rate to its target in one step
 const EASE_S = 0.45; // time constant: the strip is about 95% stopped (or back up to speed) after three of these
 
 /** Slows the strip to a stop under the pointer or keyboard focus and eases it back up to speed on leaving,
@@ -21,7 +22,7 @@ export function MarqueeEase() {
       const target = marquee.matches(":hover, :focus-within") ? 0 : 1;
       // a frame's timestamp can precede the time `go` read (the main thread was busy): never a negative step,
       // which would push the rate away from its target (it once reached 7x, a visible lurch)
-      const dt = Math.max(0, now - last) / 1000;
+      const dt = Math.min(Math.max(0, now - last), MAX_STEP_MS) / 1000;
       rate = Math.min(1, Math.max(0, rate + (target - rate) * (1 - Math.exp(-dt / EASE_S))));
       last = now;
       const settled = Math.abs(target - rate) < 0.003;

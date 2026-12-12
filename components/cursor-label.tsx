@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { hoverSound } from "./hover-sound";
 import { Icon } from "./icon";
 import { useFollow } from "./use-follow";
+import { useGlassArmed } from "./use-glass-armed";
 
 const GLASS_CLASS = "cursor-glass rounded-full";
 
@@ -23,7 +24,7 @@ export function CursorLabel() {
   const pointer = useFollow(pill, OFFSET_X, OFFSET_Y);
   const [text, setText] = useState(""); // kept after leaving, so the label does not blank while fading
   const [open, setOpen] = useState(false);
-  const [armed, setArmed] = useState(false);
+  const [armed] = useGlassArmed();
   const isOpen = useRef(false);
   const current = useRef<Element | null>(null);
 
@@ -53,16 +54,13 @@ export function CursorLabel() {
         show(false);
       }
     };
-    const warm = (e: PointerEvent) => e.pointerType === "mouse" && setArmed(true);
     document.addEventListener("pointerover", over);
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerout", out);
-    addEventListener("pointermove", warm, { once: true, passive: true });
     return () => {
       document.removeEventListener("pointerover", over);
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerout", out);
-      removeEventListener("pointermove", warm);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- pointer's methods only read refs
   }, []);

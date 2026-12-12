@@ -6,6 +6,7 @@ import { CaptionText } from "./caption-text";
 import { refreshGlass } from "./glass/redraw";
 import { hoverSound } from "./hover-sound";
 import { useFollow } from "./use-follow";
+import { useGlassArmed } from "./use-glass-armed";
 import { speaking } from "@/lib/content";
 
 const GLASS_CLASS = "poster-glass rounded-[calc(var(--spacing)*5)]";
@@ -28,9 +29,10 @@ export function PosterCaption() {
   const pointer = useFollow(card, OFFSET_X, OFFSET_Y);
   const [slug, setSlug] = useState(""); // kept after leaving, so the text does not blank while fading
   const [open, setOpen] = useState(false);
-  const [armed, setArmed] = useState(false);
+  const [armed] = useGlassArmed();
   const isOpen = useRef(false);
   const current = useRef<Element | null>(null);
+  const stripAt = useRef(Infinity); // where the strip stood when the glass last read it
 
   useEffect(() => {
     let timer = 0;
@@ -47,8 +49,15 @@ export function PosterCaption() {
       current.current = el;
       setSlug(el.dataset.poster ?? "");
       if (!isOpen.current) {
-        // The strip is paused under the pointer now: the glass reads where its posters are.
-        refreshGlass(el.closest(".marquee"));
+        // The strip is slowing to a stop under the pointer: the glass reads where its posters are now.
+        // Not again while it stands where it was last read (each read re-uploads the picture to the GPU).
+        const strip = el.closest(".marquee");
+        const track = strip?.querySelector(".marquee-track");
+        const at = track ? new DOMMatrix(getComputedStyle(track).transform).m41 : 0;
+        if (Math.abs(at - stripAt.current) > 0.5) {
+          stripAt.current = at;
+          refreshGlass(strip ?? null);
+        }
         pointer.snap(e.clientX, e.clientY);
       }
       show(true);
@@ -65,17 +74,14 @@ export function PosterCaption() {
         show(false);
       }
     };
-    const warm = (e: PointerEvent) => e.pointerType === "mouse" && setArmed(true);
     document.addEventListener("pointerover", over);
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerout", out);
-    addEventListener("pointermove", warm, { once: true, passive: true });
     return () => {
       clearTimeout(timer);
       document.removeEventListener("pointerover", over);
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerout", out);
-      removeEventListener("pointermove", warm);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- pointer's methods only read refs
   }, []);

@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { redrawGlass } from "./glass/redraw";
 import { Icon } from "./icon";
 import { useFollow } from "./use-follow";
+import { useGlassArmed } from "./use-glass-armed";
 
 const GLASS_CLASS = "roles-glass rounded-[calc(var(--spacing)*5)]";
 
@@ -33,7 +34,7 @@ export function RolesTooltip({
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [armed, setArmed] = useState(false);
+  const [armed, arm] = useGlassArmed();
   const [follow, setFollow] = useState(false); // sticky, so the card does not jump while fading out
   const tip = useRef<HTMLDivElement>(null);
   const pointer = useFollow(tip, OFFSET_X, OFFSET_Y);
@@ -45,13 +46,6 @@ export function RolesTooltip({
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
-
-  // Mouse users get the glass loaded and compiled on their first move, before they reach the line.
-  useEffect(() => {
-    const warm = (e: globalThis.PointerEvent) => e.pointerType === "mouse" && setArmed(true);
-    addEventListener("pointermove", warm, { once: true, passive: true });
-    return () => removeEventListener("pointermove", warm);
-  }, []);
 
   const content: ReactNode = (
     <>
@@ -72,7 +66,7 @@ export function RolesTooltip({
         pointer.snap(e.clientX, e.clientY); // appear at the pointer, do not fly in
         setFollow(true);
         setHover(true);
-        setArmed(true);
+        arm();
       }}
       onPointerMove={(e) => e.pointerType !== "touch" && pointer.move(e.clientX, e.clientY)}
       onPointerLeave={() => {
@@ -89,7 +83,7 @@ export function RolesTooltip({
             pointer.clear(); // inline would beat the stylesheet
           }
           setFocus(true);
-          setArmed(true);
+          arm();
           redrawGlass(tip.current);
         }}
         onBlur={() => {
