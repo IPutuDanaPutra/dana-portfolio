@@ -2,7 +2,7 @@
 
 Living handoff for humans and agents. Keep under ~80 lines: prune done items, append decisions. Public repo: no secrets, tokens, account IDs, or private emails.
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-13_
 
 ## Current state
 - **Stack (live since 2026-11-28, PR #13):** Next.js 16 App Router, React 19, TypeScript 6.0 strict, Tailwind 4, npm.
@@ -57,6 +57,7 @@ _Last updated: 2026-12-12_
 1. UX with UI SDK (`@ui-sdk/react` + `@ui-sdk/core` installed 2026-11-29, pinned exactly at `0.1.0-beta.17` = npm `latest`; `beta` tag is newer, upgrade deliberately; not imported anywhere yet): command menu (⌘K), project preview dialog. Use only where it earns its keep; mind the 136 KB JS baseline and the Performance gate.
 2. Search Console, checked 2026-11-30 (read only): sitemap `Success` (1 page, read 2026-11-28); home URL is on Google and indexable (Googlebot smartphone, canonical OK) but its last crawl is 2026-11-28 10:35, before the 2026-11-29 content, SEO/GEO and favicon changes, so Google's copy is stale: ask the owner before using Request indexing; Page indexing report still says "processing data"; Performance has no data yet; Core Web Vitals has no field data (not enough usage). Recheck in a few days.
    - 2026-12-12 recheck (read only, plus one request): sitemap `Success`, last read 2026-12-11; Page indexing 1 indexed, 0 not indexed, no issues; the 2 messages are the onboarding notes; Core Web Vitals and Enhancements have no data yet; 1 web click total. Google's copy of the home page is STILL from 2026-11-28 (URL Inspection: "URL is on Google"). Request indexing was tried again and returned `Quota Exceeded` (as on 2026-11-30), so it is blocked on this property, not something the site can fix; retry on another day, ideally after #35 merges so the crawl sees the new section. Meanwhile the sitemap now carries `lastmod` (the build time; every content change is a deploy) so the next crawl knows the page changed. Gotcha for tooling: the Paradev pane has a 0x0 viewport, so Search Console's layout is hidden; `Emulation.setDeviceMetricsOverride` over the pane's CDP gives it a real size, and then real mouse events and Enter work (typing a URL in the top bar opens URL Inspection).
+   - 2026-12-13 retry (owner asked): URL Inspection still says "URL is on Google"; Request indexing returned `Quota Exceeded` for the third time (2026-11-30, 12-12, 12-13), so it is not a per-day limit a retry fixes, probably the quota of a new property. The sitemap was re-submitted ("Sitemap submitted successfully", read 2026-12-13, Success, 1 page); #35 and #36 are live by now, so the next crawl sees the poster section, the WebP avatar and the sitemap `lastmod`. The Pages report still shows the last crawl as 2026-11-28 but reports lag (its last update was 12/7). Next: link the site from pages Google already crawls (GitHub profile, LinkedIn), retry Request indexing in a few days, recheck around 12-17 to 12-20.
 3. OG image (1200×630): owner is designing it. Then add `openGraph.images` in `app/layout.tsx`, switch `twitter.card` to `summary_large_image`.
 4. Content phase: per-project case studies (MDX), Experience & Skills, contact/CTA. Needs owner input: target role(s), provable impact numbers (Farmacare/Samsung/Uxcel), NDA limits, single page vs separate pages.
 5. Custom domain later (checklist below).
