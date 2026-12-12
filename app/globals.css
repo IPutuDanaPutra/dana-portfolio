@@ -391,7 +391,8 @@ p.lede {
 }
 .glass-canvas {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: -1;
   width: 100%;
   height: 100%;
@@ -956,6 +957,9 @@ section {
     opacity 0.16s ease,
     transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.16s;
+}
+.poster-caption[data-near="true"] {
+  visibility: visible; /* at opacity 0: see components/poster-caption.tsx */
 }
 .poster-caption[data-open="true"] {
   opacity: 1;

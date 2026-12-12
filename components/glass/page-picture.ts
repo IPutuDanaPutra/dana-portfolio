@@ -108,7 +108,7 @@ function paintPictures(
       later(step);
       return;
     }
-    if (picture) picture = { ...picture, version: ++version };
+    if (picture) picture = { ...picture, version: ++version, dirty: undefined };
     onMore?.();
   };
   later(step);
@@ -149,7 +149,15 @@ export function paintRegion(
   );
   drawDom(ctx, document.body, { origin, region: box, skip: isGlass, onStale });
   ctx.restore();
-  picture = { ...picture, version: ++version };
+  // What changed since the version before, so a glass that has that one can take just this part.
+  const dirty = {
+    from: picture.version,
+    x: box.left - origin.left,
+    y: box.top - origin.top,
+    w: box.right - box.left,
+    h: box.bottom - box.top,
+  };
+  picture = { ...picture, version: ++version, dirty };
   return picture;
 }
 

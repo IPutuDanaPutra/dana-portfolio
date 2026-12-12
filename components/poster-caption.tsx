@@ -30,9 +30,31 @@ export function PosterCaption() {
   const [slug, setSlug] = useState(""); // kept after leaving, so the text does not blank while fading
   const [open, setOpen] = useState(false);
   const [armed] = useGlassArmed();
+  const [near, setNear] = useState(false); // the strip is within a screen of the viewport (mouse users only)
   const isOpen = useRef(false);
   const current = useRef<Element | null>(null);
   const stripAt = useRef(Infinity); // where the strip stood when the glass last read it
+
+  // While the strip is near, the card stays "visible" (at opacity 0) so its glass keeps up with the page
+  // picture in idle time: a hover then only takes the strip's part of the picture (a sixth of it at 2x)
+  // instead of re-uploading all of it, which froze the strip for about 0.3 s at the first hover after
+  // a scroll. Far from the strip, or without a mouse, it stays hidden and costs nothing.
+  useEffect(() => {
+    const strip = document.querySelector(".marquee");
+    if (!strip || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const watch = new IntersectionObserver(([entry]) => setNear(!!entry?.isIntersecting), {
+      rootMargin: "50% 0px",
+    });
+    watch.observe(strip);
+    return () => watch.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!near || !armed) return;
+    const strip = document.querySelector(".marquee");
+    const frame = requestAnimationFrame(() => refreshGlass(strip));
+    return () => cancelAnimationFrame(frame);
+  }, [near, armed]);
 
   useEffect(() => {
     let timer = 0;
@@ -94,7 +116,7 @@ export function PosterCaption() {
   );
 
   return (
-    <div className="poster-caption" data-open={open} ref={card} aria-hidden="true">
+    <div className="poster-caption" data-open={open} data-near={near} ref={card} aria-hidden="true">
       {armed ? (
         <Glass className={GLASS_CLASS}>{content}</Glass>
       ) : (
