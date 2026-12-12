@@ -43,7 +43,7 @@ const graph = {
       name: PERSON_NAME,
       alternateName: SITE_NAME,
       url: home,
-      image: `${SITE_URL}/assets/avatar/Center.png`,
+      image: `${SITE_URL}/assets/avatar/Center.webp`,
       jobTitle: [...ROLES],
       address: { "@type": "PostalAddress", addressRegion: "Bali", addressCountry: "ID" },
       description: ABOUT,
