@@ -40,7 +40,7 @@ export function Avatar() {
     if (!img) return;
     // preload so swapping frames is instant, not a fresh fetch each time
     FRAMES.forEach((f) => {
-      new Image().src = `/assets/avatar/${f}.png`;
+      new Image().src = `/assets/avatar/${f}.webp`;
     });
 
     let rect = img.getBoundingClientRect();
@@ -76,7 +76,11 @@ export function Avatar() {
     <div className="avatar">
       <div className="avatar-inner">
         {/* eslint-disable-next-line @next/next/no-img-element -- frames swap per cursor move */}
-        <img ref={imgRef} src={`/assets/avatar/${frame}.png`} alt="Portrait of I Putu Dana Putra" />
+        <img
+          ref={imgRef}
+          src={`/assets/avatar/${frame}.webp`}
+          alt="Portrait of I Putu Dana Putra"
+        />
       </div>
     </div>
   );
