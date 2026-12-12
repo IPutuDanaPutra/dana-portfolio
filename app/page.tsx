@@ -2,15 +2,19 @@ import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { OrgLogos } from "@/components/org-logos";
+import { PosterCaption } from "@/components/poster-caption";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SpeakingStrip } from "@/components/speaking-strip";
 import { WorkItem } from "@/components/work-item";
 import {
   collaborators,
   communities,
   COLLABORATION,
   experiments,
+  SPEAKING_DESCRIPTION,
+  SPEAKING_TITLE,
   trusted,
   writings,
 } from "@/lib/content";
@@ -54,6 +58,11 @@ export default function Home() {
         </section>
 
         <section>
+          <SectionHeader title={SPEAKING_TITLE} description={SPEAKING_DESCRIPTION} />
+          <SpeakingStrip />
+        </section>
+
+        <section>
           <SectionHeader
             title="Communities I built and co-initiated"
             description="Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total."
@@ -85,6 +94,7 @@ export default function Home() {
         <SiteFooter />
 
         <CursorLabel />
+        <PosterCaption />
       </main>
     </>
   );

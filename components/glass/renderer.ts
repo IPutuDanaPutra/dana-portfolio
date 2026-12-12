@@ -40,7 +40,13 @@ export const GLASS_LOOK: GlassLook = {
 
 /** The page picture: `scale` canvas px to a css px (text is painted at the device's own density, so it has the
  *  weight it has on the page; the blur below brings it down to one texel to a css px). */
-export type PageTexture = { canvas: HTMLCanvasElement; version: number; scale: number };
+export type PageTexture = {
+  canvas: HTMLCanvasElement;
+  version: number;
+  scale: number;
+  /** Only this rectangle (css px of the picture) differs from version `from`. */
+  dirty?: { from: number; x: number; y: number; w: number; h: number };
+};
 
 const VERTEX = `#version 300 es
 out vec2 st;
@@ -55,6 +61,7 @@ precision highp float;
 uniform sampler2D src;
 uniform vec2 step_; // one texel along the blur direction
 uniform float sigma;
+uniform vec4 win; // where the source texture lies in the picture: offset (xy) and picture / texture size (zw)
 in vec2 st;
 out vec4 colour;
 void main() {
@@ -64,7 +71,7 @@ void main() {
   for (int i = -24; i <= 24; i++) {
     if (i < -reach || i > reach) continue;
     float w = exp(-float(i * i) / (2.0 * sigma * sigma));
-    sum += texture(src, st + step_ * float(i)) * w;
+    sum += texture(src, (st + step_ * float(i) - win.xy) * win.zw) * w;
     total += w;
   }
   colour = sum / total;
@@ -202,6 +209,10 @@ function compile(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
 
 type Target = { texture: WebGLTexture; framebuffer: WebGLFramebuffer };
 
+/** The drawing buffer starts this big (device px) and grows by this step: large enough for every card here. */
+const MIN_BUFFER = { width: 640, height: 320 };
+const STEP = 64;
+
 export class GlassRenderer {
   private readonly gl: WebGL2RenderingContext;
   private readonly main: WebGLProgram;
@@ -211,6 +222,8 @@ export class GlassRenderer {
   private blurred: Target | null = null;
   private version = -1;
   private blurredFor = 0;
+  private crop: HTMLCanvasElement | null = null;
+  private shownAt = "";
   private picture = { width: 1, height: 1 };
   lost = false;
 
@@ -261,6 +274,95 @@ export class GlassRenderer {
     return { texture, framebuffer };
   }
 
+  private newSource() {
+    const { gl } = this;
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    for (const [name, value] of [
+      [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
+      [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+      [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+      [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+    ] as const)
+      gl.texParameteri(gl.TEXTURE_2D, name, value);
+    return texture;
+  }
+
+  /** One blur pass over a rectangle of `to` (all of it when `area` is null), reading `from`, which
+   *  lies at `win` (see the shader) in the picture. */
+  private pass(
+    from: WebGLTexture,
+    to: Target,
+    step: [number, number],
+    win: [number, number, number, number],
+    area: [number, number, number, number] | null,
+  ) {
+    const { gl } = this;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, to.framebuffer);
+    gl.bindTexture(gl.TEXTURE_2D, from);
+    gl.uniform2f(gl.getUniformLocation(this.blur, "step_"), ...step);
+    gl.uniform4f(gl.getUniformLocation(this.blur, "win"), ...win);
+    if (area) gl.scissor(...area);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /**
+   * Takes just `dirty` of the picture (the rest of the blurred picture is still right): the part of the
+   * canvas under it and a blur's reach around it goes to the GPU, and only the rectangle is blurred again.
+   * Same result as a full `load`, for a fraction of the upload (the poster strip is about a sixth of the
+   * picture at 2x). False when it cannot (the caller then loads the whole picture).
+   */
+  private update(page: PageTexture, dirty: NonNullable<PageTexture["dirty"]>, blur: number) {
+    const { gl } = this;
+    const { width, height } = this.picture;
+    const { halfway, blurred } = this;
+    if (!halfway || !blurred) return false;
+    const reach = Math.ceil(Math.max(blur, 0.01) * 3) + 1; // what the blur shader reads on each side
+    const x0 = Math.max(0, Math.floor(dirty.x));
+    const x1 = Math.min(width, Math.ceil(dirty.x + dirty.w));
+    const y0 = Math.max(0, Math.floor(dirty.y));
+    const y1 = Math.min(height, Math.ceil(dirty.y + dirty.h));
+    if (x1 <= x0 || y1 <= y0) return true; // none of it lies in the picture
+    const sx0 = Math.max(0, x0 - reach);
+    const sx1 = Math.min(width, x1 + reach);
+    const sy0 = Math.max(0, y0 - reach);
+    const sy1 = Math.min(height, y1 + reach);
+    // The part of the canvas to upload, in whole canvas pixels.
+    const { canvas } = page;
+    const cx = Math.round((sx0 / width) * canvas.width);
+    const cy = Math.round((sy0 / height) * canvas.height);
+    const cw = Math.round((sx1 / width) * canvas.width) - cx;
+    const ch = Math.round((sy1 / height) * canvas.height) - cy;
+    const crop = (this.crop ??= document.createElement("canvas"));
+    const ctx = crop.getContext("2d");
+    if (!ctx || cw < 1 || ch < 1) return false;
+    crop.width = cw;
+    crop.height = ch;
+    ctx.drawImage(canvas, cx, cy, cw, ch, 0, 0, cw, ch);
+
+    const source = this.newSource();
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, crop);
+    gl.useProgram(this.blur);
+    gl.uniform1i(gl.getUniformLocation(this.blur, "src"), 0);
+    gl.uniform1f(gl.getUniformLocation(this.blur, "sigma"), Math.max(blur, 0.01));
+    gl.viewport(0, 0, width, height);
+    gl.disable(gl.BLEND);
+    gl.enable(gl.SCISSOR_TEST);
+    // Rows of `halfway` run bottom up and hold picture row height - 1 - r; `blurred`'s hold picture row r.
+    const win: [number, number, number, number] = [
+      cx / canvas.width,
+      cy / canvas.height,
+      canvas.width / cw,
+      canvas.height / ch,
+    ];
+    this.pass(source, halfway, [1 / width, 0], win, [x0, height - sy1, x1 - x0, sy1 - sy0]);
+    this.pass(halfway.texture, blurred, [0, 1 / height], [0, 0, 1, 1], [x0, y0, x1 - x0, y1 - y0]);
+    gl.disable(gl.SCISSOR_TEST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.deleteTexture(source);
+    return true;
+  }
+
   /** Takes the page picture and blurs it (once; draws only read the result). */
   private load(page: PageTexture, blur: number) {
     if (this.version === page.version && this.blurredFor === blur && this.blurred) return true;
@@ -269,7 +371,17 @@ export class GlassRenderer {
     if (page.canvas.width > largest || page.canvas.height > largest) return false;
     const width = Math.round(page.canvas.width / page.scale);
     const height = Math.round(page.canvas.height / page.scale);
-    if (this.picture.width !== width || this.picture.height !== height || !this.blurred) {
+    const started = performance.now();
+    const same = this.picture.width === width && this.picture.height === height && !!this.blurred;
+    const { dirty } = page;
+    if (same && dirty && dirty.from === this.version && this.blurredFor === blur) {
+      if (this.update(page, dirty, blur)) {
+        this.version = page.version;
+        performance.measure("glass-load-partial", { start: started, end: performance.now() });
+        return true;
+      }
+    }
+    if (!same) {
       for (const t of [this.halfway, this.blurred]) {
         if (!t) continue;
         gl.deleteTexture(t.texture);
@@ -279,17 +391,7 @@ export class GlassRenderer {
       this.blurred = this.target(width, height);
       this.picture = { width, height };
     }
-    if (!this.source) {
-      this.source = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, this.source);
-      for (const [name, value] of [
-        [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
-        [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
-        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
-        [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
-      ] as const)
-        gl.texParameteri(gl.TEXTURE_2D, name, value);
-    }
+    this.source ??= this.newSource();
     gl.bindTexture(gl.TEXTURE_2D, this.source);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page.canvas);
 
@@ -298,21 +400,16 @@ export class GlassRenderer {
     gl.uniform1f(gl.getUniformLocation(this.blur, "sigma"), Math.max(blur, 0.01));
     gl.viewport(0, 0, width, height);
     gl.disable(gl.BLEND);
-    const pass = (from: WebGLTexture, to: Target, dx: number, dy: number) => {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, to.framebuffer);
-      gl.bindTexture(gl.TEXTURE_2D, from);
-      gl.uniform2f(gl.getUniformLocation(this.blur, "step_"), dx / width, dy / height);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
     if (!this.halfway || !this.blurred) return false;
-    pass(this.source, this.halfway, 1, 0);
-    pass(this.halfway.texture, this.blurred, 0, 1);
+    this.pass(this.source, this.halfway, [1 / width, 0], [0, 0, 1, 1], null);
+    this.pass(this.halfway.texture, this.blurred, [0, 1 / height], [0, 0, 1, 1], null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     // Draws read only the blurred picture; the full-density one is not kept on the GPU.
     gl.deleteTexture(this.source);
     this.source = null;
     this.version = page.version;
     this.blurredFor = blur;
+    performance.measure("glass-load-full", { start: started, end: performance.now() });
     return true;
   }
 
@@ -329,15 +426,25 @@ export class GlassRenderer {
     if (this.lost || !this.load(page, look.blur)) return false;
     const width = Math.max(1, Math.round(box.width * box.density));
     const height = Math.max(1, Math.round(box.height * box.density));
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
+    // The drawing buffer only ever grows, in steps, and the glass is drawn in its top left corner: resizing
+    // a WebGL canvas reallocates its GPU surface and stalled the main thread (0.2 s and more) each time a
+    // card changed size, as the poster caption does from one poster to the next. The canvas element is
+    // sized to the buffer (one buffer pixel to `density` per css px), so nothing is scaled; what lies
+    // beyond the glass is transparent.
+    if (canvas.width < width || canvas.height < height) {
+      canvas.width = Math.max(canvas.width, MIN_BUFFER.width, Math.ceil(width / STEP) * STEP);
+      canvas.height = Math.max(canvas.height, MIN_BUFFER.height, Math.ceil(height / STEP) * STEP);
+    }
+    if (this.shownAt !== `${canvas.width}x${canvas.height}@${box.density}`) {
+      this.shownAt = `${canvas.width}x${canvas.height}@${box.density}`;
+      canvas.style.width = `${canvas.width / box.density}px`;
+      canvas.style.height = `${canvas.height / box.density}px`;
     }
     const radius = Math.min(box.radius, box.width / 2, box.height / 2);
     const depth = Math.min(look.depth * Math.min(box.width, box.height), look.maxDepth);
     const turn = Math.min(Math.max(radius, depth), Math.min(box.width, box.height) / 2);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, width, height);
+    gl.viewport(0, canvas.height - height, width, height);
     gl.useProgram(this.main);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.blurred?.texture ?? null);

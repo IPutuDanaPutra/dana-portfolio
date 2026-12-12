@@ -278,3 +278,155 @@ export const collaborators: OrgLogo[] = [
     height: 28,
   },
 ];
+
+export const SPEAKING_TITLE = "Where I've spoken and taught";
+export const SPEAKING_DESCRIPTION =
+  "A few highlights from many invitations, on stages and in classrooms, online and offline, where practice meets designers, builders, and founders.";
+
+/** Posters in the strip under "Where I've spoken and taught", in the order shown (landscape, portrait and
+ *  square alternate). Files are `public/assets/speaking/<slug>-256|512.avif|webp`; `width` is at the 256px
+ *  height every poster is shown at, so nothing is cropped. `title`, `by` and `when` are what the poster
+ *  prints (they feed the alt text, the JSON-LD list and llms.txt). */
+export const POSTER_HEIGHT = 256;
+/** A caption is an emoji and parts in order: plain text, a link (favicon plus text, a real link in the
+ *  DOM) or a logo image. It shows on a Liquid Glass card that follows the cursor over the poster. */
+export type CaptionPart =
+  | string
+  | { link: string; href: string; icon: string }
+  | { logo: string; alt: string; width: number; height: number };
+export type Poster = {
+  slug: string;
+  width: number;
+  title: string;
+  by: string;
+  when?: string;
+  alt: string;
+  caption: { emoji: string; parts: CaptionPart[] };
+  /** One uppercase line under the caption, as the owner wrote it. */
+  meta: string;
+};
+
+/** The caption as plain text (JSON-LD, llms.txt). */
+export const captionText = ({ caption }: Poster) =>
+  caption.parts
+    .map((part) => (typeof part === "string" ? part : "link" in part ? part.link : part.alt))
+    .join("");
+
+export const speaking: Poster[] = [
+  {
+    slug: "fusecon-insight-sessions",
+    width: 455,
+    title: "How to Optimize AI to Support Product Design",
+    by: "FuseCon Insight Sessions, Indonesia Design Research",
+    when: "16 September 2026",
+    alt: "Poster: How to Optimize AI to Support Product Design, a FuseCon Insight Session by Indonesia Design Research, online, 16 September 2026.",
+    caption: {
+      emoji: "🌏",
+      parts: [
+        "First time speaking at an Asia-level event: AI for product design, with speed mentoring built in.",
+      ],
+    },
+    meta: "FUSECON × INDONESIA DESIGN RESEARCH · SEP 2026 · ONLINE",
+  },
+  {
+    slug: "underdogs-autonomous-blueprint",
+    width: 205,
+    title:
+      "The Autonomous Blueprint: Architecting Design Systems via Claude Code, Agentic Skills, & Figma MCP",
+    by: "underdogs class, with Arigatou Club, ADPList Bali and Build Club",
+    when: "28 April 2026",
+    alt: "Poster: underdogs class The Autonomous Blueprint, architecting design systems via Claude Code, agentic skills and Figma MCP, 28 April 2026.",
+    caption: {
+      emoji: "🧩",
+      parts: ["Design systems, architected with Claude Code and Figma MCP."],
+    },
+    meta: "UNDERDOGS CLASS · APR 2026 · ONLINE",
+  },
+  {
+    slug: "underdogs-orchestrating-ai",
+    width: 256,
+    title: "Orchestrating AI to Build Products Faster",
+    by: "underdogs class, with Garuda Spark, ADPList Bali and Build Club",
+    when: "21 April 2026",
+    alt: "Poster: underdogs class Orchestrating AI to Build Products Faster, free virtual session, 21 April 2026.",
+    caption: { emoji: "🤖", parts: ["Orchestrating AI to build products faster."] },
+    meta: "UNDERDOGS CLASS · APR 2026 · ONLINE",
+  },
+  {
+    slug: "telkom-ai-clinic",
+    width: 192,
+    title: "AI Clinic for Business: Mastering The Art of Prompting",
+    by: "Danantara Indonesia, AI Connect, Telkom AI Center of Excellence, Telkom Indonesia",
+    when: "28 February 2026",
+    alt: "Poster: AI Clinic for Business, Mastering The Art of Prompting, at Telkom AI Center Bali, 28 February 2026.",
+    caption: { emoji: "💼", parts: ["Prompting for business, at Telkom AI Center Bali."] },
+    meta: "AI CLINIC FOR BUSINESS · FEB 2026 · BALI",
+  },
+  {
+    slug: "stellar-art-of-prompting",
+    width: 455,
+    title: "The Art of Prompting: Build Fast and Accurate!",
+    by: "Stellar, The Learning Club, ADPList Bali and Build Club",
+    when: "27 September 2025",
+    alt: "Poster: The Art of Prompting, Build Fast and Accurate, at Outpost Ubud Penestasan, Bali, 27 September 2025.",
+    caption: { emoji: "✨", parts: ["The art of prompting, up close in Ubud."] },
+    meta: "THE ART OF PROMPTING · SEP 2025 · UBUD",
+  },
+  {
+    slug: "friends-of-figma-workshop",
+    width: 205,
+    title:
+      "The 'Autonomous' Blueprint: Architecting Design System via Figma MCP, Agentic Skills, & Claude Code",
+    by: "Friends of Figma Bali workshop",
+    alt: "Poster: Friends of Figma Bali workshop The Autonomous Blueprint, architecting a design system via Figma MCP, agentic skills and Claude Code.",
+    caption: { emoji: "🌴", parts: ["The same blueprint, built together in a Bali workshop."] },
+    meta: "FRIENDS OF FIGMA BALI · WORKSHOP",
+  },
+  {
+    slug: "build-club-bali",
+    width: 256,
+    title: "Build from Design to Code with AI",
+    by: "Build Club x Primakara Developers, AI builder co-working and show n' tell, Bali",
+    alt: "Poster: Build Club and Primakara Developers in Bali, Build from Design to Code with AI, an AI builder co-working and show and tell.",
+    caption: {
+      emoji: "🎓",
+      parts: [
+        "Design to code with AI, with a lecturer and the Vice Rector of Primakara University.",
+      ],
+    },
+    meta: "BUILD CLUB × PRIMAKARA DEVELOPERS · BALI",
+  },
+  {
+    slug: "adplist-fireside-chat",
+    width: 455,
+    title: "Designing for Real Impact: Startup Myths, Product Truths, and the Power of Mentorship",
+    by: "ADPList Bali Chapter Community Launch, Fireside Chat",
+    when: "21 June 2025",
+    alt: "Poster: Fireside Chat at the ADPList Bali Chapter Community Launch, Designing for Real Impact, 21 June 2025.",
+    caption: {
+      emoji: "🔥",
+      parts: [
+        "Launching ADPList Bali, fireside with Felix Lee, Co-Founder of ",
+        { link: "ADPList.org", href: "https://adplist.org", icon: "/assets/favicons/adplist.webp" },
+      ],
+    },
+    meta: "ADPLIST BALI CHAPTER LAUNCH · JUN 2025",
+  },
+  {
+    slug: "myedusolve-d4d",
+    width: 205,
+    title: "Meningkatkan Kemampuan Design Thinking dengan Framework D4D dari Intuit",
+    by: "MyEduSolve free class",
+    when: "10 June 2025",
+    alt: "Poster: MyEduSolve free class on design thinking with Intuit's D4D framework (Meningkatkan Kemampuan Design Thinking dengan Framework D4D dari Intuit), 10 June 2025.",
+    caption: {
+      emoji: "💡",
+      parts: [
+        "Design thinking, through the ",
+        { logo: "/assets/logos/intuit.svg", alt: "Intuit", width: 266, height: 84 },
+        " D4D framework.",
+      ],
+    },
+    meta: "MYEDUSOLVE · JUN 2025 · FREE CLASS",
+  },
+];
