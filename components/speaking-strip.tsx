@@ -62,6 +62,17 @@ function Set({ copy = false }: { copy?: boolean }) {
   );
 }
 
+/** The soft ends of the strip: a white shade over a progressive blur (see .strip-fade). */
+function Fade({ side }: { side: "left" | "right" }) {
+  return (
+    <span className={`strip-fade ${side}`} aria-hidden="true">
+      {Array.from({ length: 6 }, (_, n) => (
+        <i key={n} />
+      ))}
+    </span>
+  );
+}
+
 /** Posters drifting sideways, slowly. The images are not `loading="lazy"`: the browser measures that
  *  distance without the animation's transform, so posters would drift into view still blank; they load
  *  at low priority instead (about 80 KB of AVIF at 1x for all nine).
@@ -77,6 +88,8 @@ export function SpeakingStrip() {
         <Set copy />
       </div>
       <MarqueeEase />
+      <Fade side="left" />
+      <Fade side="right" />
     </div>
   );
 }
