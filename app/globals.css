@@ -304,10 +304,14 @@ p.lede {
     transform: translate3d(-50%, 0, 0);
   }
 }
-/* Without script the strip stops at once; components/marquee-ease.tsx slows it to a stop instead. */
-.marquee:not([data-ease]):hover .marquee-track,
-.marquee:not([data-ease]):focus-within .marquee-track {
+/* Without script the strip stops at once on hover; with it, components/marquee-drive.tsx moves the track
+   itself (slowing to a stop, easing back) and the CSS animation is off. */
+.marquee:not([data-drive]):hover .marquee-track,
+.marquee:not([data-drive]):focus-within .marquee-track {
   animation-play-state: paused;
+}
+.marquee[data-drive] .marquee-track {
+  animation: none;
 }
 .marquee-set {
   display: flex;
