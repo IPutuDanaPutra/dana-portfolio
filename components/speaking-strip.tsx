@@ -1,5 +1,5 @@
 import { CaptionText } from "@/components/caption-text";
-import { MarqueeEase } from "@/components/marquee-ease";
+import { MarqueeDrive } from "@/components/marquee-drive";
 import { POSTER_HEIGHT, speaking, SPEAKING_TITLE, type Poster } from "@/lib/content";
 
 const base = (slug: string) => `/assets/speaking/${slug}`;
@@ -62,12 +62,23 @@ function Set({ copy = false }: { copy?: boolean }) {
   );
 }
 
+/** The soft ends of the strip: a white shade over a progressive blur (see .strip-fade). */
+function Fade({ side }: { side: "left" | "right" }) {
+  return (
+    <span className={`strip-fade ${side}`} aria-hidden="true">
+      {Array.from({ length: 6 }, (_, n) => (
+        <i key={n} />
+      ))}
+    </span>
+  );
+}
+
 /** Posters drifting sideways, slowly. The images are not `loading="lazy"`: the browser measures that
  *  distance without the animation's transform, so posters would drift into view still blank; they load
  *  at low priority instead (about 80 KB of AVIF at 1x for all nine).
  *
  *  The motion is a CSS-only transform animation over two identical sets (the second is a hidden copy,
- *  so the loop has no seam). Hover, touch or keyboard focus slows it to a stop (MarqueeEase); with reduced motion it is a
+ *  so the loop has no seam). Hover, touch or keyboard focus is driven by MarqueeDrive; with reduced motion it is a
  *  plain scrollable strip of the first set. */
 export function SpeakingStrip() {
   return (
@@ -76,7 +87,9 @@ export function SpeakingStrip() {
         <Set />
         <Set copy />
       </div>
-      <MarqueeEase />
+      <MarqueeDrive />
+      <Fade side="left" />
+      <Fade side="right" />
     </div>
   );
 }
