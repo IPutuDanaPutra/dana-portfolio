@@ -55,8 +55,6 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  /* the speaking strip is as wide as the viewport (100vw includes a classic scrollbar) */
-  overflow-x: clip;
 }
 main {
   max-width: 692px;
@@ -201,29 +199,98 @@ p.lede {
   padding: calc(var(--spacing) * 4);
   font-family: var(--font-system);
 }
-/* Speaking strip: posters (all one height, none cropped) drifting left, slowly. The strip is as wide as the
-   viewport (capped), centered on the text column. A CSS transform animation over two identical sets, so it
-   costs no JavaScript; hover, touch or keyboard focus pauses it (WCAG 2.2.2). 28px/s: the duration is the
-   width of one set (2828px at 256px high, 2327px at 208px) over that. */
+/* Speaking strip: posters (all one height, none cropped) drifting left, slowly, as wide as the text column,
+   with a soft white shade and a progressive blur over each end. A CSS transform animation over two identical
+   sets, so it costs no JavaScript; hover, touch or keyboard focus slows it to a stop (WCAG 2.2.2). 28px/s:
+   the duration is the width of one set (2474px at 224px high, 2058px at 184px) over that. */
 .marquee {
-  --poster-h: calc(var(--spacing) * 64);
+  --poster-h: calc(var(--spacing) * 56);
   --poster-gap: calc(var(--spacing) * 4);
-  --marquee-s: 100s;
+  --fade: calc(var(--spacing) * 28);
+  --marquee-s: 88s;
   position: relative;
-  width: min(100vw, 1920px);
-  margin-left: calc(50% - min(100vw, 1920px) / 2);
   overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 calc(var(--spacing) * 12),
-    #000 calc(100% - var(--spacing) * 12),
-    transparent
-  );
   outline-offset: calc(var(--spacing) * -1);
   /* the strip is 24px taller above and below the posters (room for the lift and its shadow); the negative
      margin gives that back, so the posters sit 32px under the header and 52px above the next section */
   margin-block: calc(var(--spacing) * -6);
+}
+/* The same progressive blur as .edge-fade (six layers of growing blur, each masked to a shorter band), here
+   from each end inward, under a white shade that eases out over the same width. */
+.strip-fade {
+  --band: calc(100% / 6);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--fade);
+  z-index: 2;
+  pointer-events: none;
+}
+.strip-fade.left {
+  left: 0;
+  --dir: to right;
+}
+.strip-fade.right {
+  right: 0;
+  --dir: to left;
+}
+.strip-fade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--dir),
+    #fff 0%,
+    rgb(255 255 255 / 0.92) 16%,
+    rgb(255 255 255 / 0.68) 36%,
+    rgb(255 255 255 / 0.38) 58%,
+    rgb(255 255 255 / 0.14) 80%,
+    rgb(255 255 255 / 0) 100%
+  );
+}
+.strip-fade i {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(var(--blur));
+  mask-image: linear-gradient(
+    var(--dir),
+    black calc(var(--end) - var(--band)),
+    transparent var(--end)
+  );
+  -webkit-mask-image: linear-gradient(
+    var(--dir),
+    black calc(var(--end) - var(--band)),
+    transparent var(--end)
+  );
+}
+.strip-fade i:nth-child(1) {
+  --blur: 0.5px;
+  --end: 100%;
+}
+.strip-fade i:nth-child(2) {
+  --blur: 1px;
+  --end: calc(100% * 5 / 6);
+}
+.strip-fade i:nth-child(3) {
+  --blur: 2px;
+  --end: calc(100% * 4 / 6);
+}
+.strip-fade i:nth-child(4) {
+  --blur: 3px;
+  --end: calc(100% * 3 / 6);
+}
+.strip-fade i:nth-child(5) {
+  --blur: 5px;
+  --end: calc(100% * 2 / 6);
+}
+.strip-fade i:nth-child(6) {
+  --blur: 8px;
+  --end: calc(100% / 6);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .strip-fade i {
+    display: none;
+  }
 }
 .marquee-track {
   display: flex;
@@ -237,10 +304,14 @@ p.lede {
     transform: translate3d(-50%, 0, 0);
   }
 }
-/* Without script the strip stops at once; components/marquee-ease.tsx slows it to a stop instead. */
-.marquee:not([data-ease]):hover .marquee-track,
-.marquee:not([data-ease]):focus-within .marquee-track {
+/* Without script the strip stops at once on hover; with it, components/marquee-drive.tsx moves the track
+   itself (slowing to a stop, easing back) and the CSS animation is off. */
+.marquee:not([data-drive]):hover .marquee-track,
+.marquee:not([data-drive]):focus-within .marquee-track {
   animation-play-state: paused;
+}
+.marquee[data-drive] .marquee-track {
+  animation: none;
 }
 .marquee-set {
   display: flex;
@@ -360,15 +431,18 @@ p.lede {
 }
 @media (max-width: 35.99rem) {
   .marquee {
-    --poster-h: calc(var(--spacing) * 52);
-    --marquee-s: 84s;
+    --poster-h: calc(var(--spacing) * 46);
+    --fade: calc(var(--spacing) * 12);
+    --marquee-s: 74s;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     overflow-x: auto;
-    mask-image: none;
     scrollbar-width: thin;
+  }
+  .strip-fade {
+    display: none;
   }
   .marquee-track {
     animation: none;
@@ -376,9 +450,6 @@ p.lede {
   }
   .marquee-set[aria-hidden="true"] {
     display: none;
-  }
-  .marquee-set {
-    padding-left: max(calc(var(--spacing) * 6), calc((100vw - 644px) / 2));
   }
 }
 
