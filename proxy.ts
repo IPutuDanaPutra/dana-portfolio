@@ -26,5 +26,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [{ source: "/((?!_next/|assets/|.*\\..*).*)" }],
+  matcher: [{ source: "/((?!_next/|assets/|stats/|.*\\..*).*)" }],
 };

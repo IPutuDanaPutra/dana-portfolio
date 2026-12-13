@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { Analytics } from "@/components/analytics";
 import { IconSprite } from "@/components/icon-sprite";
 import { JsonLd } from "@/components/json-ld";
 import { PERSON_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Reading headers opts the page into per-request rendering, which is what lets
   // Next.js attach the CSP nonce from proxy.ts to its scripts.
-  await headers();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en">
       <head>
@@ -57,6 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <IconSprite />
         {children}
         <JsonLd />
+        <Analytics nonce={nonce} />
       </body>
     </html>
   );
