@@ -10,12 +10,10 @@ const securityHeaders = [
 
 const config: NextConfig = {
   poweredByHeader: false,
-  // Umami Cloud through our own origin (lib/analytics.ts): the tracker script and its collect endpoint.
+  // Umami Cloud through our own origin (lib/analytics.ts): the tracker script here, the collect endpoint in
+  // app/stats/api/send/route.ts (it has to pass the visitor's address on).
   async rewrites() {
-    return [
-      { source: "/stats/script.js", destination: "https://cloud.umami.is/script.js" },
-      { source: "/stats/api/send", destination: "https://gateway.umami.is/api/send" },
-    ];
+    return [{ source: "/stats/script.js", destination: "https://cloud.umami.is/script.js" }];
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
