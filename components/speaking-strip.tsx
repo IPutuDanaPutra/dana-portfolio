@@ -1,3 +1,4 @@
+import { outbound } from "@/lib/analytics";
 import { CaptionText } from "@/components/caption-text";
 import { MarqueeEase } from "@/components/marquee-ease";
 import { POSTER_HEIGHT, speaking, SPEAKING_TITLE, type Poster } from "@/lib/content";
@@ -49,6 +50,7 @@ function Set({ copy = false }: { copy?: boolean }) {
                   href={link.href}
                   target="_blank"
                   rel="noopener"
+                  {...outbound("speaking", link.href, poster.title)}
                   {...(copy ? { "aria-hidden": true, tabIndex: -1 } : {})}
                 >
                   <span className="sr-only">{link.link}</span>

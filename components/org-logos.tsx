@@ -1,3 +1,4 @@
+import { outbound } from "@/lib/analytics";
 import { Icon } from "./icon";
 import { orgLabel, type OrgLogo } from "@/lib/content";
 
@@ -8,7 +9,13 @@ export function OrgLogos({ logos, className = "" }: { logos: OrgLogo[]; classNam
     <ul className={`trusted-logos ${className}`.trim()}>
       {logos.map((org) => (
         <li key={org.name}>
-          <a className="org-link" href={org.href} target="_blank" rel="noopener">
+          <a
+            className="org-link"
+            href={org.href}
+            target="_blank"
+            rel="noopener"
+            {...outbound("logos", org.href, org.name)}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element -- static SVG/WebP, next/image does not help */}
             <img
               className="org-logo"

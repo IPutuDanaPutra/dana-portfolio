@@ -1,3 +1,4 @@
+import { outbound } from "@/lib/analytics";
 import type { Work } from "@/lib/content";
 import { Icon } from "./icon";
 
@@ -31,6 +32,7 @@ export function WorkItem({ work }: { work: Work }) {
           target="_blank"
           rel="noopener"
           data-cursor-text={work.cursor}
+          {...outbound("work", work.href, work.title)}
         >
           {work.title}
         </a>

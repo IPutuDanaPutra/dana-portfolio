@@ -1,3 +1,4 @@
+import { outbound } from "@/lib/analytics";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, PERSON_NAME } from "@/lib/site";
 import { Icon } from "./icon";
 
@@ -20,6 +21,7 @@ export function SiteFooter() {
             href={l.href}
             aria-label={l.label}
             data-cursor-text={l.cursor}
+            {...outbound("footer", l.href, l.label)}
             {...(l.label === "Email" ? {} : { target: "_blank", rel: "noopener" })}
           >
             <Icon name={l.icon} />
