@@ -288,8 +288,7 @@ export const STORIES_DESCRIPTION =
 export type StoryLogo = { name: string; src?: string; width: number; height: number };
 
 /** Cards in "Stories from mentoring and facilitation". Keep `title` within 40 characters and `text`
- *  within 64 so each fits two lines on the card. A `draft` card has placeholder picture and copy: it shows on
- *  the page but stays out of the structured data and `llms.txt`. */
+ *  within 64 so each fits two lines on the card. */
 export type Story = {
   /** File name in `public/assets/stories/`, descriptive on purpose: `<image>-240|480.avif|webp` (1x and 2x of the 240x332 card). */
   image: string;
@@ -298,7 +297,6 @@ export type Story = {
   title: string;
   text: string;
   logos: StoryLogo[];
-  draft?: boolean;
 };
 
 export const stories: Story[] = [
@@ -333,11 +331,10 @@ export const stories: Story[] = [
     ],
   },
   {
-    draft: true,
-    image: "story-3",
-    alt: "",
-    title: "Placeholder title, up to forty chars",
-    text: "Placeholder text of about sixty characters, in two lines.",
+    image: "samsung-solve-for-tomorrow-cubots-team-poster",
+    alt: "Poster introducing CUbots, a green frog-shaped robot mascot on lined notebook paper, with the Samsung Solve for Tomorrow and MSCS logos and the sign-off 'XoXo, Team UTMN'.",
+    title: "From weeks of struggle to national 3rd",
+    text: "Mentored a high school team online to 3rd place nationally.",
     logos: [
       {
         name: "Samsung Solve for Tomorrow",

@@ -42,6 +42,7 @@ A few highlights from many invitations, on stages and in classrooms, online and 
 A closer look at how I mentor: where it started, what we built, and what it became. On the page they are cards with a photo, the organizations' logos, a title and a line of text.
 - Mentoring BRI teams, real idea to build (Bank BRI; Apple Professional Learning Specialist): Mentored through CBL, AI Design Prototyping, and Swift. Photo: a mentor with a microphone walks between tables at a BRI mentoring workshop in a hotel meeting room, where a participant smiles at his laptop.
 - From jury critique to the podium (GEMASTIK XIX; Universitas Airlangga): Mentored a team to 3rd place and Best Paper, GEMASTIK XIX 2026. Photo: documentation of the Baru Bangun team's work, a grid of photos of the members working together.
+- From weeks of struggle to national 3rd (Samsung Solve for Tomorrow): Mentored a high school team online to 3rd place nationally. Picture: a poster introducing CUbots, the team's frog-shaped robot mascot, with the Samsung Solve for Tomorrow and MSCS logos.
 
 ## Communities I built and co-initiated
 Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total.

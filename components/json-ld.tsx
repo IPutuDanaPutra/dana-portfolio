@@ -95,34 +95,31 @@ const graph = {
         },
       })),
     },
-    // The mentoring stories on the page (cards still marked `draft` are left out): one ImageObject each, its
-    // name and caption the card's title and text, the organizations on the card as `mentions`.
-    (() => {
-      const published = stories.filter((story) => !story.draft);
-      return {
-        "@type": "ItemList",
-        "@id": storiesId,
-        name: STORIES_TITLE,
-        description: STORIES_DESCRIPTION,
-        numberOfItems: published.length,
-        itemListElement: published.map((story, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          item: {
-            "@type": "ImageObject",
-            "@id": `${home}#story-${story.image}`,
-            contentUrl: `${SITE_URL}/assets/stories/${story.image}-480.webp`,
-            encodingFormat: "image/webp",
-            width: 480,
-            height: 664,
-            name: story.title,
-            caption: story.text,
-            description: story.alt,
-            mentions: story.logos.map((logo) => ({ "@type": "Thing", name: logo.name })),
-          },
-        })),
-      };
-    })(),
+    // The mentoring stories on the page: one ImageObject each, its name and caption the card's title and
+    // text, the organizations on the card as `mentions`.
+    {
+      "@type": "ItemList",
+      "@id": storiesId,
+      name: STORIES_TITLE,
+      description: STORIES_DESCRIPTION,
+      numberOfItems: stories.length,
+      itemListElement: stories.map((story, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "ImageObject",
+          "@id": `${home}#story-${story.image}`,
+          contentUrl: `${SITE_URL}/assets/stories/${story.image}-480.webp`,
+          encodingFormat: "image/webp",
+          width: 480,
+          height: 664,
+          name: story.title,
+          caption: story.text,
+          description: story.alt,
+          mentions: story.logos.map((logo) => ({ "@type": "Thing", name: logo.name })),
+        },
+      })),
+    },
     // The communities the Person built and co-initiated (same data as the visible section).
     ...communities.map((c) => ({
       "@type": "Organization",
