@@ -134,9 +134,9 @@ Apple colors from the top right corner), grain from `public/assets/noise.webp`, 
 (contrast ≥ 5.6 measured by pixel sampling). Links lift: `.cs-more-card` (hairline at rest; on hover/focus it rises
 4px and the aurora grows from its corner). Motion is only in `@media (prefers-reduced-motion: no-preference)`.
 
-**Unlisted until the owner clears the handoff's open items** (`BRI_CASE_PUBLISHED = false`): the page is `noindex`,
-out of `sitemap.xml`, and the home BRI card is a link only in non-Production environments (`BRI_CASE_LINKED`).
-Publishing = set the flag to `true`, add the page to `public/llms.txt` by hand, update STATUS.md.
+**Published (2026-12-15)** via `BRI_CASE_PUBLISHED = true`: indexable, in `sitemap.xml` and `public/llms.txt`, linked from the
+home BRI card (`BRI_CASE_LINKED`) and from the home JSON-LD. To pull it back to unlisted set the flag to `false`
+(`noindex`, out of the sitemap, card unlinked in Production) and delete its llms.txt section (by hand).
 
 Photos: the owner's four, cropped square (320 and 480 px, AVIF + WebP) with Pillow; OG image 1200×630 JPEG.
 Never name participants, never draw BRI/BINUS/Apple logos on the page, no scores (handoff rules).
