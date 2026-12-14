@@ -1,21 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { CaptionText } from "./caption-text";
 import { refreshGlass } from "./glass/redraw";
-import { hoverSound } from "./hover-sound";
+import { GlassSurface } from "./glass-surface";
 import { useFollow } from "./use-follow";
 import { useGlassArmed } from "./use-glass-armed";
 import { speaking } from "@/lib/content";
-
-const GLASS_CLASS = "poster-glass rounded-[calc(var(--spacing)*5)]";
-
-// Same glass as the pill and the roles tooltip: the chunk is shared, loaded on the first mouse move.
-const Glass = dynamic(() => import("./glass/glass").then((m) => m.Glass), {
-  ssr: false,
-  loading: () => <div className={`${GLASS_CLASS} glass-css`} />,
-});
 
 const OFFSET_X = 16; // px right of the pointer
 const OFFSET_Y = 20; // px below the pointer
@@ -67,7 +58,6 @@ export function PosterCaption() {
     const over = (e: PointerEvent) => {
       const el = poster(e.target);
       if (!el) return;
-      if (el !== current.current && e.pointerType === "mouse") hoverSound();
       current.current = el;
       setSlug(el.dataset.poster ?? "");
       if (!isOpen.current) {
@@ -117,11 +107,13 @@ export function PosterCaption() {
 
   return (
     <div className="poster-caption" data-open={open} data-near={near} ref={card} aria-hidden="true">
-      {armed ? (
-        <Glass className={GLASS_CLASS}>{content}</Glass>
-      ) : (
-        <div className={`${GLASS_CLASS} glass-css`}>{content}</div>
-      )}
+      <GlassSurface
+        armed={armed}
+        className="rounded-[calc(var(--spacing)*5)]"
+        contentClassName="poster-glass"
+      >
+        {content}
+      </GlassSurface>
     </div>
   );
 }

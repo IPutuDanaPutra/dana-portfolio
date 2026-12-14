@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BRI_CASE_PATH, BRI_CASE_PUBLISHED, briPhotos } from "@/lib/bri-case-study";
 import { speaking } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -11,5 +12,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // The posters on the page, for image search.
       images: speaking.map((poster) => `${SITE_URL}/assets/speaking/${poster.slug}-512.webp`),
     },
+    // The case study stays out until it is published (see BRI_CASE_PUBLISHED).
+    ...(BRI_CASE_PUBLISHED
+      ? [
+          {
+            url: `${SITE_URL}${BRI_CASE_PATH}`,
+            lastModified: new Date(),
+            images: briPhotos.map(
+              (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
+            ),
+          },
+        ]
+      : []),
   ];
 }

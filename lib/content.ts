@@ -1,3 +1,5 @@
+import { BRI_CASE_LINKED, BRI_CASE_PATH } from "./bri-case-study";
+
 type Photo = { src: string; width: number; height: number };
 
 /** A linked piece of work shown as a row: a Lucide glyph or a profile photo, title and a one-line
@@ -276,6 +278,78 @@ export const collaborators: OrgLogo[] = [
     src: "/assets/logos/indonesia-design-research.svg",
     width: 64,
     height: 28,
+  },
+];
+
+export const STORIES_TITLE = "Stories from mentoring and facilitation";
+export const STORIES_DESCRIPTION =
+  "A closer look at how I mentor: where it started, what we built, and what it became.";
+
+/** A logo on a story card: an image (heights are multiples of 4, tuned for equal optical weight) or,
+ *  with no file, plain text in its place. */
+export type StoryLogo = { name: string; src?: string; width: number; height: number };
+
+/** Cards in "Stories from mentoring and facilitation". Keep `title` within 40 characters and `text`
+ *  within 64 so each fits two lines on the card. */
+export type Story = {
+  /** File name in `public/assets/stories/`, descriptive on purpose. The card shows `<image>-frost-240|480.avif|webp` (1x and 2x of
+   *  the 240x332 card, the frosted foot already baked in by docs/tools/bake-story-cards.py); `<image>-480.webp` is the clean picture
+   *  (no foot) that the JSON-LD points at and the script reads. */
+  image: string;
+  /** What the picture shows; empty while the picture is a placeholder. */
+  alt: string;
+  title: string;
+  text: string;
+  logos: StoryLogo[];
+  /** The story's own page, once it exists and is published: the whole card becomes a link to it. */
+  href?: string;
+};
+
+export const stories: Story[] = [
+  {
+    image: "bri-mentoring-workshop-mobile-banking-teams",
+    alt: "A mentor with a microphone walks between tables in a hotel meeting room as a participant at a BRI mentoring workshop smiles at his laptop; the table sign reads Mobile Banking Platform Development.",
+    title: "Mentoring BRI teams, real idea to build",
+    text: "Mentored through CBL, AI Design Prototyping, and Swift.",
+    logos: [
+      { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 48, height: 18 },
+      {
+        name: "Apple Professional Learning Specialist",
+        src: "/assets/logos/apple-professional-learning-specialist.svg",
+        width: 50,
+        height: 18,
+      },
+    ],
+    href: BRI_CASE_LINKED ? BRI_CASE_PATH : undefined,
+  },
+  {
+    image: "gemastik-xix-unair-baru-bangun-team",
+    alt: "Documentation of the Baru Bangun team from Universitas Airlangga working on GEMASTIK XIX: a grid of photos of the members at laptops in cafés and meeting rooms, and posing together in blue jackets.",
+    title: "From jury critique to the podium",
+    text: "Mentored a team to 3rd place and Best Paper, GEMASTIK XIX 2026.",
+    logos: [
+      { name: "GEMASTIK XIX", src: "/assets/logos/gemastik-xix.svg", width: 63, height: 24 },
+      {
+        name: "Universitas Airlangga",
+        src: "/assets/logos/universitas-airlangga.webp",
+        width: 24,
+        height: 24,
+      },
+    ],
+  },
+  {
+    image: "samsung-solve-for-tomorrow-cubots-team-poster",
+    alt: "Poster introducing CUbots, a green frog-shaped robot mascot on lined notebook paper, with the Samsung Solve for Tomorrow and MSCS logos and the sign-off 'XoXo, Team UTMN'.",
+    title: "From weeks of struggle to national 3rd",
+    text: "Mentored a high school team online to 3rd place nationally.",
+    logos: [
+      {
+        name: "Samsung Solve for Tomorrow",
+        src: "/assets/logos/samsung-solve-for-tomorrow.svg",
+        width: 58,
+        height: 24,
+      },
+    ],
   },
 ];
 

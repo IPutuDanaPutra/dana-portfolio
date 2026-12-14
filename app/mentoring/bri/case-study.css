@@ -1,0 +1,1097 @@
+/* BRI case study page. Loaded with this route only, so the home page does not carry it. Same language as the
+   home page (white page, ink text, system font with tightened tracking, soft layered shadows, Liquid Glass):
+   mostly neutral, with Apple blue where it matters, indigo for the AI and frosted glass cards. */
+
+.cs {
+  --apple-blue: #007aff;
+  --apple-indigo: #5856d6;
+  --apple-green: #34c759;
+  --cs-body: #424242;
+  --cs-tile: #f2f2f7;
+  --cs-soft: #d9d6d0;
+  --cs-faint: #a8a5a0;
+  --cs-card-radius: calc(var(--spacing) * 5);
+  --cs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* all twelve Apple system colors as a fan from the top right corner (red, orange, brown, yellow, green,
+     mint, teal, cyan, blue, indigo, purple, pink), the signature of the page's two highlighted cards and of
+     the hover light on the links; grain comes from the same noise tile as the home page's frosted foot */
+  --aurora: conic-gradient(
+    from 180deg at 100% 0%,
+    #ff2d55 0deg,
+    #ff3b30 8deg,
+    #ff9500 16deg,
+    #a2845e 24deg,
+    #ffcc00 32deg,
+    #34c759 41deg,
+    #00c7be 49deg,
+    #30b0c7 57deg,
+    #32ade6 65deg,
+    #007aff 73deg,
+    #5856d6 81deg,
+    #af52de 90deg
+  );
+  font-family: var(--font-system);
+  letter-spacing: -0.011em;
+}
+/* the accent of an element: neutral by default; blue marks what matters, indigo the AI, green a check.
+   --hue fills (tiles, rings), --hue-text is Apple's accessible variant for text. */
+[data-hue="blue"] {
+  --hue: var(--apple-blue);
+  --hue-text: #0040dd;
+}
+[data-hue="indigo"] {
+  --hue: var(--apple-indigo);
+  --hue-text: #3634a3;
+}
+[data-hue="green"] {
+  --hue: var(--apple-green);
+  --hue-text: #248a3d;
+}
+
+.cs section {
+  margin: 0 0 calc(var(--spacing) * 22);
+}
+.cs a:focus-visible,
+.cs button:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+  border-radius: calc(var(--spacing) * 1);
+}
+
+/* the card every box shares: white, a gray hairline, nothing else (no shadow, no tint); only the
+   emphasized one takes a ring, and only the links lift (see .cs-more-card) */
+.cs-step,
+.cs-card,
+.cs-questions li,
+.cs-facts li,
+.cs-stats li,
+.cs-decisions li {
+  background: #fff;
+  border: 1px solid var(--color-rule);
+}
+
+/* top bar: two pieces of Liquid Glass (a round back button and the story's title and description), in the
+   flow at first, then floating while the page scrolls under them */
+.cs-bar {
+  position: sticky;
+  top: calc(var(--spacing) * 3);
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  margin: calc(var(--spacing) * -4) 0 calc(var(--spacing) * 10);
+  pointer-events: none;
+}
+.cs-nav,
+.cs-info {
+  position: relative;
+  flex: none;
+  height: calc(var(--spacing) * 11);
+  pointer-events: auto;
+}
+.cs-nav {
+  width: calc(var(--spacing) * 11);
+  border-radius: 50%;
+}
+.cs-info {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 5);
+  border-radius: calc(var(--spacing) * 5.5);
+}
+.cs-nav-link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-ink);
+  transition: color 0.2s ease;
+}
+.cs-nav-link svg {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+  transition: translate 0.25s var(--cs-ease);
+}
+.cs-nav-link:hover {
+  color: var(--color-link);
+}
+.cs-nav-link:hover svg {
+  translate: calc(var(--spacing) * -0.5) 0;
+}
+.cs-nav-link::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * -1);
+}
+.cs-info-text {
+  position: relative;
+  min-width: 0;
+}
+.cs-info-text p {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cs-info-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.cs-info-desc {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  color: var(--color-ink-soft);
+}
+
+/* hero */
+.cs-hero {
+  margin-bottom: calc(var(--spacing) * 22);
+}
+.cs-eyebrow {
+  margin: 0 0 calc(var(--spacing) * 3);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+.cs h1 {
+  margin: 0;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.037em;
+  text-wrap: balance;
+}
+.cs-lede {
+  margin: calc(var(--spacing) * 5) 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  letter-spacing: -0.016em;
+  color: var(--cs-body);
+  text-wrap: pretty;
+}
+
+/* the polaroids: small, lying on the page like real ones (a white frame, a thick lower border), each tilted
+   and each draggable anywhere on the board. The drag moves them with `translate` (set by the script). */
+.cs-board {
+  --pw: calc(var(--spacing) * 42);
+  position: relative;
+  height: calc(var(--spacing) * 75);
+  margin-top: calc(var(--spacing) * 10);
+}
+.polaroid {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  z-index: var(--z);
+  width: var(--pw);
+  margin: 0;
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 2.5) calc(var(--spacing) * 10);
+  border-radius: calc(var(--spacing) * 0.5);
+  background: linear-gradient(180deg, #fff, #fbfaf8);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 14px 24px -14px rgb(0 0 0 / 0.4);
+  rotate: var(--tilt);
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: translate;
+  transition:
+    scale 0.25s var(--cs-ease),
+    box-shadow 0.25s ease;
+}
+.polaroid[data-slot="0"] {
+  --left: 1%;
+  --top: calc(var(--spacing) * 9);
+  --tilt: -6deg;
+  --z: 1;
+}
+.polaroid[data-slot="1"] {
+  --left: 26%;
+  --top: calc(var(--spacing) * 20);
+  --tilt: 4deg;
+  --z: 2;
+}
+.polaroid[data-slot="2"] {
+  --left: 50%;
+  --top: calc(var(--spacing) * 5);
+  --tilt: -3deg;
+  --z: 3;
+}
+.polaroid[data-slot="3"] {
+  --left: 73%;
+  --top: calc(var(--spacing) * 17);
+  --tilt: 6deg;
+  --z: 4;
+}
+.polaroid[data-dragging] {
+  cursor: grabbing;
+  scale: 1.05;
+  transition: box-shadow 0.25s ease;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 2px 4px rgb(0 0 0 / 0.1),
+    0 30px 44px -18px rgb(0 0 0 / 0.5);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--cs-tile);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.polaroid:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+}
+@media (pointer: coarse) {
+  /* a finger moving up or down scrolls the page; sideways and diagonal moves drag the photo */
+  .polaroid {
+    touch-action: pan-y;
+  }
+}
+
+/* facts and numbers */
+.cs-facts,
+.cs-stats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * 8);
+}
+.cs-facts li {
+  display: flex;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4);
+  border-radius: var(--cs-card-radius);
+}
+.cs-fact-label,
+.cs-stat-label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+.cs-fact-value {
+  margin: calc(var(--spacing) * 0.5) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * 4);
+}
+.cs-stats li {
+  display: grid;
+  grid-template-areas:
+    "tile"
+    "value"
+    "label";
+  justify-items: start;
+  gap: calc(var(--spacing) * 0.5);
+  padding: calc(var(--spacing) * 4);
+  border-radius: var(--cs-card-radius);
+}
+.cs-stats .cs-tile {
+  grid-area: tile;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  margin-bottom: calc(var(--spacing) * 3);
+  border-radius: calc(var(--spacing) * 2.5);
+}
+.cs-stat-value {
+  grid-area: value;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.cs-stat-label {
+  grid-area: label;
+}
+
+/* sections */
+.cs h2 {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+.cs #more-title {
+  font-size: 1.25rem;
+  letter-spacing: -0.026em;
+}
+.cs-lead {
+  margin: calc(var(--spacing) * 4) 0 0;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.017em;
+  text-wrap: pretty;
+}
+.cs-p {
+  margin: calc(var(--spacing) * 5) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--cs-body);
+  text-wrap: pretty;
+}
+.cs-section > :is(.cs-shift, .cs-steps, .cs-decisions, .cs-questions, .cs-principles, .cs-more),
+.cs-section > .cs-p:is(:first-child, .cs-lead + .cs-p) {
+  margin-top: calc(var(--spacing) * 8);
+}
+.cs-section > :is(.cs-shift, .cs-steps, .cs-decisions, .cs-questions) + .cs-p {
+  margin-top: calc(var(--spacing) * 8);
+}
+.cs-section > .cs-lead + :is(.cs-shift, .cs-steps, .cs-decisions, .cs-questions) {
+  margin-top: calc(var(--spacing) * 7);
+}
+
+/* small parts: app-icon tile, numbered circle, kicker, chip, pill, badge */
+.cs-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--spacing) * 9);
+  height: calc(var(--spacing) * 9);
+  border-radius: calc(var(--spacing) * 3);
+  background: #f5f5f7;
+  color: #3a3a3c;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+.cs-tile[data-hue],
+[data-hue] > .cs-step-top > .cs-tile {
+  background: var(--hue);
+  color: #fff;
+  box-shadow: none;
+}
+.cs-tile svg {
+  width: calc(var(--spacing) * 4.5);
+  height: calc(var(--spacing) * 4.5);
+}
+.cs-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  border-radius: 50%;
+  background: #1d1d1f;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+[data-hue] > .cs-step-top > .cs-num {
+  background: color-mix(in srgb, var(--hue) 82%, black); /* white digits keep 4.5:1 */
+}
+.cs-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.004em;
+  color: color-mix(in srgb, var(--hue-text, var(--color-ink-soft)) 82%, black);
+}
+.cs-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
+  border: 1px solid rgb(0 0 0 / 0.2);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.8);
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.004em;
+  white-space: nowrap;
+}
+.cs-chip[data-style="filled"] {
+  border-color: transparent;
+  background: var(--color-link);
+  color: #fff;
+}
+/* the AI: dashed and purple, so machine and people read apart at a glance */
+.cs-chip[data-style="dashed"] {
+  border: 1px dashed #8944ab;
+  background: rgb(175 82 222 / 0.1);
+  color: #8944ab;
+}
+.cs-pill {
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hue, #8e8e93) 12%, white);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.cs-badge {
+  display: inline-block;
+  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hue, #8e8e93) 12%, white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--hue-text, var(--color-ink-soft)) 78%, black);
+  font-variant-numeric: tabular-nums;
+}
+
+/* cards: the shift pair and the more-stories pair */
+.cs-card {
+  position: relative;
+  padding: calc(var(--spacing) * 5);
+  border-radius: var(--cs-card-radius);
+}
+.cs-card h3 {
+  margin: calc(var(--spacing) * 4) 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.024em;
+}
+.cs-card p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+/* The highlighted card: a deep base with the Apple aurora fanning out of its top right corner and fine grain
+   over it; the text sits in the dark part, away from the colors. */
+.cs-card[data-tone="strong"],
+.cs-step[data-tone="strong"] {
+  overflow: hidden;
+  isolation: isolate;
+  border-color: transparent;
+  background: #12121f;
+  color: #fff;
+}
+.cs-card[data-tone="strong"]::before,
+.cs-step[data-tone="strong"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px; /* over the transparent 1px border too, so no dark edge shows */
+  z-index: -2;
+  background: var(--aurora);
+  -webkit-mask-image: radial-gradient(
+    ellipse 100% 120% at 100% 0%,
+    #000 0%,
+    rgb(0 0 0 / 0.78) 30%,
+    transparent 62%
+  );
+  mask-image: radial-gradient(
+    ellipse 100% 120% at 100% 0%,
+    #000 0%,
+    rgb(0 0 0 / 0.78) 30%,
+    transparent 62%
+  );
+}
+.cs-card[data-tone="strong"]::after,
+.cs-step[data-tone="strong"]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: url(/assets/noise.webp);
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.cs-card[data-tone="strong"] p,
+.cs-step[data-tone="strong"] p {
+  color: #fff;
+}
+.cs-card[data-tone="strong"] .cs-tile,
+.cs-step[data-tone="strong"] .cs-tile {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+.cs-step[data-tone="strong"] .cs-kicker {
+  color: #fff;
+}
+.cs-shift {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--spacing) * 9) 1fr;
+  align-items: stretch;
+}
+.cs-more {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 4);
+  margin: calc(var(--spacing) * 6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* At rest, a gray hairline and nothing else. On hover (or keyboard focus) the card rises a little and the
+   Apple aurora, grainy and soft, grows out of its top right corner. */
+.cs-more-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  padding: calc(var(--spacing) * 5);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--cs-card-radius);
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    translate 0.5s var(--cs-ease),
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
+}
+.cs-more-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url(/assets/noise.webp), var(--aurora);
+  background-blend-mode: soft-light, normal;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 110% at 100% 0%,
+    rgb(0 0 0 / 0.55) 0%,
+    rgb(0 0 0 / 0.3) 38%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 110% at 100% 0%,
+    rgb(0 0 0 / 0.55) 0%,
+    rgb(0 0 0 / 0.3) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.cs-more-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.cs-more-card p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.cs-more-card:focus-visible,
+.cs-more-card:hover {
+  translate: 0 calc(var(--spacing) * -1);
+  border-color: rgb(0 0 0 / 0.06);
+  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
+}
+.cs-more-card:focus-visible::before,
+.cs-more-card:hover::before {
+  opacity: 1;
+}
+@media (hover: none) {
+  .cs-more-card:hover {
+    translate: none;
+    border-color: var(--color-rule);
+    box-shadow: none;
+  }
+  .cs-more-card:hover::before {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-more-card {
+    transition: opacity 0.2s ease;
+  }
+  .cs-more-card:focus-visible,
+  .cs-more-card:hover {
+    translate: none;
+  }
+}
+
+/* step rows: cards read left to right over a wash of Apple colors, a small arrow in each gap */
+.cs-steps {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: calc(var(--spacing) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-steps[data-cols="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+.cs-steps[data-cols="4"] {
+  grid-template-columns: repeat(4, 1fr);
+}
+.cs-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 4);
+  border-radius: var(--cs-card-radius);
+}
+.cs-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  margin-bottom: calc(var(--spacing) * 2);
+}
+.cs-meta {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--spacing) * 6);
+}
+.cs-step h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+}
+.cs-steps[data-cols="3"] h3 {
+  font-size: 1rem;
+}
+.cs-step p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+.cs-step[data-tone="emphasis"] {
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px var(--hue);
+}
+.cs-next {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--spacing) * -4.25);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
+  translate: 0 -50%;
+  color: #86868b;
+}
+.cs-next svg {
+  width: 100%;
+  height: 100%;
+}
+.cs-shift > .cs-next {
+  position: static;
+  width: auto;
+  height: auto;
+  translate: none;
+}
+.cs-shift > .cs-next svg {
+  width: calc(var(--spacing) * 4.5);
+  height: calc(var(--spacing) * 4.5);
+}
+
+/* the decisions: an illustration panel over a title and a short text */
+.cs-decisions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-decisions li {
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 5);
+  border-radius: calc(var(--spacing) * 6);
+}
+.cs-art {
+  padding: calc(var(--spacing) * 1);
+  border-radius: calc(var(--spacing) * 4);
+  background: #f7f7fa;
+}
+.cs-decisions h3 {
+  margin: calc(var(--spacing) * 4) calc(var(--spacing) * 2) 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+}
+.cs-decisions p {
+  margin: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2) 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+
+/* decision illustrations (inline SVG in components/case-study/illustrations.tsx) */
+.il {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.il-card {
+  fill: #fff;
+  stroke: #dedee4;
+  stroke-width: 1;
+}
+.il-dash {
+  stroke: #a1a1a8;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+.il-dash.il-red {
+  stroke: #d70015;
+}
+.il-blue {
+  fill: var(--apple-blue);
+}
+.il-indigo {
+  fill: var(--apple-indigo);
+}
+.il-green {
+  fill: #248a3d;
+}
+.il-ink {
+  fill: #1d1d1f;
+}
+.il-badge {
+  stroke: #f7f7fa;
+  stroke-width: 1.5;
+}
+.il-thread {
+  fill: var(--apple-blue);
+  opacity: 0.35;
+}
+.il-bar-a {
+  fill: #a1a1a8;
+}
+.il-bar-b {
+  fill: #d6d6dc;
+}
+.il-bar-w {
+  fill: rgb(255 255 255 / 0.85);
+}
+.il-dot-off {
+  fill: #d0d0d6;
+}
+.il-on {
+  color: #fff;
+}
+.il-c-blue {
+  color: var(--apple-blue);
+}
+.il-c-red {
+  color: #d70015;
+}
+.il-link {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.il-s-blue {
+  stroke: var(--apple-blue);
+}
+.il-pulse {
+  fill: #fff;
+  stroke: var(--apple-blue);
+  stroke-width: 2;
+  opacity: 0;
+}
+.il-text {
+  fill: var(--color-ink-soft);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.il-strong {
+  fill: var(--color-ink);
+  font-weight: 600;
+}
+.il-num {
+  fill: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.il-pill-text {
+  fill: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.il-title {
+  fill: var(--color-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.il-soft-text {
+  fill: var(--color-ink-soft);
+  font-weight: 500;
+}
+.il-tag {
+  fill: var(--color-ink);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* the five questions: five boxes in order, joined by a short line */
+.cs-questions {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-questions li {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 6) 1fr auto;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);
+  border-radius: var(--cs-card-radius);
+}
+.cs-questions li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(var(--spacing) * 7 - 0.75px);
+  width: 1.5px;
+  height: calc(var(--spacing) * 3);
+  background: color-mix(in srgb, var(--hue) 70%, transparent);
+}
+.cs-questions h3 {
+  margin: calc(var(--spacing) * 0.5) 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.024em;
+}
+
+/* the rehearsal loop */
+.cs-loop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  margin: calc(var(--spacing) * 4) 0 0;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  border: 1.5px dashed var(--cs-faint);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.025);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+.cs-spin {
+  display: inline-block;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.cs-steps + .cs-loop {
+  margin-top: calc(var(--spacing) * 4);
+}
+
+/* principles */
+.cs-principles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-principles h3 {
+  margin: calc(var(--spacing) * 3) 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.024em;
+}
+.cs-principles p {
+  margin: calc(var(--spacing) * 2) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+
+/* motion: three small loops, all off for reduced motion (the light on the case's thread, the funnel,
+   the rehearsal loop; the AI's icon twinkles) */
+@media (prefers-reduced-motion: no-preference) {
+  .il-run {
+    animation: il-run 4.8s linear infinite;
+  }
+  .il-kept {
+    animation: il-glow 3.6s ease-in-out infinite;
+  }
+  .il-k1 {
+    animation-delay: 1.2s;
+  }
+  .il-k2 {
+    animation-delay: 2.4s;
+  }
+  .cs-spin {
+    animation: cs-spin 5s linear infinite;
+  }
+  .cs-twinkle svg {
+    animation: cs-twinkle 2.8s ease-in-out infinite;
+  }
+}
+@keyframes il-run {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  75% {
+    translate: 219px 0;
+    opacity: 1;
+  }
+  82%,
+  100% {
+    translate: 219px 0;
+    opacity: 0;
+  }
+}
+@keyframes il-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes cs-spin {
+  to {
+    rotate: -360deg;
+  }
+}
+@keyframes cs-twinkle {
+  0%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+    opacity: 1;
+  }
+  50% {
+    scale: 1.18;
+    rotate: 10deg;
+    opacity: 0.85;
+  }
+}
+
+/* the footer's gray is #9a9a9a on the home page (owner's pick); here it takes the page's secondary ink for contrast */
+.cs footer {
+  color: var(--color-ink-soft);
+}
+
+/* phones */
+@media (max-width: 600px) {
+  .cs-board {
+    --pw: calc(var(--spacing) * 33);
+    height: calc(var(--spacing) * 92);
+  }
+  .polaroid {
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 8);
+  }
+  .polaroid[data-slot="0"] {
+    --left: 2%;
+    --top: calc(var(--spacing) * 2);
+  }
+  .polaroid[data-slot="1"] {
+    --left: 50%;
+    --top: calc(var(--spacing) * 10);
+  }
+  .polaroid[data-slot="2"] {
+    --left: 6%;
+    --top: calc(var(--spacing) * 44);
+  }
+  .polaroid[data-slot="3"] {
+    --left: 48%;
+    --top: calc(var(--spacing) * 50);
+  }
+  .cs section {
+    margin-bottom: calc(var(--spacing) * 18);
+  }
+  .cs-hero {
+    margin-bottom: calc(var(--spacing) * 18);
+  }
+  .cs-facts,
+  .cs-decisions,
+  .cs-principles,
+  .cs-more {
+    grid-template-columns: 1fr;
+  }
+  .cs-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cs-steps[data-cols="4"] {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cs-steps[data-cols="3"] {
+    grid-template-columns: 1fr;
+  }
+  .cs-next {
+    display: none;
+  }
+  .cs-shift {
+    grid-template-columns: 1fr;
+  }
+  .cs-shift > .cs-next {
+    display: grid;
+    height: calc(var(--spacing) * 8);
+    rotate: 90deg;
+  }
+  .cs-questions li {
+    grid-template-columns: calc(var(--spacing) * 6) 1fr;
+    align-items: start;
+  }
+  .cs-questions .cs-pill {
+    grid-column: 2;
+    justify-self: start;
+    white-space: normal;
+  }
+  .cs-lead {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid,
+  .cs-nav-link svg {
+    transition: none;
+  }
+}

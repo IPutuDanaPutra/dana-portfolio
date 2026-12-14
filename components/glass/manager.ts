@@ -9,7 +9,7 @@ import {
   paintRegion,
 } from "./page-picture";
 import { setRedraw } from "./redraw";
-import { GlassRenderer } from "./renderer";
+import { CLEAR_LOOK, GlassRenderer } from "./renderer";
 
 type Instance = { host: HTMLElement; renderer: GlassRenderer; radius: number; size: string };
 
@@ -44,6 +44,7 @@ function repaintLater() {
     if (instances.size) {
       paintPage(stale, redrawAll);
       redrawAll();
+      warmLater();
     }
   }) as number;
 }
@@ -56,7 +57,10 @@ function cancelIdle() {
 }
 
 function visible(host: HTMLElement) {
-  return host.isConnected && host.offsetWidth > 0 && getComputedStyle(host).visibility !== "hidden";
+  if (!host.isConnected || !host.offsetWidth || getComputedStyle(host).visibility === "hidden")
+    return false;
+  const { top, bottom } = host.getBoundingClientRect(); // a glass that stays on the page is not drawn off screen
+  return bottom > 0 && top < innerHeight;
 }
 
 function draw(instance: Instance) {
@@ -72,19 +76,72 @@ function draw(instance: Instance) {
     instance.radius = parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0;
   }
   const rect = host.getBoundingClientRect();
-  const ok = renderer.draw(page, {
-    width,
-    height,
-    radius: instance.radius,
-    x: rect.left + scrollX - page.docX,
-    y: rect.top + scrollY - page.docY,
-    density: Math.min(devicePixelRatio || 1, 2),
-  });
+  const ok = renderer.draw(
+    page,
+    {
+      width,
+      height,
+      radius: instance.radius,
+      x: rect.left + scrollX - page.docX,
+      y: rect.top + scrollY - page.docY,
+      density: Math.min(devicePixelRatio || 1, 2),
+    },
+    CLEAR_LOOK, // one look for every piece of glass, so they all render the same
+  );
   if (ok) host.setAttribute("data-gl", "");
 }
 
+// A new picture of the page has to be uploaded and blurred by every piece of glass that shows it: the one
+// costly step. Pieces that are ready draw at once; the others load one per frame, so a repaint never stacks
+// several uploads into a single frame (what keeps the glass at 60 fps).
+let loading: Instance[] = [];
+let loadingFrame = 0;
+
+function loadNext() {
+  loadingFrame = 0;
+  const next = loading.shift();
+  if (next && instances.has(next) && visible(next.host)) draw(next);
+  if (loading.length) loadingFrame = requestAnimationFrame(loadNext);
+}
+
+// Pieces that are on the page but not in view yet (the stories' chips and dots below the fold) load the new
+// page picture in idle time, one per idle slot, so that scrolling to them does not have to upload and blur it
+// in the middle of a frame (a first scroll used to drop frames exactly there). Only those within about two
+// screens, and never the hidden ones (tooltips): each loaded piece keeps about 20 MB of textures.
+let warming = 0;
+
+function warmable(host: HTMLElement) {
+  if (!host.isConnected || !host.offsetWidth || getComputedStyle(host).visibility === "hidden")
+    return false;
+  const { top, bottom } = host.getBoundingClientRect();
+  return bottom > -innerHeight && top < innerHeight * 2;
+}
+
+function warmNext() {
+  warming = 0;
+  const page = currentPage();
+  if (!page || isStale()) return;
+  const next = [...instances].find(
+    (i) => !i.renderer.lost && !i.renderer.ready(page) && !visible(i.host) && warmable(i.host),
+  );
+  if (!next) return;
+  next.renderer.prepare(page, CLEAR_LOOK.blur);
+  warming = later(warmNext) as number;
+}
+
+function warmLater() {
+  if (!warming) warming = later(warmNext) as number;
+}
+
 function redrawAll() {
-  for (const instance of instances) if (visible(instance.host)) draw(instance);
+  const page = currentPage();
+  loading = [];
+  for (const instance of instances) {
+    if (!visible(instance.host)) continue;
+    if (page && !instance.renderer.ready(page)) loading.push(instance);
+    else draw(instance);
+  }
+  if (loading.length && !loadingFrame) loadingFrame = requestAnimationFrame(loadNext);
 }
 
 function redrawIn(scope: Element | null) {
@@ -149,6 +206,7 @@ export function registerGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   later(() => {
     if (instances.has(instance) && (!currentPage() || isStale())) paintPage(stale, redrawAll);
     if (visible(host)) draw(instance);
+    warmLater();
   });
   return () => {
     watch.disconnect();

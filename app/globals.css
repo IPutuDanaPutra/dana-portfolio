@@ -570,6 +570,294 @@ section {
   margin: 0;
 }
 
+/* Stories carousel: cards snap to the center of a native scroller, 240x332 (the scroller reaches into the
+   page padding, 692px on desktop, so the current card and both smaller neighbors fit). The scroller is padded 24px above and 40px below for the
+   shadow (overflow clips it); the negative margins give that back. */
+/* margin-inline gives the 24px page padding to the scroller (20px under 560px, see the end of this file) */
+.stories {
+  margin-block: calc(var(--spacing) * -6) 0;
+  margin-inline: calc(var(--spacing) * -6);
+  font-family: var(--font-system);
+}
+.stories-track {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: calc(var(--spacing) * 6) calc(50% - var(--spacing) * 30) calc(var(--spacing) * 10);
+  margin-bottom: calc(var(--spacing) * -6);
+  border-radius: calc(var(--spacing) * 8);
+}
+.stories-track::-webkit-scrollbar {
+  display: none;
+}
+.stories-track:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: calc(var(--spacing) * -1);
+}
+/* before the script opens it on the middle card, the list is shifted by one card to look the same */
+.stories-track:not([data-ready]) > ul {
+  translate: calc(var(--spacing) * -60);
+}
+.stories-track > ul {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stories-track > ul > li {
+  flex: none;
+  scroll-margin-top: calc(
+    var(--spacing) * 28
+  ); /* a link to a story leaves the section header in view */
+  width: calc(var(--spacing) * 60);
+  scroll-snap-align: center;
+}
+.story {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: calc(var(--spacing) * 83);
+  border-radius: calc(var(--spacing) * 7);
+  background: #eceaf0;
+  transform: scale(0.86);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+.story[data-current="true"] {
+  transform: none;
+  box-shadow:
+    0 24px 40px -16px rgb(0 0 0 / 0.22),
+    0 8px 16px -8px rgb(0 0 0 / 0.1),
+    0 0 0 1px rgb(0 0 0 / 0.04);
+}
+.story-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Liquid Glass, one recipe for every piece of it: the story chips and dots, the case study's top bar, the
+   cursor pill, the tooltip and the poster caption. The same look in the renderer (components/glass/manager.ts
+   always draws the clear look), the same plate, the same shadow. A piece is a host that sets the shape
+   (border radius) and size, holding a `.lg-plate` (the glass) and, where it has content, `.lg-content`;
+   `GlassSurface` (components/glass-surface.tsx) is that host for the floating ones. */
+.lg-surface {
+  position: relative;
+  isolation: isolate;
+}
+.lg-content {
+  position: relative;
+}
+.lg-plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  box-shadow:
+    0 10px 22px -8px rgb(0 0 0 / 0.26),
+    0 2px 6px rgb(0 0 0 / 0.08),
+    0 0 0 0.5px rgb(0 0 0 / 0.14);
+}
+/* a feathered white veil keeps text and logos readable on any picture; the rim of the glass (where the lens
+   bends the picture) stays clear */
+.lg-plate::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * 1.5);
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0.8);
+  filter: blur(4px);
+}
+/* the sheen: a bright line along the top edge, a faint shade along the others and a light that fades down
+   the face, so the plate reads as glass even over white */
+.lg-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.9) 0%,
+    rgb(255 255 255 / 0) 42%,
+    rgb(0 0 0 / 0.05) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255),
+    inset 0 -1.5px 1px rgb(0 0 0 / 0.14),
+    inset 1px 0 1px rgb(255 255 255 / 0.7),
+    inset -1px 0 1px rgb(0 0 0 / 0.07),
+    inset 0 0 12px rgb(0 0 0 / 0.05);
+}
+/* before the WebGL glass loads (and without WebGL2) the plate is the veil and the sheen alone */
+.lg-plate.glass-css {
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lg-plate::before {
+    inset: 0;
+    filter: none;
+    background: #fff;
+  }
+}
+/* logos: one frosted white chip, top left, so their colors keep their contrast on any picture */
+.story-logos {
+  position: absolute;
+  top: calc(var(--spacing) * 3);
+  left: calc(var(--spacing) * 3);
+  z-index: 2;
+  height: calc(var(--spacing) * 9);
+  border-radius: calc(var(--spacing) * 5);
+}
+.story-logos ul {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  height: 100%;
+  margin: 0;
+  padding: 0 calc(var(--spacing) * 3);
+  list-style: none;
+}
+.story-logos li {
+  display: flex;
+  align-items: center;
+}
+.story-logos li + li {
+  position: relative;
+  padding-left: calc(var(--spacing) * 3);
+}
+/* the divider is a pseudo-element of one height on every card (the glass's picture of the page leaves those out) */
+.story-logos li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: calc(var(--spacing) * 5);
+  translate: 0 -50%;
+  border-left: 1px solid rgb(0 0 0 / 0.14);
+}
+.story-logos img {
+  display: block;
+}
+.story-logo-text {
+  font-family: var(--font-system);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+.story-copy {
+  position: absolute;
+  inset: auto calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+  z-index: 2;
+  font-family: var(--font-system);
+}
+.story-copy h3 {
+  margin: 0 0 calc(var(--spacing) * 1);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: calc(var(--spacing) * 5);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.story-copy p {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: -0.016em;
+  line-height: calc(var(--spacing) * 4.5);
+  color: #3c3c3c;
+  text-wrap: pretty;
+}
+.story-copy h3,
+.story-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.story-copy h3 {
+  min-height: calc(var(--spacing) * 10);
+}
+/* A story with its own page: one link over the whole card (above the logos and the text). */
+.story-link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+.story-link:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: calc(var(--spacing) * -1);
+}
+.story-copy p {
+  min-height: calc(var(--spacing) * 9);
+}
+/* The dots: three buttons (24px targets) over a Liquid Glass pill. */
+.story-dots {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: calc(var(--spacing) * 8);
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing) * 2);
+  border-radius: calc(var(--spacing) * 4);
+}
+.story-dots button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.story-dots button::before {
+  content: "";
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border-radius: calc(var(--spacing) * 1);
+  background: #8c8c8c;
+  transition:
+    width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s ease;
+}
+
+.story-dots button[aria-current="true"]::before {
+  width: calc(var(--spacing) * 5);
+  background: var(--color-link);
+}
+.story-dots button:focus-visible {
+  outline: 2px solid var(--color-link);
+  border-radius: calc(var(--spacing) * 3);
+}
+@media (pointer: coarse) {
+  .story-dots button::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--spacing) * -2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story,
+  .story-dots button::before {
+    transition: none;
+  }
+}
+
 /* Logo wall: a grid of equal cells (3 columns, 5 from 36rem) with every logo centered in its
    cell, so columns and rows line up and the layout is symmetrical at any width.
    Gentle = grayscale at reduced opacity; the original colors come back on hover. */
@@ -1194,6 +1482,9 @@ footer {
 }
 
 @media (max-width: 560px) {
+  .stories {
+    margin-inline: calc(var(--spacing) * -5);
+  }
   main {
     padding: calc(var(--spacing) * 10) calc(var(--spacing) * 5) calc(var(--spacing) * 16);
   }

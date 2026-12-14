@@ -1,12 +1,14 @@
 import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
+import { JsonLd } from "@/components/json-ld";
 import { OrgLogos } from "@/components/org-logos";
 import { PosterCaption } from "@/components/poster-caption";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SpeakingStrip } from "@/components/speaking-strip";
+import { StoryCarousel } from "@/components/story-carousel";
 import { WorkItem } from "@/components/work-item";
 import {
   collaborators,
@@ -15,6 +17,9 @@ import {
   experiments,
   SPEAKING_DESCRIPTION,
   SPEAKING_TITLE,
+  STORIES_DESCRIPTION,
+  STORIES_TITLE,
+  stories,
   trusted,
   writings,
 } from "@/lib/content";
@@ -62,6 +67,11 @@ export default function Home() {
           <SpeakingStrip />
         </section>
 
+        <section id="stories">
+          <SectionHeader title={STORIES_TITLE} description={STORIES_DESCRIPTION} />
+          <StoryCarousel stories={stories} label={STORIES_TITLE} />
+        </section>
+
         <section>
           <SectionHeader
             title="Communities I built and co-initiated"
@@ -74,14 +84,14 @@ export default function Home() {
           <OrgLogos logos={collaborators} className="centered" />
         </section>
 
-        <section>
+        <section data-hover-sound>
           <SectionHeader title="Experiments" description="Where ideas become working things." />
           {experiments.map((e) => (
             <WorkItem key={e.href} work={e} />
           ))}
         </section>
 
-        <section>
+        <section data-hover-sound>
           <SectionHeader
             title="Writings"
             description="Notes on how design works in practice, and how it can work better."
@@ -96,6 +106,7 @@ export default function Home() {
         <CursorLabel />
         <PosterCaption />
       </main>
+      <JsonLd />
     </>
   );
 }

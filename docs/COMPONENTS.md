@@ -1,0 +1,174 @@
+# Components and how to reuse them
+
+Read this after `CLAUDE.md` and `docs/STATUS.md` when you touch UI. It says what every piece is, where it lives, how
+to use it again, and what already cost us time. Keep it in step with the code (same PR), like STATUS.md.
+
+## Rules that shape every component
+
+- Next.js App Router, React 19, TypeScript strict, Tailwind 4. Server components by default; `"use client"` only
+  for interaction (the client ones are marked below). Home-page CSS is `app/globals.css`; the case study's CSS is
+  `app/mentoring/bri/case-study.css` and loads with that route only.
+- Strict CSP (nonce, `style-src 'self'`): never write `style=""` in markup, never inline scripts, no external hosts.
+  Scripts may set styles through the DOM (`el.style.translate = …` is allowed); state is shown with `data-*`
+  attributes and classes. `img-src 'self' data:`.
+- 4px spacing scale: margin, padding, gap, radius and box sizes are `calc(var(--spacing) * n)`. Hairlines (1px) and
+  em-based optical tweaks are exempt. Fonts: Inter (self-hosted) and `--font-system` (SF Pro on Apple devices) for
+  UI text with tightened tracking.
+- Colors: ink `#161616`, `--color-ink-soft` `#5c5c5c` for secondary text (contrast 6:1), `--color-ink-faint`
+  `#9a9a9a` only where the owner chose it (home rows; fails 4.5:1, a known accepted finding), `--color-rule`
+  hairlines, `--color-link` Apple blue `#0066cc`.
+- Assets are self-hosted under `public/assets/`, with descriptive names (`<subject>-<width>.avif|webp`), AVIF +
+  WebP, explicit `width`/`height`, `loading="lazy"` below the fold, one eager high-priority image at most.
+
+### The owner's taste (apply it without being asked)
+
+Elegant, sleek, minimal, professional. Quiet by default: a gray hairline at rest, no shadow on plain cards; the
+interaction adds the life (a gentle lift, a soft light). Restrained color: neutral plus Apple blue where it matters
+(indigo for AI, one green check); all twelve Apple colors only as a grainy aurora on the highlight cards. No fake
+glass or stacked shadows in illustrations. Real Liquid Glass for floating controls, and every piece of it identical
+(see below). Everything at 60 fps, contrast checked (icons too), SEO/GEO and Lighthouse untouched or better.
+
+## Liquid Glass (the system)
+
+One recipe for every piece of glass on the site. Do not add a second look.
+
+| Piece | File | Notes |
+| --- | --- | --- |
+| Renderer | `components/glass/renderer.ts` | WebGL2 shader (matches Glisse's regular glass). One renderer per glass element. `CLEAR_LOOK` is the only look drawn (`GLASS_LOOK` is its base). `load` uploads + blurs the page picture once per version, `ready(page)` says whether a draw is free, `prepare` loads ahead. |
+| Page picture | `components/glass/page-picture.ts` | Paints the DOM around the viewport (240px margin) into a 2D canvas once; every glass reads it. `paintPage`, `paintRegion` (partial), `markStale`, `covers`. Elements with `data-glass` are skipped. |
+| DOM painter | `components/glass/dom-snapshot.ts` | Draws backgrounds, gradients, borders, radius, text, images. Skips pseudo-elements, shadows, masks and filters. ESLint/Prettier ignore it (vendored style). |
+| Manager | `components/glass/manager.ts` | Registry of glass elements; scroll/resize/transition listeners; `redrawAll` (ready pieces draw now, the others load one per frame), idle warm-up of near-but-hidden pieces, `refreshIn`. |
+| Handles | `components/glass/redraw.ts` | `redrawGlass(scope)` after moving a glass, `refreshGlass(scope)` after content under it moved. No-ops until the chunk loads, so always-loaded code can call them. |
+| Host | `components/glass/glass.tsx` | `Glass`: a div with a canvas, class `glass`, `data-glass`. Shape = border radius from `className`. |
+| Plate | `components/glass-plate.tsx` | `Plate({ armed })`: the glass that fills its parent (dynamic import; CSS fallback `.lg-plate.glass-css` until armed or without WebGL2). A sibling of the content, so swapping never remounts text or drops focus. |
+| Surface | `components/glass-surface.tsx` | `GlassSurface({ armed, className, contentClassName })`: host (shape) + plate + `.lg-content`. Use it for floating pieces. |
+| Arming | `components/use-glass-armed.ts` | `const [armed, arm] = useGlassArmed()`: true at the first sign of a visitor (mouse move, scroll, key, touch), so nothing loads before that and the first load is unchanged. `arm()` forces it (keyboard focus). |
+| Follow | `components/use-follow.ts` | `useFollow(ref, offsetX, offsetY)`: a fixed element trails the pointer (smoothed `translate`, flips at the edges) and calls `redrawGlass` per frame. |
+| CSS recipe | `app/globals.css` `.lg-surface`, `.lg-content`, `.lg-plate` (+ `::before` veil, `::after` sheen, shadow), `.glass`, `.glass-css` | Same veil, rim light, shade and shadow everywhere; reduced-transparency makes the veil solid white. |
+
+Used by: story chips and dots (`components/story-carousel.tsx`, `.story-logos`, `.story-dots`), the case study's back
+button and info pill (`components/case-study/glass-bar.tsx`, `.cs-nav`, `.cs-info`), the cursor pill
+(`cursor-label.tsx`), the roles tooltip (`roles-tooltip.tsx`), the poster caption (`poster-caption.tsx`).
+
+**Add a piece of glass:** a host with a border radius (and `position: relative`), then either
+`<Plate armed={armed} />` inside it plus content in a `position: relative` wrapper, or
+`<GlassSurface armed={armed} className="rounded-full" contentClassName="my-content">…</GlassSurface>`. Get `armed`
+from `useGlassArmed()`. If it moves, call `redrawGlass(el)` per frame (or use `useFollow`); if the content under it
+moves, call `refreshGlass(region)` once it settles. Check the DOM after: every `.glass` must also be `.lg-plate`.
+
+**Performance rules (measured, do not relax):**
+
+1. One look, one plate recipe; hosts set only shape and size.
+2. Put `data-glass` on a wrapper whose own text would otherwise be read into the picture (the case study's bar does),
+   otherwise the lens smears that text into its rim.
+3. No `backdrop-filter` and no SVG filters (`feDropShadow`) on pages with glass or long scrolls: 30 backdrop cards
+   plus SVG shadows cost 8–13 dropped frames in 257 under 4x CPU throttle. The story cards' frosted foot is baked
+   into the pictures for the same reason (`docs/tools/bake-story-cards.py`).
+4. A new page picture makes every visible piece upload and blur it (the costly step): never loop `draw` over all
+   pieces in one frame; the manager already staggers.
+5. Each loaded piece holds about 20 MB of textures and one WebGL context: keep pieces to a handful per page, and
+   never mount `Glass` before `armed`.
+6. Moving content under a glass (carousel card change, a dragged photo): `refreshGlass` after it settles, not per
+   frame.
+7. Measure after any change (below). Unthrottled: p50/p95 at 16.7 ms and 0 frames over 20 ms is the bar.
+
+## Sound (`components/hover-sound.ts`)
+
+Web Audio, synthesized, no file. Browsers keep audio locked until a click or key press, so everything is silent
+before the visitor's first click (hover alone can never unlock it); `unlockAudio()` is also called by a drag's own
+pointerdown. Mouse hover is **silent by default** (owner, 2026-12-14). Only:
+
+- `hoverSound` (glass tick): links of the home page's **Experiments and Writings** (the `<section data-hover-sound>`
+  wrappers in `app/page.tsx`; `cursor-label.tsx` plays it only inside such an element). To give another section the
+  tick, add `data-hover-sound` to it.
+- `paperSlide`: one slow paper stroke when the mouse comes onto the home page's **Mentoring stories** cards
+  (`story-carousel.tsx`, `onPointerEnter`, not again within 0.9 s).
+- `paperScrub` / `paperTap`: rustle that follows a dragged polaroid, and the pat of setting it down
+  (`case-study/polaroid-board.tsx`); a short whisper per arrow-key step.
+
+Levels (analyser at the output): slide peaks 0.02–0.06, drag under 0.035, set-down under 0.03; the tick is 0.035.
+The old logo drop sound and poster tick were removed; they are in git history before the "hover sound only where
+asked" commit.
+
+## Home page (`app/page.tsx`)
+
+| Component | File | What it is |
+| --- | --- | --- |
+| `Avatar` (client) | `components/avatar.tsx` | Portrait that looks toward the cursor, 9 WebP frames. |
+| `RolesTooltip` (client) | `components/roles-tooltip.tsx` | Roles line with a glass tooltip that trails the pointer (anchored under the line for keyboard). |
+| `SectionHeader` | `components/section-header.tsx` | Sentence-case title over a softer description, every home section. |
+| `OrgLogos` | `components/org-logos.tsx` | Logo wall; each logo links out and has a CSS-only tooltip. |
+| `SpeakingStrip` + `MarqueeDrive` (client) + `CaptionText` | `speaking-strip.tsx`, `marquee-drive.tsx`, `caption-text.tsx` | Posters drifting sideways, slowing to a stop under pointer/focus (WCAG 2.2.2); state-driven, no CSS animation. |
+| `PosterCaption` (client) | `components/poster-caption.tsx` | Glass caption that trails the pointer over a poster; the same text is an `sr-only` figcaption. |
+| `StoryCarousel` (client) | `components/story-carousel.tsx` | Mentoring stories: native scroll-snap scroller, side cards `scale(.86)`, current card with a gentle shadow, glass dots, glass logo chips, arrow keys. Opens on the middle card, or on the card named by `#story-<image>`. A story with `href` gets one link over the whole card (`.story-link`, cursor pill "See details"). |
+| `WorkItem` | `components/work-item.tsx` | Row of Experiments, Writings, Communities: glyph or photo tile, title, one-liner, link over the row. |
+| `CursorLabel` (client) | `components/cursor-label.tsx` | Glass pill trailing the mouse over any link with `data-cursor-text="…"`. |
+| `SiteFooter` | `components/site-footer.tsx` | © + three icon links with hover pills. |
+| `EdgeFade` | `components/edge-fade.tsx` | Progressive blur at the top and bottom viewport edges (six masked layers). |
+| `IconSprite`, `Icon` | `icon-sprite.tsx`, `icon.tsx` | Lucide glyphs as an SVG sprite (`<Icon name="…" />`). Brand icons are copied from Lucide 0.469 (later versions dropped them). |
+| `JsonLd` | `components/json-ld.tsx` | The home `@graph` (WebSite, ProfilePage, Person, speaking and stories ItemLists, communities). Rendered by the home page, not the layout. |
+| `Analytics` | `components/analytics.tsx` | Umami through our own `/stats` path (cookieless). |
+
+Data lives in `lib/content.ts` (`experiments`, `writings`, `communities`, `speaking`, `stories`, logos, copy),
+`lib/site.ts` (URL, name, roles, about; the only place of the production URL). Story cards use
+`<image>-frost-240|480.avif|webp` (the frosted foot is baked in; regenerate with
+`python3 docs/tools/bake-story-cards.py <image>-480.webp <image>`), and keep the clean `<image>-480.webp` for JSON-LD.
+Card copy limits: title ≤ 40 characters, text ≤ 64, both fit two lines.
+
+## BRI case study (`/mentoring/bri`)
+
+| Piece | File |
+| --- | --- |
+| Page, metadata | `app/mentoring/bri/page.tsx` (server), styles `app/mentoring/bri/case-study.css` |
+| Copy (verbatim) and flags | `lib/bri-case-study.ts`: `briCase`, `briPhotos`, `BRI_CASE_PUBLISHED`, `BRI_CASE_LINKED` |
+| `GlassBar` (client) | `components/case-study/glass-bar.tsx`: round back button + title/description pill, sticky, two glass pieces |
+| `PolaroidBoard` (client) | `components/case-study/polaroid-board.tsx`: four square polaroids, draggable anywhere in the board (mouse, touch, pen, arrow keys), z-order on grab, paper sound |
+| Blocks | `components/case-study/blocks.tsx`: `Section`, `Paragraphs`, `Chip`, `Tile`, `Num`, `Steps` (the card row with arrows) |
+| Illustrations | `components/case-study/illustrations.tsx`: four flat SVGs (inline, classes `il-*` in the CSS), two gently animated |
+| Icons | `components/case-study/glyph.tsx`: Lucide 0.469 glyphs inline (`<Glyph name x y size />`); add one by copying its paths from the `lucide-static@0.469.0` package |
+| JSON-LD | `components/case-study/case-json-ld.tsx`: Article + Event + ImageObjects + BreadcrumbList |
+
+Patterns: cards are white with a gray hairline (`.cs-step`, `.cs-card`, …), no shadow; only the emphasized step
+takes a ring. The two highlight cards (`data-tone="strong"`) are a deep base with the `--aurora` fan (all twelve
+Apple colors from the top right corner), grain from `public/assets/noise.webp`, white text sitting in the dark part
+(contrast ≥ 5.6 measured by pixel sampling). Links lift: `.cs-more-card` (hairline at rest; on hover/focus it rises
+4px and the aurora grows from its corner). Motion is only in `@media (prefers-reduced-motion: no-preference)`.
+
+**Unlisted until the owner clears the handoff's open items** (`BRI_CASE_PUBLISHED = false`): the page is `noindex`,
+out of `sitemap.xml`, and the home BRI card is a link only in non-Production environments (`BRI_CASE_LINKED`).
+Publishing = set the flag to `true`, add the page to `public/llms.txt` by hand, update STATUS.md.
+
+Photos: the owner's four, cropped square (320 and 480 px, AVIF + WebP) with Pillow; OG image 1200×630 JPEG.
+Never name participants, never draw BRI/BINUS/Apple logos on the page, no scores (handoff rules).
+
+## SEO / GEO map
+
+- Per page: `metadata` (title, description, canonical, robots, OG/Twitter) + JSON-LD component + sitemap entry (with
+  images) + `public/llms.txt` line (hand-written). Layout metadata is shallow-merged: a page that sets `openGraph`
+  must set all of it.
+- `app/robots.ts`, `app/sitemap.ts`, `public/llms.txt`, `public/google…html` (never delete: Search Console).
+- New page checklist: one H1, H2 per section, alt text on every picture, canonical, JSON-LD that matches visible
+  content, no `noindex` unless intended, Lighthouse desktop 90+/95+/95+/95+.
+
+## Measuring (do this after UI changes)
+
+Tools in `docs/tools/` (Node 22+, local Chrome on macOS; `BASE` and `CHROME` env override). Build and serve first
+(`npm run build && npx next start -p 3000`); glass only draws in the production build.
+
+- `node docs/tools/scroll-fps.mjs / 1280 [throttle] [warm]` – scroll frame times and CPU per frame.
+- `node docs/tools/follow-fps.mjs` – tooltip, cursor pill and poster caption while the mouse moves.
+- `node docs/tools/sound-level.mjs` – loudness of the paper sounds (analyser, no speakers).
+- Contrast of text over a picture or gradient: hide the text (`color: transparent` through `Page.setBypassCSP`),
+  screenshot, sample the pixels under each text box, contrast = (1.05)/(L+0.05) against white; ≥ 4.5 small, ≥ 3 large.
+- Lighthouse: `npx lighthouse http://localhost:3000/… --preset=desktop`. CI (`lighthouse.yml`, GitHub runner) is the
+  number to trust; local numbers swing 100 → 60 with machine load (check `uptime`; kill leftover Chromes with
+  `pkill -f "user-data-dir=.*prof-"`). Compare A/B on the same load instead of trusting absolutes.
+
+## Gotchas
+
+- `next dev` shows garbage glass and no sound unlock behavior: always test glass in the production build.
+- Screenshots: `Page.captureScreenshot` clips are in page coordinates (add `scrollY`); fixed edge fades blur whatever
+  sits at the viewport bottom in full-page captures (not a bug).
+- `git rm`/`rm` globs like `*-240.avif` also match `…-frost-240.avif`: name files precisely.
+- `AGENTS.md` may be generated by `next dev`: delete it, never commit it.
+- Pinning: `@ui-sdk/*` exact versions; `typescript` stays `~6.0`.

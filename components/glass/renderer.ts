@@ -38,6 +38,20 @@ export const GLASS_LOOK: GlassLook = {
   edge: [0, 0, 0, 20 / 255],
 };
 
+/** Clear glass for small controls that float over a picture: a faint tint, a wider and stronger bend, a
+ *  brighter rim and a firmer hairline, so the lens reads even where little lies behind it. */
+export const CLEAR_LOOK: GlassLook = {
+  ...GLASS_LOOK,
+  strength: 3,
+  dispersion: 0.9,
+  depth: 0.42,
+  blur: 2,
+  tint: [1, 1, 1, 0.14],
+  saturate: 1.4,
+  shine: 0.9,
+  edge: [0, 0, 0, 34 / 255],
+};
+
 /** The page picture: `scale` canvas px to a css px (text is painted at the device's own density, so it has the
  *  weight it has on the page; the blur below brings it down to one texel to a css px). */
 export type PageTexture = {
@@ -361,6 +375,16 @@ export class GlassRenderer {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.deleteTexture(source);
     return true;
+  }
+
+  /** Whether the next draw can go ahead without loading (uploading and blurring) a new page picture. */
+  ready(page: PageTexture) {
+    return this.version === page.version && !!this.blurred;
+  }
+
+  /** Loads the page picture ahead of the first draw (see `warm` in manager.ts). */
+  prepare(page: PageTexture, blur: number) {
+    if (!this.lost) this.load(page, blur);
   }
 
   /** Takes the page picture and blurs it (once; draws only read the result). */
