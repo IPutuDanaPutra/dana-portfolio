@@ -284,11 +284,12 @@ export const STORIES_DESCRIPTION =
   "A closer look at how I mentor: where it started, what we built, and what it became.";
 
 /** A logo on a story card: an image (heights are multiples of 4, tuned for equal optical weight) or,
- *  or plain text when there is no file. */
+ *  with no file, plain text in its place. */
 export type StoryLogo = { name: string; src?: string; width: number; height: number };
 
 /** Cards in "Stories from mentoring and facilitation". Keep `title` within 40 characters and `text`
- *  within 64 so each fits two lines on the card. Image and copy are placeholders for now. */
+ *  within 64 so each fits two lines on the card. A `draft` card has placeholder picture and copy: it shows on
+ *  the page but stays out of the structured data and `llms.txt`. */
 export type Story = {
   /** File name in `public/assets/stories/`, descriptive on purpose: `<image>-240|480.avif|webp` (1x and 2x of the 240x332 card). */
   image: string;
@@ -297,14 +298,15 @@ export type Story = {
   title: string;
   text: string;
   logos: StoryLogo[];
+  draft?: boolean;
 };
 
 export const stories: Story[] = [
   {
-    image: "story-1",
-    alt: "",
-    title: "Placeholder title, up to forty chars",
-    text: "Placeholder text of about sixty characters, in two lines.",
+    image: "bri-mentoring-workshop-mobile-banking-teams",
+    alt: "A mentor with a microphone walks between tables in a hotel meeting room as a participant at a BRI mentoring workshop smiles at his laptop; the table sign reads Mobile Banking Platform Development.",
+    title: "Mentoring BRI teams, real idea to build",
+    text: "Mentored through CBL, AI Design Prototyping, and Swift.",
     logos: [
       { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 48, height: 18 },
       {
@@ -331,6 +333,7 @@ export const stories: Story[] = [
     ],
   },
   {
+    draft: true,
     image: "story-3",
     alt: "",
     title: "Placeholder title, up to forty chars",

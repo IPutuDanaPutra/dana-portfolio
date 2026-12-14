@@ -5,6 +5,9 @@ import {
   speaking,
   SPEAKING_DESCRIPTION,
   SPEAKING_TITLE,
+  STORIES_DESCRIPTION,
+  STORIES_TITLE,
+  stories,
 } from "@/lib/content";
 import {
   ABOUT,
@@ -22,6 +25,7 @@ import {
 const home = `${SITE_URL}/`;
 const personId = `${home}#person`;
 const speakingId = `${home}#speaking`;
+const storiesId = `${home}#stories`;
 const websiteId = `${home}#website`;
 
 // One graph: the page is a ProfilePage about the Person, on a WebSite the Person publishes.
@@ -44,7 +48,7 @@ const graph = {
       inLanguage: "en",
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
-      hasPart: { "@id": speakingId },
+      hasPart: [{ "@id": speakingId }, { "@id": storiesId }],
     },
     {
       "@type": "Person",
@@ -91,6 +95,34 @@ const graph = {
         },
       })),
     },
+    // The mentoring stories on the page (cards still marked `draft` are left out): one ImageObject each, its
+    // name and caption the card's title and text, the organizations on the card as `mentions`.
+    (() => {
+      const published = stories.filter((story) => !story.draft);
+      return {
+        "@type": "ItemList",
+        "@id": storiesId,
+        name: STORIES_TITLE,
+        description: STORIES_DESCRIPTION,
+        numberOfItems: published.length,
+        itemListElement: published.map((story, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "ImageObject",
+            "@id": `${home}#story-${story.image}`,
+            contentUrl: `${SITE_URL}/assets/stories/${story.image}-480.webp`,
+            encodingFormat: "image/webp",
+            width: 480,
+            height: 664,
+            name: story.title,
+            caption: story.text,
+            description: story.alt,
+            mentions: story.logos.map((logo) => ({ "@type": "Thing", name: logo.name })),
+          },
+        })),
+      };
+    })(),
     // The communities the Person built and co-initiated (same data as the visible section).
     ...communities.map((c) => ({
       "@type": "Organization",
