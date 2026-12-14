@@ -570,18 +570,20 @@ section {
   margin: 0;
 }
 
-/* Stories carousel: cards snap to the center of a native scroller, 216x300 (the 644px column holds the
-   current card and both smaller neighbors). The scroller is padded 24px above and 40px below for the
+/* Stories carousel: cards snap to the center of a native scroller, 240x332 (the scroller reaches into the
+   page padding, 692px on desktop, so the current card and both smaller neighbors fit). The scroller is padded 24px above and 40px below for the
    shadow (overflow clips it); the negative margins give that back. */
+/* margin-inline gives the 24px page padding to the scroller (20px under 560px, see the end of this file) */
 .stories {
   margin-block: calc(var(--spacing) * -6) 0;
+  margin-inline: calc(var(--spacing) * -6);
 }
 .stories-track {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: calc(var(--spacing) * 6) calc(50% - var(--spacing) * 27) calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 6) calc(50% - var(--spacing) * 30) calc(var(--spacing) * 10);
   margin-bottom: calc(var(--spacing) * -6);
   border-radius: calc(var(--spacing) * 8);
 }
@@ -594,7 +596,7 @@ section {
 }
 /* before the script opens it on the middle card, the list is shifted by one card to look the same */
 .stories-track:not([data-ready]) > ul {
-  translate: calc(var(--spacing) * -54);
+  translate: calc(var(--spacing) * -60);
 }
 .stories-track > ul {
   display: flex;
@@ -605,17 +607,17 @@ section {
 }
 .stories-track > ul > li {
   flex: none;
-  width: calc(var(--spacing) * 54);
+  width: calc(var(--spacing) * 60);
   scroll-snap-align: center;
 }
 .story {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  height: calc(var(--spacing) * 75);
+  height: calc(var(--spacing) * 83);
   border-radius: calc(var(--spacing) * 7);
   background: #eceaf0;
-  transform: scale(0.88);
+  transform: scale(0.86);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
   transition:
     transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -644,7 +646,7 @@ section {
   display: flex;
   align-items: center;
   gap: calc(var(--spacing) * 3);
-  height: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 9);
   margin: 0;
   padding: 0 calc(var(--spacing) * 3);
   list-style: none;
@@ -1482,6 +1484,9 @@ footer {
 }
 
 @media (max-width: 560px) {
+  .stories {
+    margin-inline: calc(var(--spacing) * -5);
+  }
   main {
     padding: calc(var(--spacing) * 10) calc(var(--spacing) * 5) calc(var(--spacing) * 16);
   }

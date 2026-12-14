@@ -302,12 +302,12 @@ export const stories: Story[] = [
     title: "Placeholder title, up to forty chars",
     text: "Placeholder text of about sixty characters, in two lines.",
     logos: [
-      { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 56, height: 20 },
+      { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 48, height: 18 },
       {
         name: "Apple Professional Learning Specialist",
         src: "/assets/logos/apple-professional-learning-specialist.svg",
-        width: 56,
-        height: 20,
+        width: 50,
+        height: 18,
       },
     ],
   },
@@ -316,12 +316,12 @@ export const stories: Story[] = [
     title: "Placeholder title, up to forty chars",
     text: "Placeholder text of about sixty characters, in two lines.",
     logos: [
-      { name: "GEMASTIK XIX", src: "/assets/logos/gemastik-xix.svg", width: 74, height: 28 },
+      { name: "GEMASTIK XIX", src: "/assets/logos/gemastik-xix.svg", width: 63, height: 24 },
       {
         name: "Universitas Airlangga",
         src: "/assets/logos/universitas-airlangga.webp",
-        width: 28,
-        height: 28,
+        width: 24,
+        height: 24,
       },
     ],
   },
@@ -333,8 +333,8 @@ export const stories: Story[] = [
       {
         name: "Samsung Solve for Tomorrow",
         src: "/assets/logos/samsung-solve-for-tomorrow.svg",
-        width: 64,
-        height: 28,
+        width: 58,
+        height: 24,
       },
     ],
   },
