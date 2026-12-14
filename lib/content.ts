@@ -284,7 +284,7 @@ export const STORIES_DESCRIPTION =
   "A closer look at how I mentor: where it started, what we built, and what it became.";
 
 /** A logo on a story card: an image (heights are multiples of 4, tuned for equal optical weight) or,
- *  until the owner supplies the file, plain text in its place. */
+ *  or plain text when there is no file. */
 export type StoryLogo = { name: string; src?: string; width: number; height: number };
 
 /** Cards in "Stories from mentoring and facilitation". Keep `title` within 40 characters and `text`
@@ -316,7 +316,7 @@ export const stories: Story[] = [
     title: "Placeholder title, up to forty chars",
     text: "Placeholder text of about sixty characters, in two lines.",
     logos: [
-      { name: "GEMASTIK XIX", width: 80, height: 20 },
+      { name: "GEMASTIK XIX", src: "/assets/logos/gemastik-xix.svg", width: 74, height: 28 },
       {
         name: "Universitas Airlangga",
         src: "/assets/logos/universitas-airlangga.webp",
