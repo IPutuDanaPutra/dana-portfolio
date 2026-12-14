@@ -683,7 +683,7 @@ section {
   position: absolute;
   inset: auto 0 0;
   z-index: 1;
-  height: calc(var(--spacing) * 44);
+  height: calc(var(--spacing) * 52);
   pointer-events: none;
 }
 .story-frost::before {
@@ -701,11 +701,11 @@ section {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgb(255 255 255 / 0.88) 0%,
-    rgb(255 255 255 / 0.84) 56%,
-    rgb(255 255 255 / 0.62) 70%,
-    rgb(255 255 255 / 0.34) 82%,
-    rgb(255 255 255 / 0.12) 92%,
+    rgb(255 255 255 / 0.92) 0%,
+    rgb(255 255 255 / 0.9) 60%,
+    rgb(255 255 255 / 0.74) 72%,
+    rgb(255 255 255 / 0.44) 84%,
+    rgb(255 255 255 / 0.16) 93%,
     rgb(255 255 255 / 0) 100%
   );
 }
@@ -725,27 +725,27 @@ section {
   );
 }
 .story-frost i:nth-child(1) {
-  --blur: 1px;
+  --blur: 2px;
   --end: 100%;
 }
 .story-frost i:nth-child(2) {
-  --blur: 2px;
+  --blur: 4px;
   --end: calc(100% * 5 / 6);
 }
 .story-frost i:nth-child(3) {
-  --blur: 4px;
+  --blur: 8px;
   --end: calc(100% * 4 / 6);
 }
 .story-frost i:nth-child(4) {
-  --blur: 6px;
+  --blur: 12px;
   --end: calc(100% * 3 / 6);
 }
 .story-frost i:nth-child(5) {
-  --blur: 10px;
+  --blur: 18px;
   --end: calc(100% * 2 / 6);
 }
 .story-frost i:nth-child(6) {
-  --blur: 16px;
+  --blur: 24px;
   --end: calc(100% / 6);
 }
 .story-copy {

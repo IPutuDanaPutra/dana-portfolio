@@ -78,16 +78,20 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
       >
         <ul>
           {stories.map((story, i) => (
-            <li key={story.slug}>
+            <li key={story.image}>
               <article className="story" data-current={i === current}>
                 <picture>
-                  <source type="image/avif" srcSet={`/assets/stories/${story.slug}.avif`} />
+                  <source
+                    type="image/avif"
+                    srcSet={`/assets/stories/${story.image}-240.avif 1x, /assets/stories/${story.image}-480.avif 2x`}
+                  />
                   <img
                     className="story-img"
-                    src={`/assets/stories/${story.slug}.webp`}
-                    alt=""
-                    width={432}
-                    height={600}
+                    src={`/assets/stories/${story.image}-240.webp`}
+                    srcSet={`/assets/stories/${story.image}-240.webp 1x, /assets/stories/${story.image}-480.webp 2x`}
+                    alt={story.alt}
+                    width={240}
+                    height={332}
                     loading="lazy"
                     decoding="async"
                   />
@@ -134,7 +138,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
         )}
         {stories.map((story, i) => (
           <button
-            key={story.slug}
+            key={story.image}
             type="button"
             aria-label={`Story ${i + 1} of ${stories.length}`}
             aria-current={i === current}

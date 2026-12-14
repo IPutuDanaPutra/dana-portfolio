@@ -290,7 +290,10 @@ export type StoryLogo = { name: string; src?: string; width: number; height: num
 /** Cards in "Stories from mentoring and facilitation". Keep `title` within 40 characters and `text`
  *  within 64 so each fits two lines on the card. Image and copy are placeholders for now. */
 export type Story = {
-  slug: string;
+  /** File name in `public/assets/stories/`, descriptive on purpose: `<image>-240|480.avif|webp` (1x and 2x of the 240x332 card). */
+  image: string;
+  /** What the picture shows; empty while the picture is a placeholder. */
+  alt: string;
   title: string;
   text: string;
   logos: StoryLogo[];
@@ -298,7 +301,8 @@ export type Story = {
 
 export const stories: Story[] = [
   {
-    slug: "story-1",
+    image: "story-1",
+    alt: "",
     title: "Placeholder title, up to forty chars",
     text: "Placeholder text of about sixty characters, in two lines.",
     logos: [
@@ -312,7 +316,8 @@ export const stories: Story[] = [
     ],
   },
   {
-    slug: "story-2",
+    image: "gemastik-xix-unair-mentoring",
+    alt: "Collage from mentoring GEMASTIK XIX teams at Universitas Airlangga: a Figma flow on a laptop screen, a hand-drawn storyboard, an online mentoring call, and video frames of the students' demo.",
     title: "Placeholder title, up to forty chars",
     text: "Placeholder text of about sixty characters, in two lines.",
     logos: [
@@ -326,7 +331,8 @@ export const stories: Story[] = [
     ],
   },
   {
-    slug: "story-3",
+    image: "story-3",
+    alt: "",
     title: "Placeholder title, up to forty chars",
     text: "Placeholder text of about sixty characters, in two lines.",
     logos: [
