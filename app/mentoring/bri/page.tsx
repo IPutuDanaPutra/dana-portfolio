@@ -5,28 +5,31 @@ import {
   Chip,
   Num,
   Paragraphs,
-  Photo,
   Section,
   Steps,
+  Tile,
+  type Hue,
   type StepItem,
 } from "@/components/case-study/blocks";
-import { Glyph } from "@/components/case-study/glyph";
+import { GlassBar } from "@/components/case-study/glass-bar";
+import { Glyph, type GlyphName } from "@/components/case-study/glyph";
 import {
   ClientsRules,
   CutTheScope,
+  IllustrationDefs,
   OneCaseStartToFinish,
   PracticeOverLecture,
 } from "@/components/case-study/illustrations";
+import { PolaroidStack } from "@/components/case-study/polaroid-stack";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { SiteFooter } from "@/components/site-footer";
 import {
-  BRI_CASE_DAY2_IMAGE,
-  BRI_CASE_HERO_IMAGE,
   BRI_CASE_OG_IMAGE,
   BRI_CASE_PATH,
   BRI_CASE_PUBLISHED,
   briCase as c,
+  briPhotos,
 } from "@/lib/bri-case-study";
 import { stories } from "@/lib/content";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
     url: BRI_CASE_PATH,
     locale: "en_US",
     authors: [PERSON_NAME],
-    images: [{ url: BRI_CASE_OG_IMAGE, width: 1200, height: 630, alt: c.hero.imageAlt }],
+    images: [{ url: BRI_CASE_OG_IMAGE, width: 1200, height: 630, alt: briPhotos[2]?.alt }],
   },
   twitter: {
     card: "summary_large_image",
@@ -60,10 +63,29 @@ export const metadata: Metadata = {
 
 const chip = (style: string, text: string) => <Chip style={style}>{text}</Chip>;
 
-const roleGlyphs = ["lightbulb", "wand-sparkles", "presentation"] as const;
+type Fact = { glyph: GlyphName; hue: Hue };
+const factIcons: Fact[] = [
+  { glyph: "mic", hue: "indigo" },
+  { glyph: "graduation-cap", hue: "teal" },
+  { glyph: "map-pin", hue: "red" },
+  { glyph: "users-round", hue: "green" },
+];
+const statIcons: Fact[] = [
+  { glyph: "calendar-days", hue: "blue" },
+  { glyph: "users", hue: "green" },
+  { glyph: "timer", hue: "orange" },
+  { glyph: "layout-grid", hue: "purple" },
+];
+
+const roleLooks: Fact[] = [
+  { glyph: "lightbulb", hue: "teal" },
+  { glyph: "wand-sparkles", hue: "blue" },
+  { glyph: "presentation", hue: "green" },
+];
 const roleSteps: StepItem[] = c.role.steps.map((s, i) => ({
   key: s.title,
-  glyph: roleGlyphs[i] ?? "lightbulb",
+  glyph: roleLooks[i]?.glyph ?? "lightbulb",
+  hue: roleLooks[i]?.hue ?? "teal",
   corner: chip(s.chipStyle, s.chip),
   meta: <span className="cs-kicker">{s.label}</span>,
   title: s.title,
@@ -71,52 +93,85 @@ const roleSteps: StepItem[] = c.role.steps.map((s, i) => ({
   tone: s.emphasis ? "emphasis" : undefined,
 }));
 
-const whoGlyphs = ["users", "sparkles", "scan-search", "list-checks"] as const;
+const whoLooks: Fact[] = [
+  { glyph: "users", hue: "blue" },
+  { glyph: "sparkles", hue: "purple" },
+  { glyph: "scan-search", hue: "teal" },
+  { glyph: "list-checks", hue: "indigo" },
+];
 const whoSteps: StepItem[] = c.questions.whoDoesWhat.map((s, i) => ({
   key: s.title,
-  glyph: whoGlyphs[i] ?? "users",
+  glyph: whoLooks[i]?.glyph ?? "users",
+  hue: whoLooks[i]?.hue ?? "blue",
   corner: <Num n={s.n} />,
   meta: chip(s.chipStyle, s.chip),
   title: s.title,
   sub: s.sub,
   tone: s.emphasis ? "emphasis" : undefined,
+  motion: s.chipStyle === "dashed" ? "cs-twinkle" : undefined,
 }));
 
-const rehearsalGlyphs = ["user-round", "bug", "wrench", "repeat"] as const;
+const rehearsalLooks: Fact[] = [
+  { glyph: "user-round", hue: "blue" },
+  { glyph: "bug", hue: "orange" },
+  { glyph: "wrench", hue: "yellow" },
+  { glyph: "repeat", hue: "green" },
+];
 const rehearsalSteps: StepItem[] = c.rehearsal.steps.map((s, i) => ({
   key: s.title,
-  glyph: rehearsalGlyphs[i] ?? "user-round",
+  glyph: rehearsalLooks[i]?.glyph ?? "user-round",
+  hue: rehearsalLooks[i]?.hue ?? "blue",
   corner: <Num n={s.n} />,
   title: s.title,
   sub: s.sub,
   tone: s.emphasis ? "emphasis" : undefined,
 }));
 
-const journeyGlyphs = ["search", "wand-sparkles", "circle-check", "layers"] as const;
+const journeyLooks: Fact[] = [
+  { glyph: "search", hue: "red" },
+  { glyph: "wand-sparkles", hue: "orange" },
+  { glyph: "circle-check", hue: "green" },
+  { glyph: "layers", hue: "indigo" },
+];
 const journeySteps: StepItem[] = c.journey.steps.map((s, i) => ({
   key: s.title,
-  glyph: journeyGlyphs[i] ?? "search",
+  glyph: journeyLooks[i]?.glyph ?? "search",
+  hue: journeyLooks[i]?.hue ?? "red",
   meta: <span className="cs-kicker">{s.label}</span>,
   title: s.title,
   sub: s.sub,
-  tone: s.style === "dark" ? "dark" : undefined,
+  tone: s.style === "dark" ? "strong" : undefined,
 }));
 
-const illustrations = [PracticeOverLecture, OneCaseStartToFinish, CutTheScope, ClientsRules];
+const decisions = [
+  { Art: PracticeOverLecture, hue: "orange" },
+  { Art: OneCaseStartToFinish, hue: "pink" },
+  { Art: CutTheScope, hue: "green" },
+  { Art: ClientsRules, hue: "blue" },
+] as const;
+const questionHues: Hue[] = ["teal", "blue", "indigo", "purple", "pink"];
+const principleHues: Hue[] = ["red", "orange", "yellow", "green", "blue", "purple"];
 
 // The two other stories on the home page, in the live copy (the package's proposed Samsung line is not used).
 const moreStories = stories.slice(1);
+// The top bar repeats the BRI story card of the home page.
+const card = stories[0];
 
 export default function BriCaseStudy() {
   return (
     <>
       <EdgeFade edge="top" />
       <EdgeFade edge="bottom" />
+      <IllustrationDefs />
       <main className="cs">
-        <Link className="cs-back" href="/#stories">
-          <Glyph name="arrow-left" />
-          Mentoring stories
-        </Link>
+        {card ? (
+          <GlassBar
+            title={card.title}
+            description={card.text}
+            href="/#stories"
+            backLabel="Back to Mentoring stories"
+          />
+        ) : null}
 
         <article>
           <header className="cs-hero">
@@ -124,57 +179,45 @@ export default function BriCaseStudy() {
             <h1>{c.hero.title}</h1>
             <p className="cs-lede">{c.hero.lede}</p>
 
-            <figure className="cs-photo cs-photo-hero">
-              <Photo
-                base={BRI_CASE_HERO_IMAGE}
-                widths={[720, 1200, 1800]}
-                art={{
-                  base: `${BRI_CASE_HERO_IMAGE}-closeup`,
-                  widths: [480, 720],
-                  media: "(max-width: 600px)",
-                }}
-                sizes="(max-width: 600px) 100vw, (max-width: 960px) 692px, 852px"
-                alt={c.hero.imageAlt}
-                width={1800}
-                height={771}
-                priority
-              />
-            </figure>
+            <PolaroidStack photos={briPhotos} label="Photos from the workshop" />
 
-            <dl className="cs-facts">
-              {c.hero.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
+            <ul className="cs-facts">
+              {c.hero.facts.map((fact, i) => (
+                <li key={fact.label}>
+                  <Tile glyph={factIcons[i]?.glyph ?? "mic"} hue={factIcons[i]?.hue ?? "indigo"} />
+                  <div>
+                    <p className="cs-fact-label">{fact.label}</p>
+                    <p className="cs-fact-value">{fact.value}</p>
+                  </div>
+                </li>
               ))}
-            </dl>
-            <dl className="cs-stats">
-              {c.hero.stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt>{stat.label}</dt>
-                  <dd>{stat.value}</dd>
-                </div>
+            </ul>
+            <ul className="cs-stats">
+              {c.hero.stats.map((stat, i) => (
+                <li key={stat.label} data-hue={statIcons[i]?.hue}>
+                  <Tile
+                    glyph={statIcons[i]?.glyph ?? "calendar-days"}
+                    hue={statIcons[i]?.hue ?? "blue"}
+                  />
+                  <span className="cs-stat-value">{stat.value}</span>
+                  <span className="cs-stat-label">{stat.label}</span>
+                </li>
               ))}
-            </dl>
+            </ul>
           </header>
 
           <Section id="shift" title={c.shift.title} lead={c.shift.lead}>
             <div className="cs-shift">
-              <div className="cs-card">
-                <span className="cs-tile">
-                  <Glyph name="blocks" />
-                </span>
+              <div className="cs-card" data-hue="orange">
+                <Tile glyph="blocks" hue="orange" />
                 <h3>{c.shift.from.title}</h3>
                 <p>{c.shift.from.sub}</p>
               </div>
               <span className="cs-next" aria-hidden="true">
                 <Glyph name="arrow-right" />
               </span>
-              <div className="cs-card" data-tone="dark">
-                <span className="cs-tile">
-                  <Glyph name="target" />
-                </span>
+              <div className="cs-card" data-tone="strong" data-hue="indigo">
+                <Tile glyph="target" hue="indigo" />
                 <h3>{c.shift.to.title}</h3>
                 <p>{c.shift.to.sub}</p>
               </div>
@@ -184,31 +227,20 @@ export default function BriCaseStudy() {
 
           <Section id="role" title={c.role.title} lead={c.role.lead}>
             <Steps items={roleSteps} cols={3} />
-            <figure className="cs-photo cs-photo-day2">
-              <Photo
-                base={BRI_CASE_DAY2_IMAGE}
-                widths={[480, 800]}
-                sizes="(max-width: 692px) calc(100vw - 48px), 644px"
-                alt={c.role.photoAlt}
-                width={800}
-                height={533}
-              />
-              <figcaption>{c.role.photoCaption}</figcaption>
-            </figure>
             <Paragraphs items={c.role.paragraphs} />
           </Section>
 
           <Section id="design" title={c.design.title} lead={c.design.lead}>
             <ul className="cs-decisions">
-              {c.design.cards.map((card, i) => {
-                const Illustration = illustrations[i] ?? PracticeOverLecture;
+              {c.design.cards.map((item, i) => {
+                const { Art, hue } = decisions[i] ?? decisions[0];
                 return (
-                  <li key={card.title}>
-                    <div className="cs-art">
-                      <Illustration />
+                  <li key={item.title}>
+                    <div className="cs-art" data-hue={hue}>
+                      <Art />
                     </div>
-                    <h3>{card.title}</h3>
-                    <p>{card.text}</p>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
                   </li>
                 );
               })}
@@ -217,8 +249,8 @@ export default function BriCaseStudy() {
 
           <Section id="questions" title={c.questions.title} lead={c.questions.lead}>
             <ol className="cs-questions">
-              {c.questions.questions.map((q) => (
-                <li key={q.label}>
+              {c.questions.questions.map((q, i) => (
+                <li key={q.label} data-hue={questionHues[i]}>
                   <Num n={q.n} />
                   <div>
                     <p className="cs-kicker">{q.label}</p>
@@ -236,7 +268,10 @@ export default function BriCaseStudy() {
           <Section id="rehearsal" title={c.rehearsal.title} lead={c.rehearsal.lead}>
             <Steps items={rehearsalSteps} cols={4} />
             <p className="cs-loop">
-              <span aria-hidden="true">↺</span> {c.rehearsal.loopbar.replace(/^↺\s*/, "")}
+              <span className="cs-spin" aria-hidden="true">
+                ↺
+              </span>{" "}
+              {c.rehearsal.loopbar.replace(/^↺\s*/, "")}
             </p>
             <Paragraphs items={c.rehearsal.paragraphs} />
           </Section>
@@ -247,9 +282,9 @@ export default function BriCaseStudy() {
 
           <Section id="principles" title={c.principles.title}>
             <ol className="cs-principles">
-              {c.principles.principles.map((p) => (
-                <li key={p.n}>
-                  <span className="cs-kicker" aria-hidden="true">
+              {c.principles.principles.map((p, i) => (
+                <li key={p.n} data-hue={principleHues[i]}>
+                  <span className="cs-badge" aria-hidden="true">
                     {p.n}
                   </span>
                   <h3>{p.title}</h3>
@@ -262,8 +297,8 @@ export default function BriCaseStudy() {
 
         <Section id="more" title={c.more.title}>
           <ul className="cs-more">
-            {moreStories.map((story) => (
-              <li className="cs-card" key={story.image}>
+            {moreStories.map((story, i) => (
+              <li className="cs-card" data-hue={i ? "orange" : "blue"} key={story.image}>
                 <h3>{story.title}</h3>
                 <p>{story.text}</p>
               </li>
@@ -271,7 +306,7 @@ export default function BriCaseStudy() {
           </ul>
         </Section>
 
-        <Link className="cs-back cs-back-end" href="/#stories">
+        <Link className="cs-back" href="/#stories">
           <Glyph name="arrow-left" />
           {c.more.footerLink.replace(/^←\s*/, "")}
         </Link>

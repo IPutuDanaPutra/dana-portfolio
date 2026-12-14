@@ -1,10 +1,5 @@
 import type { MetadataRoute } from "next";
-import {
-  BRI_CASE_DAY2_IMAGE,
-  BRI_CASE_HERO_IMAGE,
-  BRI_CASE_PATH,
-  BRI_CASE_PUBLISHED,
-} from "@/lib/bri-case-study";
+import { BRI_CASE_PATH, BRI_CASE_PUBLISHED, briPhotos } from "@/lib/bri-case-study";
 import { speaking } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -23,10 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
           {
             url: `${SITE_URL}${BRI_CASE_PATH}`,
             lastModified: new Date(),
-            images: [
-              `${SITE_URL}${BRI_CASE_HERO_IMAGE}-1800.webp`,
-              `${SITE_URL}${BRI_CASE_DAY2_IMAGE}-800.webp`,
-            ],
+            images: briPhotos.map(
+              (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
+            ),
           },
         ]
       : []),

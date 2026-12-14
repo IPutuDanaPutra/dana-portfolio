@@ -6,14 +6,49 @@
 /** Route of the detail page. */
 export const BRI_CASE_PATH = "/mentoring/bri";
 
-/** Pictures in public/assets/mentoring/: `<name>-<width>.avif|webp`, and one 1200x630 JPEG for link previews. */
-export const BRI_CASE_HERO_IMAGE =
-  "/assets/mentoring/bri-vibe-coding-workshop-facilitator-at-group-table";
-export const BRI_CASE_DAY2_IMAGE = "/assets/mentoring/bri-vibe-coding-day-2-facilitator-with-group";
-export const BRI_CASE_OG_IMAGE = "/assets/mentoring/bri-vibe-coding-workshop-og-1200x630.jpg";
+/** Link-preview picture (1200x630 JPEG) in public/assets/mentoring/. */
+export const BRI_CASE_OG_IMAGE = "/assets/mentoring/bri-workshop-og-1200x630.jpg";
+
+export type BriPhoto = {
+  /** File name in public/assets/mentoring/: `<file>-<width>.avif|webp`, 4:3, every width listed. */
+  file: string;
+  widths: readonly [number, number];
+  alt: string;
+  /** Polaroid caption. The Day 2 one is the package's own; the others only say what the picture shows. */
+  caption: string;
+};
+
+/** The polaroid stack at the top of the page, first photo on top. Faces are visible: consent or blur is an
+ *  open item (see BRI_CASE_PUBLISHED). */
+export const briPhotos: readonly BriPhoto[] = [
+  {
+    file: "bri-workshop-facilitator-with-microphone-between-tables",
+    widths: [640, 1152],
+    alt: "Dana in a cream jacket walks between tables in a hotel meeting room holding a microphone, as a seated participant smiles at his laptop.",
+    caption: "Walking between the tables.",
+  },
+  {
+    file: "bri-day-2-facilitator-at-group-table-miro-board",
+    widths: [640, 800],
+    alt: "Dana leaning over a group’s table on Day 2, with a shared board on the screen behind",
+    caption: "Day 2, working alongside one of the groups.",
+  },
+  {
+    file: "bri-workshop-facilitator-leaning-over-group-laptop",
+    widths: [640, 1200],
+    alt: "Dana in a cream jacket bends over a table to look at a laptop with a group of seated participants in a warmly lit meeting room.",
+    caption: "Leaning in with one of the groups.",
+  },
+  {
+    file: "bri-workshop-facilitator-guiding-group-at-table",
+    widths: [640, 1200],
+    alt: "Dana in a dark jacket leans over a group’s table and points at a laptop, with a blue event backdrop behind.",
+    caption: "Pointing something out on a group’s laptop.",
+  },
+];
 
 /** The page is built but unlisted until the owner clears the open items (permission from BRI, BINUS and
- *  Apple Developer Academy; the backlog claim; participant consent for the faces in the two photos).
+ *  Apple Developer Academy; the backlog claim; participant consent for the faces in the photos).
  *  While false: noindex, left out of the sitemap, and the BRI story card on the home page is not a link.
  *  To publish: set true, then add the page to public/llms.txt by hand. */
 export const BRI_CASE_PUBLISHED = false;
@@ -28,7 +63,6 @@ export const briCase = {
     eyebrow: "Teaching and facilitation · October 2026",
     title: "Mentoring BRI engineers on real cases",
     lede: "Senior engineers and squad leaders brought real product challenges. I taught them to choose what to build, then to turn it into a prototype with AI. Their solutions went into BRI’s product backlog.",
-    imageAlt: "Dana standing beside a group table at the workshop, smiling at a participant",
     facts: [
       {
         label: "Role",
@@ -113,9 +147,6 @@ export const briCase = {
       "I supported both sessions I did not lead from within the groups. On Day 1, challenge-based learning (CBL) walked each group through three steps: engage, investigate, act. It ended with a challenge statement and a first solution idea. On Day 3, each group picked one finding, fixed it with AI agents, and presented to the BRI team.",
       "Before designing my session, I studied the next facilitator’s. I wanted the groups to feel one continuous program, not three separate workshops.",
     ],
-    photoAlt:
-      "Dana leaning over a group’s table on Day 2, with a shared board on the screen behind",
-    photoCaption: "Day 2, working alongside one of the groups.",
   },
   design: {
     title: "How I designed the session",

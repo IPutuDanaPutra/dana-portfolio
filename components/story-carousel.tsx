@@ -1,28 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { type Story } from "@/lib/content";
+import { Plate } from "./glass-plate";
 import { refreshGlass } from "./glass/redraw";
 import { useGlassArmed } from "./use-glass-armed";
-
-// The dots sit in Liquid Glass (WebGL), loaded on the first sign of a visitor; until then, and without
-// WebGL2, the same pill is plain CSS glass. The dots are not inside it, so swapping never drops focus.
-const Glass = dynamic(() => import("./glass/glass").then((m) => m.Glass), {
-  ssr: false,
-  loading: () => <div className="story-plate glass-css" aria-hidden="true" />,
-});
-
-/** The glass under the logos and under the dots: a plate that fills its parent. It is a sibling of the
- *  content, not its parent, so swapping CSS glass for the WebGL one never remounts the content. */
-function Plate({ armed }: { armed: boolean }) {
-  return armed ? (
-    <Glass className="story-plate" look="clear" aria-hidden="true" />
-  ) : (
-    <div className="story-plate glass-css" aria-hidden="true" />
-  );
-}
 
 /** Cards that snap to the center of a native scroller (touch, trackpad, wheel and keys all work with no
  *  script); the card at the center is the current one and the neighbors are smaller. The dots go to a card. */

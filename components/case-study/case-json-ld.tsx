@@ -1,17 +1,11 @@
-import {
-  BRI_CASE_DAY2_IMAGE,
-  BRI_CASE_HERO_IMAGE,
-  BRI_CASE_OG_IMAGE,
-  BRI_CASE_PATH,
-  briCase as c,
-} from "@/lib/bri-case-study";
+import { BRI_CASE_OG_IMAGE, BRI_CASE_PATH, briCase as c, briPhotos } from "@/lib/bri-case-study";
 import { PERSON_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const page = `${SITE_URL}${BRI_CASE_PATH}`;
 const personId = `${SITE_URL}/#person`;
 
 // One graph for the case study: an Article by the Person about the program (dates and place as the page
-// states them), the two photos, and the breadcrumb back to the home page's stories.
+// states them), the photos, and the breadcrumb back to the home page's stories.
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -36,25 +30,15 @@ const graph = {
         endDate: "2026-10-31",
         location: { "@type": "Place", name: "Bali" },
       },
-      hasPart: [
-        {
-          "@type": "ImageObject",
-          contentUrl: `${SITE_URL}${BRI_CASE_HERO_IMAGE}-1800.webp`,
-          encodingFormat: "image/webp",
-          width: 1800,
-          height: 771,
-          description: c.hero.imageAlt,
-        },
-        {
-          "@type": "ImageObject",
-          contentUrl: `${SITE_URL}${BRI_CASE_DAY2_IMAGE}-800.webp`,
-          encodingFormat: "image/webp",
-          width: 800,
-          height: 533,
-          description: c.role.photoAlt,
-          caption: c.role.photoCaption,
-        },
-      ],
+      hasPart: briPhotos.map((photo) => ({
+        "@type": "ImageObject",
+        contentUrl: `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
+        encodingFormat: "image/webp",
+        width: photo.widths[1],
+        height: Math.round((photo.widths[1] * 3) / 4),
+        description: photo.alt,
+        caption: photo.caption,
+      })),
     },
     {
       "@type": "BreadcrumbList",

@@ -2,6 +2,21 @@ import type { ReactNode } from "react";
 import { Glyph, type GlyphName } from "./glyph";
 
 // Building blocks of the case study page, all server components (no client JS). Styles: app/mentoring/bri/case-study.css.
+// Colors are Apple's system colors, picked per element with `data-hue` (see the palette in the CSS).
+
+export type Hue =
+  | "blue"
+  | "brown"
+  | "cyan"
+  | "green"
+  | "indigo"
+  | "mint"
+  | "orange"
+  | "pink"
+  | "purple"
+  | "red"
+  | "teal"
+  | "yellow";
 
 /** A titled section: H2, a lead sentence, then whatever the section draws. */
 export function Section({
@@ -31,7 +46,7 @@ export const Paragraphs = ({ items }: { items: readonly string[] }) =>
     </p>
   ));
 
-/** "filled" and "outline" are the owner's two roles; "dashed" marks the AI, in the site's link blue. */
+/** "filled" and "outline" are the owner's two roles; "dashed" marks the AI. */
 export function Chip({ style, children }: { style: string; children: ReactNode }) {
   return (
     <span className="cs-chip" data-style={style}>
@@ -40,16 +55,26 @@ export function Chip({ style, children }: { style: string; children: ReactNode }
   );
 }
 
+/** A colored app-icon tile holding a Lucide glyph. */
+export const Tile = ({ glyph, hue }: { glyph: GlyphName; hue: Hue }) => (
+  <span className="cs-tile" data-hue={hue} aria-hidden="true">
+    <Glyph name={glyph} />
+  </span>
+);
+
 export type StepItem = {
   key: string;
   glyph: GlyphName;
+  hue: Hue;
   /** Top right of the card: a numbered circle or a chip. */
   corner?: ReactNode;
   /** Above the title: a small label or a chip. */
   meta?: ReactNode;
   title: string;
   sub: string;
-  tone?: "emphasis" | "dark";
+  tone?: "emphasis" | "strong";
+  /** Class of a small animation on the tile (loops are off for reduced motion). */
+  motion?: string;
 };
 
 export const Num = ({ n }: { n: number | string }) => (
@@ -64,9 +89,9 @@ export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
   return (
     <ol className="cs-steps" data-cols={cols}>
       {items.map((step, i) => (
-        <li className="cs-step" data-tone={step.tone} key={step.key}>
+        <li className="cs-step" data-tone={step.tone} data-hue={step.hue} key={step.key}>
           <div className="cs-step-top">
-            <span className="cs-tile">
+            <span className={`cs-tile ${step.motion ?? ""}`} aria-hidden="true">
               <Glyph name={step.glyph} />
             </span>
             {step.corner}
@@ -82,64 +107,5 @@ export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
         </li>
       ))}
     </ol>
-  );
-}
-
-/** A responsive photo: AVIF first, WebP as the fallback, sizes given so phones fetch the small file.
- *  `art` is an optional narrower crop for phones. The ratio is set in CSS (the file's own ratio is not
- *  the phone's), width and height are only for the browser's reserved space. */
-export function Photo({
-  base,
-  widths,
-  sizes,
-  alt,
-  width,
-  height,
-  priority = false,
-  art,
-}: {
-  base: string;
-  widths: readonly number[];
-  sizes: string;
-  alt: string;
-  width: number;
-  height: number;
-  priority?: boolean;
-  art?: { base: string; widths: readonly number[]; media: string };
-}) {
-  const set = (b: string, w: readonly number[], ext: string) =>
-    w.map((n) => `${b}-${n}.${ext} ${n}w`).join(", ");
-  const biggest = widths[widths.length - 1];
-  return (
-    <picture>
-      {art ? (
-        <>
-          <source
-            media={art.media}
-            type="image/avif"
-            srcSet={set(art.base, art.widths, "avif")}
-            sizes={sizes}
-          />
-          <source
-            media={art.media}
-            type="image/webp"
-            srcSet={set(art.base, art.widths, "webp")}
-            sizes={sizes}
-          />
-        </>
-      ) : null}
-      <source type="image/avif" srcSet={set(base, widths, "avif")} sizes={sizes} />
-      <img
-        src={`${base}-${biggest}.webp`}
-        srcSet={set(base, widths, "webp")}
-        sizes={sizes}
-        alt={alt}
-        width={width}
-        height={height}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : undefined}
-        decoding="async"
-      />
-    </picture>
   );
 }
