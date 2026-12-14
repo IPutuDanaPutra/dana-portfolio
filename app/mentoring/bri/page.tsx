@@ -293,18 +293,15 @@ export default function BriCaseStudy() {
         <Section id="more" title={c.more.title}>
           <ul className="cs-more">
             {moreStories.map((story) => (
-              <li className="cs-card" key={story.image}>
-                <h3>{story.title}</h3>
-                <p>{story.text}</p>
+              <li key={story.image}>
+                <Link className="cs-more-card" href="/#stories" data-cursor-text="See all stories">
+                  <h3>{story.title}</h3>
+                  <p>{story.text}</p>
+                </Link>
               </li>
             ))}
           </ul>
         </Section>
-
-        <Link className="cs-back" href="/#stories">
-          <Glyph name="arrow-left" />
-          {c.more.footerLink.replace(/^←\s*/, "")}
-        </Link>
 
         <SiteFooter />
         <CursorLabel />

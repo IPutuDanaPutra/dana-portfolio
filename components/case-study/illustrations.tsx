@@ -14,14 +14,14 @@ const H = 132;
 const APPLE = {
   blue: "#007aff",
   indigo: "#5856d6",
-  green: "#34c759",
+  green: "#248a3d",
   ink: "#3a3a3c",
 } as const;
 
-const lighten = (hex: string, by = 0.3) => {
+const darken = (hex: string, by = 0.14) => {
   const n = parseInt(hex.slice(1), 16);
   const channel = (shift: number) =>
-    Math.round(((n >> shift) & 255) + (255 - ((n >> shift) & 255)) * by)
+    Math.round(((n >> shift) & 255) * (1 - by))
       .toString(16)
       .padStart(2, "0");
   return `#${channel(16)}${channel(8)}${channel(0)}`;
@@ -35,8 +35,8 @@ export function IllustrationDefs() {
       <defs>
         {Object.entries(APPLE).map(([name, color]) => (
           <linearGradient id={`cs-g-${name}`} x1="0" y1="0" x2="0" y2="1" key={name}>
-            <stop offset="0" stopColor={lighten(color)} />
-            <stop offset="1" stopColor={color} />
+            <stop offset="0" stopColor={color} />
+            <stop offset="1" stopColor={darken(color)} />
           </linearGradient>
         ))}
         <linearGradient id="cs-g-glass" x1="0" y1="0" x2="0" y2="1">
@@ -138,30 +138,24 @@ export function PracticeOverLecture() {
 }
 
 /** One everyday case (a restaurant bill) threaded through slide, example and prompt, then their own.
- *  A light runs along the thread and each stop answers it. */
+ *  A light runs along the thread, under the stops. */
 export function OneCaseStartToFinish() {
   const nodes = [
-    { name: "Slide", glyph: "presentation", hue: "blue", x: 88 },
-    { name: "Example", glyph: "book-open", hue: "blue", x: 136 },
-    { name: "Prompt", glyph: "sparkles", hue: "indigo", x: 184 },
+    { name: "Slide", glyph: "presentation", hue: "blue", x: 86 },
+    { name: "Example", glyph: "book-open", hue: "blue", x: 138 },
+    { name: "Prompt", glyph: "sparkles", hue: "indigo", x: 189 },
   ] as const;
   return (
     <Frame label="A restaurant-bill case runs through a slide, an example and a prompt, then the group's own challenge">
-      <rect x={30} y={58} width={218} height={4} rx={2} fill="url(#cs-g-thread)" />
-      <circle className="il-ring il-s-blue il-ping il-ping-0" cx={30} cy={60} r={22} />
+      <rect x={30} y={58} width={219} height={4} rx={2} fill="url(#cs-g-thread)" />
+      <circle className="il-pulse il-run" cx={30} cy={60} r={4.5} />
       <circle cx={30} cy={60} r={17} fill="url(#cs-g-ink)" />
       <Glyph className="il-on" name="receipt" x={21} y={51} size={18} />
       <text className="il-text" x={30} y={98} textAnchor="middle">
         Split a bill
       </text>
-      {nodes.map((node, i) => (
+      {nodes.map((node) => (
         <g key={node.name}>
-          <circle
-            className={`il-ring il-s-${node.hue} il-ping il-ping-${i + 1}`}
-            cx={node.x}
-            cy={60}
-            r={26}
-          />
           <>
             <Shadow x={node.x - 18} y={42} width={36} height={36} rx={11} />
             <rect
@@ -179,29 +173,26 @@ export function OneCaseStartToFinish() {
           </text>
         </g>
       ))}
-      <path className="il-link il-s-blue" d="M206 60h14m-5-5 5 5-5 5" />
-      <circle className="il-ring il-s-blue il-ping il-ping-4" cx={248} cy={60} r={24} />
+      <path className="il-link il-s-blue" d="M211 60h14m-5-5 5 5-5 5" />
       <rect
         className="il-glass il-dash"
-        x={229}
+        x={230}
         y={41}
         width={38}
         height={38}
         rx={12}
         fill="url(#cs-g-glass)"
       />
-      <Glyph className="il-c-blue" name="target" x={239} y={51} size={18} />
-      <text className="il-text" x={248} y={98} textAnchor="middle">
+      <Glyph className="il-c-blue" name="target" x={240} y={51} size={18} />
+      <text className="il-text" x={249} y={98} textAnchor="middle">
         Their own
       </text>
-      <circle className="il-halo il-run" cx={30} cy={60} r={11} />
-      <circle className="il-pulse il-run" cx={30} cy={60} r={5.5} />
     </Frame>
   );
 }
 
-/** Many possible features narrow to the smallest complete path; three things are set beside it. Features
- *  keep dropping into the funnel. */
+/** Many possible features narrow to the smallest complete path; three things are set beside it. The kept features glow
+ *  in turn. */
 export function CutTheScope() {
   const rows = [
     { count: 7, y: 24, keep: [1, 3, 5] },
@@ -227,7 +218,7 @@ export function CutTheScope() {
         Array.from({ length: row.count }, (_, i) => (
           <circle
             key={`${r}-${i}`}
-            className={row.keep.includes(i) ? undefined : "il-dot-off"}
+            className={row.keep.includes(i) ? `il-kept il-k${(i + r) % 3}` : "il-dot-off"}
             fill={
               row.keep.includes(i) ? `url(#cs-g-${palette[(i + r) % palette.length]})` : undefined
             }
@@ -237,17 +228,6 @@ export function CutTheScope() {
           />
         )),
       )}
-      {[0, 1, 2].map((i) => (
-        <circle
-          key={i}
-          className={`il-fall il-fall-${i}`}
-          fill={`url(#cs-g-${palette[(i * 2 + 1) % palette.length]})`}
-          cx={62 + i * 12}
-          cy={14}
-          r={3.6}
-        />
-      ))}
-      <circle className="il-ring il-s-blue il-breathe" cx={74} cy={86} r={9} />
       <circle cx={74} cy={86} r={6} fill="url(#cs-g-blue)" />
       <rect x={32} y={100} width={84} height={22} rx={11} fill="#1d1d1f" />
       <text className="il-pill-text" x={74} y={115} textAnchor="middle">
@@ -300,16 +280,16 @@ export function ClientsRules() {
             <Shadow x={96 + i * 36} y={78} width={30} height={30} rx={9} />
             <rect x={96 + i * 36} y={78} width={30} height={30} rx={9} fill="url(#cs-g-indigo)" />
           </>
-          <Glyph className="il-on" name="sparkles" x={102 + i * 36} y={84} size={18} />
+          <Glyph className="il-on" name="sparkles" x={103 + i * 36} y={85} size={16} />
           <circle
-            cx={123 + i * 36}
-            cy={80}
-            r={7}
+            cx={126 + i * 36}
+            cy={78}
+            r={6.5}
             fill="url(#cs-g-green)"
             stroke="#fff"
             strokeWidth={1.5}
           />
-          <Glyph className="il-on" name="check" x={119.5 + i * 36} y={76.5} size={7} />
+          <Glyph className="il-on" name="check" x={121.5 + i * 36} y={73.5} size={9} />
         </g>
       ))}
       <rect
@@ -322,8 +302,8 @@ export function ClientsRules() {
         fill="url(#cs-g-glass)"
       />
       <Glyph className="il-c-red" name="ban" x={174} y={84} size={18} />
-      <Glass x={204} y={84} width={70} height={20} rx={10} />
-      <text className="il-tag" x={239} y={98} textAnchor="middle">
+      <Glass x={205} y={84} width={72} height={20} rx={10} />
+      <text className="il-tag" x={241} y={98} textAnchor="middle">
         Demos rebuilt
       </text>
     </Frame>

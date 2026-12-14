@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { type Story } from "@/lib/content";
 import { Plate } from "./glass-plate";
+import { paperSlide } from "./hover-sound";
 import { refreshGlass } from "./glass/redraw";
 import { useGlassArmed } from "./use-glass-armed";
 
@@ -69,7 +70,13 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
   };
 
   return (
-    <div className="stories">
+    <div
+      className="stories"
+      onPointerEnter={(e) => {
+        // a sheet of paper slides when the mouse comes onto the cards (silent until the visitor has clicked)
+        if (e.pointerType === "mouse") paperSlide();
+      }}
+    >
       <div
         ref={track}
         className="stories-track"
@@ -133,8 +140,8 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                   <Link
                     className="story-link"
                     href={story.href}
-                    aria-label={`${story.title}: read the story`}
-                    data-cursor-text="Read the story"
+                    aria-label={`${story.title}: see details`}
+                    data-cursor-text="See details"
                   />
                 ) : null}
               </article>

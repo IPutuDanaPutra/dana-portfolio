@@ -1,4 +1,4 @@
-import { BRI_CASE_PATH, BRI_CASE_PUBLISHED } from "./bri-case-study";
+import { BRI_CASE_LINKED, BRI_CASE_PATH } from "./bri-case-study";
 
 type Photo = { src: string; width: number; height: number };
 
@@ -318,7 +318,7 @@ export const stories: Story[] = [
         height: 18,
       },
     ],
-    href: BRI_CASE_PUBLISHED ? BRI_CASE_PATH : undefined,
+    href: BRI_CASE_LINKED ? BRI_CASE_PATH : undefined,
   },
   {
     image: "gemastik-xix-unair-baru-bangun-team",

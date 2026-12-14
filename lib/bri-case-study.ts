@@ -48,6 +48,11 @@ export const briPhotos: readonly BriPhoto[] = [
  *  To publish: set true, then add the page to public/llms.txt by hand. */
 export const BRI_CASE_PUBLISHED = false;
 
+/** Whether the home page links to the page ("See details" on the BRI card). True once published, and in every
+ *  environment that is not Vercel Production (local runs, Previews), so the owner can try the whole flow
+ *  before it goes live; Production stays unlinked until BRI_CASE_PUBLISHED is true. */
+export const BRI_CASE_LINKED = BRI_CASE_PUBLISHED || process.env.VERCEL_ENV !== "production";
+
 export const briCase = {
   meta: {
     title: "Mentoring BRI engineers on real cases | I Putu Dana Putra",

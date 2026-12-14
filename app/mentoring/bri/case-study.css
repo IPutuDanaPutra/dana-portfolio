@@ -163,31 +163,6 @@
   color: var(--color-ink-soft);
 }
 
-/* back link at the bottom */
-.cs-back {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 1);
-  margin: 0 0 calc(var(--spacing) * 12);
-  padding: calc(var(--spacing) * 2) 0;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-ink-soft);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-.cs-back svg {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-  transition: translate 0.2s ease;
-}
-.cs-back:hover {
-  color: var(--color-link);
-}
-.cs-back:hover svg {
-  translate: calc(var(--spacing) * -0.5) 0;
-}
-
 /* hero */
 .cs-hero {
   margin-bottom: calc(var(--spacing) * 22);
@@ -425,10 +400,10 @@
 }
 .cs-tile[data-hue],
 [data-hue] > .cs-step-top > .cs-tile {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 70%, white), var(--hue));
+  background: linear-gradient(180deg, var(--hue), color-mix(in srgb, var(--hue) 84%, black));
   color: #fff;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
     0 8px 14px -8px color-mix(in srgb, var(--hue) 70%, transparent);
 }
 .cs-tile svg {
@@ -451,7 +426,7 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 [data-hue] > .cs-step-top > .cs-num {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 70%, white), var(--hue));
+  background: linear-gradient(180deg, var(--hue), color-mix(in srgb, var(--hue) 84%, black));
 }
 .cs-kicker {
   margin: 0;
@@ -528,7 +503,7 @@
 /* the strong card: indigo into blue, lit from the top, like an Apple hero tile */
 .cs-card[data-tone="strong"],
 .cs-step[data-tone="strong"] {
-  background: linear-gradient(145deg, #5856d6, #0a6cff);
+  background: linear-gradient(145deg, #4a48c8, #0b5fe0);
   color: #fff;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.18) inset,
@@ -540,7 +515,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 45%);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 40%);
   pointer-events: none;
 }
 .cs-card[data-tone="strong"] p,
@@ -568,10 +543,81 @@
   padding: 0;
   list-style: none;
 }
-.cs-more h3 {
-  margin-top: 0;
+/* At rest, a gray hairline and nothing else. On hover (or keyboard focus) the card rises a little and a soft
+   blue-to-indigo light grows out of its top right corner. */
+.cs-more-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  padding: calc(var(--spacing) * 5);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--cs-card-radius);
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    translate 0.5s var(--cs-ease),
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
+}
+.cs-more-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: 80%;
+  height: 100%;
+  background:
+    radial-gradient(90% 110% at 100% 0%, rgb(0 122 255 / 0.2), transparent 62%),
+    radial-gradient(60% 80% at 100% 0%, rgb(88 86 214 / 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.cs-more-card h3 {
+  margin: 0;
   font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.024em;
   text-wrap: balance;
+}
+.cs-more-card p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+.cs-more-card:focus-visible,
+.cs-more-card:hover {
+  translate: 0 calc(var(--spacing) * -1);
+  border-color: rgb(0 0 0 / 0.06);
+  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
+}
+.cs-more-card:focus-visible::before,
+.cs-more-card:hover::before {
+  opacity: 1;
+}
+@media (hover: none) {
+  .cs-more-card:hover {
+    translate: none;
+    border-color: var(--color-rule);
+    box-shadow: none;
+  }
+  .cs-more-card:hover::before {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-more-card {
+    transition: opacity 0.2s ease;
+  }
+  .cs-more-card:focus-visible,
+  .cs-more-card:hover {
+    translate: none;
+  }
 }
 
 /* step rows: cards read left to right over a wash of Apple colors, a small arrow in each gap */
@@ -643,7 +689,7 @@
   width: calc(var(--spacing) * 3.5);
   height: calc(var(--spacing) * 3.5);
   translate: 0 -50%;
-  color: var(--cs-faint);
+  color: #86868b;
 }
 .cs-next svg {
   width: 100%;
@@ -754,19 +800,10 @@
 .il-dot-off {
   fill: #cfd1d9;
 }
-.il-ring {
-  fill: none;
-  stroke-width: 2;
-  opacity: 0;
-}
 .il-pulse {
   fill: #fff;
   stroke: var(--apple-blue);
-  stroke-width: 2.5;
-  opacity: 0;
-}
-.il-halo {
-  fill: rgb(0 122 255 / 0.22);
+  stroke-width: 2;
   opacity: 0;
 }
 .il-text {
@@ -802,7 +839,7 @@
 }
 .il-tag {
   fill: var(--color-ink);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
 }
 .il-c-blue {
@@ -906,47 +943,14 @@
   .il-run {
     animation: il-run 4.8s linear infinite;
   }
-  .il-ping {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    animation: il-ping 4.8s ease-out infinite;
+  .il-kept {
+    animation: il-glow 3.6s ease-in-out infinite;
   }
-  .il-ping-1 {
-    animation-delay: 0.81s;
+  .il-k1 {
+    animation-delay: 1.2s;
   }
-  .il-ping-2 {
-    animation-delay: 1.56s;
-  }
-  .il-ping-3 {
-    animation-delay: 2.31s;
-  }
-  .il-ping-4 {
-    animation-delay: 3.31s;
-  }
-  .il-fall {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    opacity: 0;
-    animation: il-fall 2.8s ease-in infinite;
-  }
-  .il-fall-0 {
-    --dx: 12px;
-    --dy: 68px;
-  }
-  .il-fall-1 {
-    --dx: 0px;
-    --dy: 68px;
-    animation-delay: 0.9s;
-  }
-  .il-fall-2 {
-    --dx: -12px;
-    --dy: 68px;
-    animation-delay: 1.8s;
-  }
-  .il-breathe {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    animation: il-breathe 2.8s ease-out infinite;
+  .il-k2 {
+    animation-delay: 2.4s;
   }
   .cs-spin {
     animation: cs-spin 5s linear infinite;
@@ -964,56 +968,22 @@
     opacity: 1;
   }
   75% {
-    translate: 218px 0;
+    translate: 219px 0;
     opacity: 1;
   }
   82%,
   100% {
-    translate: 218px 0;
+    translate: 219px 0;
     opacity: 0;
   }
 }
-@keyframes il-ping {
-  0% {
-    opacity: 0;
-    scale: 0.75;
-  }
-  6% {
-    opacity: 0.55;
-  }
-  24%,
+@keyframes il-glow {
+  0%,
   100% {
-    opacity: 0;
-    scale: 1.35;
-  }
-}
-@keyframes il-fall {
-  0% {
-    translate: 0 0;
-    opacity: 0;
-  }
-  12% {
     opacity: 1;
   }
-  80% {
-    translate: var(--dx) var(--dy);
-    opacity: 1;
-    scale: 0.7;
-  }
-  100% {
-    translate: var(--dx) var(--dy);
-    opacity: 0;
-    scale: 0.5;
-  }
-}
-@keyframes il-breathe {
-  0% {
-    opacity: 0.6;
-    scale: 0.9;
-  }
-  100% {
-    opacity: 0;
-    scale: 1.6;
+  50% {
+    opacity: 0.45;
   }
 }
 @keyframes cs-spin {
@@ -1111,15 +1081,8 @@
   }
 }
 
-/* touch: the back links get a 44px target */
-@media (pointer: coarse) {
-  .cs-back {
-    min-height: calc(var(--spacing) * 11);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .polaroid,
-  .cs-back svg,
   .cs-nav-link svg {
     transition: none;
   }
