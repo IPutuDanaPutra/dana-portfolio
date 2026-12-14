@@ -2,21 +2,9 @@ import type { ReactNode } from "react";
 import { Glyph, type GlyphName } from "./glyph";
 
 // Building blocks of the case study page, all server components (no client JS). Styles: app/mentoring/bri/case-study.css.
-// Colors are Apple's system colors, picked per element with `data-hue` (see the palette in the CSS).
+// Mostly neutral: Apple blue marks what matters, indigo the AI, green a check; set with `data-hue`.
 
-export type Hue =
-  | "blue"
-  | "brown"
-  | "cyan"
-  | "green"
-  | "indigo"
-  | "mint"
-  | "orange"
-  | "pink"
-  | "purple"
-  | "red"
-  | "teal"
-  | "yellow";
+export type Hue = "neutral" | "blue" | "indigo" | "green";
 
 /** A titled section: H2, a lead sentence, then whatever the section draws. */
 export function Section({
@@ -57,7 +45,7 @@ export function Chip({ style, children }: { style: string; children: ReactNode }
 
 /** A colored app-icon tile holding a Lucide glyph. */
 export const Tile = ({ glyph, hue }: { glyph: GlyphName; hue: Hue }) => (
-  <span className="cs-tile" data-hue={hue} aria-hidden="true">
+  <span className="cs-tile" data-hue={hue === "neutral" ? undefined : hue} aria-hidden="true">
     <Glyph name={glyph} />
   </span>
 );
@@ -89,7 +77,12 @@ export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
   return (
     <ol className="cs-steps" data-cols={cols}>
       {items.map((step, i) => (
-        <li className="cs-step" data-tone={step.tone} data-hue={step.hue} key={step.key}>
+        <li
+          className="cs-step"
+          data-tone={step.tone}
+          data-hue={step.hue === "neutral" ? undefined : step.hue}
+          key={step.key}
+        >
           <div className="cs-step-top">
             <span className={`cs-tile ${step.motion ?? ""}`} aria-hidden="true">
               <Glyph name={step.glyph} />

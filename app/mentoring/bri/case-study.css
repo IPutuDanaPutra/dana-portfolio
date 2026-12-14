@@ -1,23 +1,13 @@
 /* BRI case study page. Loaded with this route only, so the home page does not carry it. Same language as the
-   home page (white page, ink text, system font with tightened tracking, soft layered shadows, Liquid Glass),
-   now in Apple's system colors: each element picks one with data-hue, and frosted glass cards sit over soft
-   color washes. Text never takes the vivid color (it uses Apple's accessible variant, or ink). */
+   home page (white page, ink text, system font with tightened tracking, soft layered shadows, Liquid Glass):
+   mostly neutral, with Apple blue where it matters, indigo for the AI and frosted glass cards. */
 
 .cs {
   --apple-blue: #007aff;
-  --apple-brown: #a2845e;
-  --apple-cyan: #32ade6;
-  --apple-green: #34c759;
   --apple-indigo: #5856d6;
-  --apple-mint: #00c7be;
-  --apple-orange: #ff9500;
-  --apple-pink: #ff2d55;
-  --apple-purple: #af52de;
-  --apple-red: #ff3b30;
-  --apple-teal: #30b0c7;
-  --apple-yellow: #ffcc00;
+  --apple-green: #34c759;
   --cs-body: #424242;
-  --cs-tile: #f0eeea;
+  --cs-tile: #f2f2f7;
   --cs-soft: #d9d6d0;
   --cs-faint: #a8a5a0;
   --cs-card-radius: calc(var(--spacing) * 5);
@@ -25,63 +15,26 @@
   font-family: var(--font-system);
   letter-spacing: -0.011em;
 }
-/* the color of an element: --hue fills (tiles, rings, washes), --hue-text is Apple's accessible variant for text */
+/* the accent of an element: neutral by default; blue marks what matters, indigo the AI, green a check.
+   --hue fills (tiles, rings), --hue-text is Apple's accessible variant for text. */
 [data-hue="blue"] {
   --hue: var(--apple-blue);
   --hue-text: #0040dd;
-}
-[data-hue="brown"] {
-  --hue: var(--apple-brown);
-  --hue-text: #7f6545;
-}
-[data-hue="cyan"] {
-  --hue: var(--apple-cyan);
-  --hue-text: #0071a4;
-}
-[data-hue="green"] {
-  --hue: var(--apple-green);
-  --hue-text: #248a3d;
 }
 [data-hue="indigo"] {
   --hue: var(--apple-indigo);
   --hue-text: #3634a3;
 }
-[data-hue="mint"] {
-  --hue: var(--apple-mint);
-  --hue-text: #0c817b;
-}
-[data-hue="orange"] {
-  --hue: var(--apple-orange);
-  --hue-text: #c93400;
-}
-[data-hue="pink"] {
-  --hue: var(--apple-pink);
-  --hue-text: #d30f45;
-}
-[data-hue="purple"] {
-  --hue: var(--apple-purple);
-  --hue-text: #8944ab;
-}
-[data-hue="red"] {
-  --hue: var(--apple-red);
-  --hue-text: #d70015;
-}
-[data-hue="teal"] {
-  --hue: var(--apple-teal);
-  --hue-text: #008299;
-}
-[data-hue="yellow"] {
-  --hue: var(--apple-yellow);
-  --hue-text: #a05a00;
-  --hue-on: #1d1d1f;
+[data-hue="green"] {
+  --hue: var(--apple-green);
+  --hue-text: #248a3d;
 }
 
 .cs section {
   margin: 0 0 calc(var(--spacing) * 22);
 }
 .cs a:focus-visible,
-.cs button:focus-visible,
-.cs-stack-stage:focus-visible {
+.cs button:focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 3px;
   border-radius: calc(var(--spacing) * 1);
@@ -93,19 +46,18 @@
   overflow: hidden;
 }
 
-/* the frosted card every box shares: translucent white over the page's color washes, a soft tint of its
+/* the frosted card every box shares: translucent white, a soft tint of its
    own hue in the corner, a hairline and a lit top edge instead of a border */
 .cs-step,
 .cs-card,
 .cs-questions li,
 .cs-facts li,
 .cs-stats li,
-.cs-decisions li,
-.cs-stack-pill {
+.cs-decisions li {
   background:
     radial-gradient(
       120% 100% at 0% 0%,
-      color-mix(in srgb, var(--hue, #8e8e93) 13%, transparent),
+      color-mix(in srgb, var(--hue, transparent) 10%, transparent),
       transparent 62%
     ),
     linear-gradient(180deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.62));
@@ -113,95 +65,98 @@
     0 0 0 1px rgb(0 0 0 / 0.05),
     0 14px 30px -20px rgb(0 0 0 / 0.22),
     inset 0 1px 0 rgb(255 255 255 / 0.95);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
 }
 
-/* top bar: Liquid Glass, in the flow at first, then floating while the page scrolls under it */
+/* top bar: two pieces of Liquid Glass (a round back button and the story's title and description), in the
+   flow at first, then floating while the page scrolls under them */
 .cs-bar {
   position: sticky;
   top: calc(var(--spacing) * 3);
   z-index: 30;
   display: flex;
   justify-content: center;
+  gap: calc(var(--spacing) * 2);
   margin: calc(var(--spacing) * -4) 0 calc(var(--spacing) * 10);
   pointer-events: none;
 }
-.cs-bar-pill {
+.cs-nav,
+.cs-info {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 3);
-  min-width: 0;
-  max-width: 100%;
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5) calc(var(--spacing) * 2)
-    calc(var(--spacing) * 2);
-  border-radius: calc(var(--spacing) * 7);
-  box-shadow:
-    0 18px 36px -18px rgb(0 0 0 / 0.3),
-    0 2px 6px rgb(0 0 0 / 0.06);
+  flex: none;
+  height: calc(var(--spacing) * 11);
   pointer-events: auto;
+  box-shadow:
+    0 16px 32px -16px rgb(0 0 0 / 0.28),
+    0 2px 6px rgb(0 0 0 / 0.06);
 }
-.cs-bar-pill .story-plate::before {
+.cs-nav {
+  width: calc(var(--spacing) * 11);
+  border-radius: 50%;
+}
+.cs-info {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 5);
+  border-radius: calc(var(--spacing) * 5.5);
+}
+/* a feathered white veil keeps the text readable over any picture; the rim of the glass stays clear */
+.cs-nav .story-plate::before,
+.cs-info .story-plate::before {
   content: "";
   position: absolute;
   inset: calc(var(--spacing) * 1.5);
-  border-radius: calc(var(--spacing) * 5.5);
+  border-radius: calc(var(--spacing) * 4);
   background: rgb(255 255 255 / 0.74);
   filter: blur(4px);
 }
-.cs-bar-pill .glass-css {
+.cs-nav .glass-css,
+.cs-info .glass-css {
   background: none;
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
 }
-.cs-bar-back {
-  position: relative;
+.cs-nav-link {
+  position: absolute;
+  inset: 0;
   display: grid;
-  flex: none;
   place-items: center;
-  width: calc(var(--spacing) * 10);
-  height: calc(var(--spacing) * 10);
   border-radius: 50%;
-  background: linear-gradient(180deg, #fff, #f1f1f6);
   color: var(--color-ink);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.06),
-    0 6px 12px -6px rgb(0 0 0 / 0.3);
-  transition:
-    color 0.2s ease,
-    translate 0.25s var(--cs-ease);
+  transition: color 0.2s ease;
 }
-.cs-bar-back svg {
+.cs-nav-link svg {
   width: calc(var(--spacing) * 5);
   height: calc(var(--spacing) * 5);
+  transition: translate 0.25s var(--cs-ease);
 }
-.cs-bar-back:hover {
+.cs-nav-link:hover {
   color: var(--color-link);
+}
+.cs-nav-link:hover svg {
   translate: calc(var(--spacing) * -0.5) 0;
 }
-.cs-bar-back::after {
+.cs-nav-link::after {
   content: "";
   position: absolute;
-  inset: calc(var(--spacing) * -2);
+  inset: calc(var(--spacing) * -1);
 }
-.cs-bar-text {
+.cs-info-text {
   position: relative;
   min-width: 0;
 }
-.cs-bar-text p {
+.cs-info-text p {
   margin: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.cs-bar-title {
+.cs-info-title {
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.02em;
   color: var(--color-ink);
 }
-.cs-bar-desc {
+.cs-info-desc {
   font-size: 0.8125rem;
   line-height: 1.35;
   letter-spacing: -0.012em;
@@ -238,32 +193,10 @@
   margin-bottom: calc(var(--spacing) * 22);
 }
 .cs-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-  margin: 0 0 calc(var(--spacing) * 4);
-  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3) calc(var(--spacing) * 1)
-    calc(var(--spacing) * 2.5);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.7);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.06),
-    0 6px 14px -8px rgb(0 0 0 / 0.2);
-  font-size: 0.8125rem;
+  margin: 0 0 calc(var(--spacing) * 3);
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-ink-soft);
-}
-.cs-eyebrow::before {
-  content: "";
-  width: calc(var(--spacing) * 2);
-  height: calc(var(--spacing) * 2);
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    var(--apple-pink),
-    var(--apple-purple) 50%,
-    var(--apple-blue)
-  );
 }
 .cs h1 {
   margin: 0;
@@ -282,149 +215,91 @@
   text-wrap: pretty;
 }
 
-/* the polaroid stack: the front photo is exactly as wide as the text column; the ones behind peek out */
-.cs-stack {
+/* the polaroids: small, lying on the page like real ones (a white frame, a thick lower border), each tilted
+   and each draggable anywhere on the board. The drag moves them with `translate` (set by the script). */
+.cs-board {
+  --pw: calc(var(--spacing) * 42);
   position: relative;
-  isolation: isolate;
+  height: calc(var(--spacing) * 75);
   margin-top: calc(var(--spacing) * 10);
 }
-.cs-stack::before {
-  content: "";
+.polaroid {
   position: absolute;
-  inset: calc(var(--spacing) * -6) calc(var(--spacing) * -5) calc(var(--spacing) * 6);
-  z-index: -1;
-  border-radius: calc(var(--spacing) * 10);
-  background:
-    radial-gradient(46% 60% at 8% 12%, rgb(0 122 255 / 0.2), transparent 70%),
-    radial-gradient(40% 55% at 92% 10%, rgb(175 82 222 / 0.2), transparent 70%),
-    radial-gradient(44% 55% at 96% 92%, rgb(255 149 0 / 0.2), transparent 70%),
-    radial-gradient(40% 50% at 6% 96%, rgb(52 199 89 / 0.18), transparent 70%),
-    radial-gradient(34% 40% at 50% 100%, rgb(255 45 85 / 0.14), transparent 70%);
-}
-.cs-stack-stage {
-  display: grid;
-  padding-bottom: calc(var(--spacing) * 8);
+  top: var(--top);
+  left: var(--left);
+  z-index: var(--z);
+  width: var(--pw);
+  margin: 0;
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 2.5) calc(var(--spacing) * 10);
+  border-radius: calc(var(--spacing) * 0.5);
+  background: linear-gradient(180deg, #fff, #fbfaf8);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 14px 24px -14px rgb(0 0 0 / 0.4);
+  rotate: var(--tilt);
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
-}
-.polaroid {
-  grid-area: 1 / 1;
-  margin: 0;
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) 0;
-  border-radius: calc(var(--spacing) * 5);
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.05),
-    0 2px 4px rgb(0 0 0 / 0.06),
-    0 26px 44px -22px rgb(0 0 0 / 0.38);
-  transform-origin: 50% 80%;
+  will-change: translate;
   transition:
-    translate 0.55s var(--cs-ease),
-    rotate 0.55s var(--cs-ease),
-    scale 0.55s var(--cs-ease),
-    box-shadow 0.4s ease;
+    scale 0.25s var(--cs-ease),
+    box-shadow 0.25s ease;
 }
-.polaroid[data-depth="0"] {
-  z-index: 4;
-  rotate: 0deg;
+.polaroid[data-slot="0"] {
+  --left: 1%;
+  --top: calc(var(--spacing) * 9);
+  --tilt: -6deg;
+  --z: 1;
 }
-.polaroid[data-depth="1"] {
-  z-index: 3;
-  rotate: 3deg;
-  translate: calc(var(--spacing) * 3.5) calc(var(--spacing) * 3);
-  scale: 0.97;
+.polaroid[data-slot="1"] {
+  --left: 26%;
+  --top: calc(var(--spacing) * 20);
+  --tilt: 4deg;
+  --z: 2;
 }
-.polaroid[data-depth="2"] {
-  z-index: 2;
-  rotate: -3deg;
-  translate: calc(var(--spacing) * -3) calc(var(--spacing) * 5);
-  scale: 0.94;
+.polaroid[data-slot="2"] {
+  --left: 50%;
+  --top: calc(var(--spacing) * 5);
+  --tilt: -3deg;
+  --z: 3;
 }
-.polaroid[data-depth="3"] {
-  z-index: 1;
-  rotate: 1.2deg;
-  translate: 0 calc(var(--spacing) * 7);
-  scale: 0.925;
+.polaroid[data-slot="3"] {
+  --left: 73%;
+  --top: calc(var(--spacing) * 17);
+  --tilt: 6deg;
+  --z: 4;
 }
 .polaroid[data-dragging] {
-  transition: box-shadow 0.4s ease;
   cursor: grabbing;
+  scale: 1.05;
+  transition: box-shadow 0.25s ease;
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.05),
-    0 4px 8px rgb(0 0 0 / 0.08),
-    0 40px 60px -24px rgb(0 0 0 / 0.5);
+    0 2px 4px rgb(0 0 0 / 0.1),
+    0 30px 44px -18px rgb(0 0 0 / 0.5);
 }
 .polaroid img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   object-fit: cover;
-  border-radius: calc(var(--spacing) * 2.5);
   background: var(--cs-tile);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
   -webkit-user-drag: none;
   pointer-events: none;
 }
-.polaroid figcaption {
-  display: grid;
-  align-items: center;
-  min-height: calc(var(--spacing) * 16);
-  padding: 0 calc(var(--spacing) * 3);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.014em;
-  text-align: center;
-  text-wrap: balance;
-  color: var(--color-ink-soft);
+.polaroid:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
 }
-.cs-stack-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(var(--spacing) * 4);
-}
-.cs-stack-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 1);
-  padding: calc(var(--spacing) * 1);
-  border-radius: 999px;
-}
-.cs-stack-pill button {
-  display: grid;
-  place-items: center;
-  width: calc(var(--spacing) * 9);
-  height: calc(var(--spacing) * 9);
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--color-ink);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-.cs-stack-pill button:hover {
-  background: rgb(0 0 0 / 0.06);
-}
-.cs-stack-pill svg {
-  width: calc(var(--spacing) * 4.5);
-  height: calc(var(--spacing) * 4.5);
-}
-.cs-stack-pill span {
-  min-width: calc(var(--spacing) * 11);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-ink-soft);
-}
-.cs-stack-hint {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--color-ink-soft);
+@media (pointer: coarse) {
+  /* a finger moving up or down scrolls the page; sideways and diagonal moves drag the photo */
+  .polaroid {
+    touch-action: pan-y;
+  }
 }
 
 /* facts and numbers */
@@ -542,8 +417,16 @@
   width: calc(var(--spacing) * 9);
   height: calc(var(--spacing) * 9);
   border-radius: calc(var(--spacing) * 3);
+  background: linear-gradient(180deg, #fff, var(--cs-tile));
+  color: #3a3a3c;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    inset 0 1px 0 #fff;
+}
+.cs-tile[data-hue],
+[data-hue] > .cs-step-top > .cs-tile {
   background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 70%, white), var(--hue));
-  color: var(--hue-on, #fff);
+  color: #fff;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.5),
     0 8px 14px -8px color-mix(in srgb, var(--hue) 70%, transparent);
@@ -559,13 +442,16 @@
   width: calc(var(--spacing) * 6);
   height: calc(var(--spacing) * 6);
   border-radius: 50%;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 70%, white), var(--hue));
-  color: var(--hue-on, #fff);
+  background: linear-gradient(180deg, #48484a, #1d1d1f);
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+[data-hue] > .cs-step-top > .cs-num {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 70%, white), var(--hue));
 }
 .cs-kicker {
   margin: 0;
@@ -612,11 +498,11 @@
   display: inline-block;
   padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2.5);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--hue) 10%, white);
+  background: color-mix(in srgb, var(--hue, #8e8e93) 12%, white);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: color-mix(in srgb, var(--hue-text) 78%, black);
+  color: color-mix(in srgb, var(--hue-text, var(--color-ink-soft)) 78%, black);
   font-variant-numeric: tabular-nums;
 }
 
@@ -644,8 +530,6 @@
 .cs-step[data-tone="strong"] {
   background: linear-gradient(145deg, #5856d6, #0a6cff);
   color: #fff;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.18) inset,
     0 24px 40px -20px rgb(52 80 214 / 0.65);
@@ -699,19 +583,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.cs-steps::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--spacing) * -5) calc(var(--spacing) * -3);
-  z-index: -1;
-  background:
-    radial-gradient(34% 70% at 10% 30%, rgb(0 122 255 / 0.14), transparent 72%),
-    radial-gradient(34% 70% at 38% 90%, rgb(175 82 222 / 0.12), transparent 72%),
-    radial-gradient(34% 70% at 66% 15%, rgb(255 149 0 / 0.12), transparent 72%),
-    radial-gradient(34% 70% at 92% 75%, rgb(52 199 89 / 0.12), transparent 72%);
-  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent);
-  mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent);
 }
 .cs-steps[data-cols="3"] {
   grid-template-columns: repeat(3, 1fr);
@@ -806,34 +677,12 @@
     box-shadow 0.3s ease;
 }
 .cs-art {
-  --hue-2: var(--apple-purple);
   padding: calc(var(--spacing) * 1);
   border-radius: calc(var(--spacing) * 4);
   background:
-    radial-gradient(
-      80% 100% at 0% 0%,
-      color-mix(in srgb, var(--hue) 34%, transparent),
-      transparent 64%
-    ),
-    radial-gradient(
-      70% 90% at 100% 100%,
-      color-mix(in srgb, var(--hue-2) 30%, transparent),
-      transparent 62%
-    ),
-    #fbfbfd;
+    radial-gradient(80% 100% at 0% 0%, rgb(0 122 255 / 0.1), transparent 64%),
+    radial-gradient(70% 90% at 100% 100%, rgb(88 86 214 / 0.08), transparent 62%), #fbfbfd;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.04);
-}
-.cs-art[data-hue="orange"] {
-  --hue-2: var(--apple-pink);
-}
-.cs-art[data-hue="pink"] {
-  --hue-2: var(--apple-purple);
-}
-.cs-art[data-hue="green"] {
-  --hue-2: var(--apple-cyan);
-}
-.cs-art[data-hue="blue"] {
-  --hue-2: var(--apple-indigo);
 }
 .cs-decisions h3 {
   margin: calc(var(--spacing) * 4) calc(var(--spacing) * 2) 0;
@@ -870,13 +719,19 @@
   stroke: rgb(255 255 255 / 0.95);
   stroke-width: 1.2;
 }
+.il-sh {
+  fill: rgb(27 27 58 / 0.05);
+}
+.il-sh-2 {
+  fill: rgb(27 27 58 / 0.07);
+}
 .il-dash {
   stroke: var(--cs-faint);
   stroke-width: 1.4;
   stroke-dasharray: 4 3;
 }
 .il-dash.il-red {
-  stroke: var(--apple-red);
+  stroke: #ff3b30;
 }
 .il-bar-a {
   fill: #aab0c4;
@@ -953,38 +808,14 @@
 .il-c-blue {
   color: var(--apple-blue);
 }
-.il-c-green {
-  color: #248a3d;
-}
-.il-c-orange {
-  color: #c93400;
-}
-.il-c-purple {
-  color: #8944ab;
-}
-.il-c-indigo {
-  color: var(--apple-indigo);
-}
 .il-c-red {
-  color: var(--apple-red);
+  color: #ff3b30;
 }
 .il-s-blue {
   stroke: var(--apple-blue);
 }
-.il-s-green {
-  stroke: var(--apple-green);
-}
-.il-s-orange {
-  stroke: var(--apple-orange);
-}
-.il-s-purple {
-  stroke: var(--apple-purple);
-}
 .il-s-indigo {
   stroke: var(--apple-indigo);
-}
-.il-s-pink {
-  stroke: var(--apple-pink);
 }
 
 /* the five questions: five boxes in order, joined by a short line */
@@ -1029,12 +860,12 @@
   gap: calc(var(--spacing) * 2);
   margin: calc(var(--spacing) * 4) 0 0;
   padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
-  border: 1.5px dashed color-mix(in srgb, var(--apple-green) 70%, transparent);
+  border: 1.5px dashed var(--cs-faint);
   border-radius: 999px;
-  background: rgb(52 199 89 / 0.07);
+  background: rgb(0 0 0 / 0.025);
   font-size: 0.875rem;
   font-weight: 500;
-  color: #1f6f33;
+  color: var(--color-ink-soft);
 }
 .cs-spin {
   display: inline-block;
@@ -1211,6 +1042,29 @@
 
 /* phones */
 @media (max-width: 600px) {
+  .cs-board {
+    --pw: calc(var(--spacing) * 33);
+    height: calc(var(--spacing) * 92);
+  }
+  .polaroid {
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 8);
+  }
+  .polaroid[data-slot="0"] {
+    --left: 2%;
+    --top: calc(var(--spacing) * 2);
+  }
+  .polaroid[data-slot="1"] {
+    --left: 50%;
+    --top: calc(var(--spacing) * 10);
+  }
+  .polaroid[data-slot="2"] {
+    --left: 6%;
+    --top: calc(var(--spacing) * 44);
+  }
+  .polaroid[data-slot="3"] {
+    --left: 48%;
+    --top: calc(var(--spacing) * 50);
+  }
   .cs section {
     margin-bottom: calc(var(--spacing) * 18);
   }
@@ -1255,9 +1109,6 @@
   .cs-lead {
     font-size: 1.125rem;
   }
-  .cs-stack-hint {
-    display: none;
-  }
 }
 
 /* touch: the back links get a 44px target */
@@ -1266,22 +1117,10 @@
     min-height: calc(var(--spacing) * 11);
   }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .cs-step,
-  .cs-card,
-  .cs-questions li,
-  .cs-facts > div,
-  .cs-stats > div,
-  .cs-decisions li,
-  .cs-stack-pill {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .polaroid,
   .cs-back svg,
-  .cs-bar-back {
+  .cs-nav-link svg {
     transition: none;
   }
 }

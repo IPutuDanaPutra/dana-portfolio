@@ -35,9 +35,8 @@ const graph = {
         contentUrl: `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
         encodingFormat: "image/webp",
         width: photo.widths[1],
-        height: Math.round((photo.widths[1] * 3) / 4),
+        height: photo.widths[1],
         description: photo.alt,
-        caption: photo.caption,
       })),
     },
     {

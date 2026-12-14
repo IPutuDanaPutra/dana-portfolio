@@ -10,40 +10,35 @@ export const BRI_CASE_PATH = "/mentoring/bri";
 export const BRI_CASE_OG_IMAGE = "/assets/mentoring/bri-workshop-og-1200x630.jpg";
 
 export type BriPhoto = {
-  /** File name in public/assets/mentoring/: `<file>-<width>.avif|webp`, 4:3, every width listed. */
+  /** File name in public/assets/mentoring/: `<file>-<width>.avif|webp`, square, both widths listed. */
   file: string;
   widths: readonly [number, number];
   alt: string;
-  /** Polaroid caption. The Day 2 one is the package's own; the others only say what the picture shows. */
-  caption: string;
 };
 
-/** The polaroid stack at the top of the page, first photo on top. Faces are visible: consent or blur is an
- *  open item (see BRI_CASE_PUBLISHED). */
+/** The polaroids at the top of the page (square photos the visitor can drag around). They carry no caption
+ *  on the page; the alt text is the description, for screen readers, search and AI. Faces are visible:
+ *  consent or blur is an open item (see BRI_CASE_PUBLISHED). */
 export const briPhotos: readonly BriPhoto[] = [
   {
-    file: "bri-workshop-facilitator-with-microphone-between-tables",
-    widths: [640, 1152],
+    file: "bri-workshop-facilitator-with-microphone-between-tables-square",
+    widths: [320, 480],
     alt: "Dana in a cream jacket walks between tables in a hotel meeting room holding a microphone, as a seated participant smiles at his laptop.",
-    caption: "Walking between the tables.",
   },
   {
-    file: "bri-day-2-facilitator-at-group-table-miro-board",
-    widths: [640, 800],
+    file: "bri-day-2-facilitator-at-group-table-miro-board-square",
+    widths: [320, 480],
     alt: "Dana leaning over a group’s table on Day 2, with a shared board on the screen behind",
-    caption: "Day 2, working alongside one of the groups.",
   },
   {
-    file: "bri-workshop-facilitator-leaning-over-group-laptop",
-    widths: [640, 1200],
+    file: "bri-workshop-facilitator-leaning-over-group-laptop-square",
+    widths: [320, 480],
     alt: "Dana in a cream jacket bends over a table to look at a laptop with a group of seated participants in a warmly lit meeting room.",
-    caption: "Leaning in with one of the groups.",
   },
   {
-    file: "bri-workshop-facilitator-guiding-group-at-table",
-    widths: [640, 1200],
+    file: "bri-workshop-facilitator-guiding-group-at-table-square",
+    widths: [320, 480],
     alt: "Dana in a dark jacket leans over a group’s table and points at a laptop, with a blue event backdrop behind.",
-    caption: "Pointing something out on a group’s laptop.",
   },
 ];
 
