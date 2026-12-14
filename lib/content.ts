@@ -1,3 +1,5 @@
+import { BRI_CASE_PATH, BRI_CASE_PUBLISHED } from "./bri-case-study";
+
 type Photo = { src: string; width: number; height: number };
 
 /** A linked piece of work shown as a row: a Lucide glyph or a profile photo, title and a one-line
@@ -297,6 +299,8 @@ export type Story = {
   title: string;
   text: string;
   logos: StoryLogo[];
+  /** The story's own page, once it exists and is published: the whole card becomes a link to it. */
+  href?: string;
 };
 
 export const stories: Story[] = [
@@ -314,6 +318,7 @@ export const stories: Story[] = [
         height: 18,
       },
     ],
+    href: BRI_CASE_PUBLISHED ? BRI_CASE_PATH : undefined,
   },
   {
     image: "gemastik-xix-unair-baru-bangun-team",

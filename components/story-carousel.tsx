@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { type Story } from "@/lib/content";
 import { refreshGlass } from "./glass/redraw";
@@ -145,6 +146,14 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                   <h3>{story.title}</h3>
                   <p>{story.text}</p>
                 </div>
+                {story.href ? (
+                  <Link
+                    className="story-link"
+                    href={story.href}
+                    aria-label={`${story.title}: read the story`}
+                    data-cursor-text="Read the story"
+                  />
+                ) : null}
               </article>
             </li>
           ))}

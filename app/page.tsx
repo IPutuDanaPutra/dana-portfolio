@@ -1,6 +1,7 @@
 import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
+import { JsonLd } from "@/components/json-ld";
 import { OrgLogos } from "@/components/org-logos";
 import { PosterCaption } from "@/components/poster-caption";
 import { RolesTooltip } from "@/components/roles-tooltip";
@@ -66,7 +67,7 @@ export default function Home() {
           <SpeakingStrip />
         </section>
 
-        <section>
+        <section id="stories">
           <SectionHeader title={STORIES_TITLE} description={STORIES_DESCRIPTION} />
           <StoryCarousel stories={stories} label={STORIES_TITLE} />
         </section>
@@ -105,6 +106,7 @@ export default function Home() {
         <CursorLabel />
         <PosterCaption />
       </main>
+      <JsonLd />
     </>
   );
 }

@@ -828,6 +828,17 @@ section {
 .story-copy h3 {
   min-height: calc(var(--spacing) * 10);
 }
+/* A story with its own page: one link over the whole card (above the logos and the text). */
+.story-link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+.story-link:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: calc(var(--spacing) * -1);
+}
 .story-copy p {
   min-height: calc(var(--spacing) * 9);
 }
