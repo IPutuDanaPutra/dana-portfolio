@@ -637,30 +637,58 @@ section {
   height: 100%;
   object-fit: cover;
 }
+/* the glass plate under the logos and the dots */
+.story-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+/* a white veil over the glass keeps the logos' colors readable on any picture */
+.story-logos .story-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0.72);
+}
+.story-logos .glass-css {
+  background: none;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
+}
 /* logos: one frosted white chip, top left, so their colors keep their contrast on any picture */
 .story-logos {
   position: absolute;
   top: calc(var(--spacing) * 3);
   left: calc(var(--spacing) * 3);
   z-index: 2;
+  height: calc(var(--spacing) * 9);
+  border-radius: calc(var(--spacing) * 5);
+}
+.story-logos ul {
+  position: relative;
   display: flex;
   align-items: center;
   gap: calc(var(--spacing) * 3);
-  height: calc(var(--spacing) * 9);
+  height: 100%;
   margin: 0;
   padding: 0 calc(var(--spacing) * 3);
   list-style: none;
-  border-radius: calc(var(--spacing) * 5);
-  background: rgb(255 255 255 / 0.86);
-  backdrop-filter: blur(12px) saturate(1.6);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
 }
 .story-logos li {
   display: flex;
   align-items: center;
 }
 .story-logos li + li {
+  position: relative;
   padding-left: calc(var(--spacing) * 3);
+}
+/* the divider is a pseudo-element: the glass's picture of the page leaves those out, so it is not blurred into the glass */
+.story-logos li + li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--spacing) * -1);
+  bottom: calc(var(--spacing) * -1);
+  left: 0;
   border-left: 1px solid rgb(0 0 0 / 0.12);
 }
 .story-logos img {
@@ -683,7 +711,7 @@ section {
   position: absolute;
   inset: auto 0 0;
   z-index: 1;
-  height: calc(var(--spacing) * 52);
+  height: calc(var(--spacing) * 36);
   pointer-events: none;
 }
 .story-frost::before {
@@ -705,7 +733,7 @@ section {
     rgb(255 255 255 / 0.9) 60%,
     rgb(255 255 255 / 0.74) 72%,
     rgb(255 255 255 / 0.44) 84%,
-    rgb(255 255 255 / 0.16) 93%,
+    rgb(255 255 255 / 0.14) 94%,
     rgb(255 255 255 / 0) 100%
   );
 }
@@ -796,10 +824,7 @@ section {
   padding: 0 calc(var(--spacing) * 2);
   border-radius: calc(var(--spacing) * 4);
 }
-.story-dots .story-dots-glass {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+.story-dots .story-plate {
   box-shadow:
     0 4px 12px rgb(0 0 0 / 0.07),
     0 0 0 1px rgb(0 0 0 / 0.04);
@@ -848,9 +873,8 @@ section {
   .story-frost::after {
     background: linear-gradient(to top, #fff 56%, rgb(255 255 255 / 0));
   }
-  .story-logos {
-    background: #fff;
-    backdrop-filter: none;
+  .story-logos .story-plate::after {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
