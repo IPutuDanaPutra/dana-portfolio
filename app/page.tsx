@@ -7,6 +7,7 @@ import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SpeakingStrip } from "@/components/speaking-strip";
+import { StoryCarousel } from "@/components/story-carousel";
 import { WorkItem } from "@/components/work-item";
 import {
   collaborators,
@@ -15,6 +16,9 @@ import {
   experiments,
   SPEAKING_DESCRIPTION,
   SPEAKING_TITLE,
+  STORIES_DESCRIPTION,
+  STORIES_TITLE,
+  stories,
   trusted,
   writings,
 } from "@/lib/content";
@@ -60,6 +64,11 @@ export default function Home() {
         <section>
           <SectionHeader title={SPEAKING_TITLE} description={SPEAKING_DESCRIPTION} />
           <SpeakingStrip />
+        </section>
+
+        <section>
+          <SectionHeader title={STORIES_TITLE} description={STORIES_DESCRIPTION} />
+          <StoryCarousel stories={stories} label={STORIES_TITLE} />
         </section>
 
         <section>

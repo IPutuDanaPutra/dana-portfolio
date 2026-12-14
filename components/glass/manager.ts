@@ -56,7 +56,10 @@ function cancelIdle() {
 }
 
 function visible(host: HTMLElement) {
-  return host.isConnected && host.offsetWidth > 0 && getComputedStyle(host).visibility !== "hidden";
+  if (!host.isConnected || !host.offsetWidth || getComputedStyle(host).visibility === "hidden")
+    return false;
+  const { top, bottom } = host.getBoundingClientRect(); // a glass that stays on the page is not drawn off screen
+  return bottom > 0 && top < innerHeight;
 }
 
 function draw(instance: Instance) {

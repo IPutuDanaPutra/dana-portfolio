@@ -570,6 +570,294 @@ section {
   margin: 0;
 }
 
+/* Stories carousel: cards snap to the center of a native scroller, 216x300 (the 644px column holds the
+   current card and both smaller neighbors). The scroller is padded 24px above and 40px below for the
+   shadow (overflow clips it); the negative margins give that back. */
+.stories {
+  margin-block: calc(var(--spacing) * -6) 0;
+}
+.stories-track {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: calc(var(--spacing) * 6) calc(50% - var(--spacing) * 27) calc(var(--spacing) * 10);
+  margin-bottom: calc(var(--spacing) * -6);
+  border-radius: calc(var(--spacing) * 8);
+}
+.stories-track::-webkit-scrollbar {
+  display: none;
+}
+.stories-track:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: calc(var(--spacing) * -1);
+}
+/* before the script opens it on the middle card, the list is shifted by one card to look the same */
+.stories-track:not([data-ready]) > ul {
+  translate: calc(var(--spacing) * -54);
+}
+.stories-track > ul {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stories-track > ul > li {
+  flex: none;
+  width: calc(var(--spacing) * 54);
+  scroll-snap-align: center;
+}
+.story {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: calc(var(--spacing) * 75);
+  border-radius: calc(var(--spacing) * 7);
+  background: #eceaf0;
+  transform: scale(0.88);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+.story[data-current="true"] {
+  transform: none;
+  box-shadow:
+    0 24px 40px -16px rgb(0 0 0 / 0.22),
+    0 8px 16px -8px rgb(0 0 0 / 0.1),
+    0 0 0 1px rgb(0 0 0 / 0.04);
+}
+.story-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* logos: one frosted white chip, top left, so their colors keep their contrast on any picture */
+.story-logos {
+  position: absolute;
+  top: calc(var(--spacing) * 3);
+  left: calc(var(--spacing) * 3);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 10);
+  margin: 0;
+  padding: 0 calc(var(--spacing) * 3);
+  list-style: none;
+  border-radius: calc(var(--spacing) * 5);
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(12px) saturate(1.6);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
+}
+.story-logos li {
+  display: flex;
+  align-items: center;
+}
+.story-logos li + li {
+  padding-left: calc(var(--spacing) * 3);
+  border-left: 1px solid rgb(0 0 0 / 0.12);
+}
+.story-logos img {
+  display: block;
+}
+.story-logo-text {
+  font-family: var(--font-system);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+/* The frosted foot: the same progressive blur as .strip-fade (six layers, each masked to a shorter band),
+   here from the bottom up, under a white tint that eases out, with fine noise over it. */
+.story-frost {
+  --dir: to top;
+  --band: calc(100% / 6);
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: calc(var(--spacing) * 44);
+  pointer-events: none;
+}
+.story-frost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/assets/noise.webp) 0 0 / calc(var(--spacing) * 16) calc(var(--spacing) * 16);
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+  mask-image: linear-gradient(to top, black 40%, transparent);
+}
+.story-frost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(255 255 255 / 0.88) 0%,
+    rgb(255 255 255 / 0.84) 56%,
+    rgb(255 255 255 / 0.62) 70%,
+    rgb(255 255 255 / 0.34) 82%,
+    rgb(255 255 255 / 0.12) 92%,
+    rgb(255 255 255 / 0) 100%
+  );
+}
+.story-frost i {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(var(--blur));
+  mask-image: linear-gradient(
+    var(--dir),
+    black calc(var(--end) - var(--band)),
+    transparent var(--end)
+  );
+  -webkit-mask-image: linear-gradient(
+    var(--dir),
+    black calc(var(--end) - var(--band)),
+    transparent var(--end)
+  );
+}
+.story-frost i:nth-child(1) {
+  --blur: 1px;
+  --end: 100%;
+}
+.story-frost i:nth-child(2) {
+  --blur: 2px;
+  --end: calc(100% * 5 / 6);
+}
+.story-frost i:nth-child(3) {
+  --blur: 4px;
+  --end: calc(100% * 4 / 6);
+}
+.story-frost i:nth-child(4) {
+  --blur: 6px;
+  --end: calc(100% * 3 / 6);
+}
+.story-frost i:nth-child(5) {
+  --blur: 10px;
+  --end: calc(100% * 2 / 6);
+}
+.story-frost i:nth-child(6) {
+  --blur: 16px;
+  --end: calc(100% / 6);
+}
+.story-copy {
+  position: absolute;
+  inset: auto calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+  z-index: 2;
+  font-family: var(--font-system);
+}
+.story-copy h3 {
+  margin: 0 0 calc(var(--spacing) * 1);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: calc(var(--spacing) * 5);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.story-copy p {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: -0.008em;
+  line-height: calc(var(--spacing) * 4.5);
+  color: #3c3c3c;
+  text-wrap: pretty;
+}
+.story-copy h3,
+.story-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.story-copy h3 {
+  min-height: calc(var(--spacing) * 10);
+}
+.story-copy p {
+  min-height: calc(var(--spacing) * 9);
+}
+/* The dots: three buttons (24px targets) over a Liquid Glass pill. */
+.story-dots {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: calc(var(--spacing) * 8);
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing) * 2);
+  border-radius: calc(var(--spacing) * 4);
+}
+.story-dots .story-dots-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    0 4px 12px rgb(0 0 0 / 0.07),
+    0 0 0 1px rgb(0 0 0 / 0.04);
+}
+.story-dots button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.story-dots button::before {
+  content: "";
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border-radius: calc(var(--spacing) * 1);
+  background: #8c8c8c;
+  transition:
+    width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s ease;
+}
+.story-dots button[aria-current="true"]::before {
+  width: calc(var(--spacing) * 5);
+  background: var(--color-ink);
+}
+.story-dots button:focus-visible {
+  outline: 2px solid var(--color-link);
+  border-radius: calc(var(--spacing) * 3);
+}
+@media (pointer: coarse) {
+  .story-dots button::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--spacing) * -2);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .story-frost i,
+  .story-frost::before {
+    display: none;
+  }
+  .story-frost::after {
+    background: linear-gradient(to top, #fff 56%, rgb(255 255 255 / 0));
+  }
+  .story-logos {
+    background: #fff;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story,
+  .story-dots button::before {
+    transition: none;
+  }
+}
+
 /* Logo wall: a grid of equal cells (3 columns, 5 from 36rem) with every logo centered in its
    cell, so columns and rows line up and the layout is symmetrical at any width.
    Gentle = grayscale at reduced opacity; the original colors come back on hover. */

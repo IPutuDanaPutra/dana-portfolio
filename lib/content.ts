@@ -279,6 +279,67 @@ export const collaborators: OrgLogo[] = [
   },
 ];
 
+export const STORIES_TITLE = "Stories from mentoring and facilitation";
+export const STORIES_DESCRIPTION =
+  "A closer look at how I mentor: where it started, what we built, and what it became.";
+
+/** A logo on a story card: an image (heights are multiples of 4, tuned for equal optical weight) or,
+ *  until the owner supplies the file, plain text in its place. */
+export type StoryLogo = { name: string; src?: string; width: number; height: number };
+
+/** Cards in "Stories from mentoring and facilitation". Keep `title` within 40 characters and `text`
+ *  within 64 so each fits two lines on the card. Image and copy are placeholders for now. */
+export type Story = {
+  slug: string;
+  title: string;
+  text: string;
+  logos: StoryLogo[];
+};
+
+export const stories: Story[] = [
+  {
+    slug: "story-1",
+    title: "Placeholder title, up to forty chars",
+    text: "Placeholder text of about sixty characters, in two lines.",
+    logos: [
+      { name: "Bank BRI", src: "/assets/logos/bank-bri.svg", width: 56, height: 20 },
+      {
+        name: "Apple Professional Learning Specialist",
+        src: "/assets/logos/apple-professional-learning-specialist.svg",
+        width: 56,
+        height: 20,
+      },
+    ],
+  },
+  {
+    slug: "story-2",
+    title: "Placeholder title, up to forty chars",
+    text: "Placeholder text of about sixty characters, in two lines.",
+    logos: [
+      { name: "GEMASTIK XIX", width: 80, height: 20 },
+      {
+        name: "Universitas Airlangga",
+        src: "/assets/logos/universitas-airlangga.webp",
+        width: 28,
+        height: 28,
+      },
+    ],
+  },
+  {
+    slug: "story-3",
+    title: "Placeholder title, up to forty chars",
+    text: "Placeholder text of about sixty characters, in two lines.",
+    logos: [
+      {
+        name: "Samsung Solve for Tomorrow",
+        src: "/assets/logos/samsung-solve-for-tomorrow.svg",
+        width: 64,
+        height: 28,
+      },
+    ],
+  },
+];
+
 export const SPEAKING_TITLE = "Where I've spoken and taught";
 export const SPEAKING_DESCRIPTION =
   "A few highlights from many invitations, on stages and in classrooms, online and offline, where practice meets designers, builders, and founders.";
