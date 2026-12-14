@@ -84,14 +84,14 @@ export default function Home() {
           <OrgLogos logos={collaborators} className="centered" />
         </section>
 
-        <section>
+        <section data-hover-sound>
           <SectionHeader title="Experiments" description="Where ideas become working things." />
           {experiments.map((e) => (
             <WorkItem key={e.href} work={e} />
           ))}
         </section>
 
-        <section>
+        <section data-hover-sound>
           <SectionHeader
             title="Writings"
             description="Notes on how design works in practice, and how it can work better."

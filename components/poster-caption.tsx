@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { CaptionText } from "./caption-text";
 import { refreshGlass } from "./glass/redraw";
 import { GlassSurface } from "./glass-surface";
-import { hoverSound } from "./hover-sound";
 import { useFollow } from "./use-follow";
 import { useGlassArmed } from "./use-glass-armed";
 import { speaking } from "@/lib/content";
@@ -59,7 +58,6 @@ export function PosterCaption() {
     const over = (e: PointerEvent) => {
       const el = poster(e.target);
       if (!el) return;
-      if (el !== current.current && e.pointerType === "mouse") hoverSound();
       current.current = el;
       setSlug(el.dataset.poster ?? "");
       if (!isOpen.current) {

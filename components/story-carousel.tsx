@@ -55,8 +55,14 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
   }, [stories.length]);
 
   // The glass reads a picture of the page, so once a card has settled (scrolled, scaled) the picture is
-  // painted again and the glass over the logos shows what is now behind it.
+  // painted again and the glass over the logos shows what is now behind it. Not on mount: nothing has moved
+  // yet, and the repaint (about 60 ms) would land in the visitor's first scroll.
+  const mounted = useRef(false);
   useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
     const timer = setTimeout(() => refreshGlass(track.current), 650);
     return () => clearTimeout(timer);
   }, [current]);
@@ -97,12 +103,12 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`/assets/stories/${story.image}-240.avif 1x, /assets/stories/${story.image}-480.avif 2x`}
+                    srcSet={`/assets/stories/${story.image}-frost-240.avif 1x, /assets/stories/${story.image}-frost-480.avif 2x`}
                   />
                   <img
                     className="story-img"
-                    src={`/assets/stories/${story.image}-240.webp`}
-                    srcSet={`/assets/stories/${story.image}-240.webp 1x, /assets/stories/${story.image}-480.webp 2x`}
+                    src={`/assets/stories/${story.image}-frost-240.webp`}
+                    srcSet={`/assets/stories/${story.image}-frost-240.webp 1x, /assets/stories/${story.image}-frost-480.webp 2x`}
                     alt={story.alt}
                     width={240}
                     height={332}
@@ -131,11 +137,6 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                       </li>
                     ))}
                   </ul>
-                </div>
-                <div className="story-frost" aria-hidden="true">
-                  {Array.from({ length: 6 }, (_, n) => (
-                    <i key={n} />
-                  ))}
                 </div>
                 <div className="story-copy">
                   <h3>{story.title}</h3>

@@ -382,6 +382,11 @@ export class GlassRenderer {
     return this.version === page.version && !!this.blurred;
   }
 
+  /** Loads the page picture ahead of the first draw (see `warm` in manager.ts). */
+  prepare(page: PageTexture, blur: number) {
+    if (!this.lost) this.load(page, blur);
+  }
+
   /** Takes the page picture and blurs it (once; draws only read the result). */
   private load(page: PageTexture, blur: number) {
     if (this.version === page.version && this.blurredFor === blur && this.blurred) return true;

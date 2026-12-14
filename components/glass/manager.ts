@@ -44,6 +44,7 @@ function repaintLater() {
     if (instances.size) {
       paintPage(stale, redrawAll);
       redrawAll();
+      warmLater();
     }
   }) as number;
 }
@@ -101,6 +102,35 @@ function loadNext() {
   const next = loading.shift();
   if (next && instances.has(next) && visible(next.host)) draw(next);
   if (loading.length) loadingFrame = requestAnimationFrame(loadNext);
+}
+
+// Pieces that are on the page but not in view yet (the stories' chips and dots below the fold) load the new
+// page picture in idle time, one per idle slot, so that scrolling to them does not have to upload and blur it
+// in the middle of a frame (a first scroll used to drop frames exactly there). Only those within about two
+// screens, and never the hidden ones (tooltips): each loaded piece keeps about 20 MB of textures.
+let warming = 0;
+
+function warmable(host: HTMLElement) {
+  if (!host.isConnected || !host.offsetWidth || getComputedStyle(host).visibility === "hidden")
+    return false;
+  const { top, bottom } = host.getBoundingClientRect();
+  return bottom > -innerHeight && top < innerHeight * 2;
+}
+
+function warmNext() {
+  warming = 0;
+  const page = currentPage();
+  if (!page || isStale()) return;
+  const next = [...instances].find(
+    (i) => !i.renderer.lost && !i.renderer.ready(page) && !visible(i.host) && warmable(i.host),
+  );
+  if (!next) return;
+  next.renderer.prepare(page, CLEAR_LOOK.blur);
+  warming = later(warmNext) as number;
+}
+
+function warmLater() {
+  if (!warming) warming = later(warmNext) as number;
 }
 
 function redrawAll() {
@@ -176,6 +206,7 @@ export function registerGlass(host: HTMLElement, canvas: HTMLCanvasElement) {
   later(() => {
     if (instances.has(instance) && (!currentPage() || isStale())) paintPage(stale, redrawAll);
     if (visible(host)) draw(instance);
+    warmLater();
   });
   return () => {
     watch.disconnect();

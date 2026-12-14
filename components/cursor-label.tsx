@@ -30,7 +30,8 @@ export function CursorLabel() {
     const over = (e: PointerEvent) => {
       const el = e.pointerType === "mouse" ? link(e.target) : null;
       if (!el) return;
-      if (el !== current.current) hoverSound();
+      // the glass tick is only for the home page's Experiments and Writings (`data-hover-sound`)
+      if (el !== current.current && el.closest("[data-hover-sound]")) hoverSound();
       current.current = el;
       setText(el.dataset.cursorText ?? "");
       // Appear at the pointer; moving between links keeps gliding instead of re-appearing.
