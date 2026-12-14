@@ -1,3 +1,4 @@
+import { BRI_CASE_PATH, BRI_CASE_PUBLISHED } from "@/lib/bri-case-study";
 import {
   captionText,
   communities,
@@ -48,7 +49,12 @@ const graph = {
       inLanguage: "en",
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
-      hasPart: [{ "@id": speakingId }, { "@id": storiesId }],
+      hasPart: [
+        { "@id": speakingId },
+        { "@id": storiesId },
+        // the published case study (its Article is described on its own page)
+        ...(BRI_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${BRI_CASE_PATH}#article` }] : []),
+      ],
     },
     {
       "@type": "Person",

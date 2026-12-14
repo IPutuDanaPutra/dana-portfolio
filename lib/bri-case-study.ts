@@ -42,15 +42,14 @@ export const briPhotos: readonly BriPhoto[] = [
   },
 ];
 
-/** The page is built but unlisted until the owner clears the open items (permission from BRI, BINUS and
- *  Apple Developer Academy; the backlog claim; participant consent for the faces in the photos).
- *  While false: noindex, left out of the sitemap, and the BRI story card on the home page is not a link.
- *  To publish: set true, then add the page to public/llms.txt by hand. */
-export const BRI_CASE_PUBLISHED = false;
+/** Published (2026-12-15: the owner confirmed the permissions): indexable, in the sitemap and in
+ *  public/llms.txt, linked from the home page's BRI story card and from the home JSON-LD. Set it to false to
+ *  pull the page back to unlisted (noindex, out of the sitemap, card not linked; llms.txt is by hand). */
+export const BRI_CASE_PUBLISHED = true;
 
-/** Whether the home page links to the page ("See details" on the BRI card). True once published, and in every
- *  environment that is not Vercel Production (local runs, Previews), so the owner can try the whole flow
- *  before it goes live; Production stays unlinked until BRI_CASE_PUBLISHED is true. */
+/** Whether the home page links to the page ("See details" on the BRI card): once published, and in every
+ *  environment that is not Vercel Production (local runs, Previews), which lets a draft be tried before it
+ *  goes live. */
 export const BRI_CASE_LINKED = BRI_CASE_PUBLISHED || process.env.VERCEL_ENV !== "production";
 
 export const briCase = {
