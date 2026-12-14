@@ -318,8 +318,8 @@ export const stories: Story[] = [
   {
     image: "gemastik-xix-unair-baru-bangun-team",
     alt: "Documentation of the Baru Bangun team from Universitas Airlangga working on GEMASTIK XIX: a grid of photos of the members at laptops in cafés and meeting rooms, and posing together in blue jackets.",
-    title: "Placeholder title, up to forty chars",
-    text: "Placeholder text of about sixty characters, in two lines.",
+    title: "From jury critique to the podium",
+    text: "Mentored a team to 3rd place and Best Paper, GEMASTIK XIX 2026.",
     logos: [
       { name: "GEMASTIK XIX", src: "/assets/logos/gemastik-xix.svg", width: 63, height: 24 },
       {
