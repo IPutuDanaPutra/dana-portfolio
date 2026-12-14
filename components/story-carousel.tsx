@@ -17,7 +17,7 @@ const Glass = dynamic(() => import("./glass/glass").then((m) => m.Glass), {
  *  content, not its parent, so swapping CSS glass for the WebGL one never remounts the content. */
 function Plate({ armed }: { armed: boolean }) {
   return armed ? (
-    <Glass className="story-plate" aria-hidden="true" />
+    <Glass className="story-plate" look="clear" aria-hidden="true" />
   ) : (
     <div className="story-plate glass-css" aria-hidden="true" />
   );
@@ -152,6 +152,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
       </div>
 
       <div className="story-dots">
+        <span className="story-aura" aria-hidden="true" />
         <Plate armed={armed} />
         {stories.map((story, i) => (
           <button

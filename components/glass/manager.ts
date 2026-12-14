@@ -9,7 +9,7 @@ import {
   paintRegion,
 } from "./page-picture";
 import { setRedraw } from "./redraw";
-import { GlassRenderer } from "./renderer";
+import { CLEAR_LOOK, GlassRenderer } from "./renderer";
 
 type Instance = { host: HTMLElement; renderer: GlassRenderer; radius: number; size: string };
 
@@ -75,14 +75,18 @@ function draw(instance: Instance) {
     instance.radius = parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0;
   }
   const rect = host.getBoundingClientRect();
-  const ok = renderer.draw(page, {
-    width,
-    height,
-    radius: instance.radius,
-    x: rect.left + scrollX - page.docX,
-    y: rect.top + scrollY - page.docY,
-    density: Math.min(devicePixelRatio || 1, 2),
-  });
+  const ok = renderer.draw(
+    page,
+    {
+      width,
+      height,
+      radius: instance.radius,
+      x: rect.left + scrollX - page.docX,
+      y: rect.top + scrollY - page.docY,
+      density: Math.min(devicePixelRatio || 1, 2),
+    },
+    host.dataset.look === "clear" ? CLEAR_LOOK : undefined,
+  );
   if (ok) host.setAttribute("data-gl", "");
 }
 

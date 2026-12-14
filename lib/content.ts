@@ -317,7 +317,7 @@ export const stories: Story[] = [
   },
   {
     image: "gemastik-xix-unair-mentoring",
-    alt: "Collage from mentoring GEMASTIK XIX teams at Universitas Airlangga: a Figma flow on a laptop screen, a hand-drawn storyboard, an online mentoring call, and video frames of the students' demo.",
+    alt: "GEMASTIK XIX results for Division IV, User Experience Design: the Universitas Airlangga team Baru Bangun won third place (bronze medal) and Best Paper. Between the two result slides, team members rest on sofas.",
     title: "Placeholder title, up to forty chars",
     text: "Placeholder text of about sixty characters, in two lines.",
     logos: [
