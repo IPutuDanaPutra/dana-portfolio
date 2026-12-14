@@ -152,7 +152,6 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
       </div>
 
       <div className="story-dots">
-        <span className="story-aura" aria-hidden="true" />
         <Plate armed={armed} />
         {stories.map((story, i) => (
           <button

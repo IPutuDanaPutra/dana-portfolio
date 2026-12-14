@@ -316,8 +316,8 @@ export const stories: Story[] = [
     ],
   },
   {
-    image: "gemastik-xix-unair-mentoring",
-    alt: "GEMASTIK XIX results for Division IV, User Experience Design: the Universitas Airlangga team Baru Bangun won third place (bronze medal) and Best Paper. Between the two result slides, team members rest on sofas.",
+    image: "gemastik-xix-unair-baru-bangun-team",
+    alt: "Documentation of the Baru Bangun team from Universitas Airlangga working on GEMASTIK XIX: a grid of photos of the members at laptops in cafés and meeting rooms, and posing together in blue jackets.",
     title: "Placeholder title, up to forty chars",
     text: "Placeholder text of about sixty characters, in two lines.",
     logos: [

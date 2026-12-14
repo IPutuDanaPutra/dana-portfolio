@@ -863,23 +863,6 @@ section {
     inset -1px 0 1px rgb(0 0 0 / 0.07),
     inset 0 0 12px rgb(0 0 0 / 0.05);
 }
-/* a soft light behind the pill: glass needs something to bend, and the glass reads a picture of the page
-   that holds real elements (not pseudo-elements), so this is one. Apple blue into lavender, fading out. */
-.story-aura {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(var(--spacing) * 56);
-  height: calc(var(--spacing) * 16);
-  translate: -50% -50%;
-  background: radial-gradient(
-    closest-side,
-    rgb(0 102 204 / 0.32),
-    rgb(150 120 255 / 0.18) 60%,
-    rgb(255 255 255 / 0)
-  );
-  pointer-events: none;
-}
 .story-dots button {
   position: relative;
   display: grid;
@@ -924,9 +907,6 @@ section {
   }
   .story-frost::after {
     background: linear-gradient(to top, #fff 56%, rgb(255 255 255 / 0));
-  }
-  .story-aura {
-    display: none;
   }
   .story-logos .story-plate::before {
     inset: 0;
