@@ -4,14 +4,10 @@ import { useEffect, useRef, type HTMLAttributes } from "react";
 import { registerGlass } from "./manager";
 
 /** Liquid Glass: bends, frosts and lights the page behind it (WebGL2, the same look in every
- *  browser). Plain CSS glass until the first draw and without WebGL2. The element takes its shape
- *  from the border radius in `className` (`look="clear"` is the fainter, stronger-bending glass of small floating controls); a moving glass is redrawn with `redrawGlass`. */
-export function Glass({
-  className = "",
-  look,
-  children,
-  ...rest
-}: HTMLAttributes<HTMLDivElement> & { look?: "clear" }) {
+ *  browser and in every piece: the clear glass). Plain CSS glass until the first draw and without WebGL2.
+ *  The element takes its shape from the border radius in `className`; a moving glass is redrawn with
+ *  `redrawGlass`. */
+export function Glass({ className = "", children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -21,7 +17,7 @@ export function Glass({
   }, []);
 
   return (
-    <div ref={host} className={`glass ${className}`} data-glass data-look={look} {...rest}>
+    <div ref={host} className={`glass ${className}`} data-glass {...rest}>
       <canvas ref={canvas} className="glass-canvas" aria-hidden="true" />
       {children}
     </div>

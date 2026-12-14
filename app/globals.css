@@ -608,6 +608,9 @@ section {
 }
 .stories-track > ul > li {
   flex: none;
+  scroll-margin-top: calc(
+    var(--spacing) * 28
+  ); /* a link to a story leaves the section header in view */
   width: calc(var(--spacing) * 60);
   scroll-snap-align: center;
 }
@@ -638,39 +641,70 @@ section {
   height: 100%;
   object-fit: cover;
 }
-/* the glass plate under the logos and the dots; clipped to its rounded shape */
-.story-plate {
+/* Liquid Glass, one recipe for every piece of it: the story chips and dots, the case study's top bar, the
+   cursor pill, the tooltip and the poster caption. The same look in the renderer (components/glass/manager.ts
+   always draws the clear look), the same plate, the same shadow. A piece is a host that sets the shape
+   (border radius) and size, holding a `.lg-plate` (the glass) and, where it has content, `.lg-content`;
+   `GlassSurface` (components/glass-surface.tsx) is that host for the floating ones. */
+.lg-surface {
+  position: relative;
+  isolation: isolate;
+}
+.lg-content {
+  position: relative;
+}
+.lg-plate {
   position: absolute;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
+  box-shadow:
+    0 10px 22px -8px rgb(0 0 0 / 0.26),
+    0 2px 6px rgb(0 0 0 / 0.08),
+    0 0 0 0.5px rgb(0 0 0 / 0.14);
 }
-/* the sheen over the glass: a bright line along the top edge, a faint shade along the bottom one and a
-   light that fades down the face, so the plate reads as glass even over white */
-.story-plate::after {
+/* a feathered white veil keeps text and logos readable on any picture; the rim of the glass (where the lens
+   bends the picture) stays clear */
+.lg-plate::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * 1.5);
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0.8);
+  filter: blur(4px);
+}
+/* the sheen: a bright line along the top edge, a faint shade along the others and a light that fades down
+   the face, so the plate reads as glass even over white */
+.lg-plate::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 55%);
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.9) 0%,
+    rgb(255 255 255 / 0) 42%,
+    rgb(0 0 0 / 0.05) 100%
+  );
   box-shadow:
-    inset 0 1px 0.5px rgb(255 255 255 / 0.95),
-    inset 0 -1px 1px rgb(0 0 0 / 0.1),
-    inset 0 0 0 1px rgb(255 255 255 / 0.35);
+    inset 0 1.5px 1px rgb(255 255 255),
+    inset 0 -1.5px 1px rgb(0 0 0 / 0.14),
+    inset 1px 0 1px rgb(255 255 255 / 0.7),
+    inset -1px 0 1px rgb(0 0 0 / 0.07),
+    inset 0 0 12px rgb(0 0 0 / 0.05);
 }
-/* a white veil keeps the logos' colors readable on any picture; it is feathered, so the rim of the glass
-   (where the lens bends the picture) stays clear */
-.story-logos .story-plate::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--spacing) * 1.5);
-  border-radius: calc(var(--spacing) * 4);
-  background: rgb(255 255 255 / 0.86);
-  filter: blur(4px);
-}
-.story-logos .glass-css {
+/* before the WebGL glass loads (and without WebGL2) the plate is the veil and the sheen alone */
+.lg-plate.glass-css {
   background: none;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
+  backdrop-filter: none;
+  border: 0;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lg-plate::before {
+    inset: 0;
+    filter: none;
+    background: #fff;
+  }
 }
 /* logos: one frosted white chip, top left, so their colors keep their contrast on any picture */
 .story-logos {
@@ -853,27 +887,6 @@ section {
   padding: 0 calc(var(--spacing) * 2);
   border-radius: calc(var(--spacing) * 4);
 }
-.story-dots .story-plate {
-  box-shadow:
-    0 10px 22px -8px rgb(0 0 0 / 0.26),
-    0 2px 6px rgb(0 0 0 / 0.08),
-    0 0 0 0.5px rgb(0 0 0 / 0.14);
-}
-/* the pill's sheen is stronger than the logos': it floats over a white page */
-.story-dots .story-plate::after {
-  background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.9) 0%,
-    rgb(255 255 255 / 0) 42%,
-    rgb(0 0 0 / 0.05) 100%
-  );
-  box-shadow:
-    inset 0 1.5px 1px rgb(255 255 255),
-    inset 0 -1.5px 1px rgb(0 0 0 / 0.14),
-    inset 1px 0 1px rgb(255 255 255 / 0.7),
-    inset -1px 0 1px rgb(0 0 0 / 0.07),
-    inset 0 0 12px rgb(0 0 0 / 0.05);
-}
 .story-dots button {
   position: relative;
   display: grid;
@@ -918,11 +931,6 @@ section {
   }
   .story-frost::after {
     background: linear-gradient(to top, #fff 56%, rgb(255 255 255 / 0));
-  }
-  .story-logos .story-plate::before {
-    inset: 0;
-    filter: none;
-    background: #fff;
   }
 }
 @media (prefers-reduced-motion: reduce) {

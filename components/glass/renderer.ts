@@ -377,6 +377,11 @@ export class GlassRenderer {
     return true;
   }
 
+  /** Whether the next draw can go ahead without loading (uploading and blurring) a new page picture. */
+  ready(page: PageTexture) {
+    return this.version === page.version && !!this.blurred;
+  }
+
   /** Takes the page picture and blurs it (once; draws only read the result). */
   private load(page: PageTexture, blur: number) {
     if (this.version === page.version && this.blurredFor === blur && this.blurred) return true;

@@ -24,12 +24,17 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
 
   // Opens on the middle card. Until then the CSS shifts the list by one card, so the server's HTML
   // looks the same.
+  // A link such as /#story-<image> (the case study's "more stories") opens it on that card instead.
   useLayoutEffect(() => {
     const el = track.current;
     if (!el) return;
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const wanted = stories.findIndex((s) => `story-${s.image}` === hash);
+    const index = wanted >= 0 ? wanted : start;
     el.dataset.ready = "";
-    el.scrollLeft = start * step();
-  }, [start]);
+    el.scrollLeft = index * step();
+    setCurrent(index);
+  }, [start, stories]);
 
   useEffect(() => {
     const el = track.current;
@@ -87,7 +92,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
       >
         <ul>
           {stories.map((story, i) => (
-            <li key={story.image}>
+            <li key={story.image} id={`story-${story.image}`}>
               <article className="story" data-current={i === current}>
                 <picture>
                   <source

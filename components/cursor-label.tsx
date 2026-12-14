@@ -1,19 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { GlassSurface } from "./glass-surface";
 import { hoverSound } from "./hover-sound";
 import { Icon } from "./icon";
 import { useFollow } from "./use-follow";
 import { useGlassArmed } from "./use-glass-armed";
-
-const GLASS_CLASS = "cursor-glass rounded-full";
-
-// Same glass as the roles tooltip: the chunk is shared, loaded on the first mouse move.
-const Glass = dynamic(() => import("./glass/glass").then((m) => m.Glass), {
-  ssr: false,
-  loading: () => <div className={`${GLASS_CLASS} glass-css`} />,
-});
 
 const OFFSET_X = 16; // px right of the pointer
 const OFFSET_Y = 20; // px below the pointer
@@ -74,11 +66,9 @@ export function CursorLabel() {
 
   return (
     <div className="cursor-label" data-open={open} ref={pill} aria-hidden="true">
-      {armed ? (
-        <Glass className={GLASS_CLASS}>{content}</Glass>
-      ) : (
-        <div className={`${GLASS_CLASS} glass-css`}>{content}</div>
-      )}
+      <GlassSurface armed={armed} className="rounded-full" contentClassName="cursor-glass">
+        {content}
+      </GlassSurface>
     </div>
   );
 }

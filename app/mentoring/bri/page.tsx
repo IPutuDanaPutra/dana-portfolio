@@ -16,7 +16,6 @@ import { Glyph, type GlyphName } from "@/components/case-study/glyph";
 import {
   ClientsRules,
   CutTheScope,
-  IllustrationDefs,
   OneCaseStartToFinish,
   PracticeOverLecture,
 } from "@/components/case-study/illustrations";
@@ -160,7 +159,6 @@ export default function BriCaseStudy() {
     <>
       <EdgeFade edge="top" />
       <EdgeFade edge="bottom" />
-      <IllustrationDefs />
       <main className="cs">
         {card ? (
           <GlassBar
@@ -294,7 +292,11 @@ export default function BriCaseStudy() {
           <ul className="cs-more">
             {moreStories.map((story) => (
               <li key={story.image}>
-                <Link className="cs-more-card" href="/#stories" data-cursor-text="See all stories">
+                <Link
+                  className="cs-more-card"
+                  href={`/#story-${story.image}`}
+                  data-cursor-text="See story"
+                >
                   <h3>{story.title}</h3>
                   <p>{story.text}</p>
                 </Link>

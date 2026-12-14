@@ -12,6 +12,24 @@
   --cs-faint: #a8a5a0;
   --cs-card-radius: calc(var(--spacing) * 5);
   --cs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* all twelve Apple system colors as a fan from the top right corner (red, orange, brown, yellow, green,
+     mint, teal, cyan, blue, indigo, purple, pink), the signature of the page's two highlighted cards and of
+     the hover light on the links; grain comes from the same noise tile as the home page's frosted foot */
+  --aurora: conic-gradient(
+    from 180deg at 100% 0%,
+    #ff2d55 0deg,
+    #ff3b30 8deg,
+    #ff9500 16deg,
+    #a2845e 24deg,
+    #ffcc00 32deg,
+    #34c759 41deg,
+    #00c7be 49deg,
+    #30b0c7 57deg,
+    #32ade6 65deg,
+    #007aff 73deg,
+    #5856d6 81deg,
+    #af52de 90deg
+  );
   font-family: var(--font-system);
   letter-spacing: -0.011em;
 }
@@ -39,32 +57,17 @@
   outline-offset: 3px;
   border-radius: calc(var(--spacing) * 1);
 }
-.cs-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
 
-/* the frosted card every box shares: translucent white, a soft tint of its
-   own hue in the corner, a hairline and a lit top edge instead of a border */
+/* the card every box shares: white, a gray hairline, nothing else (no shadow, no tint); only the
+   emphasized one takes a ring, and only the links lift (see .cs-more-card) */
 .cs-step,
 .cs-card,
 .cs-questions li,
 .cs-facts li,
 .cs-stats li,
 .cs-decisions li {
-  background:
-    radial-gradient(
-      120% 100% at 0% 0%,
-      color-mix(in srgb, var(--hue, transparent) 10%, transparent),
-      transparent 62%
-    ),
-    linear-gradient(180deg, rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.62));
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.05),
-    0 14px 30px -20px rgb(0 0 0 / 0.22),
-    inset 0 1px 0 rgb(255 255 255 / 0.95);
+  background: #fff;
+  border: 1px solid var(--color-rule);
 }
 
 /* top bar: two pieces of Liquid Glass (a round back button and the story's title and description), in the
@@ -85,9 +88,6 @@
   flex: none;
   height: calc(var(--spacing) * 11);
   pointer-events: auto;
-  box-shadow:
-    0 16px 32px -16px rgb(0 0 0 / 0.28),
-    0 2px 6px rgb(0 0 0 / 0.06);
 }
 .cs-nav {
   width: calc(var(--spacing) * 11);
@@ -98,21 +98,6 @@
   min-width: 0;
   padding: calc(var(--spacing) * 1) calc(var(--spacing) * 5);
   border-radius: calc(var(--spacing) * 5.5);
-}
-/* a feathered white veil keeps the text readable over any picture; the rim of the glass stays clear */
-.cs-nav .story-plate::before,
-.cs-info .story-plate::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--spacing) * 1.5);
-  border-radius: calc(var(--spacing) * 4);
-  background: rgb(255 255 255 / 0.74);
-  filter: blur(4px);
-}
-.cs-nav .glass-css,
-.cs-info .glass-css {
-  background: none;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
 }
 .cs-nav-link {
   position: absolute;
@@ -392,19 +377,15 @@
   width: calc(var(--spacing) * 9);
   height: calc(var(--spacing) * 9);
   border-radius: calc(var(--spacing) * 3);
-  background: linear-gradient(180deg, #fff, var(--cs-tile));
+  background: #f5f5f7;
   color: #3a3a3c;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.06),
-    inset 0 1px 0 #fff;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
 }
 .cs-tile[data-hue],
 [data-hue] > .cs-step-top > .cs-tile {
-  background: linear-gradient(180deg, var(--hue), color-mix(in srgb, var(--hue) 84%, black));
+  background: var(--hue);
   color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    0 8px 14px -8px color-mix(in srgb, var(--hue) 70%, transparent);
+  box-shadow: none;
 }
 .cs-tile svg {
   width: calc(var(--spacing) * 4.5);
@@ -417,16 +398,15 @@
   width: calc(var(--spacing) * 6);
   height: calc(var(--spacing) * 6);
   border-radius: 50%;
-  background: linear-gradient(180deg, #48484a, #1d1d1f);
+  background: #1d1d1f;
   color: #fff;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 [data-hue] > .cs-step-top > .cs-num {
-  background: linear-gradient(180deg, var(--hue), color-mix(in srgb, var(--hue) 84%, black));
+  background: color-mix(in srgb, var(--hue) 82%, black); /* white digits keep 4.5:1 */
 }
 .cs-kicker {
   margin: 0;
@@ -500,22 +480,46 @@
   line-height: 1.5;
   color: var(--color-ink-soft);
 }
-/* the strong card: indigo into blue, lit from the top, like an Apple hero tile */
+/* The highlighted card: a deep base with the Apple aurora fanning out of its top right corner and fine grain
+   over it; the text sits in the dark part, away from the colors. */
 .cs-card[data-tone="strong"],
 .cs-step[data-tone="strong"] {
-  background: linear-gradient(145deg, #4a48c8, #0b5fe0);
+  overflow: hidden;
+  isolation: isolate;
+  border-color: transparent;
+  background: #12121f;
   color: #fff;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.18) inset,
-    0 24px 40px -20px rgb(52 80 214 / 0.65);
+}
+.cs-card[data-tone="strong"]::before,
+.cs-step[data-tone="strong"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px; /* over the transparent 1px border too, so no dark edge shows */
+  z-index: -2;
+  background: var(--aurora);
+  -webkit-mask-image: radial-gradient(
+    ellipse 100% 120% at 100% 0%,
+    #000 0%,
+    rgb(0 0 0 / 0.78) 30%,
+    transparent 62%
+  );
+  mask-image: radial-gradient(
+    ellipse 100% 120% at 100% 0%,
+    #000 0%,
+    rgb(0 0 0 / 0.78) 30%,
+    transparent 62%
+  );
 }
 .cs-card[data-tone="strong"]::after,
 .cs-step[data-tone="strong"]::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px;
+  z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 40%);
+  background: url(/assets/noise.webp);
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
   pointer-events: none;
 }
 .cs-card[data-tone="strong"] p,
@@ -524,8 +528,9 @@
 }
 .cs-card[data-tone="strong"] .cs-tile,
 .cs-step[data-tone="strong"] .cs-tile {
-  background: rgb(255 255 255 / 0.2);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
 }
 .cs-step[data-tone="strong"] .cs-kicker {
   color: #fff;
@@ -543,8 +548,8 @@
   padding: 0;
   list-style: none;
 }
-/* At rest, a gray hairline and nothing else. On hover (or keyboard focus) the card rises a little and a soft
-   blue-to-indigo light grows out of its top right corner. */
+/* At rest, a gray hairline and nothing else. On hover (or keyboard focus) the card rises a little and the
+   Apple aurora, grainy and soft, grows out of its top right corner. */
 .cs-more-card {
   position: relative;
   display: block;
@@ -565,14 +570,22 @@
 .cs-more-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
+  inset: 0;
   z-index: -1;
-  width: 80%;
-  height: 100%;
-  background:
-    radial-gradient(90% 110% at 100% 0%, rgb(0 122 255 / 0.2), transparent 62%),
-    radial-gradient(60% 80% at 100% 0%, rgb(88 86 214 / 0.16), transparent 70%);
+  background-image: url(/assets/noise.webp), var(--aurora);
+  background-blend-mode: soft-light, normal;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 110% at 100% 0%,
+    rgb(0 0 0 / 0.55) 0%,
+    rgb(0 0 0 / 0.3) 38%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 110% at 100% 0%,
+    rgb(0 0 0 / 0.55) 0%,
+    rgb(0 0 0 / 0.3) 38%,
+    transparent 70%
+  );
   opacity: 0;
   transition: opacity 0.6s ease;
 }
@@ -674,10 +687,8 @@
   text-wrap: pretty;
 }
 .cs-step[data-tone="emphasis"] {
-  background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.86));
-  box-shadow:
-    0 0 0 1.5px var(--hue),
-    0 24px 36px -22px color-mix(in srgb, var(--hue) 65%, transparent);
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px var(--hue);
 }
 .cs-next {
   position: absolute;
@@ -718,17 +729,11 @@
 .cs-decisions li {
   padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 5);
   border-radius: calc(var(--spacing) * 6);
-  transition:
-    translate 0.3s ease,
-    box-shadow 0.3s ease;
 }
 .cs-art {
   padding: calc(var(--spacing) * 1);
   border-radius: calc(var(--spacing) * 4);
-  background:
-    radial-gradient(80% 100% at 0% 0%, rgb(0 122 255 / 0.1), transparent 64%),
-    radial-gradient(70% 90% at 100% 100%, rgb(88 86 214 / 0.08), transparent 62%), #fbfbfd;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.04);
+  background: #f7f7fa;
 }
 .cs-decisions h3 {
   margin: calc(var(--spacing) * 4) calc(var(--spacing) * 2) 0;
@@ -745,15 +750,6 @@
   color: var(--color-ink-soft);
   text-wrap: pretty;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .cs-decisions li:hover {
-    translate: 0 calc(var(--spacing) * -0.5);
-    box-shadow:
-      0 0 0 1px rgb(0 0 0 / 0.05),
-      0 28px 44px -26px rgb(0 0 0 / 0.32),
-      inset 0 1px 0 rgb(255 255 255 / 0.95);
-  }
-}
 
 /* decision illustrations (inline SVG in components/case-study/illustrations.tsx) */
 .il {
@@ -761,44 +757,68 @@
   width: 100%;
   height: auto;
 }
-.il-glass {
-  stroke: rgb(255 255 255 / 0.95);
-  stroke-width: 1.2;
-}
-.il-sh {
-  fill: rgb(27 27 58 / 0.05);
-}
-.il-sh-2 {
-  fill: rgb(27 27 58 / 0.07);
+.il-card {
+  fill: #fff;
+  stroke: #dedee4;
+  stroke-width: 1;
 }
 .il-dash {
-  stroke: var(--cs-faint);
-  stroke-width: 1.4;
+  stroke: #a1a1a8;
+  stroke-width: 1.2;
   stroke-dasharray: 4 3;
 }
 .il-dash.il-red {
-  stroke: #ff3b30;
+  stroke: #d70015;
+}
+.il-blue {
+  fill: var(--apple-blue);
+}
+.il-indigo {
+  fill: var(--apple-indigo);
+}
+.il-green {
+  fill: #248a3d;
+}
+.il-ink {
+  fill: #1d1d1f;
+}
+.il-badge {
+  stroke: #f7f7fa;
+  stroke-width: 1.5;
+}
+.il-thread {
+  fill: var(--apple-blue);
+  opacity: 0.35;
 }
 .il-bar-a {
-  fill: #aab0c4;
+  fill: #a1a1a8;
 }
 .il-bar-b {
-  fill: #d3d6e2;
+  fill: #d6d6dc;
 }
 .il-bar-w {
-  fill: rgb(255 255 255 / 0.9);
+  fill: rgb(255 255 255 / 0.85);
+}
+.il-dot-off {
+  fill: #d0d0d6;
 }
 .il-on {
   color: #fff;
 }
+.il-c-blue {
+  color: var(--apple-blue);
+}
+.il-c-red {
+  color: #d70015;
+}
 .il-link {
   fill: none;
-  stroke-width: 2;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.il-dot-off {
-  fill: #cfd1d9;
+.il-s-blue {
+  stroke: var(--apple-blue);
 }
 .il-pulse {
   fill: #fff;
@@ -841,18 +861,6 @@
   fill: var(--color-ink);
   font-size: 10px;
   font-weight: 600;
-}
-.il-c-blue {
-  color: var(--apple-blue);
-}
-.il-c-red {
-  color: #ff3b30;
-}
-.il-s-blue {
-  stroke: var(--apple-blue);
-}
-.il-s-indigo {
-  stroke: var(--apple-indigo);
 }
 
 /* the five questions: five boxes in order, joined by a short line */

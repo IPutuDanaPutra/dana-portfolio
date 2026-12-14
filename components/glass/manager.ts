@@ -85,13 +85,33 @@ function draw(instance: Instance) {
       y: rect.top + scrollY - page.docY,
       density: Math.min(devicePixelRatio || 1, 2),
     },
-    host.dataset.look === "clear" ? CLEAR_LOOK : undefined,
+    CLEAR_LOOK, // one look for every piece of glass, so they all render the same
   );
   if (ok) host.setAttribute("data-gl", "");
 }
 
+// A new picture of the page has to be uploaded and blurred by every piece of glass that shows it: the one
+// costly step. Pieces that are ready draw at once; the others load one per frame, so a repaint never stacks
+// several uploads into a single frame (what keeps the glass at 60 fps).
+let loading: Instance[] = [];
+let loadingFrame = 0;
+
+function loadNext() {
+  loadingFrame = 0;
+  const next = loading.shift();
+  if (next && instances.has(next) && visible(next.host)) draw(next);
+  if (loading.length) loadingFrame = requestAnimationFrame(loadNext);
+}
+
 function redrawAll() {
-  for (const instance of instances) if (visible(instance.host)) draw(instance);
+  const page = currentPage();
+  loading = [];
+  for (const instance of instances) {
+    if (!visible(instance.host)) continue;
+    if (page && !instance.renderer.ready(page)) loading.push(instance);
+    else draw(instance);
+  }
+  if (loading.length && !loadingFrame) loadingFrame = requestAnimationFrame(loadNext);
 }
 
 function redrawIn(scope: Element | null) {
