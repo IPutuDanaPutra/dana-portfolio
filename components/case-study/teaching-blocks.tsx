@@ -24,7 +24,11 @@ export function Lane({
   return (
     <ol className="cs-lane">
       {rows.map((row) => (
-        <li key={row.label} className="cs-lane-row">
+        <li
+          key={row.label}
+          className="cs-lane-row"
+          data-live={row.label.startsWith("Session") ? "" : undefined}
+        >
           <div className="cs-lane-when">
             <p className="cs-kicker">{row.label}</p>
             {row.date ? <p className="cs-lane-date">{row.date}</p> : null}
@@ -69,6 +73,14 @@ export function JuryConverge({
           </li>
         ))}
       </ul>
+      <svg
+        className="cs-jury-lines"
+        viewBox="0 0 56 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 16.7C28 16.7 28 50 56 50M0 50H56M0 83.3C28 83.3 28 50 56 50" />
+      </svg>
       <Arrow />
       <div className="cs-card" data-tone="strong">
         <Tile glyph={result.glyph} hue="neutral" />
@@ -118,7 +130,15 @@ export function StrongShaky({
   );
 }
 
-/** The hour as a list of blocks: a big minute count, what it was for, and a bar as long as the block is of
+const hourGlyphs: GlyphName[] = [
+  "heart",
+  "calculator",
+  "message-circle-question",
+  "list-checks",
+  "flag",
+];
+
+/** The hour as one strip (a segment per block, as long as the block) over a list of blocks: a big minute count, what it was for, and a bar as long as the block is of
  *  the longest (25 minutes); the longest is blue. Widths come from `data-min` in the CSS (no style attribute). */
 export function AgendaRows({
   rows,
@@ -126,22 +146,32 @@ export function AgendaRows({
   rows: readonly { minutes: number; title: string; text: string; longest: boolean }[];
 }) {
   return (
-    <ol className="cs-agenda">
-      {rows.map((row) => (
-        <li key={row.title}>
-          <p className="cs-min">
-            <span>{row.minutes}</span> min
-          </p>
-          <div className="cs-agenda-body">
-            <h3>{row.title}</h3>
-            <p>{row.text}</p>
-          </div>
-          <span className="cs-meter" aria-hidden="true">
-            <span data-min={row.minutes} data-longest={row.longest ? "" : undefined} />
+    <>
+      <div className="cs-hour" aria-hidden="true">
+        {rows.map((row, i) => (
+          <span key={row.title} data-min={row.minutes} data-longest={row.longest ? "" : undefined}>
+            <Glyph name={hourGlyphs[i] ?? "flag"} />
+            <b>{row.minutes}</b>
           </span>
-        </li>
-      ))}
-    </ol>
+        ))}
+      </div>
+      <ol className="cs-agenda">
+        {rows.map((row) => (
+          <li key={row.title}>
+            <p className="cs-min">
+              <span>{row.minutes}</span> min
+            </p>
+            <div className="cs-agenda-body">
+              <h3>{row.title}</h3>
+              <p>{row.text}</p>
+            </div>
+            <span className="cs-meter" aria-hidden="true">
+              <span data-min={row.minutes} data-longest={row.longest ? "" : undefined} />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }
 
@@ -231,7 +261,7 @@ export const PullQuote = ({ text, caption }: { text: string; caption: string }) 
 export function TwoCards({
   items,
 }: {
-  items: readonly { glyph: GlyphName; title: string; sub: string }[];
+  items: readonly { glyph: GlyphName; title: string; sub: string; art?: ReactNode }[];
 }): ReactNode {
   return (
     <div className="cs-two">
@@ -242,7 +272,11 @@ export function TwoCards({
           data-hue={i ? "blue" : undefined}
           data-tone={i ? "emphasis" : undefined}
         >
-          <Tile glyph={item.glyph} hue={i ? "blue" : "neutral"} />
+          {item.art ? (
+            <div className="cs-two-art">{item.art}</div>
+          ) : (
+            <Tile glyph={item.glyph} hue={i ? "blue" : "neutral"} />
+          )}
           <h3>{item.title}</h3>
           <p>{item.sub}</p>
         </div>

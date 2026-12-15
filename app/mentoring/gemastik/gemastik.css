@@ -158,7 +158,7 @@
 /* three jurors, one question */
 .cs-jury {
   display: grid;
-  grid-template-columns: 1fr calc(var(--spacing) * 9) 1fr;
+  grid-template-columns: 1fr calc(var(--spacing) * 14) 1fr;
   align-items: stretch;
 }
 .cs-jury-cards {
@@ -438,7 +438,256 @@
   gap: calc(var(--spacing) * 4);
 }
 
+/* illustrations (components/case-study/gemastik-illustrations.tsx): a quiet panel, the picture centered
+   in it, never wider than 440px so its text stays the size of the page's own */
+.cs-art-wide {
+  padding: calc(var(--spacing) * 3);
+  border-radius: calc(var(--spacing) * 6);
+  border: 1px solid var(--color-rule);
+  background: #f7f7fa;
+}
+.cs-art-wide .il-wide {
+  max-width: calc(var(--spacing) * 130);
+  margin-inline: auto;
+}
+.cs-section > .cs-art-wide {
+  margin-top: calc(var(--spacing) * 6);
+}
+.cs-section > .cs-shift + .cs-art-wide {
+  margin-top: calc(var(--spacing) * 4);
+}
+.cs-section > .cs-art-wide + .cs-shift {
+  margin-top: calc(var(--spacing) * 4);
+}
+.cs-section > .cs-p + .cs-art-wide {
+  margin-top: calc(var(--spacing) * 6);
+}
+.il-wide .il-text {
+  font-size: 11.5px; /* a little larger than BRI's: these pictures are drawn on 400px and shrink on phones */
+}
+.il-orange {
+  fill: #ff9500;
+}
+.il-area {
+  fill: var(--apple-indigo);
+  opacity: 0.14;
+}
+.il-curve {
+  fill: none;
+  stroke: var(--apple-indigo);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.il-axis {
+  stroke: #d6d6dc;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.il-guide {
+  fill: none;
+  stroke: #a1a1a8;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.il-halo {
+  fill: #ff9500;
+  opacity: 0.22;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.il-well {
+  fill: #f5f5f7;
+}
+.il-knob {
+  fill: #fff;
+}
+.il-c-soft {
+  color: #8e8e93;
+}
+.il-c-orange {
+  color: #c93400;
+}
+.il-c-green {
+  color: #248a3d;
+}
+.il-sm {
+  font-size: 13px;
+}
+.il-scene {
+  stroke: none;
+}
+.il-scene-green {
+  fill: rgb(52 199 89 / 0.12);
+}
+.il-scene-blue {
+  fill: rgb(0 122 255 / 0.1);
+}
+.il-ring {
+  fill: none;
+  stroke-width: 1.2;
+}
+.il-ring-green {
+  stroke: rgb(52 199 89 / 0.4);
+}
+.il-ring-blue {
+  stroke: rgb(0 122 255 / 0.35);
+}
+.cs-two-art {
+  overflow: hidden;
+  border-radius: calc(var(--spacing) * 3.5);
+}
+.cs-two-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cs-two .cs-card h3 {
+  margin-top: calc(var(--spacing) * 4);
+}
+
+/* the jurors' voices run together into one question */
+.cs-jury-lines {
+  display: block;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--apple-blue);
+  stroke-opacity: 0.55;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.cs-jury-lines path {
+  vector-effect: non-scaling-stroke;
+}
+.cs-jury-cards {
+  grid-auto-rows: 1fr;
+}
+.cs-jury > .cs-next {
+  display: none;
+}
+
+/* the weeks on a rail: a dot for each, joined by a hairline; Session 1 and 2 are blue (the live sessions) */
+.cs-lane-when {
+  position: relative;
+  padding-left: calc(var(--spacing) * 6);
+}
+.cs-lane-when::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--spacing) * 4.5);
+  left: 0;
+  width: calc(var(--spacing) * 2.5);
+  height: calc(var(--spacing) * 2.5);
+  border: 1.5px solid #c7c7cc;
+  border-radius: 50%;
+  background: #fff;
+}
+.cs-lane-row:not(:nth-last-child(2)) .cs-lane-when::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--spacing) * 7.5);
+  bottom: calc(var(--spacing) * -3 - 1.5px);
+  left: calc(var(--spacing) * 1.25 - 0.75px);
+  width: 1.5px;
+  background: #e5e5ea;
+}
+.cs-lane-row[data-live] .cs-lane-when::before {
+  border-color: var(--apple-blue);
+  background: var(--apple-blue);
+}
+
+/* the hour as one strip: a segment per block, as long as the block */
+.cs-lead + .cs-hour {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-hour {
+  display: flex;
+  gap: calc(var(--spacing) * 1);
+  margin-bottom: calc(var(--spacing) * 3);
+}
+.cs-hour span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 1.5);
+  min-width: 0;
+  height: calc(var(--spacing) * 10);
+  border-radius: calc(var(--spacing) * 3);
+  background: #f0f0f3;
+  color: #636366;
+  font-size: 0.8125rem;
+}
+.cs-hour span svg {
+  flex: none;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+.cs-hour b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cs-hour span[data-min="5"] {
+  flex: 5;
+}
+.cs-hour span[data-min="10"] {
+  flex: 10;
+}
+.cs-hour span[data-min="15"] {
+  flex: 15;
+}
+.cs-hour span[data-min="25"] {
+  flex: 25;
+}
+.cs-hour span[data-longest] {
+  background: var(--color-link); /* white digits keep 4.5:1 (the brighter blue gives 4.0) */
+  color: #fff;
+}
+.cs-hour span[data-min="15"] {
+  background: #dbeaff;
+  color: #0040dd;
+}
+
 /* phones */
+@media (prefers-reduced-motion: no-preference) {
+  .il-peak {
+    animation: il-peak 3.2s ease-in-out infinite;
+  }
+  .il-run-short {
+    animation: il-run-short 3.6s ease-in-out infinite;
+  }
+}
+@keyframes il-peak {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 0.22;
+  }
+  50% {
+    scale: 1.7;
+    opacity: 0.06;
+  }
+}
+@keyframes il-run-short {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    translate: 30px 0;
+    opacity: 1;
+  }
+  100% {
+    translate: 30px 0;
+    opacity: 0;
+  }
+}
+
 @media (max-width: 600px) {
   .cs-photos {
     margin-top: calc(var(--spacing) * 8);
@@ -486,6 +735,10 @@
     grid-template-columns: 1fr;
     gap: calc(var(--spacing) * 2);
   }
+  .cs-lane-when::before,
+  .cs-lane-when::after {
+    display: none;
+  }
   .cs-lane-when {
     display: flex;
     align-items: baseline;
@@ -506,6 +759,9 @@
   .cs-jury,
   .cs-pairs li {
     grid-template-columns: 1fr;
+  }
+  .cs-jury-lines {
+    display: none;
   }
   .cs-jury > .cs-next,
   .cs-pairs > li > .cs-next {

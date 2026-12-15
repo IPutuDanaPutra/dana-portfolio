@@ -10,6 +10,12 @@ import {
   type Hue,
   type StepItem,
 } from "@/components/case-study/blocks";
+import {
+  CommitInAdvance,
+  FreeScene,
+  PaidScene,
+  TheNightCurve,
+} from "@/components/case-study/gemastik-illustrations";
 import { GlassBar } from "@/components/case-study/glass-bar";
 import { type GlyphName } from "@/components/case-study/glyph";
 import { PolaroidBoard } from "@/components/case-study/polaroid-board";
@@ -155,6 +161,9 @@ export default function GemastikCaseStudy() {
               from={{ glyph: glyphOf(c.bet.shift.from.icon), ...c.bet.shift.from }}
               to={{ glyph: glyphOf(c.bet.shift.to.icon), ...c.bet.shift.to }}
             />
+            <div className="cs-art cs-art-wide">
+              <TheNightCurve />
+            </div>
             <Paragraphs items={c.bet.paragraphs} />
           </Section>
 
@@ -194,6 +203,9 @@ export default function GemastikCaseStudy() {
           >
             <QuestionRows heads={c.questions.heads} rows={c.questions.rows} />
             <Paragraphs items={c.questions.paragraphsBeforeShift} />
+            <div className="cs-art cs-art-wide">
+              <CommitInAdvance />
+            </div>
             <Shift
               from={{ glyph: glyphOf(c.questions.shift.from.icon), ...c.questions.shift.from }}
               to={{ glyph: glyphOf(c.questions.shift.to.icon), ...c.questions.shift.to }}
@@ -220,10 +232,11 @@ export default function GemastikCaseStudy() {
             <Paragraphs items={c.research.paragraphsBeforeQuote} />
             <PullQuote text={c.research.quote.text} caption={c.research.quote.caption} />
             <TwoCards
-              items={c.research.freePaid.map((item) => ({
+              items={c.research.freePaid.map((item, i) => ({
                 glyph: glyphOf(item.icon),
                 title: item.title,
                 sub: item.sub,
+                art: i ? <PaidScene /> : <FreeScene />,
               }))}
             />
             <Paragraphs items={c.research.paragraphs} />
