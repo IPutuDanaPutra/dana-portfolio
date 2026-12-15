@@ -16,33 +16,34 @@
   margin: calc(var(--spacing) * 10) 0 0;
 }
 .cs-photos .cs-board {
-  --pw: calc(var(--spacing) * 38);
-  height: calc(var(--spacing) * 132);
+  height: calc(
+    var(--spacing) * 140
+  ); /* the polaroids are BRI's: --pw 168px, a 148px-wide picture */
   margin-top: 0;
 }
 .cs-photos .polaroid[data-slot="0"] {
-  --left: 4%;
+  --left: 1%;
   --top: calc(var(--spacing) * 3);
   --tilt: -5deg;
 }
 .cs-photos .polaroid[data-slot="1"] {
-  --left: 38%;
+  --left: 36%;
   --top: calc(var(--spacing) * 9);
   --tilt: 3deg;
 }
 .cs-photos .polaroid[data-slot="2"] {
-  --left: 72%;
+  --left: 71%;
   --top: calc(var(--spacing) * 1);
   --tilt: -2deg;
 }
 .cs-photos .polaroid[data-slot="3"] {
-  --left: 17%;
-  --top: calc(var(--spacing) * 71);
+  --left: 14%;
+  --top: calc(var(--spacing) * 77);
   --tilt: 4deg;
 }
 .cs-photos .polaroid[data-slot="4"] {
-  --left: 54%;
-  --top: calc(var(--spacing) * 68);
+  --left: 53%;
+  --top: calc(var(--spacing) * 75);
   --tilt: -4deg;
   --z: 5;
 }
@@ -443,28 +444,27 @@
     margin-top: calc(var(--spacing) * 8);
   }
   .cs-photos .cs-board {
-    --pw: calc(var(--spacing) * 28);
-    height: calc(var(--spacing) * 148);
+    height: calc(var(--spacing) * 174);
   }
   .cs-photos .polaroid[data-slot="0"] {
-    --left: 8%;
+    --left: 4%;
     --top: calc(var(--spacing) * 2);
   }
   .cs-photos .polaroid[data-slot="1"] {
-    --left: 56%;
-    --top: calc(var(--spacing) * 8);
+    --left: 54%;
+    --top: calc(var(--spacing) * 9);
   }
   .cs-photos .polaroid[data-slot="2"] {
-    --left: 10%;
-    --top: calc(var(--spacing) * 52);
+    --left: 7%;
+    --top: calc(var(--spacing) * 59);
   }
   .cs-photos .polaroid[data-slot="3"] {
-    --left: 54%;
-    --top: calc(var(--spacing) * 58);
+    --left: 52%;
+    --top: calc(var(--spacing) * 67);
   }
   .cs-photos .polaroid[data-slot="4"] {
-    --left: 32%;
-    --top: calc(var(--spacing) * 102);
+    --left: 29%;
+    --top: calc(var(--spacing) * 122);
   }
   .cs-photos + .cs-facts {
     margin-top: calc(var(--spacing) * 10);

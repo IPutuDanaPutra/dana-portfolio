@@ -124,11 +124,7 @@ export default function GemastikCaseStudy() {
             <p className="cs-lede">{c.hero.lede}</p>
 
             <figure className="cs-photos">
-              <PolaroidBoard
-                photos={gemastikPhotos}
-                label="Photos from the project"
-                sizes="(max-width: 600px) 96px, 132px"
-              />
+              <PolaroidBoard photos={gemastikPhotos} label="Photos from the project" />
               <figcaption>{GEMASTIK_PHOTOS_CAPTION}</figcaption>
             </figure>
 
