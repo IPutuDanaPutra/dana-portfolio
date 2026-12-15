@@ -42,6 +42,9 @@ export const briPhotos: readonly CasePhoto[] = [
  *  pull the page back to unlisted (noindex, out of the sitemap, card not linked; llms.txt is by hand). */
 export const BRI_CASE_PUBLISHED = true;
 
+/** The day the page went live, for Article `datePublished` and `article:published_time`. */
+export const BRI_CASE_PUBLISHED_ON = "2026-12-15";
+
 /** Whether the home page links to the page ("See details" on the BRI card): once published, and in every
  *  environment that is not Vercel Production (local runs, Previews), which lets a draft be tried before it
  *  goes live. */

@@ -169,6 +169,8 @@ scores, no legal conclusions, no new claims.
   images) + `public/llms.txt` line (hand-written). Layout metadata is shallow-merged: a page that sets `openGraph`
   must set all of it.
 - `app/robots.ts`, `app/sitemap.ts`, `public/llms.txt`, `public/google…html` (never delete: Search Console).
+- Static files: `next.config.ts` sets `Cache-Control` for `/assets/*` (a week + a day of stale-while-revalidate; fonts a year, immutable). Files are not hashed: rename a file (or add `?v=`) when it must change sooner.
+- Case studies carry `datePublished` (`*_CASE_PUBLISHED_ON`) in the Article and `article:published_time`.
 - New page checklist: one H1, H2 per section, alt text on every picture, canonical, JSON-LD that matches visible
   content, no `noindex` unless intended, Lighthouse desktop 90+/95+/95+/95+.
 

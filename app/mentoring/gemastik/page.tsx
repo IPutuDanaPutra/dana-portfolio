@@ -35,6 +35,7 @@ import {
   GEMASTIK_CASE_OG_IMAGE,
   GEMASTIK_CASE_PATH,
   GEMASTIK_CASE_PUBLISHED,
+  GEMASTIK_CASE_PUBLISHED_ON,
   GEMASTIK_PHOTOS_CAPTION,
   gemastikCase as c,
   gemastikPhotos,
@@ -62,6 +63,7 @@ export const metadata: Metadata = {
     url: GEMASTIK_CASE_PATH,
     locale: "en_US",
     authors: [PERSON_NAME],
+    ...(GEMASTIK_CASE_PUBLISHED ? { publishedTime: GEMASTIK_CASE_PUBLISHED_ON } : {}),
     images: [{ url: GEMASTIK_CASE_OG_IMAGE, width: 1200, height: 630, alt: OG_ALT }],
   },
   twitter: {
@@ -286,6 +288,7 @@ export default function GemastikCaseStudy() {
         <CursorLabel />
       </main>
       <CaseJsonLd
+        published={GEMASTIK_CASE_PUBLISHED_ON}
         path={GEMASTIK_CASE_PATH}
         headline={c.hero.title}
         description={c.meta.description}

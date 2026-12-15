@@ -13,6 +13,8 @@ type CaseJsonLdProps = {
   about: { name: string; startDate?: string; endDate?: string; place?: string };
   /** Organizations the story names (the people and the team stay unnamed). */
   mentions?: readonly string[];
+  /** The day the page went live (YYYY-MM-DD). */
+  published: string;
   /** Pictures on the page, if any. */
   photos?: readonly { src: string; width: number; height: number; alt: string }[];
 };
@@ -29,6 +31,7 @@ export function CaseJsonLd({
   image,
   about,
   mentions,
+  published,
   photos,
 }: CaseJsonLdProps) {
   const page = `${SITE_URL}${path}`;
@@ -44,6 +47,7 @@ export function CaseJsonLd({
         url: page,
         mainEntityOfPage: { "@type": "WebPage", "@id": page },
         inLanguage: "en",
+        datePublished: published,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         author: { "@type": "Person", "@id": personId, name: PERSON_NAME, url: `${SITE_URL}/` },
         publisher: { "@id": personId },
