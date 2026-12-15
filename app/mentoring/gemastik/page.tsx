@@ -12,7 +12,9 @@ import {
 } from "@/components/case-study/blocks";
 import {
   FreeScene,
+  LoadAtNight,
   PaidScene,
+  RulesInDaylight,
   TheNightCurve,
 } from "@/components/case-study/gemastik-illustrations";
 import { GlassBar } from "@/components/case-study/glass-bar";
@@ -43,6 +45,7 @@ import {
 import { stories } from "@/lib/content";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
+import "../art.css";
 import "../teaching.css";
 import "./gemastik.css";
 
@@ -160,6 +163,8 @@ export default function GemastikCaseStudy() {
 
           <Section id="bet" title={c.bet.title} lead={c.bet.lead}>
             <Shift
+              tone="tint"
+              hue="orange"
               from={{ glyph: glyphOf(c.bet.shift.from.icon), ...c.bet.shift.from }}
               to={{ glyph: glyphOf(c.bet.shift.to.icon), ...c.bet.shift.to }}
             />
@@ -171,6 +176,7 @@ export default function GemastikCaseStudy() {
 
           <Section id="jury" title={c.jury.title} lead={c.jury.lead}>
             <JuryConverge
+              resultTone="tint"
               cards={c.jury.cards}
               result={{ glyph: glyphOf(c.jury.result.icon), ...c.jury.result }}
             />
@@ -206,8 +212,18 @@ export default function GemastikCaseStudy() {
             <QuestionRows heads={c.questions.heads} rows={c.questions.rows} />
             <Paragraphs items={c.questions.paragraphsBeforeShift} />
             <Shift
-              from={{ glyph: glyphOf(c.questions.shift.from.icon), ...c.questions.shift.from }}
-              to={{ glyph: glyphOf(c.questions.shift.to.icon), ...c.questions.shift.to }}
+              tone="tint"
+              hue="blue"
+              from={{
+                glyph: glyphOf(c.questions.shift.from.icon),
+                ...c.questions.shift.from,
+                art: <LoadAtNight />,
+              }}
+              to={{
+                glyph: glyphOf(c.questions.shift.to.icon),
+                ...c.questions.shift.to,
+                art: <RulesInDaylight />,
+              }}
             />
             <Paragraphs items={c.questions.paragraphs} />
           </Section>

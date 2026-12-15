@@ -1,0 +1,238 @@
+/* Shared by the three case studies (BRI, GEMASTIK, Samsung), on top of case-study.css: the card washed in its hue,
+   the small picture that sits where a card's icon tile would, and the palette of the flat illustrations. Colors
+   mean something on every page: blue what matters or the mentor's questions, indigo the AI or the night, green
+   what is safe or what a team built, orange the one warm thing (the urge), ink the mentor. */
+
+.cs {
+  --green: #34c759;
+  --green-text: #1f7a37; /* 4.5:1 on white and on the green wash */
+}
+
+/* orange is the one warm color (the urge, on the GEMASTIK page); its solid is darker so white stays readable */
+[data-hue="orange"] {
+  --hue: #ff9500;
+  --hue-solid: #c93400;
+  --hue-text: #a03000;
+}
+
+/* a card washed in its hue (green for CUbots, blue for the questions): a light tint, a ring, a solid tile */
+.cs-card[data-tone="tint"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--hue) 8%, #fff);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--hue) 60%, #fff);
+}
+.cs-card[data-tone="tint"] h3 {
+  color: var(--color-ink);
+}
+.cs-card[data-tone="tint"] p {
+  color: #3a3a3c;
+}
+.cs-card[data-tone="tint"] .cs-tile {
+  background: var(--hue-solid, var(--hue));
+  color: #fff;
+  box-shadow: none;
+}
+
+/* a card's small picture sits where its icon tile would */
+.cs-shift-art {
+  margin: calc(var(--spacing) * -1) 0 calc(var(--spacing) * 1);
+}
+.cs-shift-art svg {
+  display: block;
+  width: 100%;
+  max-width: calc(var(--spacing) * 72);
+  height: auto;
+}
+.cs-shift-art + h3 {
+  margin-top: calc(var(--spacing) * 2);
+}
+
+.il-gr {
+  fill: var(--green);
+}
+.il-green-solid {
+  fill: var(--green-text);
+}
+.il-s-green-soft {
+  fill: none;
+  stroke: rgb(52 199 89 / 0.7);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.il-s-green {
+  stroke: var(--green-text);
+}
+.il-s-ink {
+  stroke: #1d1d1f;
+}
+.il-s-soft {
+  stroke: #a1a1a8;
+}
+.il-c-ink {
+  color: #1d1d1f;
+}
+.il-c-soft {
+  color: #8e8e93;
+}
+.il-c-faint {
+  color: #c7c7cc;
+}
+.il-c-green {
+  color: var(--green-text);
+}
+.il-num-soft {
+  fill: #6e6e73;
+}
+
+/* the card pictures' own shapes (BRI): blocks on a floor; the figure walks to the chosen tower */
+.il-card-art {
+  overflow: visible;
+}
+.il-floor {
+  fill: #d6d6dc;
+}
+.il-block {
+  fill: #e4e4ea;
+}
+.il-block-off {
+  fill: none;
+  stroke: #c7c7cc;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.il-ghost {
+  opacity: 0.75;
+}
+.il-walk {
+  fill: var(--color-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .il-walk {
+    animation: il-walk 4.4s ease-in-out infinite;
+  }
+  .il-flag {
+    transform-box: fill-box;
+    transform-origin: 20% 100%;
+    animation: il-wave 3s ease-in-out infinite;
+  }
+}
+@keyframes il-walk {
+  0%,
+  10% {
+    translate: 0 0;
+  }
+  75%,
+  100% {
+    translate: 96px 0;
+  }
+}
+@keyframes il-wave {
+  50% {
+    rotate: -7deg;
+  }
+}
+
+/* BRI: the case's thread winds, and a light runs along it where `offset-path` exists (hidden elsewhere) */
+.il-wave {
+  fill: none;
+  stroke: var(--apple-blue);
+  stroke-opacity: 0.35;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.il-case-dot {
+  fill: #fff;
+  stroke: var(--apple-blue);
+  stroke-width: 2;
+  opacity: 0;
+}
+.il-stack {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: path("M0 0")) {
+    .il-case-dot {
+      offset-path: path("M30 88C60 88 58 52 88 52S118 88 146 88 174 52 204 52 226 88 250 88");
+      opacity: 1;
+      animation: il-case-dot 5.2s ease-in-out infinite;
+    }
+  }
+  .il-stack {
+    animation: il-sway 5s ease-in-out infinite;
+  }
+  .il-out {
+    animation: il-glow 3.6s ease-in-out infinite;
+  }
+  .il-out-1 {
+    animation-delay: 1.2s;
+  }
+  .il-out-2 {
+    animation-delay: 2.4s;
+  }
+}
+@keyframes il-case-dot {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes il-sway {
+  50% {
+    rotate: 2.5deg;
+  }
+}
+
+/* BRI: a decision's picture sits on a wash of its hue instead of a gray panel */
+.cs-decisions li[data-hue] .cs-art {
+  background: color-mix(in srgb, var(--hue) 7%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 18%, #fff);
+}
+
+/* GEMASTIK's night: stars, a faint night band, the weight, the sun */
+.il-star {
+  fill: #5856d6;
+  opacity: 0.35;
+}
+.il-night {
+  fill: rgb(88 86 214 / 0.05);
+}
+.il-weight {
+  fill: #6e6e73;
+}
+.il-c-indigo {
+  color: var(--apple-indigo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .il-star {
+    animation: il-twinkle 4.4s ease-in-out infinite;
+  }
+  .il-star:nth-of-type(even) {
+    animation-delay: 1.8s;
+  }
+  .il-sun {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: il-spin 24s linear infinite;
+  }
+}
+@keyframes il-twinkle {
+  50% {
+    opacity: 0.12;
+  }
+}
+@keyframes il-spin {
+  to {
+    rotate: 360deg;
+  }
+}

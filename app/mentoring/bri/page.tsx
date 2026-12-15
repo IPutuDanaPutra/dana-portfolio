@@ -15,8 +15,10 @@ import {
 import { GlassBar } from "@/components/case-study/glass-bar";
 import { type GlyphName } from "@/components/case-study/glyph";
 import {
+  ChosenTower,
   ClientsRules,
   CutTheScope,
+  EverythingBuildable,
   OneCaseStartToFinish,
   PracticeOverLecture,
 } from "@/components/case-study/illustrations";
@@ -35,6 +37,7 @@ import {
 import { stories } from "@/lib/content";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
+import "../art.css";
 
 export const metadata: Metadata = {
   title: c.meta.title,
@@ -145,11 +148,12 @@ const journeySteps: StepItem[] = c.journey.steps.map((s, i) => ({
   tone: s.style === "dark" ? "strong" : undefined,
 }));
 
+// Each decision's picture sits on a wash of its hue: blue for the three that teach, green for the rule that keeps it safe.
 const decisions = [
-  { Art: PracticeOverLecture },
-  { Art: OneCaseStartToFinish },
-  { Art: CutTheScope },
-  { Art: ClientsRules },
+  { Art: PracticeOverLecture, hue: "blue" },
+  { Art: OneCaseStartToFinish, hue: "blue" },
+  { Art: CutTheScope, hue: "blue" },
+  { Art: ClientsRules, hue: "green" },
 ] as const;
 
 // The two other stories on the home page, in the live copy (the package's proposed Samsung line is not used).
@@ -204,8 +208,10 @@ export default function BriCaseStudy() {
 
           <Section id="shift" title={c.shift.title} lead={c.shift.lead}>
             <Shift
-              from={{ glyph: "blocks", ...c.shift.from }}
-              to={{ glyph: "target", ...c.shift.to }}
+              tone="tint"
+              hue="blue"
+              from={{ glyph: "blocks", ...c.shift.from, art: <EverythingBuildable /> }}
+              to={{ glyph: "target", ...c.shift.to, art: <ChosenTower /> }}
             />
             <Paragraphs items={c.shift.paragraphs} />
           </Section>
@@ -218,9 +224,9 @@ export default function BriCaseStudy() {
           <Section id="design" title={c.design.title} lead={c.design.lead}>
             <ul className="cs-decisions">
               {c.design.cards.map((item, i) => {
-                const { Art } = decisions[i] ?? decisions[0];
+                const { Art, hue } = decisions[i] ?? decisions[0];
                 return (
-                  <li key={item.title}>
+                  <li key={item.title} data-hue={hue}>
                     <div className="cs-art">
                       <Art />
                     </div>

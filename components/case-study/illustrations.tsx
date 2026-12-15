@@ -1,3 +1,4 @@
+import { CardArt } from "./art-card";
 import { Glyph } from "./glyph";
 
 // The four decision illustrations. Flat and quiet on purpose: white shapes with a hairline, a few solid Apple
@@ -11,15 +12,24 @@ import { Glyph } from "./glyph";
 const W = 280;
 const H = 132;
 
-function Frame({ label, children }: { label: string; children: React.ReactNode }) {
+function Frame({
+  label,
+  box = `0 0 ${W} ${H}`,
+  children,
+}: {
+  label: string;
+  /** The part of the 280x132 drawing to show (trims empty margin). */
+  box?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <svg className="il" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+    <svg className="il" viewBox={box} role="img" aria-label={label}>
       {children}
     </svg>
   );
 }
 
-/** 38 slides on one side, short methods that each end in an output on the other. */
+/** 38 slides on one side (a stack that is toppling), short methods that each end in an output on the other. */
 export function PracticeOverLecture() {
   const rows = [
     { glyph: "pencil", y: 26 },
@@ -27,42 +37,52 @@ export function PracticeOverLecture() {
     { glyph: "list-checks", y: 92 },
   ] as const;
   return (
-    <Frame label="A stack of 38 slides replaced by three short methods, each ending in an output">
-      {[2, 1, 0].map((i) => (
-        <rect
-          key={i}
-          className="il-card"
-          x={14 + i * 6}
-          y={34 - i * 6}
-          width={64}
-          height={48}
-          rx={8}
-        />
-      ))}
-      <rect className="il-bar-a" x={26} y={44} width={22} height={5} rx={2.5} />
-      <rect className="il-bar-b" x={26} y={55} width={40} height={4} rx={2} />
-      <rect className="il-bar-b" x={26} y={64} width={32} height={4} rx={2} />
-      <circle className="il-ink" cx={80} cy={25} r={11} />
-      <text className="il-num" x={80} y={29} textAnchor="middle">
+    <Frame
+      box="8 0 262 118"
+      label="A stack of 38 slides replaced by three short methods, each ending in an output"
+    >
+      <g className="il-stack">
+        {[-10, -3, 5].map((tilt, i) => (
+          <g key={tilt} transform={`rotate(${tilt} 48 62)`}>
+            <rect className="il-card" x={16} y={36} width={64} height={48} rx={8} />
+            {i === 2 ? (
+              <>
+                <rect className="il-bar-a" x={27} y={47} width={22} height={5} rx={2.5} />
+                <rect className="il-bar-b" x={27} y={58} width={40} height={4} rx={2} />
+                <rect className="il-bar-b" x={27} y={67} width={32} height={4} rx={2} />
+              </>
+            ) : null}
+          </g>
+        ))}
+      </g>
+      <circle className="il-ink" cx={84} cy={30} r={11} />
+      <text className="il-num" x={84} y={34} textAnchor="middle">
         38
       </text>
-      <text className="il-text" x={46} y={106} textAnchor="middle">
+      <text className="il-text" x={48} y={108} textAnchor="middle">
         38 slides
       </text>
-      <Glyph className="il-c-blue" name="arrow-right" x={102} y={54} size={16} />
+      <path className="il-link il-s-blue" d="M98 68Q112 44 128 56m-6-5 6 5-7 3" />
       <text className="il-text" x={166} y={18} textAnchor="middle">
         Method
       </text>
       <text className="il-text" x={241} y={18} textAnchor="middle">
         Output
       </text>
-      {rows.map((row) => (
+      {rows.map((row, i) => (
         <g key={row.glyph}>
-          <rect className="il-card" x={134} y={row.y} width={64} height={26} rx={8} />
-          <Glyph className="il-c-blue" name={row.glyph} x={142} y={row.y + 6} size={14} />
-          <rect className="il-bar-b" x={161} y={row.y + 11} width={28} height={4} rx={2} />
+          <rect className="il-card" x={134} y={row.y} width={64} height={26} rx={13} />
+          <Glyph className="il-c-blue" name={row.glyph} x={144} y={row.y + 6} size={14} />
+          <rect className="il-bar-b" x={163} y={row.y + 11} width={26} height={4} rx={2} />
           <path className="il-link il-s-blue" d={`M202 ${row.y + 13}h12`} />
-          <rect className="il-blue" x={218} y={row.y} width={46} height={26} rx={8} />
+          <rect
+            className={`il-blue il-out il-out-${i}`}
+            x={218}
+            y={row.y}
+            width={46}
+            height={26}
+            rx={13}
+          />
           <Glyph className="il-on" name="check" x={228} y={row.y + 5} size={16} />
           <rect className="il-bar-w" x={247} y={row.y + 11} width={11} height={4} rx={2} />
         </g>
@@ -71,36 +91,43 @@ export function PracticeOverLecture() {
   );
 }
 
-/** One everyday case (a restaurant bill) threaded through slide, example and prompt, then their own.
- *  A light runs along the thread, under the stops. */
+const CASE_PATH = "M30 88C60 88 58 52 88 52S118 88 146 88 174 52 204 52 226 88 250 88";
+
+/** One everyday case (a restaurant bill) threaded through slide, example and prompt, then their own. The
+ *  thread winds up and down; a light runs along it where the browser can run it. */
 export function OneCaseStartToFinish() {
   const nodes = [
-    { name: "Slide", glyph: "presentation", fill: "il-blue", x: 86 },
-    { name: "Example", glyph: "book-open", fill: "il-blue", x: 138 },
-    { name: "Prompt", glyph: "sparkles", fill: "il-indigo", x: 189 },
+    { name: "Split a bill", glyph: "receipt", fill: "il-ink", x: 30, y: 88 },
+    { name: "Slide", glyph: "presentation", fill: "il-blue", x: 88, y: 52 },
+    { name: "Example", glyph: "book-open", fill: "il-blue", x: 146, y: 88 },
+    { name: "Prompt", glyph: "sparkles", fill: "il-indigo", x: 204, y: 52 },
   ] as const;
   return (
-    <Frame label="A restaurant-bill case runs through a slide, an example and a prompt, then the group's own challenge">
-      <rect className="il-thread" x={30} y={59} width={219} height={2} rx={1} />
-      <circle className="il-pulse il-run" cx={30} cy={60} r={4.5} />
-      <circle className="il-ink" cx={30} cy={60} r={17} />
-      <Glyph className="il-on" name="receipt" x={21} y={51} size={18} />
-      <text className="il-text" x={30} y={98} textAnchor="middle">
-        Split a bill
-      </text>
+    <Frame
+      box="0 22 280 108"
+      label="A restaurant-bill case runs through a slide, an example and a prompt, then the group's own challenge"
+    >
+      <path className="il-wave" d={CASE_PATH} />
+      <circle className="il-case-dot" cx={0} cy={0} r={4.5} />
       {nodes.map((node) => (
         <g key={node.name}>
-          <rect className={node.fill} x={node.x - 18} y={42} width={36} height={36} rx={10} />
-          <Glyph className="il-on" name={node.glyph} x={node.x - 9} y={51} size={18} />
-          <text className="il-text" x={node.x} y={98} textAnchor="middle">
+          <rect
+            className={node.fill}
+            x={node.x - 18}
+            y={node.y - 18}
+            width={36}
+            height={36}
+            rx={12}
+          />
+          <Glyph className="il-on" name={node.glyph} x={node.x - 9} y={node.y - 9} size={18} />
+          <text className="il-text" x={node.x} y={node.y + 34} textAnchor="middle">
             {node.name}
           </text>
         </g>
       ))}
-      <path className="il-link il-s-blue" d="M211 60h14m-5-5 5 5-5 5" />
-      <rect className="il-card il-dash" x={230} y={41} width={38} height={38} rx={11} />
-      <Glyph className="il-c-blue" name="target" x={240} y={51} size={18} />
-      <text className="il-text" x={249} y={98} textAnchor="middle">
+      <rect className="il-card il-dash" x={232} y={70} width={36} height={36} rx={12} />
+      <Glyph className="il-c-blue" name="target" x={241} y={79} size={18} />
+      <text className="il-text" x={250} y={122} textAnchor="middle">
         Their own
       </text>
     </Frame>
@@ -199,5 +226,58 @@ export function ClientsRules() {
         Demos rebuilt
       </text>
     </Frame>
+  );
+}
+
+const TOWERS = [
+  { x: 32, blocks: 3 },
+  { x: 64, blocks: 5 },
+  { x: 96, blocks: 2 },
+  { x: 128, blocks: 4 },
+  { x: 160, blocks: 3 },
+  { x: 192, blocks: 5 },
+] as const;
+const FLOOR = 84;
+
+const tower = (x: number, blocks: number, className: string) =>
+  Array.from({ length: blocks }, (_, i) => (
+    <rect
+      key={`${x}-${i}`}
+      className={className}
+      x={x - 12}
+      y={FLOOR - 11 * (i + 1) - 1}
+      width={24}
+      height={9}
+      rx={3}
+    />
+  ));
+
+/** Build what we can: engineers can stack almost anything, so towers of every height stand on the floor. */
+export function EverythingBuildable() {
+  return (
+    <CardArt label="Many towers of blocks of every height: engineers can build almost anything">
+      <rect className="il-floor" x={14} y={FLOOR} width={212} height={3} rx={1.5} />
+      {TOWERS.map((t) => tower(t.x, t.blocks, "il-block"))}
+      <Glyph className="il-c-soft" name="hammer" x={208} y={4} size={18} />
+    </CardArt>
+  );
+}
+
+/** Choose what we should: the same towers stand faint, one is chosen and marked, and a walker heads for it. */
+export function ChosenTower() {
+  return (
+    <CardArt label="The same towers, faint, with one chosen and marked with a flag, and a small figure walking toward it">
+      <rect className="il-floor" x={14} y={FLOOR} width={212} height={3} rx={1.5} />
+      {TOWERS.map((t) =>
+        t.x === 128 ? null : (
+          <g key={t.x} className="il-ghost">
+            {tower(t.x, t.blocks, "il-block-off")}
+          </g>
+        ),
+      )}
+      {tower(128, 4, "il-blue")}
+      <Glyph className="il-c-blue il-flag" name="flag" x={116} y={FLOOR - 66} size={24} />
+      <circle className="il-walk" cx={18} cy={FLOOR - 6} r={4.5} />
+    </CardArt>
   );
 }

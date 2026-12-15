@@ -947,9 +947,6 @@
 /* motion: three small loops, all off for reduced motion (the light on the case's thread, the funnel,
    the rehearsal loop; the AI's icon twinkles) */
 @media (prefers-reduced-motion: no-preference) {
-  .il-run {
-    animation: il-run 4.8s linear infinite;
-  }
   .il-kept {
     animation: il-glow 3.6s ease-in-out infinite;
   }
@@ -964,24 +961,6 @@
   }
   .cs-twinkle svg {
     animation: cs-twinkle 2.8s ease-in-out infinite;
-  }
-}
-@keyframes il-run {
-  0% {
-    translate: 0 0;
-    opacity: 0;
-  }
-  4% {
-    opacity: 1;
-  }
-  75% {
-    translate: 219px 0;
-    opacity: 1;
-  }
-  82%,
-  100% {
-    translate: 219px 0;
-    opacity: 0;
   }
 }
 @keyframes il-glow {

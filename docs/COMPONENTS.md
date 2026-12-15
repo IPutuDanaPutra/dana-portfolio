@@ -179,6 +179,10 @@ Third case study, same language as the other two, with its own palette. Built un
 
 Package rules kept: no student, school or team names in the copy, no testimonial, "we discussed", never "international", no claim that the author assessed proposals, no new claims. The photos are the owner's choice and show faces of children (see STATUS).
 
+## Shared case-study art (`app/mentoring/art.css`)
+
+All three case studies import it after `case-study.css`. `data-tone="tint"` (with `data-hue` blue, green, indigo or orange) washes a card in its hue (8% tint, 1.5px ring, solid tile) and replaces the dark aurora card where the owner wants less black; `Shift` takes `tone`, `hue` and a per-side `art` (a `CardArt`, 240x96, flat inline SVG) that replaces the icon tile. Colors mean something on every page: blue what matters or the mentor's questions, indigo the AI or the night, green what is safe or what a team built, orange the one warm thing (the urge), ink the mentor. Pictures: BRI `EverythingBuildable`, `ChosenTower` and the four decision pictures (`illustrations.tsx`), GEMASTIK `LoadAtNight`, `RulesInDaylight`, the night curve (`gemastik-illustrations.tsx`), Samsung `samsung-illustrations.tsx`. Motion is gentle and off for reduced motion; anything that follows a path uses `offset-path` inside `@supports` and is hidden where it is missing. Each page keeps one aurora card at most.
+
 ## SEO / GEO map
 
 - Per page: `metadata` (title, description, canonical, robots, OG/Twitter) + JSON-LD component + sitemap entry (with

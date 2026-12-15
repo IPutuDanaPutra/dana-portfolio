@@ -63,9 +63,12 @@ export function Lane({
 export function JuryConverge({
   cards,
   result,
+  resultTone = "strong",
 }: {
   cards: readonly { juror: string; tone: string; text: string }[];
   result: { glyph: GlyphName; title: string; sub: string };
+  /** The question card: the aurora card, or a card washed in blue. */
+  resultTone?: "strong" | "tint";
 }) {
   return (
     <div className="cs-jury">
@@ -89,7 +92,11 @@ export function JuryConverge({
         <path d="M0 16.7C28 16.7 28 50 56 50M0 50H56M0 83.3C28 83.3 28 50 56 50" />
       </svg>
       <Arrow />
-      <div className="cs-card" data-tone="strong">
+      <div
+        className="cs-card"
+        data-tone={resultTone}
+        data-hue={resultTone === "tint" ? "blue" : undefined}
+      >
         <Tile glyph={result.glyph} hue="neutral" />
         <h3>{result.title}</h3>
         <p>{result.sub}</p>

@@ -44,6 +44,7 @@ import {
 } from "@/lib/samsung-case-study";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
+import "../art.css";
 import "../teaching.css";
 import "./samsung.css";
 

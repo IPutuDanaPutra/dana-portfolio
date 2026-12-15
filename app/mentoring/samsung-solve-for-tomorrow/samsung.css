@@ -6,40 +6,6 @@
 
 .cs {
   --cs-ring: #1d1d1f;
-  --green: #34c759;
-  --green-text: #1f7a37; /* 4.5:1 on white and on the green wash */
-}
-
-/* a card washed in its hue (green for CUbots, blue for the questions): a light tint, a ring, a solid tile */
-.cs-card[data-tone="tint"] {
-  border-color: transparent;
-  background: color-mix(in srgb, var(--hue) 8%, #fff);
-  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--hue) 60%, #fff);
-}
-.cs-card[data-tone="tint"] h3 {
-  color: var(--color-ink);
-}
-.cs-card[data-tone="tint"] p {
-  color: #3a3a3c;
-}
-.cs-card[data-tone="tint"] .cs-tile {
-  background: var(--hue);
-  color: #fff;
-  box-shadow: none;
-}
-
-/* a card's small picture sits where its icon tile would */
-.cs-shift-art {
-  margin: calc(var(--spacing) * -1) 0 calc(var(--spacing) * 1);
-}
-.cs-shift-art svg {
-  display: block;
-  width: 100%;
-  max-width: calc(var(--spacing) * 72);
-  height: auto;
-}
-.cs-shift .cs-card h3 {
-  margin-top: calc(var(--spacing) * 2);
 }
 
 .cs-stats li:last-child .cs-stat-value {
@@ -61,15 +27,6 @@
 }
 
 /* pictures: the page's palette as classes (the shared il-* ones come from case-study.css) */
-.il-card-art {
-  overflow: visible;
-}
-.il-gr {
-  fill: var(--green);
-}
-.il-green-solid {
-  fill: var(--green-text);
-}
 .il-table {
   fill: #f2f2f7;
   stroke: #dedee4;
@@ -94,36 +51,6 @@
 .il-lens-core {
   fill: var(--green);
 }
-.il-s-green-soft {
-  fill: none;
-  stroke: rgb(52 199 89 / 0.7);
-  stroke-width: 1.2;
-  stroke-dasharray: 3 3;
-}
-.il-s-green {
-  stroke: var(--green-text);
-}
-.il-s-ink {
-  stroke: #1d1d1f;
-}
-.il-s-soft {
-  stroke: #a1a1a8;
-}
-.il-c-ink {
-  color: #1d1d1f;
-}
-.il-c-soft {
-  color: #8e8e93;
-}
-.il-c-faint {
-  color: #c7c7cc;
-}
-.il-c-green {
-  color: var(--green-text);
-}
-.il-num-soft {
-  fill: #6e6e73;
-}
 .il-ripple {
   fill: none;
   stroke: var(--green);
@@ -132,7 +59,7 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.il-run {
+.il-loop-dot {
   fill: var(--apple-blue);
   opacity: 0; /* shown only where the browser can run it along the loop */
 }
@@ -144,10 +71,10 @@
     animation: il-ripple 2.8s ease-out 1.4s infinite;
   }
   @supports (offset-path: path("M0 0")) {
-    .il-run {
+    .il-loop-dot {
       offset-path: path("M66 36Q120 6 174 36Q182 48 174 60Q120 90 66 60Q58 48 66 36Z");
       opacity: 0.9;
-      animation: il-run 6s linear infinite;
+      animation: il-loop-dot 6s linear infinite;
     }
   }
 }
@@ -161,7 +88,7 @@
     opacity: 0;
   }
 }
-@keyframes il-run {
+@keyframes il-loop-dot {
   from {
     offset-distance: 0%;
   }

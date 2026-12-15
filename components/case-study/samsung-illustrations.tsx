@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { CardArt as Card } from "./art-card";
 import { Glyph } from "./glyph";
 
 // The Samsung page's pictures. Same rules as illustrations.tsx (BRI): flat shapes with a hairline, no shadows
@@ -8,15 +8,6 @@ import { Glyph } from "./glyph";
 // questions, ink is the mentor. Each picture has a short label for screen readers; the text inside it only
 // names the parts. Two move, gently (the touch ripple, the question that travels around the loop); both stop
 // for reduced motion. No student, school or team is drawn or named.
-
-/** The small pictures inside the two cards of a Shift (240x96). */
-function Card({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <svg className="il il-card-art" viewBox="0 0 240 96" role="img" aria-label={label}>
-      {children}
-    </svg>
-  );
-}
 
 /** The table top both pictures share: a plane in perspective with a front edge. */
 const Table = () => (
@@ -109,7 +100,7 @@ export function AskedBack() {
       <Glyph className="il-on" name="speech-question" x={114} y={16} size={12} />
       <circle className="il-green-solid" cx={120} cy={74} r={10} />
       <Glyph className="il-on" name="message-square" x={114} y={68} size={12} />
-      <circle className="il-run" cx={0} cy={0} r={3.2} />
+      <circle className="il-loop-dot" cx={0} cy={0} r={3.2} />
     </Card>
   );
 }

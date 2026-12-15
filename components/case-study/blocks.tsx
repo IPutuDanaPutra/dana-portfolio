@@ -4,7 +4,7 @@ import { Glyph, type GlyphName } from "./glyph";
 // Building blocks of the case study page, all server components (no client JS). Styles: app/mentoring/bri/case-study.css.
 // Mostly neutral: Apple blue marks what matters, indigo the AI, green a check; set with `data-hue`.
 
-export type Hue = "neutral" | "blue" | "indigo" | "green";
+export type Hue = "neutral" | "blue" | "indigo" | "green" | "orange";
 
 /** A titled section: H2, a lead sentence, then whatever the section draws. */
 export function Section({
