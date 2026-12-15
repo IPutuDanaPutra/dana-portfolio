@@ -77,7 +77,16 @@ export const Num = ({ n }: { n: number | string }) => (
 
 /** A row of cards read left to right (an ordered list), a small arrow between neighbors. Three or four
  *  across; two across (or one) on phones, where the arrows go. */
-export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
+export function Steps({
+  items,
+  cols,
+  arrows = true,
+}: {
+  items: StepItem[];
+  cols: 3 | 4;
+  /** false for a row of cards that are not a sequence. */
+  arrows?: boolean;
+}) {
   return (
     <ol className="cs-steps" data-cols={cols}>
       {items.map((step, i) => (
@@ -96,7 +105,7 @@ export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
           {step.meta ? <div className="cs-meta">{step.meta}</div> : null}
           <h3>{step.title}</h3>
           <p>{step.sub}</p>
-          {i < items.length - 1 ? (
+          {arrows && i < items.length - 1 ? (
             <span className="cs-next" aria-hidden="true">
               <Glyph name="arrow-right" />
             </span>
@@ -107,22 +116,40 @@ export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
   );
 }
 
-type ShiftSide = { glyph: GlyphName; title: string; sub: string };
+type ShiftSide = { glyph: GlyphName; title: string; sub: string; art?: ReactNode };
+
+const ShiftHead = ({ side }: { side: ShiftSide }) =>
+  side.art ? (
+    <div className="cs-shift-art">{side.art}</div>
+  ) : (
+    <Tile glyph={side.glyph} hue="neutral" />
+  );
 
 /** Two cards and an arrow: where things stand, and where the work moves them. The second is the highlighted
- *  one (stacked, arrow turned down, on phones). */
-export const Shift = ({ from, to }: { from: ShiftSide; to: ShiftSide }) => (
+ *  one (the aurora card, or with `tone="tint"` a card washed in `hue`); stacked, arrow turned down, on phones.
+ *  A side's `art` (a small picture) replaces its icon tile. */
+export const Shift = ({
+  from,
+  to,
+  tone = "strong",
+  hue,
+}: {
+  from: ShiftSide;
+  to: ShiftSide;
+  tone?: "strong" | "tint";
+  hue?: Hue;
+}) => (
   <div className="cs-shift">
     <div className="cs-card">
-      <Tile glyph={from.glyph} hue="neutral" />
+      <ShiftHead side={from} />
       <h3>{from.title}</h3>
       <p>{from.sub}</p>
     </div>
     <span className="cs-next" aria-hidden="true">
       <Glyph name="arrow-right" />
     </span>
-    <div className="cs-card" data-tone="strong">
-      <Tile glyph={to.glyph} hue="neutral" />
+    <div className="cs-card" data-tone={tone} data-hue={hue}>
+      <ShiftHead side={to} />
       <h3>{to.title}</h3>
       <p>{to.sub}</p>
     </div>

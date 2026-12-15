@@ -1,5 +1,6 @@
 import { BRI_CASE_LINKED, BRI_CASE_PATH } from "./bri-case-study";
 import { GEMASTIK_CASE_LINKED, GEMASTIK_CASE_PATH } from "./gemastik-case-study";
+import { SAMSUNG_CASE_LINKED, SAMSUNG_CASE_PATH } from "./samsung-case-study";
 
 type Photo = { src: string; width: number; height: number };
 
@@ -344,6 +345,7 @@ export const stories: Story[] = [
     alt: "Poster introducing CUbots, a green frog-shaped robot mascot on lined notebook paper, with the Samsung Solve for Tomorrow and MSCS logos and the sign-off 'XoXo, Team UTMN'.",
     title: "From weeks of struggle to national 3rd",
     text: "Mentored a high school team online to 3rd place nationally.",
+    href: SAMSUNG_CASE_LINKED ? SAMSUNG_CASE_PATH : undefined,
     logos: [
       {
         name: "Samsung Solve for Tomorrow",

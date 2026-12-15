@@ -1,0 +1,351 @@
+/* Samsung Solve for Tomorrow case study: what this page adds to the shared case-study styles
+   (app/mentoring/case-study.css and teaching.css). White page, flat hairline cards, and a palette that means
+   something here: green is CUbots and what the team built (the mascot's color), blue is the mentor's questions,
+   ink is the mentor. No dark aurora cards on this page (the owner found them too heavy); the one lit thing is
+   the third place on the podium. Loaded with this route only. */
+
+.cs {
+  --cs-ring: #1d1d1f;
+  --green: #34c759;
+  --green-text: #1f7a37; /* 4.5:1 on white and on the green wash */
+}
+
+/* a card washed in its hue (green for CUbots, blue for the questions): a light tint, a ring, a solid tile */
+.cs-card[data-tone="tint"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--hue) 8%, #fff);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--hue) 60%, #fff);
+}
+.cs-card[data-tone="tint"] h3 {
+  color: var(--color-ink);
+}
+.cs-card[data-tone="tint"] p {
+  color: #3a3a3c;
+}
+.cs-card[data-tone="tint"] .cs-tile {
+  background: var(--hue);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* a card's small picture sits where its icon tile would */
+.cs-shift-art {
+  margin: calc(var(--spacing) * -1) 0 calc(var(--spacing) * 1);
+}
+.cs-shift-art svg {
+  display: block;
+  width: 100%;
+  max-width: calc(var(--spacing) * 72);
+  height: auto;
+}
+.cs-shift .cs-card h3 {
+  margin-top: calc(var(--spacing) * 2);
+}
+
+.cs-stats li:last-child .cs-stat-value {
+  color: var(--green-text);
+}
+
+/* the team's weeks: the team's cards carry the CUbots green, the mentor's stay ringed in ink */
+.cs-lane-team {
+  background: #f0f9f2;
+}
+.cs-lane-team p.cs-lane-tag {
+  color: var(--green-text);
+}
+.cs-card.cs-lane-final[data-tone="tint"] p.cs-lane-final-label {
+  color: var(--green-text);
+}
+.cs-card.cs-lane-final[data-tone="tint"] p.cs-lane-final-text {
+  color: var(--color-ink);
+}
+
+/* pictures: the page's palette as classes (the shared il-* ones come from case-study.css) */
+.il-card-art {
+  overflow: visible;
+}
+.il-gr {
+  fill: var(--green);
+}
+.il-green-solid {
+  fill: var(--green-text);
+}
+.il-table {
+  fill: #f2f2f7;
+  stroke: #dedee4;
+  stroke-width: 1;
+}
+.il-table-edge {
+  fill: #e4e4ea;
+  stroke: #d2d2d9;
+  stroke-width: 1;
+}
+.il-beam {
+  fill: rgb(52 199 89 / 0.14);
+}
+.il-screen {
+  fill: rgb(52 199 89 / 0.26);
+  stroke: var(--green);
+  stroke-width: 1.2;
+}
+.il-lens {
+  fill: #3a3a3c;
+}
+.il-lens-core {
+  fill: var(--green);
+}
+.il-s-green-soft {
+  fill: none;
+  stroke: rgb(52 199 89 / 0.7);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+.il-s-green {
+  stroke: var(--green-text);
+}
+.il-s-ink {
+  stroke: #1d1d1f;
+}
+.il-s-soft {
+  stroke: #a1a1a8;
+}
+.il-c-ink {
+  color: #1d1d1f;
+}
+.il-c-soft {
+  color: #8e8e93;
+}
+.il-c-faint {
+  color: #c7c7cc;
+}
+.il-c-green {
+  color: var(--green-text);
+}
+.il-num-soft {
+  fill: #6e6e73;
+}
+.il-ripple {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.4;
+  opacity: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.il-run {
+  fill: var(--apple-blue);
+  opacity: 0; /* shown only where the browser can run it along the loop */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .il-ripple-a {
+    animation: il-ripple 2.8s ease-out infinite;
+  }
+  .il-ripple-b {
+    animation: il-ripple 2.8s ease-out 1.4s infinite;
+  }
+  @supports (offset-path: path("M0 0")) {
+    .il-run {
+      offset-path: path("M66 36Q120 6 174 36Q182 48 174 60Q120 90 66 60Q58 48 66 36Z");
+      opacity: 0.9;
+      animation: il-run 6s linear infinite;
+    }
+  }
+}
+@keyframes il-ripple {
+  from {
+    scale: 1;
+    opacity: 0.7;
+  }
+  to {
+    scale: 4.2;
+    opacity: 0;
+  }
+}
+@keyframes il-run {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* the competition's steps: the semifinal (where the story happens) is ringed in ink like the mentor's voice */
+.cs-steps .cs-step[data-tone="emphasis"]:not([data-hue]) {
+  box-shadow: 0 0 0 1.5px var(--cs-ring);
+}
+
+/* the five Design Thinking steps in one row; a card is small, so its padding is too */
+.cs-dt {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(var(--spacing) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-dt .cs-step {
+  padding: calc(var(--spacing) * 3);
+  gap: calc(var(--spacing) * 1);
+}
+.cs-dt .cs-step p.cs-kicker {
+  margin-bottom: calc(var(--spacing) * 1);
+}
+
+/* what a good question does: three cards with the step cards' small label */
+.cs-effects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--spacing) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-effects .cs-card {
+  padding: calc(var(--spacing) * 4);
+}
+.cs-card p.cs-kicker {
+  margin: calc(var(--spacing) * 4) 0 0;
+  font-size: 0.75rem;
+}
+.cs-effects h3 {
+  margin-top: calc(var(--spacing) * 1);
+  font-size: 1rem;
+}
+.cs-effects p:not(.cs-kicker) {
+  font-size: 0.8125rem;
+}
+
+.cs-section > .cs-p + .cs-dt,
+.cs-section > :is(.cs-dt, .cs-podium) + .cs-p {
+  margin-top: calc(var(--spacing) * 6);
+}
+.cs-section > .cs-dt + .cs-p.cs-effects-intro {
+  margin-top: calc(var(--spacing) * 8);
+}
+.cs-section > .cs-effects-intro + .cs-effects {
+  margin-top: calc(var(--spacing) * 4);
+}
+.cs-section > .cs-lead + .cs-podium {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-section > .cs-podium + .cs-p {
+  margin-top: calc(var(--spacing) * 8);
+}
+
+/* the podium: second, first, third, as blocks on a floor. Third is the one lit (the aurora card); the others
+   are quiet gray. Where the browser can tie an animation to scrolling, the blocks rise as they come into view. */
+.cs-podium {
+  margin: 0;
+}
+.cs-podium-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: calc(var(--spacing) * 3);
+  overflow: hidden;
+  padding-top: calc(var(--spacing) * 2);
+  border-bottom: 1px solid var(--color-rule);
+}
+.cs-podium-block {
+  display: flex;
+  justify-content: center;
+  border-radius: calc(var(--spacing) * 4) calc(var(--spacing) * 4) 0 0;
+  background: #efeff2;
+}
+.cs-podium-block span {
+  padding-top: calc(var(--spacing) * 3);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #55555a; /* 5.9:1 on the gray block */
+}
+.cs-podium-block[data-place="1"] {
+  height: calc(var(--spacing) * 40);
+}
+.cs-podium-block[data-place="2"] {
+  height: calc(var(--spacing) * 32);
+}
+.cs-podium-slot {
+  display: grid;
+  gap: calc(var(--spacing) * 2);
+  justify-items: stretch;
+}
+.cs-podium-slot > p {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  text-align: center;
+  color: var(--color-ink);
+}
+.cs-podium-block[data-place="3"] {
+  height: calc(var(--spacing) * 24);
+  background: var(--green-text);
+}
+.cs-podium-block[data-place="3"] {
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  padding-top: calc(var(--spacing) * 3);
+}
+.cs-podium-block[data-place="3"] span {
+  padding-top: 0;
+  color: #fff;
+}
+.cs-podium-block[data-place="3"] svg {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  color: #fff;
+}
+.cs-podium figcaption {
+  margin-top: calc(var(--spacing) * 3);
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cs-podium-blocks > .cs-podium-block,
+    .cs-podium-slot {
+      animation: cs-rise linear both;
+      animation-timeline: view();
+    }
+    .cs-podium-block[data-place="2"] {
+      animation-range: entry 10% entry 70%;
+    }
+    .cs-podium-block[data-place="1"] {
+      animation-range: entry 20% entry 80%;
+    }
+    .cs-podium-slot {
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes cs-rise {
+  from {
+    translate: 0 calc(var(--spacing) * 40);
+  }
+}
+
+@media (max-width: 600px) {
+  .il-path .il-text {
+    font-size: 14.5px; /* drawn on 400 units, shown at about 310px: keep the step names readable */
+  }
+  .cs-dt {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--spacing) * 3);
+  }
+  .cs-dt .cs-step:last-child {
+    grid-column: 1 / -1;
+  }
+  .cs-effects {
+    grid-template-columns: 1fr;
+  }
+  .cs-podium-blocks {
+    gap: calc(var(--spacing) * 2);
+  }
+  .cs-podium-block span {
+    font-size: 1.25rem;
+  }
+}

@@ -454,6 +454,65 @@ const paths = {
       <line x1="4" x2="4" y1="22" y2="15" />
     </>
   ),
+  // The Samsung page's own drawings, in Lucide's style (24 grid, 1.8 stroke): a tilted flat surface, a screen
+  // with a touch, a spoon, a speech bubble with a question mark.
+  surface: (
+    <>
+      <path d="M3 17.5 7.5 9h14L17 17.5H3z" />
+      <path d="M7 21h11" opacity=".5" />
+    </>
+  ),
+  tap: (
+    <>
+      <rect width="18" height="13" x="3" y="4" rx="2.5" />
+      <circle cx="12" cy="10.5" r="1.2" fill="currentColor" />
+      <circle cx="12" cy="10.5" r="4" opacity=".5" />
+      <path d="M8 21h8" />
+    </>
+  ),
+  spoon: (
+    <>
+      <ellipse cx="12" cy="7" rx="4.5" ry="5.5" />
+      <path d="M12 12.5V22" strokeWidth="2.6" />
+    </>
+  ),
+  "speech-question": (
+    <>
+      <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4.5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+      <path d="M10 9.5a2 2 0 1 1 2.9 1.8c-.6.4-.9.8-.9 1.4" />
+      <path d="M12 14.6h.01" />
+    </>
+  ),
+  "circle-dollar-sign": (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+      <path d="M12 18V6" />
+    </>
+  ),
+  bot: (
+    <>
+      <path d="M12 8V4H8" />
+      <rect width="16" height="12" x="4" y="8" rx="2" />
+      <path d="M2 14h2" />
+      <path d="M20 14h2" />
+      <path d="M15 13v2" />
+      <path d="M9 13v2" />
+    </>
+  ),
+  box: (
+    <>
+      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+      <path d="m3.3 7 8.7 5 8.7-5" />
+      <path d="M12 22V12" />
+    </>
+  ),
+  video: (
+    <>
+      <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+      <rect x="2" y="6" width="14" height="12" rx="2" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type GlyphName = keyof typeof paths;

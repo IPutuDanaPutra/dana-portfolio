@@ -1,0 +1,389 @@
+/* Shared by the teaching case studies (GEMASTIK and Samsung Solve for Tomorrow), on top of case-study.css:
+   the mentor's ring, the three-stat strip, the team-vs-me lane, question and pair rows, column labels and
+   the spacing between those blocks and the text around them. */
+
+/* facts and numbers: three results across */
+.cs-stats[data-cols="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* the mentor's voice (the "Me" and "answer" cards, the shaky card) is ringed in ink: blue stays for the few
+   things that matter most (the longest block, the quote's rule, the first fix, what is worth paying for) */
+.cs {
+  --cs-ring: #1d1d1f;
+}
+
+/* the team's weeks next to the mentor's */
+.cs-lane {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-lane-row {
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 28) 1fr 1fr;
+  gap: calc(var(--spacing) * 3);
+  align-items: stretch;
+}
+.cs-lane-when {
+  position: relative;
+  padding: calc(var(--spacing) * 3.5) 0 0 calc(var(--spacing) * 6);
+}
+.cs-lane-date {
+  margin: calc(var(--spacing) * 0.5) 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-ink-soft);
+}
+.cs-lane-team,
+.cs-lane-me,
+.cs-pair-left,
+.cs-pair-right {
+  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);
+  border-radius: calc(var(--spacing) * 4);
+}
+.cs-lane-team,
+.cs-pair-left {
+  background: #f5f5f7;
+}
+.cs-lane-me,
+.cs-pair-right {
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--cs-ring);
+}
+.cs-lane-team p,
+.cs-lane-me p,
+.cs-pair-left p,
+.cs-pair-right p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.cs-lane-team p.cs-lane-tag,
+.cs-lane-me p.cs-lane-tag,
+.cs-pair-left p.cs-lane-tag,
+.cs-pair-right p.cs-lane-tag {
+  margin-bottom: calc(var(--spacing) * 1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+.cs-lane-final {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5);
+  border-radius: calc(var(--spacing) * 5);
+}
+.cs-lane-final .cs-tile {
+  flex: none;
+}
+.cs-lane-final p {
+  margin: 0;
+}
+.cs-card.cs-lane-final p.cs-lane-final-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.86);
+}
+.cs-card.cs-lane-final p.cs-lane-final-text {
+  margin-left: auto;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-align: right;
+}
+
+/* column labels above the question rows and the pair rows */
+.cs-qheads {
+  display: flex;
+  justify-content: space-between;
+  margin: calc(var(--spacing) * 8) calc(var(--spacing) * 4) calc(var(--spacing) * 2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+.cs-qheads + .cs-questions {
+  margin-top: 0;
+}
+.cs-section > .cs-lead + .cs-qheads {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-pair-heads {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--spacing) * 9) 1fr;
+}
+.cs-pair-heads span:last-child {
+  grid-column: 3;
+}
+
+/* question → answer, concern → answer */
+.cs-pairs {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-pairs li {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--spacing) * 9) 1fr;
+  align-items: stretch;
+}
+.cs-pairs > li > .cs-next {
+  position: static;
+  align-self: center;
+  justify-self: center;
+  width: calc(var(--spacing) * 4.5);
+  height: calc(var(--spacing) * 4.5);
+  translate: none;
+}
+.cs-pairs[data-strong-left] .cs-pair-left p:not(.cs-lane-tag, .cs-kicker) {
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+.cs-pair-left .cs-kicker {
+  margin-bottom: calc(var(--spacing) * 1);
+}
+.cs-pairs p {
+  text-wrap: pretty;
+}
+.cs-section > .cs-lead + .cs-pairs {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-section > .cs-pairs + .cs-p,
+.cs-section > .cs-lane + .cs-p,
+.cs-section > .cs-diag + .cs-p,
+.cs-section > .cs-agenda + .cs-p,
+.cs-section > .cs-two + .cs-p,
+.cs-section > .cs-jury + .cs-p,
+.cs-section > .cs-loop + .cs-p {
+  margin-top: calc(var(--spacing) * 8);
+}
+.cs-section > :is(.cs-lane, .cs-diag, .cs-agenda, .cs-jury, .cs-two, .cs-quote) {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-section > .cs-p + :is(.cs-pairs, .cs-quote, .cs-two, .cs-shift) {
+  margin-top: calc(var(--spacing) * 6);
+}
+.cs-section > :is(.cs-steps) + .cs-loop {
+  margin-top: calc(var(--spacing) * 4);
+}
+.cs-loop.cs-skipped {
+  border-radius: calc(var(--spacing) * 5);
+  text-align: center;
+}
+
+/* the weeks on a rail: a dot for each, joined by a hairline; Session 1 and 2 are blue (the live sessions) */
+.cs-lane-when::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--spacing) * 4.5);
+  left: 0;
+  width: calc(var(--spacing) * 2.5);
+  height: calc(var(--spacing) * 2.5);
+  border: 1.5px solid #c7c7cc;
+  border-radius: 50%;
+  background: #fff;
+}
+.cs-lane-row:not(:nth-last-child(2)) .cs-lane-when::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--spacing) * 7.5);
+  bottom: calc(var(--spacing) * -3 - 1.5px);
+  left: calc(var(--spacing) * 1.25 - 0.75px);
+  width: 1.5px;
+  background: #e5e5ea;
+}
+.cs-lane-row[data-live] .cs-lane-when::before {
+  border-color: var(--apple-blue);
+  background: var(--apple-blue);
+}
+
+/* two cards side by side (the second stands out) */
+.cs-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 4);
+}
+.cs-two .cs-card h3 {
+  margin-top: calc(var(--spacing) * 4);
+}
+
+/* the polaroids: five collages in two staggered rows (three, then two; on phones 2, 2, 1), lying apart like the
+   BRI ones, a short caption under them with room to breathe. The polaroids are BRI's (--pw 168px, a 148px-wide
+   picture); `data-shape` says what the pictures are (portrait 3:4 by default, "square" is as tall as BRI's), which
+   only changes the second row's top and the board's height. Tops are in 4px units. */
+.cs-photos {
+  --t0: 3;
+  --t1: 9;
+  --t2: 1;
+  --t3: 77;
+  --t4: 75;
+  --h: 140;
+  margin: calc(var(--spacing) * 10) 0 0;
+}
+.cs-photos[data-shape="square"] {
+  --t3: 65;
+  --t4: 63;
+  --h: 116;
+}
+.cs-photos .cs-board {
+  height: calc(var(--spacing) * var(--h));
+  margin-top: 0;
+}
+.cs-photos .polaroid[data-slot="0"] {
+  --left: 1%;
+  --top: calc(var(--spacing) * var(--t0));
+  --tilt: -5deg;
+}
+.cs-photos .polaroid[data-slot="1"] {
+  --left: 36%;
+  --top: calc(var(--spacing) * var(--t1));
+  --tilt: 3deg;
+}
+.cs-photos .polaroid[data-slot="2"] {
+  --left: 71%;
+  --top: calc(var(--spacing) * var(--t2));
+  --tilt: -2deg;
+}
+.cs-photos .polaroid[data-slot="3"] {
+  --left: 14%;
+  --top: calc(var(--spacing) * var(--t3));
+  --tilt: 4deg;
+}
+.cs-photos .polaroid[data-slot="4"] {
+  --left: 53%;
+  --top: calc(var(--spacing) * var(--t4));
+  --tilt: -4deg;
+  --z: 5;
+}
+.cs-photos figcaption {
+  margin: calc(var(--spacing) * 6) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+  color: var(--color-ink-soft);
+  text-align: center;
+  text-wrap: balance;
+}
+.cs-photos + .cs-facts {
+  margin-top: calc(var(--spacing) * 12);
+}
+
+/* illustrations (components/case-study/gemastik-illustrations.tsx): a quiet panel, the picture centered
+   in it, never wider than 440px so its text stays the size of the page's own */
+.cs-art-wide {
+  padding: calc(var(--spacing) * 3);
+  border-radius: calc(var(--spacing) * 6);
+  border: 1px solid var(--color-rule);
+  background: #f7f7fa;
+}
+.cs-art-wide .il-wide {
+  max-width: calc(var(--spacing) * 130);
+  margin-inline: auto;
+}
+.cs-section > .cs-art-wide {
+  margin-top: calc(var(--spacing) * 6);
+}
+.cs-section > .cs-shift + .cs-art-wide {
+  margin-top: calc(var(--spacing) * 4);
+}
+.il-wide .il-text {
+  font-size: 11.5px; /* a little larger than BRI's: these pictures are drawn on 400px and shrink on phones */
+}
+
+@media (max-width: 600px) {
+  .cs-photos {
+    --t0: 2;
+    --t1: 9;
+    --t2: 59;
+    --t3: 67;
+    --t4: 122;
+    --h: 174;
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .cs-photos[data-shape="square"] {
+    --t2: 49;
+    --t3: 57;
+    --t4: 102;
+    --h: 144;
+  }
+  .cs-photos .polaroid[data-slot="0"] {
+    --left: 4%;
+  }
+  .cs-photos .polaroid[data-slot="1"] {
+    --left: 54%;
+  }
+  .cs-photos .polaroid[data-slot="2"] {
+    --left: 7%;
+  }
+  .cs-photos .polaroid[data-slot="3"] {
+    --left: 52%;
+  }
+  .cs-photos .polaroid[data-slot="4"] {
+    --left: 29%;
+  }
+  .cs-photos + .cs-facts {
+    margin-top: calc(var(--spacing) * 10);
+  }
+  .cs-two {
+    grid-template-columns: 1fr;
+  }
+  .cs-stats[data-cols="3"] {
+    gap: calc(var(--spacing) * 2);
+  }
+  .cs-stats[data-cols="3"] li {
+    padding: calc(var(--spacing) * 3);
+  }
+  .cs-stats[data-cols="3"] .cs-tile {
+    display: none;
+  }
+  .cs-stats[data-cols="3"] .cs-stat-value {
+    font-size: 1.25rem;
+  }
+  .cs-lane-row {
+    grid-template-columns: 1fr;
+    gap: calc(var(--spacing) * 2);
+  }
+  .cs-lane-when::before,
+  .cs-lane-when::after {
+    display: none;
+  }
+  .cs-lane-when {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 2) 0 0;
+  }
+  .cs-lane-date {
+    margin: 0;
+  }
+  .cs-lane-final {
+    flex-wrap: wrap;
+  }
+  .cs-card.cs-lane-final p.cs-lane-final-text {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+  .cs-qheads {
+    display: none;
+  }
+  /* the column labels are gone, so the list takes their place under the lead */
+  .cs-qheads + :is(.cs-questions, .cs-pairs) {
+    margin-top: calc(var(--spacing) * 7);
+  }
+  .cs-pairs li {
+    grid-template-columns: 1fr;
+  }
+  .cs-pairs > li > .cs-next {
+    display: grid;
+    height: calc(var(--spacing) * 8);
+    rotate: 90deg;
+  }
+}
