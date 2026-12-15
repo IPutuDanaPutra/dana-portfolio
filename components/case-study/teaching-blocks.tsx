@@ -138,8 +138,8 @@ const hourGlyphs: GlyphName[] = [
   "flag",
 ];
 
-/** The hour as one strip (a segment per block, as long as the block) over a list of blocks: a big minute count, what it was for, and a bar as long as the block is of
- *  the longest (25 minutes); the longest is blue. Widths come from `data-min` in the CSS (no style attribute). */
+/** The hour as one strip (a segment per block, as long as the block) over a list of blocks: a big minute count, what it was for, and the segments'
+ *  lengths come from `data-min` in the CSS (no style attribute); the longest is blue, the 15 minutes a lighter blue. */
 export function AgendaRows({
   rows,
 }: {
@@ -158,16 +158,17 @@ export function AgendaRows({
       <ol className="cs-agenda">
         {rows.map((row) => (
           <li key={row.title}>
-            <p className="cs-min">
+            <p
+              className="cs-min"
+              data-min={row.minutes}
+              data-longest={row.longest ? "" : undefined}
+            >
               <span>{row.minutes}</span> min
             </p>
             <div className="cs-agenda-body">
               <h3>{row.title}</h3>
               <p>{row.text}</p>
             </div>
-            <span className="cs-meter" aria-hidden="true">
-              <span data-min={row.minutes} data-longest={row.longest ? "" : undefined} />
-            </span>
           </li>
         ))}
       </ol>

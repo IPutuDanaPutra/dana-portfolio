@@ -86,7 +86,8 @@
   align-items: stretch;
 }
 .cs-lane-when {
-  padding-top: calc(var(--spacing) * 3.5);
+  position: relative;
+  padding: calc(var(--spacing) * 3.5) 0 0 calc(var(--spacing) * 6);
 }
 .cs-lane-date {
   margin: calc(var(--spacing) * 0.5) 0 0;
@@ -162,6 +163,7 @@
   align-items: stretch;
 }
 .cs-jury-cards {
+  grid-auto-rows: 1fr;
   display: grid;
   gap: calc(var(--spacing) * 3);
   margin: 0;
@@ -185,6 +187,7 @@
   color: var(--color-ink);
 }
 .cs-jury > .cs-next {
+  display: none; /* the curves replace the arrow (phones bring it back) */
   position: static;
   width: auto;
   height: auto;
@@ -260,7 +263,7 @@
   box-shadow: 0 0 0 1.5px var(--hue, var(--cs-ring));
 }
 
-/* the hour: a big minute count, what it was for, and a bar as long as the block is of 25 minutes */
+/* the hour: a big minute count and what it was for (the strip above shows how long each block was) */
 .cs-agenda {
   display: grid;
   gap: calc(var(--spacing) * 3);
@@ -307,34 +310,11 @@
   color: var(--color-ink-soft);
   text-wrap: pretty;
 }
-.cs-meter {
-  grid-column: 2;
-  display: block;
-  height: calc(var(--spacing) * 1);
-  margin-top: calc(var(--spacing) * 2);
-  border-radius: 999px;
-  background: #f0f0f3;
+.cs-min[data-longest] span {
+  color: var(--color-link);
 }
-.cs-meter span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #c7c7cc;
-}
-.cs-meter span[data-longest] {
-  background: var(--apple-blue);
-}
-.cs-meter span[data-min="5"] {
-  width: 20%;
-}
-.cs-meter span[data-min="10"] {
-  width: 40%;
-}
-.cs-meter span[data-min="15"] {
-  width: 60%;
-}
-.cs-meter span[data-min="25"] {
-  width: 100%;
+.cs-min[data-min="15"] span {
+  color: #3a7bd5;
 }
 
 /* column labels above the question rows and the pair rows */
@@ -456,12 +436,6 @@
 .cs-section > .cs-shift + .cs-art-wide {
   margin-top: calc(var(--spacing) * 4);
 }
-.cs-section > .cs-art-wide + .cs-shift {
-  margin-top: calc(var(--spacing) * 4);
-}
-.cs-section > .cs-p + .cs-art-wide {
-  margin-top: calc(var(--spacing) * 6);
-}
 .il-wide .il-text {
   font-size: 11.5px; /* a little larger than BRI's: these pictures are drawn on 400px and shrink on phones */
 }
@@ -496,12 +470,6 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.il-well {
-  fill: #f5f5f7;
-}
-.il-knob {
-  fill: #fff;
-}
 .il-c-soft {
   color: #8e8e93;
 }
@@ -510,9 +478,6 @@
 }
 .il-c-green {
   color: #248a3d;
-}
-.il-sm {
-  font-size: 13px;
 }
 .il-scene {
   stroke: none;
@@ -562,18 +527,8 @@
 .cs-jury-lines path {
   vector-effect: non-scaling-stroke;
 }
-.cs-jury-cards {
-  grid-auto-rows: 1fr;
-}
-.cs-jury > .cs-next {
-  display: none;
-}
 
 /* the weeks on a rail: a dot for each, joined by a hairline; Session 1 and 2 are blue (the live sessions) */
-.cs-lane-when {
-  position: relative;
-  padding-left: calc(var(--spacing) * 6);
-}
 .cs-lane-when::before {
   content: "";
   position: absolute;
@@ -637,6 +592,8 @@
 }
 .cs-hour span[data-min="15"] {
   flex: 15;
+  background: #dbeaff;
+  color: #0040dd;
 }
 .cs-hour span[data-min="25"] {
   flex: 25;
@@ -645,18 +602,11 @@
   background: var(--color-link); /* white digits keep 4.5:1 (the brighter blue gives 4.0) */
   color: #fff;
 }
-.cs-hour span[data-min="15"] {
-  background: #dbeaff;
-  color: #0040dd;
-}
 
 /* phones */
 @media (prefers-reduced-motion: no-preference) {
   .il-peak {
     animation: il-peak 3.2s ease-in-out infinite;
-  }
-  .il-run-short {
-    animation: il-run-short 3.6s ease-in-out infinite;
   }
 }
 @keyframes il-peak {
@@ -668,23 +618,6 @@
   50% {
     scale: 1.7;
     opacity: 0.06;
-  }
-}
-@keyframes il-run-short {
-  0% {
-    translate: 0 0;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  70% {
-    translate: 30px 0;
-    opacity: 1;
-  }
-  100% {
-    translate: 30px 0;
-    opacity: 0;
   }
 }
 

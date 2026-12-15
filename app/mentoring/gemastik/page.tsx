@@ -11,7 +11,6 @@ import {
   type StepItem,
 } from "@/components/case-study/blocks";
 import {
-  CommitInAdvance,
   FreeScene,
   PaidScene,
   TheNightCurve,
@@ -203,9 +202,6 @@ export default function GemastikCaseStudy() {
           >
             <QuestionRows heads={c.questions.heads} rows={c.questions.rows} />
             <Paragraphs items={c.questions.paragraphsBeforeShift} />
-            <div className="cs-art cs-art-wide">
-              <CommitInAdvance />
-            </div>
             <Shift
               from={{ glyph: glyphOf(c.questions.shift.from.icon), ...c.questions.shift.from }}
               to={{ glyph: glyphOf(c.questions.shift.to.icon), ...c.questions.shift.to }}

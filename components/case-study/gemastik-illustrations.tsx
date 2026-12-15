@@ -5,8 +5,7 @@ import { Glyph } from "./glyph";
 // shadows or gradients, inline SVG so they cost no request, colors and strokes are classes in
 // app/mentoring/gemastik/gemastik.css (the strict CSP has no style attribute). Apple colors carry meaning:
 // indigo is the night, orange the urge (the one warm color), blue the app and what helps, green what is safe
-// and free. Two move, gently: the 2 a.m. peak pulses and a light runs along the commitment's arrow; both stop
-// for reduced motion. Each picture is 400x180 with a label for screen readers.
+// and free. One moves, gently: the 2 a.m. peak pulses (off for reduced motion). Each picture is 400x180 with a label for screen readers.
 
 function Frame({
   label,
@@ -65,59 +64,6 @@ export function TheNightCurve() {
       </text>
       <text className="il-text" x={320} y={101} textAnchor="middle">
         opened
-      </text>
-    </Frame>
-  );
-}
-
-/** The idea: the user sets the rules in a calm hour, and the app acts at 2 a.m. A light runs along the arrow. */
-export function CommitInAdvance() {
-  return (
-    <Frame
-      box="0 22 400 150"
-      label="While calm, the user turns on blocking of gambling sites at night; at 2 a.m. the app enforces the rule on its own"
-    >
-      <rect className="il-card" x={14} y={30} width={158} height={112} rx={16} />
-      <rect className="il-orange" x={28} y={42} width={32} height={32} rx={10} />
-      <Glyph className="il-on" name="sun" x={35} y={49} size={18} />
-      <text className="il-title il-sm" x={68} y={63}>
-        While calm
-      </text>
-      <rect className="il-well" x={26} y={88} width={134} height={42} rx={11} />
-      <text className="il-text il-strong" x={36} y={106}>
-        Block gambling
-      </text>
-      <text className="il-text" x={36} y={120}>
-        sites at night
-      </text>
-      <rect className="il-blue" x={124} y={99} width={28} height={19} rx={9.5} />
-      <circle className="il-knob" cx={142.5} cy={108.5} r={7.5} />
-      <text className="il-text" x={93} y={164} textAnchor="middle">
-        The user decides
-      </text>
-
-      <rect className="il-ink" x={178} y={50} width={44} height={20} rx={10} />
-      <text className="il-pill-text" x={200} y={64} textAnchor="middle">
-        02:00
-      </text>
-      <path className="il-link il-s-blue" d="M182 92h30m-5-5 5 5-5 5" />
-      <circle className="il-pulse il-run-short" cx={182} cy={92} r={3.5} />
-
-      <rect className="il-card" x={228} y={30} width={158} height={112} rx={16} />
-      <rect className="il-indigo" x={242} y={42} width={32} height={32} rx={10} />
-      <Glyph className="il-on" name="moon" x={249} y={49} size={18} />
-      <text className="il-title il-sm" x={282} y={63}>
-        At 2 a.m.
-      </text>
-      <rect className="il-well" x={240} y={88} width={134} height={42} rx={11} />
-      <Glyph className="il-c-blue" name="shield" x={249} y={99} size={20} />
-      <text className="il-text il-strong" x={275} y={113}>
-        Sites blocked
-      </text>
-      <circle className="il-green" cx={359} cy={109} r={8} />
-      <Glyph className="il-on" name="check" x={353.5} y={103.5} size={11} />
-      <text className="il-text" x={307} y={164} textAnchor="middle">
-        The app enforces
       </text>
     </Frame>
   );
