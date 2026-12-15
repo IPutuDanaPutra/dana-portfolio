@@ -8,7 +8,7 @@ reproduces that recipe (same order: noise, six blurs each masked to a band, then
   python3 docs/tools/bake-story-cards.py <clean-picture-480.webp> <name>
 
   <clean-picture-480.webp>  the card's picture (480x664 is what we keep), no foot; it is cropped to the 480x720 of the card
-  <name>                    writes public/assets/stories/<name>-frost-{240,480}.{webp,avif}
+  <name>                    writes public/assets/stories/<name>-card-{240,480}.{webp,avif}
 
 Needs Pillow (pip install pillow, with AVIF support). Keep the clean `-480.webp` of every story: the JSON-LD
 ImageObject points at it (a picture without the white foot), and this script reads it again when the recipe changes.
@@ -85,8 +85,8 @@ def bake(src: Path, noise: Path, name: str, out: Path):
     img = Image.composite(Image.new("RGB", (w, h), "white"), img, mask)
     for width in (480, 240):
         r = img if width == w else img.resize((width, round(h * width / w)), Image.LANCZOS)
-        r.save(out / f"{name}-frost-{width}.webp", quality=78, method=6)
-        r.save(out / f"{name}-frost-{width}.avif", quality=52)
+        r.save(out / f"{name}-card-{width}.webp", quality=78, method=6)
+        r.save(out / f"{name}-card-{width}.avif", quality=52)
 
 
 if __name__ == "__main__":
