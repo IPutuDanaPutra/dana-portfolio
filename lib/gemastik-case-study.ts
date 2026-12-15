@@ -51,7 +51,7 @@ export const gemastikPhotos: readonly CasePhoto[] = [
 
 /** The line under the polaroids, also the board's figcaption for screen readers and crawlers. */
 export const GEMASTIK_PHOTOS_CAPTION =
-  "Moments from the LENTERA team at Universitas Airlangga, Surabaya.";
+  "Moments from the LENTERA team, Universitas Airlangga, Surabaya.";
 
 /** Unlisted until the owner clears the package's open items 1 and 2 (permission from the team, ideally their
  *  advisor, for the story, the app name and the university name; proof of the result) plus the rest of its
