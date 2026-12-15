@@ -5,6 +5,7 @@ import {
   GEMASTIK_CASE_PUBLISHED,
   gemastikPhotos,
 } from "@/lib/gemastik-case-study";
+import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED, samsungPhotos } from "@/lib/samsung-case-study";
 import { speaking } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -36,6 +37,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
             url: `${SITE_URL}${GEMASTIK_CASE_PATH}`,
             lastModified: new Date(),
             images: gemastikPhotos.map(
+              (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
+            ),
+          },
+        ]
+      : []),
+    // Same for the Samsung Solve for Tomorrow case study.
+    ...(SAMSUNG_CASE_PUBLISHED
+      ? [
+          {
+            url: `${SITE_URL}${SAMSUNG_CASE_PATH}`,
+            lastModified: new Date(),
+            images: samsungPhotos.map(
               (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
             ),
           },

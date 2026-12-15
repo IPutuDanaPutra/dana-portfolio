@@ -52,10 +52,10 @@ export const samsungPhotos: readonly CasePhoto[] = [
 export const SAMSUNG_PHOTOS_CAPTION =
   "Moments from the CUbots project, from the first sketch to three rounds of testing.";
 
-/** Published: indexable, in the sitemap and in public/llms.txt, linked from the home page's Samsung story card
- *  and from the home JSON-LD. false = unlisted (noindex, out of the sitemap, card not linked in Production;
- *  llms.txt is by hand). */
-export const SAMSUNG_CASE_PUBLISHED = false;
+/** Published (2026-12-15: the owner confirmed the permissions): indexable, in the sitemap and in public/llms.txt,
+ *  linked from the home page's Samsung story card and from the home JSON-LD. Set it to false to pull the page
+ *  back to unlisted (noindex, out of the sitemap, card not linked in Production; llms.txt is by hand). */
+export const SAMSUNG_CASE_PUBLISHED = true;
 
 /** The day the page went live, for Article `datePublished` and `article:published_time`. */
 export const SAMSUNG_CASE_PUBLISHED_ON = "2026-12-15";

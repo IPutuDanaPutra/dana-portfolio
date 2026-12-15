@@ -306,6 +306,7 @@
     "value"
     "label";
   justify-items: start;
+  align-content: start; /* a two-line label must not push the value down: the numbers line up across cards */
   gap: calc(var(--spacing) * 0.5);
   padding: calc(var(--spacing) * 4);
   border-radius: var(--cs-card-radius);

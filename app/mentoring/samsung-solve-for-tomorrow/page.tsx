@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   title: c.meta.title,
   description: c.meta.description,
   alternates: { canonical: SAMSUNG_CASE_PATH },
-  // Unlisted until the owner publishes it, see SAMSUNG_CASE_PUBLISHED.
+  // Unlisted unless published, see SAMSUNG_CASE_PUBLISHED.
   robots: SAMSUNG_CASE_PUBLISHED
     ? { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } }
     : { index: false, follow: false },
@@ -318,6 +318,12 @@ export default function SamsungCaseStudy() {
           place: "Indonesia",
         }}
         mentions={["Samsung R&D Institute Indonesia", "dibimbing.id"]}
+        photos={samsungPhotos.map((photo) => ({
+          src: `/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
+          width: photo.widths[1],
+          height: Math.round(photo.widths[1] * (photo.ratio ?? 1)),
+          alt: photo.alt,
+        }))}
       />
     </>
   );

@@ -42,7 +42,7 @@ A few highlights from many invitations, on stages and in classrooms, online and 
 A closer look at how I mentor: where it started, what we built, and what it became. On the page they are cards with a photo, the organizations' logos, a title and a line of text.
 - Mentoring BRI teams, real idea to build (Bank BRI; Apple Professional Learning Specialist): Mentored through CBL, AI Design Prototyping, and Swift. Photo: a mentor with a microphone walks between tables at a BRI mentoring workshop in a hotel meeting room, where a participant smiles at his laptop. Details: https://dana-engineering-portfolio.vercel.app/mentoring/bri
 - From jury critique to the podium (GEMASTIK XIX; Universitas Airlangga): Mentored a team to 3rd place and Best Paper, GEMASTIK XIX 2026. Photo: documentation of the Baru Bangun team's work, a grid of photos of the members working together. Details: https://dana-engineering-portfolio.vercel.app/mentoring/gemastik
-- From weeks of struggle to national 3rd (Samsung Solve for Tomorrow): Mentored a high school team online to 3rd place nationally. Picture: a poster introducing CUbots, the team's frog-shaped robot mascot, with the Samsung Solve for Tomorrow and MSCS logos.
+- From weeks of struggle to national 3rd (Samsung Solve for Tomorrow): Mentored a high school team online to 3rd place nationally. Picture: a poster introducing CUbots, the team's frog-shaped robot mascot, with the Samsung Solve for Tomorrow and MSCS logos. Details: https://dana-engineering-portfolio.vercel.app/mentoring/samsung-solve-for-tomorrow
 
 ## Case study: Mentoring BRI engineers on real cases
 https://dana-engineering-portfolio.vercel.app/mentoring/bri
@@ -60,6 +60,16 @@ How I coached a student team from three hard jury comments to 3rd place and Best
 - After the session: each question about money, law and pricing was sent back to the team's own research; on law, the mentor made clear that law is outside the mentor's expertise and pointed to the source.
 - Session 2 prepared the final: every jury concern needs an answer the team can say out loud.
 - What it shows about how I teach: read between the lines, check the numbers first, ask before advising, send decisions back to the team's research, treat ethics as a feature, say where expertise ends.
+
+## Case study: Questions first, solutions second
+https://dana-engineering-portfolio.vercel.app/mentoring/samsung-solve-for-tomorrow
+How I mentored a high school team through design thinking to 3rd place nationally at Samsung Solve for Tomorrow 2024. Teaching and mentoring, online over Zoom, during the semifinal (18 August to 2 October 2024). Competition: Samsung Solve for Tomorrow 2024, Indonesia, a STEM competition and learning program built around AI (more than 600 teams signed up, 80 reached the semifinal, winners announced on 26 October 2024). The team: three high-school students building CUbots, an interactive projector that turns any flat surface into a touchscreen for classrooms. My role: Technical Mentor, Product Design and Innovation, invited by Samsung R&D Institute Indonesia and dibimbing.id.
+- The method: ask, don't spoon-feed. Design Thinking (Empathize, Define, Ideate, Prototype, Test) gives the questions an order, so each step tells the mentor which question to ask next.
+- Two questions kept coming back: how to make the interface easy and playful, and how to test it. The rule stayed the same: ask before advising.
+- Two technical choices were weighed together, not decided by the mentor: which small computer goes inside (an NVIDIA Jetson Nano replaced by an Intel NUC) and which sensor (LiDAR or ultrasonic).
+- On 14 September the team showed sketches, a 3D render, the robot's body and three tests, including testing with children.
+- The result: CUbots placed 3rd nationally in the high school category (26 October 2024).
+- What it shows about how I teach: ask instead of spoon-feeding, give questions an order, help teams compare rather than copy, keep asking when the same problem returns.
 
 ## Communities I built and co-initiated
 Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total.

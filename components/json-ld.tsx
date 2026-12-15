@@ -1,5 +1,6 @@
 import { BRI_CASE_PATH, BRI_CASE_PUBLISHED } from "@/lib/bri-case-study";
 import { GEMASTIK_CASE_PATH, GEMASTIK_CASE_PUBLISHED } from "@/lib/gemastik-case-study";
+import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED } from "@/lib/samsung-case-study";
 import {
   captionText,
   communities,
@@ -56,6 +57,7 @@ const graph = {
         // the published case study (its Article is described on its own page)
         ...(BRI_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${BRI_CASE_PATH}#article` }] : []),
         ...(GEMASTIK_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${GEMASTIK_CASE_PATH}#article` }] : []),
+        ...(SAMSUNG_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${SAMSUNG_CASE_PATH}#article` }] : []),
       ],
     },
     {
