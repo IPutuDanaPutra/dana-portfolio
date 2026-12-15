@@ -1,0 +1,613 @@
+/* GEMASTIK case study: what this page adds to the shared case-study styles (app/mentoring/case-study.css).
+   Same rules: white page, flat hairline cards, Apple blue only where it matters, one green check, the aurora
+   card for the one idea of a section. Loaded with this route only. */
+
+.cs-section-kicker {
+  margin: 0 0 calc(var(--spacing) * 2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.004em;
+  color: var(--color-ink-soft);
+}
+
+/* hero: a deep night panel, the aurora in its top right corner (small, so it stays away from the lantern and
+   the text) and the page's grain over it */
+.lt-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(var(--spacing) * 10);
+  border-radius: calc(var(--spacing) * 6);
+  background: #12121f;
+}
+.lt-art::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -2;
+  background: var(--aurora);
+  -webkit-mask-image: radial-gradient(
+    ellipse 34% 62% at 100% 0%,
+    #000 0%,
+    rgb(0 0 0 / 0.7) 30%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 34% 62% at 100% 0%,
+    #000 0%,
+    rgb(0 0 0 / 0.7) 30%,
+    transparent 100%
+  );
+}
+.lt-art::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.lt-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-system);
+}
+.lt-art .lt-mobile {
+  display: none;
+}
+.lt-star {
+  fill: #fff;
+}
+.lt-label {
+  fill: #c7c7cc;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.lt-time {
+  fill: #fff;
+  font-size: 118px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.lt-line-text {
+  fill: #d1d1d6;
+  font-size: 18px;
+  letter-spacing: -0.012em;
+}
+.lt-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lt-faint {
+  stroke-opacity: 0.35;
+}
+.lt-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* facts and numbers: three results across */
+.cs-stats[data-cols="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* the mentor's voice (the "Me" and "answer" cards, the shaky card) is ringed in ink: blue stays for the few
+   things that matter most (the longest block, the quote's rule, the first fix, what is worth paying for) */
+.cs {
+  --cs-ring: #1d1d1f;
+}
+
+/* the team's weeks next to the mentor's */
+.cs-lane {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-lane-row {
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 28) 1fr 1fr;
+  gap: calc(var(--spacing) * 3);
+  align-items: stretch;
+}
+.cs-lane-when {
+  padding-top: calc(var(--spacing) * 3.5);
+}
+.cs-lane-date {
+  margin: calc(var(--spacing) * 0.5) 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-ink-soft);
+}
+.cs-lane-team,
+.cs-lane-me,
+.cs-pair-left,
+.cs-pair-right {
+  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);
+  border-radius: calc(var(--spacing) * 4);
+}
+.cs-lane-team,
+.cs-pair-left {
+  background: #f5f5f7;
+}
+.cs-lane-me,
+.cs-pair-right {
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--cs-ring);
+}
+.cs-lane-team p,
+.cs-lane-me p,
+.cs-pair-left p,
+.cs-pair-right p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.cs-lane-team p.cs-lane-tag,
+.cs-lane-me p.cs-lane-tag,
+.cs-pair-left p.cs-lane-tag,
+.cs-pair-right p.cs-lane-tag {
+  margin-bottom: calc(var(--spacing) * 1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+.cs-lane-final {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5);
+  border-radius: calc(var(--spacing) * 5);
+}
+.cs-lane-final .cs-tile {
+  flex: none;
+}
+.cs-lane-final p {
+  margin: 0;
+}
+.cs-card.cs-lane-final p.cs-lane-final-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.86);
+}
+.cs-card.cs-lane-final p.cs-lane-final-text {
+  margin-left: auto;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-align: right;
+}
+
+/* three jurors, one question */
+.cs-jury {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--spacing) * 9) 1fr;
+  align-items: stretch;
+}
+.cs-jury-cards {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-jury-cards .cs-card {
+  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);
+  border-radius: calc(var(--spacing) * 4);
+}
+.cs-jury-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+}
+.cs-jury .cs-card p.cs-jury-text {
+  margin: calc(var(--spacing) * 1.5) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.cs-jury > .cs-next {
+  position: static;
+  width: auto;
+  height: auto;
+  translate: none;
+}
+.cs-jury > .cs-next svg {
+  width: calc(var(--spacing) * 4.5);
+  height: calc(var(--spacing) * 4.5);
+}
+.cs-jury > .cs-card {
+  align-self: center;
+}
+
+/* what held up and what would not */
+.cs-diag {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 4);
+}
+.cs-diag .cs-kicker {
+  margin-bottom: calc(var(--spacing) * 4);
+}
+.cs-points {
+  display: grid;
+  gap: calc(var(--spacing) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-points li {
+  display: flex;
+  gap: calc(var(--spacing) * 3);
+}
+.cs .cs-points h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.cs-card .cs-points p {
+  margin: calc(var(--spacing) * 0.5) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.cs-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+  margin-top: calc(var(--spacing) * 0.5);
+  border-radius: 50%;
+}
+.cs-mark svg {
+  width: calc(var(--spacing) * 3.5);
+  height: calc(var(--spacing) * 3.5);
+}
+.cs-mark[data-mark="ok"] {
+  background: #248a3d;
+  color: #fff;
+}
+.cs-mark[data-mark="open"] {
+  width: calc(var(--spacing) * 5);
+  color: #3a3a3c;
+}
+.cs-mark[data-mark="open"] svg {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+}
+.cs-card[data-tone="emphasis"] {
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px var(--hue, var(--cs-ring));
+}
+
+/* the hour: a big minute count, what it was for, and a bar as long as the block is of 25 minutes */
+.cs-agenda {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-agenda li {
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 19) 1fr;
+  gap: calc(var(--spacing) * 1) calc(var(--spacing) * 4);
+  align-items: baseline;
+  padding: calc(var(--spacing) * 4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--cs-card-radius);
+  background: #fff;
+}
+.cs-min {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+.cs-min span {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+.cs-agenda-body h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.024em;
+}
+.cs-agenda-body p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+.cs-meter {
+  grid-column: 2;
+  display: block;
+  height: calc(var(--spacing) * 1);
+  margin-top: calc(var(--spacing) * 2);
+  border-radius: 999px;
+  background: #f0f0f3;
+}
+.cs-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #c7c7cc;
+}
+.cs-meter span[data-longest] {
+  background: var(--apple-blue);
+}
+.cs-meter span[data-min="5"] {
+  width: 20%;
+}
+.cs-meter span[data-min="10"] {
+  width: 40%;
+}
+.cs-meter span[data-min="15"] {
+  width: 60%;
+}
+.cs-meter span[data-min="25"] {
+  width: 100%;
+}
+
+/* column labels above the question rows and the pair rows */
+.cs-qheads {
+  display: flex;
+  justify-content: space-between;
+  margin: calc(var(--spacing) * 8) calc(var(--spacing) * 4) calc(var(--spacing) * 2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+.cs-qheads + .cs-questions {
+  margin-top: 0;
+}
+.cs-section > .cs-lead + .cs-qheads {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-pair-heads {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--spacing) * 9) 1fr;
+}
+.cs-pair-heads span:last-child {
+  grid-column: 3;
+}
+
+/* question → answer, concern → answer */
+.cs-pairs {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-pairs li {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--spacing) * 9) 1fr;
+  align-items: stretch;
+}
+.cs-pairs > li > .cs-next {
+  position: static;
+  align-self: center;
+  justify-self: center;
+  width: calc(var(--spacing) * 4.5);
+  height: calc(var(--spacing) * 4.5);
+  translate: none;
+}
+.cs-pair-left .cs-kicker {
+  margin-bottom: calc(var(--spacing) * 1);
+}
+.cs-pairs p {
+  text-wrap: pretty;
+}
+.cs-section > .cs-lead + .cs-pairs {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-section > .cs-pairs + .cs-p,
+.cs-section > .cs-lane + .cs-p,
+.cs-section > .cs-diag + .cs-p,
+.cs-section > .cs-agenda + .cs-p,
+.cs-section > .cs-two + .cs-p,
+.cs-section > .cs-jury + .cs-p,
+.cs-section > .cs-loop + .cs-p {
+  margin-top: calc(var(--spacing) * 8);
+}
+.cs-section > :is(.cs-lane, .cs-diag, .cs-agenda, .cs-jury, .cs-two, .cs-quote) {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-section > .cs-p + :is(.cs-pairs, .cs-quote, .cs-two, .cs-shift) {
+  margin-top: calc(var(--spacing) * 6);
+}
+.cs-section > :is(.cs-steps) + .cs-loop {
+  margin-top: calc(var(--spacing) * 4);
+}
+.cs-loop.cs-skipped {
+  border-radius: calc(var(--spacing) * 5);
+  text-align: center;
+}
+
+/* one line worth keeping */
+.cs-quote {
+  margin: 0;
+  padding: calc(var(--spacing) * 1) 0 calc(var(--spacing) * 1) calc(var(--spacing) * 5);
+  border-left: 2px solid var(--apple-blue);
+}
+.cs-quote p {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.cs-quote figcaption {
+  margin-top: calc(var(--spacing) * 2);
+  font-size: 0.8125rem;
+  color: var(--color-ink-soft);
+}
+.cs-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 4);
+}
+
+/* motion: the flame breathes, a few stars twinkle (off for reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .lt-flame {
+    animation: lt-breathe 3.2s ease-in-out infinite;
+  }
+  .lt-glow {
+    animation: lt-pulse 3.2s ease-in-out infinite;
+  }
+  .lt-twinkle {
+    animation: lt-twinkle 4.2s ease-in-out infinite;
+  }
+}
+@keyframes lt-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.06 0.94;
+  }
+}
+@keyframes lt-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+@keyframes lt-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* phones */
+@media (max-width: 600px) {
+  .lt-art {
+    margin-top: calc(var(--spacing) * 8);
+    border-radius: calc(var(--spacing) * 5);
+  }
+  .lt-art::before {
+    -webkit-mask-image: radial-gradient(
+      ellipse 34% 40% at 100% 0%,
+      #000 0%,
+      rgb(0 0 0 / 0.7) 30%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 34% 40% at 100% 0%,
+      #000 0%,
+      rgb(0 0 0 / 0.7) 30%,
+      transparent 100%
+    );
+  }
+  .lt-art .lt-desktop {
+    display: none;
+  }
+  .lt-art .lt-mobile {
+    display: block;
+  }
+  .lt-label-sm {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  .lt-time-sm {
+    font-size: 84px;
+  }
+  .lt-line-sm {
+    font-size: 14px;
+  }
+
+  .cs-stats[data-cols="3"] {
+    gap: calc(var(--spacing) * 2);
+  }
+  .cs-stats[data-cols="3"] li {
+    padding: calc(var(--spacing) * 3);
+  }
+  .cs-stats[data-cols="3"] .cs-tile {
+    display: none;
+  }
+  .cs-stats[data-cols="3"] .cs-stat-value {
+    font-size: 1.25rem;
+  }
+  .cs-lane-row {
+    grid-template-columns: 1fr;
+    gap: calc(var(--spacing) * 2);
+  }
+  .cs-lane-when {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 2) 0 0;
+  }
+  .cs-lane-date {
+    margin: 0;
+  }
+  .cs-lane-final {
+    flex-wrap: wrap;
+  }
+  .cs-card.cs-lane-final p.cs-lane-final-text {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+  .cs-jury,
+  .cs-pairs li {
+    grid-template-columns: 1fr;
+  }
+  .cs-jury > .cs-next,
+  .cs-pairs > li > .cs-next {
+    display: grid;
+    height: calc(var(--spacing) * 8);
+    rotate: 90deg;
+  }
+  .cs-qheads {
+    display: none;
+  }
+  /* the column labels are gone, so the list takes their place under the lead */
+  .cs-qheads + :is(.cs-questions, .cs-pairs) {
+    margin-top: calc(var(--spacing) * 7);
+  }
+  .cs-diag,
+  .cs-two {
+    grid-template-columns: 1fr;
+  }
+  .cs-agenda li {
+    grid-template-columns: calc(var(--spacing) * 17) 1fr;
+    gap: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+  }
+  .cs-quote p {
+    font-size: 1.1875rem;
+  }
+}

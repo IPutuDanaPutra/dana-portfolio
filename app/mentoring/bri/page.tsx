@@ -6,13 +6,14 @@ import {
   Num,
   Paragraphs,
   Section,
+  Shift,
   Steps,
   Tile,
   type Hue,
   type StepItem,
 } from "@/components/case-study/blocks";
 import { GlassBar } from "@/components/case-study/glass-bar";
-import { Glyph, type GlyphName } from "@/components/case-study/glyph";
+import { type GlyphName } from "@/components/case-study/glyph";
 import {
   ClientsRules,
   CutTheScope,
@@ -32,7 +33,7 @@ import {
 } from "@/lib/bri-case-study";
 import { stories } from "@/lib/content";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
-import "./case-study.css";
+import "../case-study.css";
 
 export const metadata: Metadata = {
   title: c.meta.title,
@@ -200,21 +201,10 @@ export default function BriCaseStudy() {
           </header>
 
           <Section id="shift" title={c.shift.title} lead={c.shift.lead}>
-            <div className="cs-shift">
-              <div className="cs-card">
-                <Tile glyph="blocks" hue="neutral" />
-                <h3>{c.shift.from.title}</h3>
-                <p>{c.shift.from.sub}</p>
-              </div>
-              <span className="cs-next" aria-hidden="true">
-                <Glyph name="arrow-right" />
-              </span>
-              <div className="cs-card" data-tone="strong">
-                <Tile glyph="target" hue="neutral" />
-                <h3>{c.shift.to.title}</h3>
-                <p>{c.shift.to.sub}</p>
-              </div>
-            </div>
+            <Shift
+              from={{ glyph: "blocks", ...c.shift.from }}
+              to={{ glyph: "target", ...c.shift.to }}
+            />
             <Paragraphs items={c.shift.paragraphs} />
           </Section>
 
@@ -308,7 +298,24 @@ export default function BriCaseStudy() {
         <SiteFooter />
         <CursorLabel />
       </main>
-      <CaseJsonLd />
+      <CaseJsonLd
+        path={BRI_CASE_PATH}
+        headline={c.hero.title}
+        description={c.meta.description}
+        abstract={c.hero.lede}
+        image={BRI_CASE_OG_IMAGE}
+        about={{
+          name: "BRI Vibe Coding Challenge",
+          startDate: "2026-10-29",
+          endDate: "2026-10-31",
+          place: "Bali",
+        }}
+        photos={briPhotos.map((photo) => ({
+          src: `/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
+          size: photo.widths[1],
+          alt: photo.alt,
+        }))}
+      />
     </>
   );
 }

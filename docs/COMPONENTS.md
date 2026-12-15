@@ -7,7 +7,8 @@ to use it again, and what already cost us time. Keep it in step with the code (s
 
 - Next.js App Router, React 19, TypeScript strict, Tailwind 4. Server components by default; `"use client"` only
   for interaction (the client ones are marked below). Home-page CSS is `app/globals.css`; the case study's CSS is
-  `app/mentoring/bri/case-study.css` and loads with that route only.
+  `app/mentoring/case-study.css` (shared by the case studies, loaded with those routes only) plus one file per page
+  (`app/mentoring/gemastik/gemastik.css`).
 - Strict CSP (nonce, `style-src 'self'`): never write `style=""` in markup, never inline scripts, no external hosts.
   Scripts may set styles through the DOM (`el.style.translate = …` is allowed); state is shown with `data-*`
   attributes and classes. `img-src 'self' data:`.
@@ -119,14 +120,14 @@ Card copy limits: title ≤ 40 characters, text ≤ 64, both fit two lines.
 
 | Piece | File |
 | --- | --- |
-| Page, metadata | `app/mentoring/bri/page.tsx` (server), styles `app/mentoring/bri/case-study.css` |
+| Page, metadata | `app/mentoring/bri/page.tsx` (server), styles `app/mentoring/case-study.css` (shared with the GEMASTIK page) |
 | Copy (verbatim) and flags | `lib/bri-case-study.ts`: `briCase`, `briPhotos`, `BRI_CASE_PUBLISHED`, `BRI_CASE_LINKED` |
 | `GlassBar` (client) | `components/case-study/glass-bar.tsx`: round back button + title/description pill, sticky, two glass pieces |
 | `PolaroidBoard` (client) | `components/case-study/polaroid-board.tsx`: four square polaroids, draggable anywhere in the board (mouse, touch, pen, arrow keys), z-order on grab, paper sound |
-| Blocks | `components/case-study/blocks.tsx`: `Section`, `Paragraphs`, `Chip`, `Tile`, `Num`, `Steps` (the card row with arrows) |
+| Blocks | `components/case-study/blocks.tsx`: `Section` (optional `kicker` above the H2), `Paragraphs`, `Chip`, `Tile`, `Num`, `Steps` (the card row with arrows), `Shift` (two cards and an arrow, the second highlighted) |
 | Illustrations | `components/case-study/illustrations.tsx`: four flat SVGs (inline, classes `il-*` in the CSS), two gently animated |
 | Icons | `components/case-study/glyph.tsx`: Lucide 0.469 glyphs inline (`<Glyph name x y size />`); add one by copying its paths from the `lucide-static@0.469.0` package |
-| JSON-LD | `components/case-study/case-json-ld.tsx`: Article + Event + ImageObjects + BreadcrumbList |
+| JSON-LD | `components/case-study/case-json-ld.tsx`: `<CaseJsonLd path headline description abstract image about mentions? photos? />` → Article + Event + (Organizations, ImageObjects) + BreadcrumbList; one component for every case study |
 
 Patterns: cards are white with a gray hairline (`.cs-step`, `.cs-card`, …), no shadow; only the emphasized step
 takes a ring. The two highlight cards (`data-tone="strong"`) are a deep base with the `--aurora` fan (all twelve
@@ -140,6 +141,27 @@ home BRI card (`BRI_CASE_LINKED`) and from the home JSON-LD. To pull it back to 
 
 Photos: the owner's four, cropped square (320 and 480 px, AVIF + WebP) with Pillow; OG image 1200×630 JPEG.
 Never name participants, never draw BRI/BINUS/Apple logos on the page, no scores (handoff rules).
+
+## GEMASTIK case study (`/mentoring/gemastik`)
+
+Second case study, same language as BRI (copy verbatim, restrained, one aurora card per idea). **Unlisted** until the
+owner clears the package's open items: `GEMASTIK_CASE_PUBLISHED = false` in `lib/gemastik-case-study.ts` (noindex, out of the
+sitemap, home card unlinked in Production but linked in Previews and local runs via `GEMASTIK_CASE_LINKED`, home JSON-LD
+without it). To publish: set it to `true`, add its section to `public/llms.txt` (by hand, like the BRI one), update
+STATUS.md. No photos by design (the hero is an illustration), so no sitemap images.
+
+| Piece | File |
+| --- | --- |
+| Page, metadata | `app/mentoring/gemastik/page.tsx`, styles `app/mentoring/gemastik/gemastik.css` (on top of the shared `app/mentoring/case-study.css`) |
+| Copy (verbatim) and flags | `lib/gemastik-case-study.ts`: `gemastikCase`, `GEMASTIK_CASE_PATH`, `GEMASTIK_CASE_OG_IMAGE`, `GEMASTIK_CASE_PUBLISHED`, `GEMASTIK_CASE_LINKED` |
+| `LanternHero` | `components/case-study/lantern-hero.tsx`: a night panel (aurora in the corner + grain are CSS, `.lt-art`), white line lantern, one warm flame; two inline SVG compositions (21:9 and 5:4) swapped at 600px; the flame breathes and stars twinkle (reduced motion: still) |
+| Teaching blocks | `components/case-study/teaching-blocks.tsx`: `Lane` (team vs me per week + highlighted result bar), `JuryConverge`, `StrongShaky`, `AgendaRows` (bar width from `data-min`, no style attribute), `QuestionRows`, `PairRows` (question→answer, concern→answer; stack on phones with the arrow turned down), `PullQuote`, `TwoCards` |
+| OG image | `public/assets/mentoring/gemastik-lantern-og-1200x630.jpg`, rendered from the hero's design (Inter, grain, aurora) in headless Chrome; redo it if the hero changes |
+
+Rules: the mentor's voice ("Me", answers, shaky) is ringed in ink (`--cs-ring`); Apple blue is only the longest
+agenda block, the first fix, the quote's rule, "worth paying for" and the answer pills; one green check (strong list).
+Confidentiality (package): no team/advisor/team-name, no jury quotes (paraphrases), no payment or fee talk, no exact
+scores, no legal conclusions, no new claims.
 
 ## SEO / GEO map
 
