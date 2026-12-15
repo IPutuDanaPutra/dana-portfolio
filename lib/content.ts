@@ -295,7 +295,7 @@ export type StoryLogo = { name: string; src?: string; width: number; height: num
  *  within 64 so each fits two lines on the card. */
 export type Story = {
   /** File name in `public/assets/stories/`, descriptive on purpose. The card shows `<image>-frost-240|480.avif|webp` (1x and 2x of
-   *  the 240x332 card, the frosted foot already baked in by docs/tools/bake-story-cards.py); `<image>-480.webp` is the clean picture
+   *  the 240x360 card, the frosted foot already baked in by docs/tools/bake-story-cards.py); `<image>-480.webp` is the clean picture
    *  (no foot) that the JSON-LD points at and the script reads. */
   image: string;
   /** What the picture shows; empty while the picture is a placeholder. */

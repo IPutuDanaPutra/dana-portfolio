@@ -7,24 +7,26 @@ reproduces that recipe (same order: noise, six blurs each masked to a band, then
 
   python3 docs/tools/bake-story-cards.py <clean-picture-480.webp> <name>
 
-  <clean-picture-480.webp>  the card's picture, 480x664 (2x of the 240x332 card), no foot
+  <clean-picture-480.webp>  the card's picture (480x664 is what we keep), no foot; it is cropped to the 480x720 of the card
   <name>                    writes public/assets/stories/<name>-frost-{240,480}.{webp,avif}
 
 Needs Pillow (pip install pillow, with AVIF support). Keep the clean `-480.webp` of every story: the JSON-LD
 ImageObject points at it (a picture without the white foot), and this script reads it again when the recipe changes.
-Foot height 176 css px, tint and mask stops are those of the old `.story-frost` CSS (see git history of
+Foot height 192 css px (the solid part, 76% of it = 146px, holds the text block: title, text, button);
+the mask stops are those of the old `.story-frost` CSS, the tint's solid part was lengthened to fit the button (see git history of
 app/globals.css before "bake the frosted foot").
 """
 import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 K = 2  # the picture is 2x of the css card
-FOOT = 176 * K  # css px of the foot (44 * 4px): title, text and the "See details" button
+CARD = (240 * K, 360 * K)  # the css card, 240x360 (90 * 4px); the clean picture is cropped to fit it
+FOOT = 192 * K  # css px of the foot (48 * 4px): title, text and the "See details" button sit in its solid part
 BLURS = [2, 4, 8, 12, 18, 24]  # css px, in paint order
-TINT = [(0, 0.96), (0.64, 0.95), (0.74, 0.76), (0.84, 0.44), (0.94, 0.14), (1, 0)]  # (t from bottom, alpha)
+TINT = [(0, 0.96), (0.76, 0.95), (0.84, 0.76), (0.91, 0.44), (0.96, 0.14), (1, 0)]  # (t from bottom, alpha)
 NOISE_OPACITY = 0.1
 
 
@@ -56,7 +58,7 @@ def soft_light(cb, cs):
 
 
 def bake(src: Path, noise: Path, name: str, out: Path):
-    img = Image.open(src).convert("RGB")
+    img = ImageOps.fit(Image.open(src).convert("RGB"), CARD, Image.LANCZOS)
     w, h = img.size
     # 1. noise, soft-light, under a mask that is full for the bottom 40% of the foot and fades out upward
     tile = Image.open(noise).convert("RGBA").resize((64 * K, 64 * K))
