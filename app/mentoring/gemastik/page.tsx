@@ -274,7 +274,7 @@ export default function GemastikCaseStudy() {
               <li key={story.image}>
                 <Link
                   className="cs-more-card"
-                  href={`/#story-${story.image}`}
+                  href={story.href ?? `/#story-${story.image}`}
                   data-cursor-text="See story"
                 >
                   <h3>{story.title}</h3>
