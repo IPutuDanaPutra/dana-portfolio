@@ -28,6 +28,7 @@ import {
   BRI_CASE_OG_IMAGE,
   BRI_CASE_PATH,
   BRI_CASE_PUBLISHED,
+  BRI_CASE_PUBLISHED_ON,
   briCase as c,
   briPhotos,
 } from "@/lib/bri-case-study";
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
     url: BRI_CASE_PATH,
     locale: "en_US",
     authors: [PERSON_NAME],
+    ...(BRI_CASE_PUBLISHED ? { publishedTime: BRI_CASE_PUBLISHED_ON } : {}),
     images: [{ url: BRI_CASE_OG_IMAGE, width: 1200, height: 630, alt: briPhotos[2]?.alt }],
   },
   twitter: {
@@ -299,6 +301,7 @@ export default function BriCaseStudy() {
         <CursorLabel />
       </main>
       <CaseJsonLd
+        published={BRI_CASE_PUBLISHED_ON}
         path={BRI_CASE_PATH}
         headline={c.hero.title}
         description={c.meta.description}

@@ -59,6 +59,9 @@ export const GEMASTIK_PHOTOS_CAPTION =
  *  by hand). */
 export const GEMASTIK_CASE_PUBLISHED = true;
 
+/** The day the page went live, for Article `datePublished` and `article:published_time`. */
+export const GEMASTIK_CASE_PUBLISHED_ON = "2026-12-15";
+
 /** Whether the home page links to the page ("See details" on the GEMASTIK card). */
 export const GEMASTIK_CASE_LINKED =
   GEMASTIK_CASE_PUBLISHED || process.env.VERCEL_ENV !== "production";
