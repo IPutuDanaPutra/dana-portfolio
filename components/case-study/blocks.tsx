@@ -11,15 +11,19 @@ export function Section({
   id,
   title,
   lead,
+  kicker,
   children,
 }: {
   id: string;
   title: string;
   lead?: string;
+  /** A small line above the H2 that says where the section sits in a longer story. */
+  kicker?: string;
   children: ReactNode;
 }) {
   return (
     <section className="cs-section" aria-labelledby={`${id}-title`}>
+      {kicker ? <p className="cs-section-kicker">{kicker}</p> : null}
       <h2 id={`${id}-title`}>{title}</h2>
       {lead ? <p className="cs-lead">{lead}</p> : null}
       {children}
@@ -102,3 +106,25 @@ export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
     </ol>
   );
 }
+
+type ShiftSide = { glyph: GlyphName; title: string; sub: string };
+
+/** Two cards and an arrow: where things stand, and where the work moves them. The second is the highlighted
+ *  one (stacked, arrow turned down, on phones). */
+export const Shift = ({ from, to }: { from: ShiftSide; to: ShiftSide }) => (
+  <div className="cs-shift">
+    <div className="cs-card">
+      <Tile glyph={from.glyph} hue="neutral" />
+      <h3>{from.title}</h3>
+      <p>{from.sub}</p>
+    </div>
+    <span className="cs-next" aria-hidden="true">
+      <Glyph name="arrow-right" />
+    </span>
+    <div className="cs-card" data-tone="strong">
+      <Tile glyph={to.glyph} hue="neutral" />
+      <h3>{to.title}</h3>
+      <p>{to.sub}</p>
+    </div>
+  </div>
+);

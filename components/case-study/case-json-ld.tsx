@@ -1,62 +1,94 @@
-import { BRI_CASE_OG_IMAGE, BRI_CASE_PATH, briCase as c, briPhotos } from "@/lib/bri-case-study";
 import { PERSON_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const page = `${SITE_URL}${BRI_CASE_PATH}`;
-const personId = `${SITE_URL}/#person`;
-
-// One graph for the case study: an Article by the Person about the program (dates and place as the page
-// states them), the photos, and the breadcrumb back to the home page's stories.
-const graph = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "@id": `${page}#article`,
-      headline: c.hero.title,
-      description: c.meta.description,
-      abstract: c.hero.lede,
-      url: page,
-      mainEntityOfPage: { "@type": "WebPage", "@id": page },
-      inLanguage: "en",
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      author: { "@type": "Person", "@id": personId, name: PERSON_NAME, url: `${SITE_URL}/` },
-      publisher: { "@id": personId },
-      image: [`${SITE_URL}${BRI_CASE_OG_IMAGE}`],
-      articleSection: "Teaching and facilitation",
-      about: {
-        "@type": "Event",
-        name: "BRI Vibe Coding Challenge",
-        startDate: "2026-10-29",
-        endDate: "2026-10-31",
-        location: { "@type": "Place", name: "Bali" },
-      },
-      hasPart: briPhotos.map((photo) => ({
-        "@type": "ImageObject",
-        contentUrl: `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
-        encodingFormat: "image/webp",
-        width: photo.widths[1],
-        height: photo.widths[1],
-        description: photo.alt,
-      })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Mentoring stories",
-          item: `${SITE_URL}/#stories`,
-        },
-        { "@type": "ListItem", position: 3, name: c.hero.title, item: page },
-      ],
-    },
-  ],
+type CaseJsonLdProps = {
+  /** Route of the page, e.g. "/mentoring/bri". */
+  path: string;
+  headline: string;
+  description: string;
+  /** The lede: a longer summary. */
+  abstract: string;
+  /** Link-preview picture, a site path. */
+  image: string;
+  /** The event the story is about, with only the facts the page states. */
+  about: { name: string; startDate?: string; endDate?: string; place?: string };
+  /** Organizations the story names (the people and the team stay unnamed). */
+  mentions?: readonly string[];
+  /** Pictures on the page, if any. */
+  photos?: readonly { src: string; width: number; height: number; alt: string }[];
 };
 
-// application/ld+json is a data block, so the strict CSP does not apply to it.
-export function CaseJsonLd() {
+const personId = `${SITE_URL}/#person`;
+
+// One graph per case study: an Article by the Person about the event (dates and place as the page states
+// them), the photos if there are any, and the breadcrumb back to the home page's stories.
+export function CaseJsonLd({
+  path,
+  headline,
+  description,
+  abstract,
+  image,
+  about,
+  mentions,
+  photos,
+}: CaseJsonLdProps) {
+  const page = `${SITE_URL}${path}`;
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${page}#article`,
+        headline,
+        description,
+        abstract,
+        url: page,
+        mainEntityOfPage: { "@type": "WebPage", "@id": page },
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        author: { "@type": "Person", "@id": personId, name: PERSON_NAME, url: `${SITE_URL}/` },
+        publisher: { "@id": personId },
+        image: [`${SITE_URL}${image}`],
+        articleSection: "Teaching and facilitation",
+        about: {
+          "@type": "Event",
+          name: about.name,
+          ...(about.startDate ? { startDate: about.startDate } : {}),
+          ...(about.endDate ? { endDate: about.endDate } : {}),
+          ...(about.place ? { location: { "@type": "Place", name: about.place } } : {}),
+        },
+        ...(mentions?.length
+          ? { mentions: mentions.map((name) => ({ "@type": "Organization", name })) }
+          : {}),
+        ...(photos?.length
+          ? {
+              hasPart: photos.map((photo) => ({
+                "@type": "ImageObject",
+                contentUrl: `${SITE_URL}${photo.src}`,
+                encodingFormat: "image/webp",
+                width: photo.width,
+                height: photo.height,
+                description: photo.alt,
+              })),
+            }
+          : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Mentoring stories",
+            item: `${SITE_URL}/#stories`,
+          },
+          { "@type": "ListItem", position: 3, name: headline, item: page },
+        ],
+      },
+    ],
+  };
+
+  // application/ld+json is a data block, so the strict CSP does not apply to it.
   return (
     <script
       type="application/ld+json"

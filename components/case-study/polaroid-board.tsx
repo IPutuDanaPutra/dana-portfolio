@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, type KeyboardEvent, type PointerEvent } from "react";
-import type { BriPhoto } from "@/lib/bri-case-study";
+import type { CasePhoto } from "@/lib/case-photo";
 import { refreshGlass } from "../glass/redraw";
 import { paperScrub, paperTap, unlockAudio } from "../hover-sound";
 
 const DIR = "/assets/mentoring";
-const SIZES = "(max-width: 600px) 116px, 148px";
+const SIZES = "(max-width: 600px) 116px, 148px"; // the square polaroids
+const IMG = 148; // intrinsic width attribute (the layout is CSS; this only fixes the aspect ratio)
 const STEP = 12; // px per arrow key press (48 with Shift)
 
 const set = (file: string, widths: readonly number[], ext: string) =>
@@ -18,7 +19,16 @@ type Offset = { x: number; y: number };
  *  and use the arrows). They have no captions: the alt text describes each photo. Starting places and
  *  tilts are CSS (`data-slot`); the drag only writes `translate` and `z-index` through the DOM (the strict
  *  CSP has no style attribute), at most once per frame, so a move never touches React or the layout. */
-export function PolaroidBoard({ photos, label }: { photos: readonly BriPhoto[]; label: string }) {
+export function PolaroidBoard({
+  photos,
+  label,
+  sizes = SIZES,
+}: {
+  photos: readonly CasePhoto[];
+  label: string;
+  /** The `sizes` of the pictures, when the polaroids are not the square 148px ones. */
+  sizes?: string;
+}) {
   const hintId = useId();
   const board = useRef<HTMLDivElement>(null);
   const offsets = useRef(new Map<HTMLElement, Offset>());
@@ -171,6 +181,7 @@ export function PolaroidBoard({ photos, label }: { photos: readonly BriPhoto[]; 
       role="group"
       aria-label={label}
       aria-describedby={hintId}
+      data-count={photos.length}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={release}
@@ -189,15 +200,15 @@ export function PolaroidBoard({ photos, label }: { photos: readonly BriPhoto[]; 
             <source
               type="image/avif"
               srcSet={set(photo.file, photo.widths, "avif")}
-              sizes={SIZES}
+              sizes={sizes}
             />
             <img
               src={`${DIR}/${photo.file}-${photo.widths[1]}.webp`}
               srcSet={set(photo.file, photo.widths, "webp")}
-              sizes={SIZES}
+              sizes={sizes}
               alt={photo.alt}
-              width={148}
-              height={148}
+              width={IMG}
+              height={Math.round(IMG * (photo.ratio ?? 1))}
               draggable={false}
               loading="eager"
               decoding="async"

@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
 import { BRI_CASE_PATH, BRI_CASE_PUBLISHED, briPhotos } from "@/lib/bri-case-study";
+import {
+  GEMASTIK_CASE_PATH,
+  GEMASTIK_CASE_PUBLISHED,
+  gemastikPhotos,
+} from "@/lib/gemastik-case-study";
 import { speaking } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -19,6 +24,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
             url: `${SITE_URL}${BRI_CASE_PATH}`,
             lastModified: new Date(),
             images: briPhotos.map(
+              (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
+            ),
+          },
+        ]
+      : []),
+    // Same for the GEMASTIK case study.
+    ...(GEMASTIK_CASE_PUBLISHED
+      ? [
+          {
+            url: `${SITE_URL}${GEMASTIK_CASE_PATH}`,
+            lastModified: new Date(),
+            images: gemastikPhotos.map(
               (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
             ),
           },

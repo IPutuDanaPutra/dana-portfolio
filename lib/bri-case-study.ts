@@ -3,23 +3,18 @@
 // no participant names, no Miro links or QR codes, no internal BRI details, no BRI / BINUS / Apple logos
 // on the page (names as text only), no judging scores or rankings.
 
+import type { CasePhoto } from "./case-photo";
+
 /** Route of the detail page. */
 export const BRI_CASE_PATH = "/mentoring/bri";
 
 /** Link-preview picture (1200x630 JPEG) in public/assets/mentoring/. */
 export const BRI_CASE_OG_IMAGE = "/assets/mentoring/bri-workshop-og-1200x630.jpg";
 
-export type BriPhoto = {
-  /** File name in public/assets/mentoring/: `<file>-<width>.avif|webp`, square, both widths listed. */
-  file: string;
-  widths: readonly [number, number];
-  alt: string;
-};
-
 /** The polaroids at the top of the page (square photos the visitor can drag around). They carry no caption
  *  on the page; the alt text is the description, for screen readers, search and AI. Faces are visible:
  *  consent or blur is an open item (see BRI_CASE_PUBLISHED). */
-export const briPhotos: readonly BriPhoto[] = [
+export const briPhotos: readonly CasePhoto[] = [
   {
     file: "bri-workshop-facilitator-with-microphone-between-tables-square",
     widths: [320, 480],

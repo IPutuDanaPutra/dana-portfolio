@@ -1,4 +1,5 @@
 import { BRI_CASE_LINKED, BRI_CASE_PATH } from "./bri-case-study";
+import { GEMASTIK_CASE_LINKED, GEMASTIK_CASE_PATH } from "./gemastik-case-study";
 
 type Photo = { src: string; width: number; height: number };
 
@@ -327,6 +328,7 @@ export const stories: Story[] = [
     alt: "Documentation of the Baru Bangun team from Universitas Airlangga working on GEMASTIK XIX: a grid of photos of the members at laptops in cafés and meeting rooms, and posing together in blue jackets.",
     title: "From jury critique to the podium",
     text: "Mentored a team to 3rd place and Best Paper, GEMASTIK XIX 2026.",
+    href: GEMASTIK_CASE_LINKED ? GEMASTIK_CASE_PATH : undefined,
     logos: [
       { name: "GEMASTIK XIX", src: "/assets/logos/gemastik-xix.svg", width: 63, height: 24 },
       {
