@@ -12,7 +12,7 @@ reproduces that recipe (same order: noise, six blurs each masked to a band, then
 
 Needs Pillow (pip install pillow, with AVIF support). Keep the clean `-480.webp` of every story: the JSON-LD
 ImageObject points at it (a picture without the white foot), and this script reads it again when the recipe changes.
-Foot height 144 css px, tint and mask stops are those of the old `.story-frost` CSS (see git history of
+Foot height 176 css px, tint and mask stops are those of the old `.story-frost` CSS (see git history of
 app/globals.css before "bake the frosted foot").
 """
 import math
@@ -22,7 +22,7 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 K = 2  # the picture is 2x of the css card
-FOOT = 144 * K  # css px of the foot (36 * 4px)
+FOOT = 176 * K  # css px of the foot (44 * 4px): title, text and the "See details" button
 BLURS = [2, 4, 8, 12, 18, 24]  # css px, in paint order
 TINT = [(0, 0.96), (0.64, 0.95), (0.74, 0.76), (0.84, 0.44), (0.94, 0.14), (1, 0)]  # (t from bottom, alpha)
 NOISE_OPACITY = 0.1

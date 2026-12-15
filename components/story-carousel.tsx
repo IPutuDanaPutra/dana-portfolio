@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { type Story } from "@/lib/content";
+import { Icon } from "./icon";
 import { Plate } from "./glass-plate";
 import { paperSlide } from "./hover-sound";
 import { refreshGlass } from "./glass/redraw";
@@ -141,15 +142,17 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                 <div className="story-copy">
                   <h3>{story.title}</h3>
                   <p>{story.text}</p>
+                  {story.href ? (
+                    <Link
+                      className="story-button"
+                      href={story.href}
+                      aria-label={`See details: ${story.title}`}
+                    >
+                      See details
+                      <Icon name="arrow-right" />
+                    </Link>
+                  ) : null}
                 </div>
-                {story.href ? (
-                  <Link
-                    className="story-link"
-                    href={story.href}
-                    aria-label={`${story.title}: see details`}
-                    data-cursor-text="See details"
-                  />
-                ) : null}
               </article>
             </li>
           ))}
