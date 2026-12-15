@@ -210,7 +210,10 @@ export function PolaroidBoard({
               width={IMG}
               height={Math.round(IMG * (photo.ratio ?? 1))}
               draggable={false}
-              loading="eager"
+              // The first two are on every phone's first screen; none of them is the LCP (the lede is), so they
+              // load at low priority and the rest only when near: measured -0.5 s of mobile LCP on both case studies.
+              loading={i < 2 ? "eager" : "lazy"}
+              fetchPriority="low"
               decoding="async"
             />
           </picture>
