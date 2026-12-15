@@ -10,88 +10,53 @@
   color: var(--color-ink-soft);
 }
 
-/* hero: a deep night panel, the aurora in its top right corner (small, so it stays away from the lantern and
-   the text) and the page's grain over it */
-.lt-art {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-top: calc(var(--spacing) * 10);
-  border-radius: calc(var(--spacing) * 6);
-  background: #12121f;
+/* the polaroids: five portrait collages in two staggered rows (three, then two; on phones 2, 2, 1), lying
+   apart like the BRI ones, a short caption under them with room to breathe */
+.cs-photos {
+  margin: calc(var(--spacing) * 10) 0 0;
 }
-.lt-art::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: -2;
-  background: var(--aurora);
-  -webkit-mask-image: radial-gradient(
-    ellipse 34% 62% at 100% 0%,
-    #000 0%,
-    rgb(0 0 0 / 0.7) 30%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 34% 62% at 100% 0%,
-    #000 0%,
-    rgb(0 0 0 / 0.7) 30%,
-    transparent 100%
-  );
+.cs-photos .cs-board {
+  --pw: calc(var(--spacing) * 38);
+  height: calc(var(--spacing) * 132);
+  margin-top: 0;
 }
-.lt-art::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  background: url(/assets/noise.webp);
-  mix-blend-mode: soft-light;
-  opacity: 0.7;
-  pointer-events: none;
+.cs-photos .polaroid[data-slot="0"] {
+  --left: 4%;
+  --top: calc(var(--spacing) * 3);
+  --tilt: -5deg;
 }
-.lt-art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  font-family: var(--font-system);
+.cs-photos .polaroid[data-slot="1"] {
+  --left: 38%;
+  --top: calc(var(--spacing) * 9);
+  --tilt: 3deg;
 }
-.lt-art .lt-mobile {
-  display: none;
+.cs-photos .polaroid[data-slot="2"] {
+  --left: 72%;
+  --top: calc(var(--spacing) * 1);
+  --tilt: -2deg;
 }
-.lt-star {
-  fill: #fff;
+.cs-photos .polaroid[data-slot="3"] {
+  --left: 17%;
+  --top: calc(var(--spacing) * 71);
+  --tilt: 4deg;
 }
-.lt-label {
-  fill: #c7c7cc;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+.cs-photos .polaroid[data-slot="4"] {
+  --left: 54%;
+  --top: calc(var(--spacing) * 68);
+  --tilt: -4deg;
+  --z: 5;
 }
-.lt-time {
-  fill: #fff;
-  font-size: 118px;
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
+.cs-photos figcaption {
+  margin: calc(var(--spacing) * 6) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+  color: var(--color-ink-soft);
+  text-align: center;
+  text-wrap: balance;
 }
-.lt-line-text {
-  fill: #d1d1d6;
-  font-size: 18px;
-  letter-spacing: -0.012em;
-}
-.lt-line {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.lt-faint {
-  stroke-opacity: 0.35;
-}
-.lt-flame {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.cs-photos + .cs-facts {
+  margin-top: calc(var(--spacing) * 12);
 }
 
 /* facts and numbers: three results across */
@@ -472,81 +437,37 @@
   gap: calc(var(--spacing) * 4);
 }
 
-/* motion: the flame breathes, a few stars twinkle (off for reduced motion) */
-@media (prefers-reduced-motion: no-preference) {
-  .lt-flame {
-    animation: lt-breathe 3.2s ease-in-out infinite;
-  }
-  .lt-glow {
-    animation: lt-pulse 3.2s ease-in-out infinite;
-  }
-  .lt-twinkle {
-    animation: lt-twinkle 4.2s ease-in-out infinite;
-  }
-}
-@keyframes lt-breathe {
-  0%,
-  100% {
-    scale: 1;
-  }
-  50% {
-    scale: 1.06 0.94;
-  }
-}
-@keyframes lt-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-@keyframes lt-twinkle {
-  0%,
-  100% {
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
 /* phones */
 @media (max-width: 600px) {
-  .lt-art {
+  .cs-photos {
     margin-top: calc(var(--spacing) * 8);
-    border-radius: calc(var(--spacing) * 5);
   }
-  .lt-art::before {
-    -webkit-mask-image: radial-gradient(
-      ellipse 34% 40% at 100% 0%,
-      #000 0%,
-      rgb(0 0 0 / 0.7) 30%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 34% 40% at 100% 0%,
-      #000 0%,
-      rgb(0 0 0 / 0.7) 30%,
-      transparent 100%
-    );
+  .cs-photos .cs-board {
+    --pw: calc(var(--spacing) * 28);
+    height: calc(var(--spacing) * 148);
   }
-  .lt-art .lt-desktop {
-    display: none;
+  .cs-photos .polaroid[data-slot="0"] {
+    --left: 8%;
+    --top: calc(var(--spacing) * 2);
   }
-  .lt-art .lt-mobile {
-    display: block;
+  .cs-photos .polaroid[data-slot="1"] {
+    --left: 56%;
+    --top: calc(var(--spacing) * 8);
   }
-  .lt-label-sm {
-    font-size: 11px;
-    letter-spacing: 0.12em;
+  .cs-photos .polaroid[data-slot="2"] {
+    --left: 10%;
+    --top: calc(var(--spacing) * 52);
   }
-  .lt-time-sm {
-    font-size: 84px;
+  .cs-photos .polaroid[data-slot="3"] {
+    --left: 54%;
+    --top: calc(var(--spacing) * 58);
   }
-  .lt-line-sm {
-    font-size: 14px;
+  .cs-photos .polaroid[data-slot="4"] {
+    --left: 32%;
+    --top: calc(var(--spacing) * 102);
+  }
+  .cs-photos + .cs-facts {
+    margin-top: calc(var(--spacing) * 10);
   }
 
   .cs-stats[data-cols="3"] {

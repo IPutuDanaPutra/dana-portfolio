@@ -148,15 +148,15 @@ Second case study, same language as BRI (copy verbatim, restrained, one aurora c
 owner clears the package's open items: `GEMASTIK_CASE_PUBLISHED = false` in `lib/gemastik-case-study.ts` (noindex, out of the
 sitemap, home card unlinked in Production but linked in Previews and local runs via `GEMASTIK_CASE_LINKED`, home JSON-LD
 without it). To publish: set it to `true`, add its section to `public/llms.txt` (by hand, like the BRI one), update
-STATUS.md. No photos by design (the hero is an illustration), so no sitemap images.
+STATUS.md. The sitemap lists its five photos when published.
 
 | Piece | File |
 | --- | --- |
 | Page, metadata | `app/mentoring/gemastik/page.tsx`, styles `app/mentoring/gemastik/gemastik.css` (on top of the shared `app/mentoring/case-study.css`) |
 | Copy (verbatim) and flags | `lib/gemastik-case-study.ts`: `gemastikCase`, `GEMASTIK_CASE_PATH`, `GEMASTIK_CASE_OG_IMAGE`, `GEMASTIK_CASE_PUBLISHED`, `GEMASTIK_CASE_LINKED` |
-| `LanternHero` | `components/case-study/lantern-hero.tsx`: a night panel (aurora in the corner + grain are CSS, `.lt-art`), white line lantern, one warm flame; two inline SVG compositions (21:9 and 5:4) swapped at 600px; the flame breathes and stars twinkle (reduced motion: still) |
+| Polaroids | the same `PolaroidBoard` as BRI, with five portrait (3:4) collages (`gemastikPhotos`, `CasePhoto.ratio`; the board takes a `sizes` prop and writes `data-count`), two staggered rows (phones: 2, 2, 1) in `.cs-photos`, and a `figcaption` under them (`GEMASTIK_PHOTOS_CAPTION`). Files: `gemastik-<what it shows>-portrait-320\|480.avif\|webp` in `public/assets/mentoring/`, no person or team name in a file name or alt text |
 | Teaching blocks | `components/case-study/teaching-blocks.tsx`: `Lane` (team vs me per week + highlighted result bar), `JuryConverge`, `StrongShaky`, `AgendaRows` (bar width from `data-min`, no style attribute), `QuestionRows`, `PairRows` (question→answer, concern→answer; stack on phones with the arrow turned down), `PullQuote`, `TwoCards` |
-| OG image | `public/assets/mentoring/gemastik-lantern-og-1200x630.jpg`, rendered from the hero's design (Inter, grain, aurora) in headless Chrome; redo it if the hero changes |
+| OG image | `public/assets/mentoring/gemastik-lantern-og-1200x630.jpg`: the story's lantern at 2 a.m. (Inter, grain, aurora corner), rendered in headless Chrome; the page itself no longer shows the lantern |
 
 Rules: the mentor's voice ("Me", answers, shaky) is ringed in ink (`--cs-ring`); Apple blue is only the longest
 agenda block, the first fix, the quote's rule, "worth paying for" and the answer pills; one green check (strong list).

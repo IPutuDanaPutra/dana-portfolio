@@ -14,7 +14,7 @@ type CaseJsonLdProps = {
   /** Organizations the story names (the people and the team stay unnamed). */
   mentions?: readonly string[];
   /** Pictures on the page, if any. */
-  photos?: readonly { src: string; size: number; alt: string }[];
+  photos?: readonly { src: string; width: number; height: number; alt: string }[];
 };
 
 const personId = `${SITE_URL}/#person`;
@@ -65,8 +65,8 @@ export function CaseJsonLd({
                 "@type": "ImageObject",
                 contentUrl: `${SITE_URL}${photo.src}`,
                 encodingFormat: "image/webp",
-                width: photo.size,
-                height: photo.size,
+                width: photo.width,
+                height: photo.height,
                 description: photo.alt,
               })),
             }

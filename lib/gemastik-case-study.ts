@@ -5,11 +5,53 @@
 // paraphrases), nothing about payment or fees, no exact usability scores or survey sizes, no legal
 // conclusions (the page says the author is not a lawyer), no new claims, numbers or quotes.
 
+import type { CasePhoto } from "./case-photo";
+
 /** Route of the detail page. */
 export const GEMASTIK_CASE_PATH = "/mentoring/gemastik";
 
 /** Link-preview picture (1200x630) in public/assets/mentoring/. */
 export const GEMASTIK_CASE_OG_IMAGE = "/assets/mentoring/gemastik-lantern-og-1200x630.jpg";
+
+/** The polaroids at the top (portrait collages of the team's work, drag-and-drop like BRI's). Names say what
+ *  the file shows; none names a person or the team (package rule). The alt text is the description, since the
+ *  polaroids carry no caption. Faces are visible: consent is part of the owner's open item 1. */
+export const gemastikPhotos: readonly CasePhoto[] = [
+  {
+    file: "gemastik-lentera-team-work-documentation-photo-grid-portrait",
+    widths: [320, 480],
+    ratio: 4 / 3,
+    alt: "A page of photo documentation from the LENTERA project: a grid of twenty-eight snapshots of the students working at laptops in cafés, offices and meeting rooms, and posing together in blue jackets.",
+  },
+  {
+    file: "gemastik-lentera-laptop-paper-app-and-whiteboard-collage-portrait",
+    widths: [320, 480],
+    ratio: 4 / 3,
+    alt: "A collage of four moments from the LENTERA project: a laptop with a colorful wallpaper, the first page of the team's competition paper on a phone, a friendly pause screen of the app with a lantern-holding mascot, and a whiteboard covered in iteration notes.",
+  },
+  {
+    file: "gemastik-lentera-proposal-app-team-and-studio-collage-portrait",
+    widths: [320, 480],
+    ratio: 4 / 3,
+    alt: "A collage from the LENTERA project: the proposal open on a phone, the app's counseling screen held up to the camera, three students posing in front of computers, selfies at a café table, and a small video studio with a blue wall.",
+  },
+  {
+    file: "gemastik-lentera-prototype-flow-storyboard-and-video-stills-collage-portrait",
+    widths: [320, 480],
+    ratio: 4 / 3,
+    alt: "A collage of the team's making of LENTERA: a prototype flow in a design tool on a laptop, a hand-drawn storyboard, a video call with a teammate, and a contact sheet of stills from the team's demo video.",
+  },
+  {
+    file: "gemastik-xix-ux-division-award-slides-collage-portrait",
+    widths: [320, 480],
+    ratio: 4 / 3,
+    alt: "Two announcement slides from the GEMASTIK XIX 2026 user experience division, one for the 3rd-place medal and one for Best Paper, with a photo of three teammates resting in a lounge between them.",
+  },
+];
+
+/** The line under the polaroids, also the board's figcaption for screen readers and crawlers. */
+export const GEMASTIK_PHOTOS_CAPTION =
+  "Moments from the LENTERA team at Universitas Airlangga, Surabaya.";
 
 /** Unlisted until the owner clears the package's open items 1 and 2 (permission from the team, ideally their
  *  advisor, for the story, the app name and the university name; proof of the result) plus the rest of its

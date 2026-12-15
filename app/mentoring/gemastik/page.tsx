@@ -12,7 +12,7 @@ import {
 } from "@/components/case-study/blocks";
 import { GlassBar } from "@/components/case-study/glass-bar";
 import { type GlyphName } from "@/components/case-study/glyph";
-import { LanternHero } from "@/components/case-study/lantern-hero";
+import { PolaroidBoard } from "@/components/case-study/polaroid-board";
 import {
   AgendaRows,
   JuryConverge,
@@ -30,14 +30,16 @@ import {
   GEMASTIK_CASE_OG_IMAGE,
   GEMASTIK_CASE_PATH,
   GEMASTIK_CASE_PUBLISHED,
+  GEMASTIK_PHOTOS_CAPTION,
   gemastikCase as c,
+  gemastikPhotos,
 } from "@/lib/gemastik-case-study";
 import { stories } from "@/lib/content";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
 import "./gemastik.css";
 
-const OG_ALT = "A lantern glowing at 2 a.m., with the words 02:00 and the title of the story.";
+const OG_ALT = "A lantern glowing at 2 a.m., with the words 02:00.";
 
 export const metadata: Metadata = {
   title: c.meta.title,
@@ -121,7 +123,14 @@ export default function GemastikCaseStudy() {
             <h1>{c.hero.title}</h1>
             <p className="cs-lede">{c.hero.lede}</p>
 
-            <LanternHero />
+            <figure className="cs-photos">
+              <PolaroidBoard
+                photos={gemastikPhotos}
+                label="Photos from the project"
+                sizes="(max-width: 600px) 96px, 132px"
+              />
+              <figcaption>{GEMASTIK_PHOTOS_CAPTION}</figcaption>
+            </figure>
 
             <ul className="cs-facts">
               {c.hero.facts.map((fact, i) => (
@@ -279,6 +288,12 @@ export default function GemastikCaseStudy() {
         image={GEMASTIK_CASE_OG_IMAGE}
         about={{ name: "GEMASTIK XIX 2026, UI/UX Design" }}
         mentions={["GEMASTIK XIX", "Universitas Airlangga"]}
+        photos={gemastikPhotos.map((photo) => ({
+          src: `/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
+          width: photo.widths[1],
+          height: Math.round(photo.widths[1] * (photo.ratio ?? 1)),
+          alt: photo.alt,
+        }))}
       />
     </>
   );

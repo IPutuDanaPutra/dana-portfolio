@@ -312,7 +312,8 @@ export default function BriCaseStudy() {
         }}
         photos={briPhotos.map((photo) => ({
           src: `/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
-          size: photo.widths[1],
+          width: photo.widths[1],
+          height: photo.widths[1],
           alt: photo.alt,
         }))}
       />
