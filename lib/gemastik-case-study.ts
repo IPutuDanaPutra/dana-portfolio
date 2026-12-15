@@ -53,12 +53,11 @@ export const gemastikPhotos: readonly CasePhoto[] = [
 export const GEMASTIK_PHOTOS_CAPTION =
   "Moments from the LENTERA team, Universitas Airlangga, Surabaya.";
 
-/** Unlisted until the owner clears the package's open items 1 and 2 (permission from the team, ideally their
- *  advisor, for the story, the app name and the university name; proof of the result) plus the rest of its
- *  section 8, see docs/STATUS.md. While false: noindex, out of the sitemap, the home card is not linked in
- *  Production (it is in Previews and local runs, to try the page), the home JSON-LD does not point at it.
- *  public/llms.txt is by hand: add its section when this turns true. */
-export const GEMASTIK_CASE_PUBLISHED = false;
+/** Published (2026-12-15: the owner confirmed the permissions): indexable, in the sitemap and in
+ *  public/llms.txt, linked from the home page's GEMASTIK story card and from the home JSON-LD. Set it to false
+ *  to pull the page back to unlisted (noindex, out of the sitemap, card not linked in Production; llms.txt is
+ *  by hand). */
+export const GEMASTIK_CASE_PUBLISHED = true;
 
 /** Whether the home page links to the page ("See details" on the GEMASTIK card). */
 export const GEMASTIK_CASE_LINKED =

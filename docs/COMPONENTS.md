@@ -144,11 +144,10 @@ Never name participants, never draw BRI/BINUS/Apple logos on the page, no scores
 
 ## GEMASTIK case study (`/mentoring/gemastik`)
 
-Second case study, same language as BRI (copy verbatim, restrained, one aurora card per idea). **Unlisted** until the
-owner clears the package's open items: `GEMASTIK_CASE_PUBLISHED = false` in `lib/gemastik-case-study.ts` (noindex, out of the
-sitemap, home card unlinked in Production but linked in Previews and local runs via `GEMASTIK_CASE_LINKED`, home JSON-LD
-without it). To publish: set it to `true`, add its section to `public/llms.txt` (by hand, like the BRI one), update
-STATUS.md. The sitemap lists its five photos when published.
+Second case study, same language as BRI (copy verbatim, restrained, one aurora card per idea). **Published
+(2026-12-15)** via `GEMASTIK_CASE_PUBLISHED = true` in `lib/gemastik-case-study.ts`: indexable, in `sitemap.xml` (with its five
+photos) and `public/llms.txt`, linked from the home GEMASTIK card (`GEMASTIK_CASE_LINKED`) and the home JSON-LD. To pull it
+back set the flag to `false` (noindex, out of the sitemap, card unlinked in Production) and delete its llms.txt section.
 
 | Piece | File |
 | --- | --- |
