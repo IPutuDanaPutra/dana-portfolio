@@ -17,9 +17,12 @@ const Arrow = () => (
 export function Lane({
   rows,
   final,
+  finalTone = "strong",
 }: {
   rows: readonly { label: string; date: string; team: string; me: string }[];
   final: { label: string; text: string };
+  /** The result bar: the aurora card, or a card washed in green. */
+  finalTone?: "strong" | "tint";
 }) {
   return (
     <ol className="cs-lane">
@@ -43,7 +46,11 @@ export function Lane({
           </div>
         </li>
       ))}
-      <li className="cs-card cs-lane-final" data-tone="strong">
+      <li
+        className="cs-card cs-lane-final"
+        data-tone={finalTone}
+        data-hue={finalTone === "tint" ? "green" : undefined}
+      >
         <Tile glyph="trophy" hue="neutral" />
         <p className="cs-lane-final-label">{final.label}</p>
         <p className="cs-lane-final-text">{final.text}</p>
@@ -267,8 +274,8 @@ export function TwoCards({
   second = "ring",
 }: {
   items: readonly { glyph: GlyphName; title: string; sub: string; art?: ReactNode }[];
-  /** How the second card stands out: a ring, or the dark aurora card. */
-  second?: "ring" | "strong";
+  /** How the second card stands out: a ring, the dark aurora card, or a card washed in green. */
+  second?: "ring" | "strong" | "tint";
 }): ReactNode {
   return (
     <div className="cs-two">
@@ -276,13 +283,18 @@ export function TwoCards({
         <div
           key={item.title}
           className="cs-card"
-          data-hue={i && second === "ring" ? "blue" : undefined}
-          data-tone={i ? (second === "strong" ? "strong" : "emphasis") : undefined}
+          data-hue={
+            i ? (second === "ring" ? "blue" : second === "tint" ? "green" : undefined) : undefined
+          }
+          data-tone={i ? (second === "ring" ? "emphasis" : second) : undefined}
         >
           {item.art ? (
             <div className="cs-two-art">{item.art}</div>
           ) : (
-            <Tile glyph={item.glyph} hue={i && second === "ring" ? "blue" : "neutral"} />
+            <Tile
+              glyph={item.glyph}
+              hue={i && second !== "strong" ? (second === "ring" ? "blue" : "green") : "neutral"}
+            />
           )}
           <h3>{item.title}</h3>
           <p>{item.sub}</p>
@@ -325,7 +337,7 @@ export function EffectTiles({
     <ul className="cs-effects">
       {items.map((item, i) => (
         <li key={item.label} className="cs-card">
-          <Tile glyph={effectGlyphs[i] ?? "users"} hue="neutral" />
+          <Tile glyph={effectGlyphs[i] ?? "users"} hue="blue" />
           <p className="cs-kicker">{item.label}</p>
           <h3>{item.title}</h3>
           <p>{item.sub}</p>
@@ -335,7 +347,7 @@ export function EffectTiles({
   );
 }
 
-/** Second, first, third; only third is lit, with the project's name above it. No other team is named. */
+/** Second, first, third; only third is lit (green, the project's color), with the project's name above it. No other team is named. */
 export function Podium({ label, name, caption }: { label: string; name: string; caption: string }) {
   return (
     <figure className="cs-podium">
@@ -348,7 +360,8 @@ export function Podium({ label, name, caption }: { label: string; name: string; 
         </div>
         <div className="cs-podium-slot">
           <p>{name}</p>
-          <div className="cs-podium-block cs-card" data-place="3" data-tone="strong">
+          <div className="cs-podium-block" data-place="3">
+            <Glyph name="medal" />
             <span>3rd</span>
           </div>
         </div>

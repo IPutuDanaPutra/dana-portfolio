@@ -6,12 +6,51 @@
 // never "I decided", for the hardware; "3rd nationally, high school category", never "international"; no
 // claim that the author assessed proposals or shaped the evaluation; nothing new: no claims, numbers or quotes.
 
+import type { CasePhoto } from "./case-photo";
+
 /** Route of the detail page (the package's suggestion). */
 export const SAMSUNG_CASE_PATH = "/mentoring/samsung-solve-for-tomorrow";
 
 /** Link-preview picture (1200x630) in public/assets/mentoring/. */
 export const SAMSUNG_CASE_OG_IMAGE =
   "/assets/mentoring/samsung-solve-for-tomorrow-cubots-why-og-1200x630.jpg";
+
+/** The polaroids at the top: five collages from the CUbots project (square, drag-and-drop like BRI's), in the
+ *  order of the story: the idea, the first sketch and render, then three rounds of testing. Names say what the
+ *  file shows and carry no person, school or team name; the alt text describes the picture and does not repeat
+ *  the claims written on the collages. The screenshots' carousel arrows and dots were cropped off. Faces of
+ *  children are visible: consent is the owner's call (see STATUS). */
+export const samsungPhotos: readonly CasePhoto[] = [
+  {
+    file: "samsung-solve-for-tomorrow-cubots-frog-robot-introduction-poster-square",
+    widths: [320, 480],
+    alt: "A notebook-paper poster introducing CUbots, a green frog-shaped robot with a wide open mouth in front of a red starburst, beside the words “introducing, CUbots” and “Let me teach CU”, with the Samsung Solve for Tomorrow logo at the top.",
+  },
+  {
+    file: "samsung-solve-for-tomorrow-cubots-initial-sketch-and-3d-render-collage-square",
+    widths: [320, 480],
+    alt: "A notebook-paper collage titled “initial Sketch”: a hand-drawn blue and green sketch of a box-shaped frog robot with its measurements, three handwritten lines of dialogue about why the box is a frog, a grey 3D model, and a render of the green robot in a classroom.",
+  },
+  {
+    file: "samsung-solve-for-tomorrow-cubots-testing-1-toddler-and-projected-cartoon-collage-square",
+    widths: [320, 480],
+    alt: "A notebook-paper collage titled “Fase Testing”, Testing #1: a toddler leans on a wooden table and reaches toward a cartoon projected onto it, with a yellow note and handwritten captions over the photo.",
+  },
+  {
+    file: "samsung-solve-for-tomorrow-cubots-testing-2-children-at-projected-desk-collage-square",
+    widths: [320, 480],
+    alt: "A collage, Testing #2: children in batik school shirts and face masks lean over a desk and touch a bright projected screen, with handwritten captions in Indonesian over the photo.",
+  },
+  {
+    file: "samsung-solve-for-tomorrow-cubots-testing-3-classroom-food-chain-lesson-collage-square",
+    widths: [320, 480],
+    alt: "A notebook-paper collage, Testing #3: a teacher in a face mask points at a screen showing a food-chain lesson while four laughing children in school uniforms lean toward the camera, with a yellow sticky note and the green eyes of the robot at the bottom.",
+  },
+];
+
+/** The line under the polaroids, also the board's figcaption for screen readers and crawlers. */
+export const SAMSUNG_PHOTOS_CAPTION =
+  "Moments from the CUbots project, from the first sketch to three rounds of testing.";
 
 /** Published: indexable, in the sitemap and in public/llms.txt, linked from the home page's Samsung story card
  *  and from the home JSON-LD. false = unlisted (noindex, out of the sitemap, card not linked in Production;
@@ -35,7 +74,6 @@ export const samsungCase = {
     eyebrow: "Mentoring · Samsung Solve for Tomorrow 2024",
     title: "Questions first, solutions second",
     lede: "Three high-school students were building CUbots, a projector that turns any flat surface into a touchscreen for classrooms. I mentored them online, mostly by asking questions. They placed 3rd nationally.",
-    alt: "A small robot projecting a touchscreen, with a question mark above it",
     facts: [
       {
         label: "Role",

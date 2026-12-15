@@ -12,7 +12,14 @@ import {
 } from "@/components/case-study/blocks";
 import { GlassBar } from "@/components/case-study/glass-bar";
 import { type GlyphName } from "@/components/case-study/glyph";
-import { CubotsHero } from "@/components/case-study/samsung-illustrations";
+import { PolaroidBoard } from "@/components/case-study/polaroid-board";
+import {
+  AskedBack,
+  HandedOver,
+  PlainSurface,
+  ProjectedScreen,
+  QuestionPath,
+} from "@/components/case-study/samsung-illustrations";
 import {
   DesignThinking,
   EffectTiles,
@@ -31,7 +38,9 @@ import {
   SAMSUNG_CASE_PATH,
   SAMSUNG_CASE_PUBLISHED,
   SAMSUNG_CASE_PUBLISHED_ON,
+  SAMSUNG_PHOTOS_CAPTION,
   samsungCase as c,
+  samsungPhotos,
 } from "@/lib/samsung-case-study";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
@@ -101,19 +110,19 @@ const stepsOf = (
 const programSteps = stepsOf(c.program.steps, [
   { glyph: "pencil", hue: "neutral" },
   { glyph: "presentation", hue: "neutral" },
-  { glyph: "flag", hue: "neutral" },
-  { glyph: "trophy", hue: "neutral" },
+  { glyph: "flag", hue: "blue" },
+  { glyph: "trophy", hue: "green" },
 ]);
 const weekSteps = stepsOf(c.weeks.steps, [
   { glyph: "repeat", hue: "neutral" },
   { glyph: "list-checks", hue: "neutral" },
-  { glyph: "message-circle-question", hue: "neutral" },
+  { glyph: "message-circle-question", hue: "blue" },
 ]);
 const showTiles = stepsOf(c.showing.tiles, [
-  { glyph: "pencil", hue: "neutral" },
-  { glyph: "box", hue: "neutral" },
-  { glyph: "bot", hue: "neutral" },
-  { glyph: "flask-conical", hue: "neutral" },
+  { glyph: "pencil", hue: "green" },
+  { glyph: "box", hue: "green" },
+  { glyph: "bot", hue: "green" },
+  { glyph: "flask-conical", hue: "green" },
 ]);
 
 // The top bar repeats this story's card of the home page; the other two cards are the "More" links.
@@ -141,7 +150,10 @@ export default function SamsungCaseStudy() {
             <h1>{c.hero.title}</h1>
             <p className="cs-lede">{c.hero.lede}</p>
 
-            <CubotsHero alt={c.hero.alt} />
+            <figure className="cs-photos" data-shape="square">
+              <PolaroidBoard photos={samsungPhotos} label="Photos from the project" />
+              <figcaption>{SAMSUNG_PHOTOS_CAPTION}</figcaption>
+            </figure>
 
             <ul className="cs-facts">
               {c.hero.facts.map((fact, i) => (
@@ -172,21 +184,41 @@ export default function SamsungCaseStudy() {
 
           <Section id="team" title={c.team.title} lead={c.team.lead}>
             <Shift
-              from={{ glyph: glyphOf(c.team.shift.from.icon), ...c.team.shift.from }}
-              to={{ glyph: glyphOf(c.team.shift.to.icon), ...c.team.shift.to }}
+              tone="tint"
+              hue="green"
+              from={{
+                glyph: glyphOf(c.team.shift.from.icon),
+                ...c.team.shift.from,
+                art: <PlainSurface />,
+              }}
+              to={{
+                glyph: glyphOf(c.team.shift.to.icon),
+                ...c.team.shift.to,
+                art: <ProjectedScreen />,
+              }}
             />
             <Paragraphs items={c.team.paragraphs} />
           </Section>
 
           <Section id="lane" title={c.lane.title} lead={c.lane.lead}>
-            <Lane rows={c.lane.rows} final={c.lane.final} />
+            <Lane rows={c.lane.rows} final={c.lane.final} finalTone="tint" />
             <Paragraphs items={c.lane.paragraphs} />
           </Section>
 
           <Section id="way" title={c.way.title} lead={c.way.lead}>
             <Shift
-              from={{ glyph: glyphOf(c.way.shift.from.icon), ...c.way.shift.from }}
-              to={{ glyph: glyphOf(c.way.shift.to.icon), ...c.way.shift.to }}
+              tone="tint"
+              hue="blue"
+              from={{
+                glyph: glyphOf(c.way.shift.from.icon),
+                ...c.way.shift.from,
+                art: <HandedOver />,
+              }}
+              to={{
+                glyph: glyphOf(c.way.shift.to.icon),
+                ...c.way.shift.to,
+                art: <AskedBack />,
+              }}
             />
             <Paragraphs items={c.way.paragraphs} />
             <DesignThinking steps={c.way.steps} />
@@ -195,6 +227,9 @@ export default function SamsungCaseStudy() {
           </Section>
 
           <Section id="questions" title={c.questions.title} lead={c.questions.lead}>
+            <div className="cs-art cs-art-wide">
+              <QuestionPath steps={c.way.steps.map((step) => step.title)} />
+            </div>
             <QuestionRows heads={c.questions.heads} rows={c.questions.rows} />
             <Paragraphs items={c.questions.paragraphs} />
           </Section>
@@ -220,7 +255,7 @@ export default function SamsungCaseStudy() {
 
           <Section id="noticed" title={c.noticed.title} lead={c.noticed.lead}>
             <TwoCards
-              second="strong"
+              second="tint"
               items={c.noticed.pair.map((item) => ({
                 glyph: glyphOf(item.icon),
                 title: item.title,

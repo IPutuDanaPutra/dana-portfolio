@@ -1,125 +1,172 @@
 /* Samsung Solve for Tomorrow case study: what this page adds to the shared case-study styles
-   (app/mentoring/case-study.css and teaching.css). Same rules: white page, flat hairline cards, Apple blue only
-   where it matters, the aurora card for the one idea of a section. Loaded with this route only. */
+   (app/mentoring/case-study.css and teaching.css). White page, flat hairline cards, and a palette that means
+   something here: green is CUbots and what the team built (the mascot's color), blue is the mentor's questions,
+   ink is the mentor. No dark aurora cards on this page (the owner found them too heavy); the one lit thing is
+   the third place on the podium. Loaded with this route only. */
 
-/* the hero: a dark panel with the aurora in its top right corner (the same fan as the highlighted cards), the
-   robot and the word "Why?" drawn on it. Wider than the text column from 760px up; 5:4 on phones, where the
-   second drawing takes over. */
-.cs-cubots {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 21 / 9;
-  margin: calc(var(--spacing) * 10) 0 0;
-  overflow: hidden;
-  border-radius: calc(var(--spacing) * 6);
-  background: #0a0a10;
+.cs {
+  --cs-ring: #1d1d1f;
+  --green: #34c759;
+  --green-text: #1f7a37; /* 4.5:1 on white and on the green wash */
 }
-.cs-cubots::before,
-.cs-cubots::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+
+/* a card washed in its hue (green for CUbots, blue for the questions): a light tint, a ring, a solid tile */
+.cs-card[data-tone="tint"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--hue) 8%, #fff);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--hue) 60%, #fff);
 }
-.cs-cubots::before {
-  z-index: -2;
-  background: var(--aurora);
-  opacity: 0.42;
-  -webkit-mask-image: radial-gradient(ellipse 46% 80% at 100% 0%, #000 0%, transparent 72%);
-  mask-image: radial-gradient(ellipse 46% 80% at 100% 0%, #000 0%, transparent 72%);
+.cs-card[data-tone="tint"] h3 {
+  color: var(--color-ink);
 }
-.cs-cubots::after {
-  z-index: 1;
-  background: url(/assets/noise.webp);
-  mix-blend-mode: soft-light;
-  opacity: 0.6;
+.cs-card[data-tone="tint"] p {
+  color: #3a3a3c;
 }
-.cs-cubots svg {
+.cs-card[data-tone="tint"] .cs-tile {
+  background: var(--hue);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* a card's small picture sits where its icon tile would */
+.cs-shift-art {
+  margin: calc(var(--spacing) * -1) 0 calc(var(--spacing) * 1);
+}
+.cs-shift-art svg {
   display: block;
   width: 100%;
-  height: 100%;
+  max-width: calc(var(--spacing) * 72);
+  height: auto;
 }
-.cs-cubots .ch-tall {
-  display: none;
+.cs-shift .cs-card h3 {
+  margin-top: calc(var(--spacing) * 2);
 }
-@media (min-width: 760px) {
-  .cs-cubots {
-    margin-inline: calc(var(--spacing) * -12);
-  }
+
+.cs-stats li:last-child .cs-stat-value {
+  color: var(--green-text);
 }
-.ch-line {
+
+/* the team's weeks: the team's cards carry the CUbots green, the mentor's stay ringed in ink */
+.cs-lane-team {
+  background: #f0f9f2;
+}
+.cs-lane-team p.cs-lane-tag {
+  color: var(--green-text);
+}
+.cs-card.cs-lane-final[data-tone="tint"] p.cs-lane-final-label {
+  color: var(--green-text);
+}
+.cs-card.cs-lane-final[data-tone="tint"] p.cs-lane-final-text {
+  color: var(--color-ink);
+}
+
+/* pictures: the page's palette as classes (the shared il-* ones come from case-study.css) */
+.il-card-art {
+  overflow: visible;
+}
+.il-gr {
+  fill: var(--green);
+}
+.il-green-solid {
+  fill: var(--green-text);
+}
+.il-table {
+  fill: #f2f2f7;
+  stroke: #dedee4;
+  stroke-width: 1;
+}
+.il-table-edge {
+  fill: #e4e4ea;
+  stroke: #d2d2d9;
+  stroke-width: 1;
+}
+.il-beam {
+  fill: rgb(52 199 89 / 0.14);
+}
+.il-screen {
+  fill: rgb(52 199 89 / 0.26);
+  stroke: var(--green);
+  stroke-width: 1.2;
+}
+.il-lens {
+  fill: #3a3a3c;
+}
+.il-lens-core {
+  fill: var(--green);
+}
+.il-s-green-soft {
   fill: none;
-  stroke: #fff;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke: rgb(52 199 89 / 0.7);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
 }
-.ch-tall .ch-line {
-  stroke-width: 3.5;
+.il-s-green {
+  stroke: var(--green-text);
 }
-.ch-beam {
-  stroke-opacity: 0.5;
-  stroke-dasharray: 2 7;
+.il-s-ink {
+  stroke: #1d1d1f;
 }
-.ch-screen {
-  fill: #fff;
-  fill-opacity: 0.07;
+.il-s-soft {
+  stroke: #a1a1a8;
 }
-.ch-touch {
-  stroke-opacity: 0.55;
+.il-c-ink {
+  color: #1d1d1f;
 }
-.ch-dot,
-.ch-star {
-  fill: #fff;
+.il-c-soft {
+  color: #8e8e93;
 }
-.ch-q {
-  font-size: 56px;
-  font-weight: 600;
-  fill: #fff;
-  fill-opacity: 0.85;
+.il-c-faint {
+  color: #c7c7cc;
 }
-.ch-eyebrow {
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 2.4px;
-  fill: #a3a3a3;
+.il-c-green {
+  color: var(--green-text);
 }
-.ch-why {
-  font-size: 168px;
-  font-weight: 600;
-  letter-spacing: -6px;
-  fill: #fff;
+.il-num-soft {
+  fill: #6e6e73;
 }
-.ch-sub {
-  font-size: 24px;
-  fill: #d4d4d4;
+.il-ripple {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.4;
+  opacity: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.ch-eyebrow-m {
-  font-size: 22px;
-  letter-spacing: 3.5px;
-}
-.ch-why-m {
-  font-size: 164px;
-}
-.ch-sub-m {
-  font-size: 26px;
+.il-run {
+  fill: var(--apple-blue);
+  opacity: 0; /* shown only where the browser can run it along the loop */
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ch-beam {
-    animation: ch-flow 1.2s linear infinite;
+  .il-ripple-a {
+    animation: il-ripple 2.8s ease-out infinite;
   }
-  .ch-q {
-    animation: ch-float 4.2s ease-in-out infinite;
+  .il-ripple-b {
+    animation: il-ripple 2.8s ease-out 1.4s infinite;
+  }
+  @supports (offset-path: path("M0 0")) {
+    .il-run {
+      offset-path: path("M66 36Q120 6 174 36Q182 48 174 60Q120 90 66 60Q58 48 66 36Z");
+      opacity: 0.9;
+      animation: il-run 6s linear infinite;
+    }
   }
 }
-@keyframes ch-flow {
+@keyframes il-ripple {
+  from {
+    scale: 1;
+    opacity: 0.7;
+  }
   to {
-    stroke-dashoffset: -9; /* one dash period of "2 7": a seamless loop */
+    scale: 4.2;
+    opacity: 0;
   }
 }
-@keyframes ch-float {
-  50% {
-    translate: 0 -8px;
+@keyframes il-run {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
   }
 }
 
@@ -211,13 +258,13 @@
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: #6e6e73;
+  color: #55555a; /* 5.9:1 on the gray block */
 }
 .cs-podium-block[data-place="1"] {
-  height: calc(var(--spacing) * 30);
+  height: calc(var(--spacing) * 40);
 }
 .cs-podium-block[data-place="2"] {
-  height: calc(var(--spacing) * 24);
+  height: calc(var(--spacing) * 32);
 }
 .cs-podium-slot {
   display: grid;
@@ -232,13 +279,23 @@
   text-align: center;
   color: var(--color-ink);
 }
-.cs-card.cs-podium-block {
-  height: calc(var(--spacing) * 19);
-  padding: 0;
-  border-radius: calc(var(--spacing) * 4) calc(var(--spacing) * 4) 0 0;
-  background: #12121f;
+.cs-podium-block[data-place="3"] {
+  height: calc(var(--spacing) * 24);
+  background: var(--green-text);
 }
-.cs-card.cs-podium-block span {
+.cs-podium-block[data-place="3"] {
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  padding-top: calc(var(--spacing) * 3);
+}
+.cs-podium-block[data-place="3"] span {
+  padding-top: 0;
+  color: #fff;
+}
+.cs-podium-block[data-place="3"] svg {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
   color: #fff;
 }
 .cs-podium figcaption {
@@ -267,21 +324,13 @@
 }
 @keyframes cs-rise {
   from {
-    translate: 0 calc(var(--spacing) * 24);
+    translate: 0 calc(var(--spacing) * 40);
   }
 }
 
 @media (max-width: 600px) {
-  .cs-cubots {
-    aspect-ratio: 5 / 4;
-    margin-top: calc(var(--spacing) * 8);
-    border-radius: calc(var(--spacing) * 5);
-  }
-  .cs-cubots .ch-wide {
-    display: none;
-  }
-  .cs-cubots .ch-tall {
-    display: block;
+  .il-path .il-text {
+    font-size: 14.5px; /* drawn on 400 units, shown at about 310px: keep the step names readable */
   }
   .cs-dt {
     grid-template-columns: 1fr 1fr;

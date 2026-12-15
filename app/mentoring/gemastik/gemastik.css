@@ -10,56 +10,6 @@
   color: var(--color-ink-soft);
 }
 
-/* the polaroids: five portrait collages in two staggered rows (three, then two; on phones 2, 2, 1), lying
-   apart like the BRI ones, a short caption under them with room to breathe */
-.cs-photos {
-  margin: calc(var(--spacing) * 10) 0 0;
-}
-.cs-photos .cs-board {
-  height: calc(
-    var(--spacing) * 140
-  ); /* the polaroids are BRI's: --pw 168px, a 148px-wide picture */
-  margin-top: 0;
-}
-.cs-photos .polaroid[data-slot="0"] {
-  --left: 1%;
-  --top: calc(var(--spacing) * 3);
-  --tilt: -5deg;
-}
-.cs-photos .polaroid[data-slot="1"] {
-  --left: 36%;
-  --top: calc(var(--spacing) * 9);
-  --tilt: 3deg;
-}
-.cs-photos .polaroid[data-slot="2"] {
-  --left: 71%;
-  --top: calc(var(--spacing) * 1);
-  --tilt: -2deg;
-}
-.cs-photos .polaroid[data-slot="3"] {
-  --left: 14%;
-  --top: calc(var(--spacing) * 77);
-  --tilt: 4deg;
-}
-.cs-photos .polaroid[data-slot="4"] {
-  --left: 53%;
-  --top: calc(var(--spacing) * 75);
-  --tilt: -4deg;
-  --z: 5;
-}
-.cs-photos figcaption {
-  margin: calc(var(--spacing) * 6) 0 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  letter-spacing: -0.006em;
-  color: var(--color-ink-soft);
-  text-align: center;
-  text-wrap: balance;
-}
-.cs-photos + .cs-facts {
-  margin-top: calc(var(--spacing) * 12);
-}
-
 /* three jurors, one question */
 .cs-jury {
   display: grid;
@@ -241,27 +191,6 @@
   color: var(--color-ink-soft);
 }
 
-/* illustrations (components/case-study/gemastik-illustrations.tsx): a quiet panel, the picture centered
-   in it, never wider than 440px so its text stays the size of the page's own */
-.cs-art-wide {
-  padding: calc(var(--spacing) * 3);
-  border-radius: calc(var(--spacing) * 6);
-  border: 1px solid var(--color-rule);
-  background: #f7f7fa;
-}
-.cs-art-wide .il-wide {
-  max-width: calc(var(--spacing) * 130);
-  margin-inline: auto;
-}
-.cs-section > .cs-art-wide {
-  margin-top: calc(var(--spacing) * 6);
-}
-.cs-section > .cs-shift + .cs-art-wide {
-  margin-top: calc(var(--spacing) * 4);
-}
-.il-wide .il-text {
-  font-size: 11.5px; /* a little larger than BRI's: these pictures are drawn on 400px and shrink on phones */
-}
 .il-orange {
   fill: #ff9500;
 }
@@ -416,36 +345,6 @@
 }
 
 @media (max-width: 600px) {
-  .cs-photos {
-    margin-top: calc(var(--spacing) * 8);
-  }
-  .cs-photos .cs-board {
-    height: calc(var(--spacing) * 174);
-  }
-  .cs-photos .polaroid[data-slot="0"] {
-    --left: 4%;
-    --top: calc(var(--spacing) * 2);
-  }
-  .cs-photos .polaroid[data-slot="1"] {
-    --left: 54%;
-    --top: calc(var(--spacing) * 9);
-  }
-  .cs-photos .polaroid[data-slot="2"] {
-    --left: 7%;
-    --top: calc(var(--spacing) * 59);
-  }
-  .cs-photos .polaroid[data-slot="3"] {
-    --left: 52%;
-    --top: calc(var(--spacing) * 67);
-  }
-  .cs-photos .polaroid[data-slot="4"] {
-    --left: 29%;
-    --top: calc(var(--spacing) * 122);
-  }
-  .cs-photos + .cs-facts {
-    margin-top: calc(var(--spacing) * 10);
-  }
-
   .cs-jury {
     grid-template-columns: 1fr;
   }

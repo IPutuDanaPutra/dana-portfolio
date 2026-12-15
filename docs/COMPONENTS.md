@@ -165,17 +165,19 @@ scores, no legal conclusions, no new claims.
 
 ## Samsung Solve for Tomorrow case study (`/mentoring/samsung-solve-for-tomorrow`)
 
-Third case study, same language as the other two. Built unlisted (`SAMSUNG_CASE_PUBLISHED = false` in `lib/samsung-case-study.ts`; the flag, `SAMSUNG_CASE_LINKED` and `SAMSUNG_CASE_PUBLISHED_ON` work like the others). No photos by design (minors).
+Third case study, same language as the other two, with its own palette. Built unlisted (`SAMSUNG_CASE_PUBLISHED = false` in `lib/samsung-case-study.ts`; the flag, `SAMSUNG_CASE_LINKED` and `SAMSUNG_CASE_PUBLISHED_ON` work like the others).
 
 | Piece | File |
 | --- | --- |
-| Page, metadata | `app/mentoring/samsung-solve-for-tomorrow/page.tsx`, styles `samsung.css` (on top of `app/mentoring/case-study.css` and `app/mentoring/teaching.css`, the CSS the two teaching pages share: ring, three-stat strip, lane, pair and question rows, `.cs-two`) |
-| Copy (verbatim) and flags | `lib/samsung-case-study.ts` (`samsungCase`) |
-| Hero | `components/case-study/samsung-illustrations.tsx` `CubotsHero`: a dark panel (aurora in the top right corner, grain), two inline SVGs (21:9 wide, bleeding 48px past the text column from 760px; 5:4 on phones, CSS shows one), role `img` with the package's alt text. The beam runs and the "?" floats (off for reduced motion) |
-| Blocks | `teaching-blocks.tsx`: `DesignThinking` (5 small cards, arrows; phones 2 across, the fifth full width), `EffectTiles` (3 cards), `Podium` (2nd, 1st, 3rd; only 3rd is the aurora card, name above it; blocks rise as they scroll into view where `animation-timeline: view()` exists, static elsewhere), plus `Lane`, `QuestionRows`, `PairRows` (`tags` + `strongLeft` for "The choice / What we did"), `TwoCards` (`second="strong"`). `blocks.tsx` `Steps` takes `arrows={false}` for the four "What the team showed" cards |
+| Page, metadata | `app/mentoring/samsung-solve-for-tomorrow/page.tsx`, styles `samsung.css` (on top of `app/mentoring/case-study.css` and `app/mentoring/teaching.css`, the CSS the two teaching pages share: ring, three-stat strip, lane, pair and question rows, `.cs-two`, the polaroid board layout (`.cs-photos`, `data-shape` portrait or square) and the wide art panel) |
+| Copy (verbatim), photos and flags | `lib/samsung-case-study.ts` (`samsungCase`, `samsungPhotos`, `SAMSUNG_PHOTOS_CAPTION`) |
+| Top | `PolaroidBoard` with five square collages (BRI's polaroid, 168px, two staggered rows; phones 2, 2, 1), caption under them. Files `samsung-solve-for-tomorrow-cubots-<what it shows>-square-320\|480.avif\|webp`, no person, school or team name in a file name or alt text; the carousel arrows and dots of the source screenshots are cropped off |
+| Palette | green (`--green`, text `--green-text` #1f7a37) = CUbots and what the team built, blue = the mentor's questions, ink ring (`--cs-ring`) = the mentor. `data-tone="tint"` washes a card in its `data-hue` (8% tint, 1.5px ring, solid tile). No aurora card on this page by the owner's choice; the one lit thing is third place on the podium |
+| Pictures | `components/case-study/samsung-illustrations.tsx`: `PlainSurface` and `ProjectedScreen` (the idea cards), `HandedOver` and `AskedBack` (the mentoring cards), `QuestionPath` (the five Design Thinking steps, the first two marked). Flat inline SVG with the shared `il-*` classes; the touch ripple and the dot that runs round the question loop move (the dot only where `offset-path` exists), off for reduced motion. A `Shift` side takes `art` in place of its icon tile |
+| Blocks | `teaching-blocks.tsx`: `DesignThinking` (5 small cards; phones 2 across, the fifth full width), `EffectTiles` (3 cards), `Podium` (2nd, 1st, 3rd; 3rd is solid green with a medal, name above it; blocks rise as they scroll into view where `animation-timeline: view()` exists), plus `Lane` (`finalTone`), `QuestionRows`, `PairRows` (`tags` + `strongLeft`), `TwoCards` (`second="ring"\|"strong"\|"tint"`). `blocks.tsx`: `Steps` `arrows={false}`, `Shift` `tone`/`hue`/`art` |
 | OG image | `public/assets/mentoring/samsung-solve-for-tomorrow-cubots-why-og-1200x630.jpg` (the package's picture) |
 
-Package rules kept: no student, school or team names, no photos, no testimonial, "we discussed", never "international", no claim that the author assessed proposals, no new claims.
+Package rules kept: no student, school or team names in the copy, no testimonial, "we discussed", never "international", no claim that the author assessed proposals, no new claims. The photos are the owner's choice and show faces of children (see STATUS).
 
 ## SEO / GEO map
 

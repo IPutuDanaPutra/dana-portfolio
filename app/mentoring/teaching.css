@@ -214,7 +214,123 @@
   margin-top: calc(var(--spacing) * 4);
 }
 
+/* the polaroids: five collages in two staggered rows (three, then two; on phones 2, 2, 1), lying apart like the
+   BRI ones, a short caption under them with room to breathe. The polaroids are BRI's (--pw 168px, a 148px-wide
+   picture); `data-shape` says what the pictures are (portrait 3:4 by default, "square" is as tall as BRI's), which
+   only changes the second row's top and the board's height. Tops are in 4px units. */
+.cs-photos {
+  --t0: 3;
+  --t1: 9;
+  --t2: 1;
+  --t3: 77;
+  --t4: 75;
+  --h: 140;
+  margin: calc(var(--spacing) * 10) 0 0;
+}
+.cs-photos[data-shape="square"] {
+  --t3: 65;
+  --t4: 63;
+  --h: 116;
+}
+.cs-photos .cs-board {
+  height: calc(var(--spacing) * var(--h));
+  margin-top: 0;
+}
+.cs-photos .polaroid[data-slot="0"] {
+  --left: 1%;
+  --top: calc(var(--spacing) * var(--t0));
+  --tilt: -5deg;
+}
+.cs-photos .polaroid[data-slot="1"] {
+  --left: 36%;
+  --top: calc(var(--spacing) * var(--t1));
+  --tilt: 3deg;
+}
+.cs-photos .polaroid[data-slot="2"] {
+  --left: 71%;
+  --top: calc(var(--spacing) * var(--t2));
+  --tilt: -2deg;
+}
+.cs-photos .polaroid[data-slot="3"] {
+  --left: 14%;
+  --top: calc(var(--spacing) * var(--t3));
+  --tilt: 4deg;
+}
+.cs-photos .polaroid[data-slot="4"] {
+  --left: 53%;
+  --top: calc(var(--spacing) * var(--t4));
+  --tilt: -4deg;
+  --z: 5;
+}
+.cs-photos figcaption {
+  margin: calc(var(--spacing) * 6) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+  color: var(--color-ink-soft);
+  text-align: center;
+  text-wrap: balance;
+}
+.cs-photos + .cs-facts {
+  margin-top: calc(var(--spacing) * 12);
+}
+
+/* illustrations (components/case-study/gemastik-illustrations.tsx): a quiet panel, the picture centered
+   in it, never wider than 440px so its text stays the size of the page's own */
+.cs-art-wide {
+  padding: calc(var(--spacing) * 3);
+  border-radius: calc(var(--spacing) * 6);
+  border: 1px solid var(--color-rule);
+  background: #f7f7fa;
+}
+.cs-art-wide .il-wide {
+  max-width: calc(var(--spacing) * 130);
+  margin-inline: auto;
+}
+.cs-section > .cs-art-wide {
+  margin-top: calc(var(--spacing) * 6);
+}
+.cs-section > .cs-shift + .cs-art-wide {
+  margin-top: calc(var(--spacing) * 4);
+}
+.il-wide .il-text {
+  font-size: 11.5px; /* a little larger than BRI's: these pictures are drawn on 400px and shrink on phones */
+}
+
 @media (max-width: 600px) {
+  .cs-photos {
+    --t0: 2;
+    --t1: 9;
+    --t2: 59;
+    --t3: 67;
+    --t4: 122;
+    --h: 174;
+    margin-top: calc(var(--spacing) * 8);
+  }
+  .cs-photos[data-shape="square"] {
+    --t2: 49;
+    --t3: 57;
+    --t4: 102;
+    --h: 144;
+  }
+  .cs-photos .polaroid[data-slot="0"] {
+    --left: 4%;
+  }
+  .cs-photos .polaroid[data-slot="1"] {
+    --left: 54%;
+  }
+  .cs-photos .polaroid[data-slot="2"] {
+    --left: 7%;
+  }
+  .cs-photos .polaroid[data-slot="3"] {
+    --left: 52%;
+  }
+  .cs-photos .polaroid[data-slot="4"] {
+    --left: 29%;
+  }
+  .cs-photos + .cs-facts {
+    margin-top: calc(var(--spacing) * 10);
+  }
   .cs-two {
     grid-template-columns: 1fr;
   }
