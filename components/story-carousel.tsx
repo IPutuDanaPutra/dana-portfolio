@@ -112,7 +112,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                     srcSet={`/assets/stories/${story.image}-frost-240.webp 1x, /assets/stories/${story.image}-frost-480.webp 2x`}
                     alt={story.alt}
                     width={240}
-                    height={332}
+                    height={360}
                     loading="lazy"
                     decoding="async"
                   />

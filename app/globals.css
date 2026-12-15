@@ -570,7 +570,7 @@ section {
   margin: 0;
 }
 
-/* Stories carousel: cards snap to the center of a native scroller, 240x332 (the scroller reaches into the
+/* Stories carousel: cards snap to the center of a native scroller, 240x360 (the scroller reaches into the
    page padding, 692px on desktop, so the current card and both smaller neighbors fit). The scroller is padded 24px above and 40px below for the
    shadow (overflow clips it); the negative margins give that back. */
 /* margin-inline gives the 24px page padding to the scroller (20px under 560px, see the end of this file) */
@@ -618,7 +618,7 @@ section {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  height: calc(var(--spacing) * 83);
+  height: calc(var(--spacing) * 90);
   border-radius: calc(var(--spacing) * 7);
   background: #eceaf0;
   transform: scale(0.86);
