@@ -41,7 +41,7 @@ A few highlights from many invitations, on stages and in classrooms, online and 
 ## Stories from mentoring and facilitation
 A closer look at how I mentor: where it started, what we built, and what it became. On the page they are cards with a photo, the organizations' logos, a title and a line of text.
 - Mentoring BRI teams, real idea to build (Bank BRI; Apple Professional Learning Specialist): Mentored through CBL, AI Design Prototyping, and Swift. Photo: a mentor with a microphone walks between tables at a BRI mentoring workshop in a hotel meeting room, where a participant smiles at his laptop. Details: https://dana-engineering-portfolio.vercel.app/mentoring/bri
-- From jury critique to the podium (GEMASTIK XIX; Universitas Airlangga): Mentored a team to 3rd place and Best Paper, GEMASTIK XIX 2026. Photo: documentation of the Baru Bangun team's work, a grid of photos of the members working together.
+- From jury critique to the podium (GEMASTIK XIX; Universitas Airlangga): Mentored a team to 3rd place and Best Paper, GEMASTIK XIX 2026. Photo: documentation of the Baru Bangun team's work, a grid of photos of the members working together. Details: https://dana-engineering-portfolio.vercel.app/mentoring/gemastik
 - From weeks of struggle to national 3rd (Samsung Solve for Tomorrow): Mentored a high school team online to 3rd place nationally. Picture: a poster introducing CUbots, the team's frog-shaped robot mascot, with the Samsung Solve for Tomorrow and MSCS logos.
 
 ## Case study: Mentoring BRI engineers on real cases
@@ -50,6 +50,16 @@ How I taught senior BRI engineers to choose what to build, then turn it into a p
 - Four decisions shaped the session: practice over lecture (short methods, each ending with something the group had to produce), one dummy case from start to finish, cutting the scope (the smallest complete path, ranked features, one assumption to test, two success criteria), and working inside the client's rules (only BRI-licensed AI tools).
 - Five questions, one prototype: each group answered five questions on one board (material, choose, flow, scope, measure); AI drafted the requirements and a clickable prototype, and people checked every draft.
 - What it shows about how I teach: design for the whole journey, structure over lectures, rehearse before teaching, keep people in charge of AI, adapt in the open, stay for the whole program.
+
+## Case study: From jury critique to the podium
+https://dana-engineering-portfolio.vercel.app/mentoring/gemastik
+How I coached a student team from three hard jury comments to 3rd place and Best Paper at GEMASTIK XIX 2026. Teaching and mentoring, October to November 2026. Competition: GEMASTIK XIX 2026, UI/UX Design; the team: students from Universitas Airlangga; their app: LENTERA, a recovery companion for people trying to quit online gambling. Format: two live sessions (1 and 14 October) with written support over chat.
+- The jury's three comments (one brief, one warm, one direct) asked one question: will it help at 2 a.m.? The work shifted from craft to impact.
+- Session 1 was one hour in five blocks (5, 10, 25, 15 and 5 minutes): appreciate real strengths, recalculate the usability score from the raw answers, work on the hardest comment with questions instead of answers, agree priorities, close.
+- The questions led to one idea, commit in advance: the user sets the rules while calm, such as blocking gambling sites at night, and the app enforces them at the weak hour. The choice stays voluntary; only its timing changes.
+- After the session: each question about money, law and pricing was sent back to the team's own research; on law, the mentor made clear that law is outside the mentor's expertise and pointed to the source.
+- Session 2 prepared the final: every jury concern needs an answer the team can say out loud.
+- What it shows about how I teach: read between the lines, check the numbers first, ask before advising, send decisions back to the team's research, treat ethics as a feature, say where expertise ends.
 
 ## Communities I built and co-initiated
 Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total.
