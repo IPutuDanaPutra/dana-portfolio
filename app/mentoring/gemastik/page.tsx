@@ -43,6 +43,7 @@ import {
 import { stories } from "@/lib/content";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
+import "../teaching.css";
 import "./gemastik.css";
 
 const OG_ALT = "A lantern glowing at 2 a.m., with the words 02:00.";

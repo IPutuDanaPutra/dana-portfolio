@@ -1,0 +1,302 @@
+/* Samsung Solve for Tomorrow case study: what this page adds to the shared case-study styles
+   (app/mentoring/case-study.css and teaching.css). Same rules: white page, flat hairline cards, Apple blue only
+   where it matters, the aurora card for the one idea of a section. Loaded with this route only. */
+
+/* the hero: a dark panel with the aurora in its top right corner (the same fan as the highlighted cards), the
+   robot and the word "Why?" drawn on it. Wider than the text column from 760px up; 5:4 on phones, where the
+   second drawing takes over. */
+.cs-cubots {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 21 / 9;
+  margin: calc(var(--spacing) * 10) 0 0;
+  overflow: hidden;
+  border-radius: calc(var(--spacing) * 6);
+  background: #0a0a10;
+}
+.cs-cubots::before,
+.cs-cubots::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cs-cubots::before {
+  z-index: -2;
+  background: var(--aurora);
+  opacity: 0.42;
+  -webkit-mask-image: radial-gradient(ellipse 46% 80% at 100% 0%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 46% 80% at 100% 0%, #000 0%, transparent 72%);
+}
+.cs-cubots::after {
+  z-index: 1;
+  background: url(/assets/noise.webp);
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+}
+.cs-cubots svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cs-cubots .ch-tall {
+  display: none;
+}
+@media (min-width: 760px) {
+  .cs-cubots {
+    margin-inline: calc(var(--spacing) * -12);
+  }
+}
+.ch-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ch-tall .ch-line {
+  stroke-width: 3.5;
+}
+.ch-beam {
+  stroke-opacity: 0.5;
+  stroke-dasharray: 2 7;
+}
+.ch-screen {
+  fill: #fff;
+  fill-opacity: 0.07;
+}
+.ch-touch {
+  stroke-opacity: 0.55;
+}
+.ch-dot,
+.ch-star {
+  fill: #fff;
+}
+.ch-q {
+  font-size: 56px;
+  font-weight: 600;
+  fill: #fff;
+  fill-opacity: 0.85;
+}
+.ch-eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2.4px;
+  fill: #a3a3a3;
+}
+.ch-why {
+  font-size: 168px;
+  font-weight: 600;
+  letter-spacing: -6px;
+  fill: #fff;
+}
+.ch-sub {
+  font-size: 24px;
+  fill: #d4d4d4;
+}
+.ch-eyebrow-m {
+  font-size: 22px;
+  letter-spacing: 3.5px;
+}
+.ch-why-m {
+  font-size: 164px;
+}
+.ch-sub-m {
+  font-size: 26px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ch-beam {
+    animation: ch-flow 1.2s linear infinite;
+  }
+  .ch-q {
+    animation: ch-float 4.2s ease-in-out infinite;
+  }
+}
+@keyframes ch-flow {
+  to {
+    stroke-dashoffset: -9; /* one dash period of "2 7": a seamless loop */
+  }
+}
+@keyframes ch-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* the competition's steps: the semifinal (where the story happens) is ringed in ink like the mentor's voice */
+.cs-steps .cs-step[data-tone="emphasis"]:not([data-hue]) {
+  box-shadow: 0 0 0 1.5px var(--cs-ring);
+}
+
+/* the five Design Thinking steps in one row; a card is small, so its padding is too */
+.cs-dt {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(var(--spacing) * 5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-dt .cs-step {
+  padding: calc(var(--spacing) * 3);
+  gap: calc(var(--spacing) * 1);
+}
+.cs-dt .cs-step p.cs-kicker {
+  margin-bottom: calc(var(--spacing) * 1);
+}
+
+/* what a good question does: three cards with the step cards' small label */
+.cs-effects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--spacing) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-effects .cs-card {
+  padding: calc(var(--spacing) * 4);
+}
+.cs-card p.cs-kicker {
+  margin: calc(var(--spacing) * 4) 0 0;
+  font-size: 0.75rem;
+}
+.cs-effects h3 {
+  margin-top: calc(var(--spacing) * 1);
+  font-size: 1rem;
+}
+.cs-effects p:not(.cs-kicker) {
+  font-size: 0.8125rem;
+}
+
+.cs-section > .cs-p + .cs-dt,
+.cs-section > :is(.cs-dt, .cs-podium) + .cs-p {
+  margin-top: calc(var(--spacing) * 6);
+}
+.cs-section > .cs-dt + .cs-p.cs-effects-intro {
+  margin-top: calc(var(--spacing) * 8);
+}
+.cs-section > .cs-effects-intro + .cs-effects {
+  margin-top: calc(var(--spacing) * 4);
+}
+.cs-section > .cs-lead + .cs-podium {
+  margin-top: calc(var(--spacing) * 7);
+}
+.cs-section > .cs-podium + .cs-p {
+  margin-top: calc(var(--spacing) * 8);
+}
+
+/* the podium: second, first, third, as blocks on a floor. Third is the one lit (the aurora card); the others
+   are quiet gray. Where the browser can tie an animation to scrolling, the blocks rise as they come into view. */
+.cs-podium {
+  margin: 0;
+}
+.cs-podium-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: calc(var(--spacing) * 3);
+  overflow: hidden;
+  padding-top: calc(var(--spacing) * 2);
+  border-bottom: 1px solid var(--color-rule);
+}
+.cs-podium-block {
+  display: flex;
+  justify-content: center;
+  border-radius: calc(var(--spacing) * 4) calc(var(--spacing) * 4) 0 0;
+  background: #efeff2;
+}
+.cs-podium-block span {
+  padding-top: calc(var(--spacing) * 3);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #6e6e73;
+}
+.cs-podium-block[data-place="1"] {
+  height: calc(var(--spacing) * 30);
+}
+.cs-podium-block[data-place="2"] {
+  height: calc(var(--spacing) * 24);
+}
+.cs-podium-slot {
+  display: grid;
+  gap: calc(var(--spacing) * 2);
+  justify-items: stretch;
+}
+.cs-podium-slot > p {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  text-align: center;
+  color: var(--color-ink);
+}
+.cs-card.cs-podium-block {
+  height: calc(var(--spacing) * 19);
+  padding: 0;
+  border-radius: calc(var(--spacing) * 4) calc(var(--spacing) * 4) 0 0;
+  background: #12121f;
+}
+.cs-card.cs-podium-block span {
+  color: #fff;
+}
+.cs-podium figcaption {
+  margin-top: calc(var(--spacing) * 3);
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cs-podium-blocks > .cs-podium-block,
+    .cs-podium-slot {
+      animation: cs-rise linear both;
+      animation-timeline: view();
+    }
+    .cs-podium-block[data-place="2"] {
+      animation-range: entry 10% entry 70%;
+    }
+    .cs-podium-block[data-place="1"] {
+      animation-range: entry 20% entry 80%;
+    }
+    .cs-podium-slot {
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes cs-rise {
+  from {
+    translate: 0 calc(var(--spacing) * 24);
+  }
+}
+
+@media (max-width: 600px) {
+  .cs-cubots {
+    aspect-ratio: 5 / 4;
+    margin-top: calc(var(--spacing) * 8);
+    border-radius: calc(var(--spacing) * 5);
+  }
+  .cs-cubots .ch-wide {
+    display: none;
+  }
+  .cs-cubots .ch-tall {
+    display: block;
+  }
+  .cs-dt {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--spacing) * 3);
+  }
+  .cs-dt .cs-step:last-child {
+    grid-column: 1 / -1;
+  }
+  .cs-effects {
+    grid-template-columns: 1fr;
+  }
+  .cs-podium-blocks {
+    gap: calc(var(--spacing) * 2);
+  }
+  .cs-podium-block span {
+    font-size: 1.25rem;
+  }
+}

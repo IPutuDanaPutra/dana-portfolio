@@ -215,10 +215,13 @@ export function PairRows({
   rows,
   tags,
   heads,
+  strongLeft,
 }: {
   rows: readonly { leftKicker?: string; left: string; right: string }[];
   tags?: readonly [string, string];
   heads?: readonly [string, string];
+  /** Set the left side as a title (a choice, a question) rather than as running text. */
+  strongLeft?: boolean;
 }) {
   return (
     <>
@@ -228,7 +231,7 @@ export function PairRows({
           <span>{heads[1]}</span>
         </div>
       ) : null}
-      <ul className="cs-pairs">
+      <ul className="cs-pairs" data-strong-left={strongLeft ? "" : undefined}>
         {rows.map((row) => (
           <li key={row.left}>
             <div className="cs-pair-left">
@@ -258,11 +261,14 @@ export const PullQuote = ({ text, caption }: { text: string; caption: string }) 
   </figure>
 );
 
-/** Two cards side by side; the second is the one with the ring. */
+/** Two cards side by side; the second is the one that stands out. */
 export function TwoCards({
   items,
+  second = "ring",
 }: {
   items: readonly { glyph: GlyphName; title: string; sub: string; art?: ReactNode }[];
+  /** How the second card stands out: a ring, or the dark aurora card. */
+  second?: "ring" | "strong";
 }): ReactNode {
   return (
     <div className="cs-two">
@@ -270,18 +276,84 @@ export function TwoCards({
         <div
           key={item.title}
           className="cs-card"
-          data-hue={i ? "blue" : undefined}
-          data-tone={i ? "emphasis" : undefined}
+          data-hue={i && second === "ring" ? "blue" : undefined}
+          data-tone={i ? (second === "strong" ? "strong" : "emphasis") : undefined}
         >
           {item.art ? (
             <div className="cs-two-art">{item.art}</div>
           ) : (
-            <Tile glyph={item.glyph} hue={i ? "blue" : "neutral"} />
+            <Tile glyph={item.glyph} hue={i && second === "ring" ? "blue" : "neutral"} />
           )}
           <h3>{item.title}</h3>
           <p>{item.sub}</p>
         </div>
       ))}
     </div>
+  );
+}
+
+/** The five Design Thinking steps as small cards in one row, a small arrow between neighbors (2 across on
+ *  phones, the fifth full width). */
+export function DesignThinking({
+  steps,
+}: {
+  steps: readonly { label: string; title: string; sub: string }[];
+}) {
+  return (
+    <ol className="cs-dt">
+      {steps.map((step, i) => (
+        <li key={step.title} className="cs-step">
+          <p className="cs-kicker">{step.label}</p>
+          <h3>{step.title}</h3>
+          <p>{step.sub}</p>
+          {i < steps.length - 1 ? <Arrow /> : null}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const effectGlyphs: GlyphName[] = ["users", "scan-search", "message-square"];
+
+/** What a good question does: three cards, no arrows. */
+export function EffectTiles({
+  items,
+}: {
+  items: readonly { label: string; title: string; sub: string }[];
+}) {
+  return (
+    <ul className="cs-effects">
+      {items.map((item, i) => (
+        <li key={item.label} className="cs-card">
+          <Tile glyph={effectGlyphs[i] ?? "users"} hue="neutral" />
+          <p className="cs-kicker">{item.label}</p>
+          <h3>{item.title}</h3>
+          <p>{item.sub}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Second, first, third; only third is lit, with the project's name above it. No other team is named. */
+export function Podium({ label, name, caption }: { label: string; name: string; caption: string }) {
+  return (
+    <figure className="cs-podium">
+      <div className="cs-podium-blocks" role="img" aria-label={label}>
+        <div className="cs-podium-block" data-place="2">
+          <span>2nd</span>
+        </div>
+        <div className="cs-podium-block" data-place="1">
+          <span>1st</span>
+        </div>
+        <div className="cs-podium-slot">
+          <p>{name}</p>
+          <div className="cs-podium-block cs-card" data-place="3" data-tone="strong">
+            <span>3rd</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
   );
 }

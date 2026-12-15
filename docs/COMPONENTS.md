@@ -163,6 +163,20 @@ agenda block, the first fix, the quote's rule, "worth paying for" and the answer
 Confidentiality (package): no team/advisor/team-name, no jury quotes (paraphrases), no payment or fee talk, no exact
 scores, no legal conclusions, no new claims.
 
+## Samsung Solve for Tomorrow case study (`/mentoring/samsung-solve-for-tomorrow`)
+
+Third case study, same language as the other two. Built unlisted (`SAMSUNG_CASE_PUBLISHED = false` in `lib/samsung-case-study.ts`; the flag, `SAMSUNG_CASE_LINKED` and `SAMSUNG_CASE_PUBLISHED_ON` work like the others). No photos by design (minors).
+
+| Piece | File |
+| --- | --- |
+| Page, metadata | `app/mentoring/samsung-solve-for-tomorrow/page.tsx`, styles `samsung.css` (on top of `app/mentoring/case-study.css` and `app/mentoring/teaching.css`, the CSS the two teaching pages share: ring, three-stat strip, lane, pair and question rows, `.cs-two`) |
+| Copy (verbatim) and flags | `lib/samsung-case-study.ts` (`samsungCase`) |
+| Hero | `components/case-study/samsung-illustrations.tsx` `CubotsHero`: a dark panel (aurora in the top right corner, grain), two inline SVGs (21:9 wide, bleeding 48px past the text column from 760px; 5:4 on phones, CSS shows one), role `img` with the package's alt text. The beam runs and the "?" floats (off for reduced motion) |
+| Blocks | `teaching-blocks.tsx`: `DesignThinking` (5 small cards, arrows; phones 2 across, the fifth full width), `EffectTiles` (3 cards), `Podium` (2nd, 1st, 3rd; only 3rd is the aurora card, name above it; blocks rise as they scroll into view where `animation-timeline: view()` exists, static elsewhere), plus `Lane`, `QuestionRows`, `PairRows` (`tags` + `strongLeft` for "The choice / What we did"), `TwoCards` (`second="strong"`). `blocks.tsx` `Steps` takes `arrows={false}` for the four "What the team showed" cards |
+| OG image | `public/assets/mentoring/samsung-solve-for-tomorrow-cubots-why-og-1200x630.jpg` (the package's picture) |
+
+Package rules kept: no student, school or team names, no photos, no testimonial, "we discussed", never "international", no claim that the author assessed proposals, no new claims.
+
 ## SEO / GEO map
 
 - Per page: `metadata` (title, description, canonical, robots, OG/Twitter) + JSON-LD component + sitemap entry (with

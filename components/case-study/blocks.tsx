@@ -77,7 +77,16 @@ export const Num = ({ n }: { n: number | string }) => (
 
 /** A row of cards read left to right (an ordered list), a small arrow between neighbors. Three or four
  *  across; two across (or one) on phones, where the arrows go. */
-export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
+export function Steps({
+  items,
+  cols,
+  arrows = true,
+}: {
+  items: StepItem[];
+  cols: 3 | 4;
+  /** false for a row of cards that are not a sequence. */
+  arrows?: boolean;
+}) {
   return (
     <ol className="cs-steps" data-cols={cols}>
       {items.map((step, i) => (
@@ -96,7 +105,7 @@ export function Steps({ items, cols }: { items: StepItem[]; cols: 3 | 4 }) {
           {step.meta ? <div className="cs-meta">{step.meta}</div> : null}
           <h3>{step.title}</h3>
           <p>{step.sub}</p>
-          {i < items.length - 1 ? (
+          {arrows && i < items.length - 1 ? (
             <span className="cs-next" aria-hidden="true">
               <Glyph name="arrow-right" />
             </span>
