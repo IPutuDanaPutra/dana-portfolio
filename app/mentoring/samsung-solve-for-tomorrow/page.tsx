@@ -264,8 +264,12 @@ export default function SamsungCaseStudy() {
             <Paragraphs items={c.outcome.paragraphs} />
           </Section>
 
-          <Section id="words" title="In their words" lead="A message from the team.">
-            <Voices lead={samsungVoice} />
+          <Section
+            id="words"
+            title="In their words"
+            lead="A message from the team, as I received it."
+          >
+            <Voices {...samsungVoice} />
           </Section>
 
           <Section id="principles" title={c.principles.title}>

@@ -426,11 +426,19 @@ export const samsungCase = {
   },
 };
 
-/** The one message the owner approved on 2026-12-16 (an Instagram message from a team member, lightly edited
- *  for spelling). Unnamed on purpose: the students are minors. */
+/** The one message the owner approved on 2026-12-16: a screenshot of an Instagram message from a team member,
+ *  cropped to the bubble (no profile picture, no handles: the students are minors, so the page does not name
+ *  them). `text` is the message lightly edited for spelling, for the JSON-LD review. */
 export const samsungVoice = {
+  shot: {
+    file: "samsung-solve-for-tomorrow-cubots-team-thank-you-instagram-message",
+    widths: [560, 848],
+    width: 848,
+    height: 336,
+    alt: "An Instagram message from a CUbots team member: “thank cuu mas putu for the mentoringg and the help. Without the amazing support and help, we wouldnt make this farr. Thankk youu”, ending with a frog and a green heart, and a green heart reaction under it.",
+  },
   text: "Thank you, Mas Putu, for the mentoring and the help. Without the amazing support and help, we wouldn’t make it this far.",
   who: "A CUbots team member",
   role: "Samsung Solve for Tomorrow 2024",
   source: "Instagram message",
-};
+} as const;

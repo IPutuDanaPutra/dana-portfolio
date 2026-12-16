@@ -470,33 +470,26 @@ export const gemastikCase = {
   },
 } as const;
 
-/** Thank-you messages from the team's WhatsApp group, approved by the owner on 2026-12-16: translated from
- *  Indonesian, with the original beside them, lightly edited for spelling and capitals. */
-const voiceRole = "LENTERA team · Universitas Airlangga";
-const voiceSource = "Team WhatsApp group";
+/** Thank-you messages from the team's WhatsApp group, approved by the owner on 2026-12-16: the screenshot of
+ *  the phone's notifications as it was, and `quotes` the English of what three of the team wrote (the
+ *  Indonesian is in the picture; the English is lightly edited, and used for the JSON-LD reviews too). */
 export const gemastikVoices = {
-  lead: {
-    text: "Thank you so much, Mas, truly. Thank you for all your guidance this whole time. Mas Dana, honestly, I don’t even know what to say.",
-    original:
-      "Makasih banyak, Mas, ya Allah. Makasih banyak atas bimbingannya selama ini. Mas Dana, sumpah, aku sampai bingung harus ngomong apa lagi.",
-    who: "Dio",
-    role: voiceRole,
-    source: voiceSource,
+  shot: {
+    file: "gemastik-team-thank-you-whatsapp-notifications",
+    widths: [320, 640],
+    width: 640,
+    height: 850,
+    alt: "Five WhatsApp notifications on a phone lock screen, from the group “lezgo gemastik”, in which three students of Universitas Airlangga thank their mentor in Indonesian: “makasih banyak mass yaallah makasih banyak atas bimbingannya selama ini”, “masss makasih banyakk mas danaa sumpah aku sampe bingung harus ngomong apalagi”, “TERIMAKAASSIHH BANYAAKKKKK KAKKK DANAAAAAAAAA”, and “MAS DANAAAAAA HIBUBUUHBUHUHUHUHUHUUHUHHU MAKASII BANYAAAAAKKK BANYAK BANYAK YA MASSSSSS”.",
   },
-  more: [
+  quotes: [
     {
-      text: "Thank you so much, Kak Dana!",
-      original: "Terima kasih banyak, Kak Dana!",
-      who: "Annisa",
-      role: voiceRole,
-      source: voiceSource,
+      who: "Dio",
+      text: "Thank you so much, Mas, truly. Thank you for all your guidance this whole time. Mas Dana, honestly, I don’t even know what to say.",
     },
-    {
-      text: "Mas Dana! Thank you so much, so much, so very much!",
-      original: "Mas Dana! Makasih banyak, banyak, banyak ya, Mas!",
-      who: "Raesutha",
-      role: voiceRole,
-      source: voiceSource,
-    },
+    { who: "Annisa", text: "Thank you so much, Kak Dana!" },
+    { who: "Raesutha", text: "Mas Dana! Thank you so much, so much, so very much!" },
   ],
-};
+  who: "The LENTERA team",
+  role: "Universitas Airlangga",
+  source: "Team WhatsApp group",
+} as const;

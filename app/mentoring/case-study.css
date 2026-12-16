@@ -1089,74 +1089,33 @@
   }
 }
 
-/* what the mentees wrote back: hairline cards, a blue quote tile, the words set large and centered; the
-   first card spans both columns, the rest sit side by side, and every name sits on the card's last line */
-.cs-voices {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(var(--spacing) * 4);
-  margin: calc(var(--spacing) * 7) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.cs-voices > li {
-  display: flex;
-}
-.cs-voices > li[data-lead] {
-  grid-column: 1 / -1;
-}
+/* what the mentees wrote back: the screenshot of the message itself on a hairline card, with the blue quote
+   tile above it and the names under it, all centered; with `data-split` the screenshot is on the left and the
+   English on the right (tile, words, names), the two columns of equal width */
 .cs-voice {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
-  margin: 0;
-  padding: calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * 7) 0 0;
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 6);
   border: 1px solid var(--color-rule);
   border-radius: var(--cs-card-radius);
   background: #fff;
   text-align: center;
 }
-[data-lead] > .cs-voice {
-  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 8) calc(var(--spacing) * 8);
+.cs-voice-shot {
+  width: min(100%, calc(var(--spacing) * 140));
+  margin: calc(var(--spacing) * 6) 0;
 }
-.cs-voice blockquote {
-  margin: calc(var(--spacing) * 5) 0 calc(var(--spacing) * 6);
-}
-.cs-voice blockquote p {
-  margin: 0;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.024em;
-  text-wrap: balance;
-}
-[data-lead] > .cs-voice blockquote p:first-child {
-  max-width: 28em;
-  margin-inline: auto;
-  font-size: 1.5rem;
-  line-height: 1.3;
-  letter-spacing: -0.03em;
-}
-.cs-voice blockquote p::before {
-  content: "\201C";
-}
-.cs-voice blockquote p::after {
-  content: "\201D";
-}
-.cs-voice blockquote p.cs-voice-orig {
-  margin-top: calc(var(--spacing) * 3);
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.011em;
-  color: var(--color-ink-soft);
+.cs-voice-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .cs-voice figcaption {
   display: grid;
   gap: calc(var(--spacing) * 0.5);
   width: 100%;
-  margin-top: auto;
   padding-top: calc(var(--spacing) * 4);
   border-top: 1px solid var(--color-rule);
   font-size: 0.8125rem;
@@ -1169,15 +1128,84 @@
   letter-spacing: -0.014em;
   color: var(--color-ink);
 }
+.cs-voice[data-split] {
+  display: grid;
+  grid-template: "tile shot" auto "words shot" 1fr "cap shot" auto / 1fr 1.2fr;
+  gap: 0 calc(var(--spacing) * 7);
+  align-items: start;
+  padding: calc(var(--spacing) * 8);
+  text-align: left;
+}
+.cs-voice[data-split] > .cs-tile {
+  grid-area: tile;
+}
+.cs-voice[data-split] .cs-voice-shot {
+  grid-area: shot;
+  align-self: center;
+  width: 100%;
+  margin: 0;
+}
+.cs-voice[data-split] .cs-voice-shot img {
+  border-radius: calc(var(--spacing) * 7);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 24px 40px -16px rgb(0 0 0 / 0.22),
+    0 8px 16px -8px rgb(0 0 0 / 0.1);
+}
+.cs-voice-words {
+  grid-area: words;
+  align-self: center;
+  padding: calc(var(--spacing) * 6) 0;
+}
+.cs-voice-words ul {
+  display: grid;
+  gap: calc(var(--spacing) * 5);
+  margin: calc(var(--spacing) * 3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-voice-words blockquote {
+  margin: 0;
+}
+.cs-voice-words blockquote p {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.cs-voice-words blockquote p::before {
+  content: "\201C";
+}
+.cs-voice-words blockquote p::after {
+  content: "\201D";
+}
+.cs-voice-words li > span {
+  display: block;
+  margin-top: calc(var(--spacing) * 1);
+  font-size: 0.8125rem;
+  color: var(--color-ink-soft);
+}
+.cs-voice[data-split] figcaption {
+  grid-area: cap;
+}
 @media (max-width: 600px) {
-  .cs-voices {
-    grid-template-columns: 1fr;
+  .cs-voice,
+  .cs-voice[data-split] {
+    display: flex;
+    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 5) calc(var(--spacing) * 5);
   }
-  [data-lead] > .cs-voice {
-    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+  .cs-voice[data-split] {
+    align-items: center;
+    text-align: center;
   }
-  [data-lead] > .cs-voice blockquote p:first-child {
-    font-size: 1.1875rem;
+  .cs-voice[data-split] .cs-voice-shot {
+    width: min(100%, calc(var(--spacing) * 70));
+    margin: calc(var(--spacing) * 5) 0;
+  }
+  .cs-voice-words {
+    padding: 0 0 calc(var(--spacing) * 5);
   }
 }
 

@@ -251,7 +251,7 @@ export default function GemastikCaseStudy() {
           <Section
             id="words"
             title="In their words"
-            lead="Messages from the team’s WhatsApp group, translated from Indonesian."
+            lead="The team’s WhatsApp group, as it lit up my phone."
           >
             <Voices {...gemastikVoices} />
           </Section>
@@ -300,10 +300,7 @@ export default function GemastikCaseStudy() {
         image={GEMASTIK_CASE_OG_IMAGE}
         about={{ name: "GEMASTIK XIX 2026, UI/UX Design" }}
         mentions={["GEMASTIK XIX", "Universitas Airlangga"]}
-        reviews={[gemastikVoices.lead, ...gemastikVoices.more].map((v) => ({
-          text: v.text,
-          author: v.who,
-        }))}
+        reviews={gemastikVoices.quotes.map((v) => ({ text: v.text, author: v.who }))}
         photos={gemastikPhotos.map((photo) => ({
           src: `/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
           width: photo.widths[1],
