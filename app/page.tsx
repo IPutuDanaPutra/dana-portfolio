@@ -69,6 +69,28 @@ export default function Home() {
           <OrgLogos logos={trusted} />
         </section>
 
+        <section>
+          <SectionHeader title={SPEAKING_TITLE} description={SPEAKING_DESCRIPTION} />
+          <SpeakingStrip />
+        </section>
+
+        <section id="stories">
+          <SectionHeader title={STORIES_TITLE} description={STORIES_DESCRIPTION} />
+          <StoryCarousel stories={stories} label={STORIES_TITLE} />
+        </section>
+
+        <section>
+          <SectionHeader
+            title="Communities I built and co-initiated"
+            description="Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total."
+          />
+          {communities.map((c) => (
+            <WorkItem key={c.href} work={c} />
+          ))}
+          <p className="section-note">{COLLABORATION}</p>
+          <OrgLogos logos={collaborators} className="centered" />
+        </section>
+
         {selectedWork.length ? (
           <section id="selected-work">
             <SectionHeader title={WORK_TITLE} description={WORK_DESCRIPTION} />
@@ -96,28 +118,6 @@ export default function Home() {
             </p>
           </section>
         ) : null}
-
-        <section>
-          <SectionHeader title={SPEAKING_TITLE} description={SPEAKING_DESCRIPTION} />
-          <SpeakingStrip />
-        </section>
-
-        <section id="stories">
-          <SectionHeader title={STORIES_TITLE} description={STORIES_DESCRIPTION} />
-          <StoryCarousel stories={stories} label={STORIES_TITLE} />
-        </section>
-
-        <section>
-          <SectionHeader
-            title="Communities I built and co-initiated"
-            description="Three communities in Bali. 15+ events, online and offline. 1,000+ registrations in total."
-          />
-          {communities.map((c) => (
-            <WorkItem key={c.href} work={c} />
-          ))}
-          <p className="section-note">{COLLABORATION}</p>
-          <OrgLogos logos={collaborators} className="centered" />
-        </section>
 
         <section data-hover-sound>
           <SectionHeader title="Experiments" description="Where ideas become working things." />
