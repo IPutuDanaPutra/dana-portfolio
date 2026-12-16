@@ -179,6 +179,18 @@ Third case study, same language as the other two, with its own palette. Built un
 
 Package rules kept: no student, school or team names in the copy, no testimonial, "we discussed", never "international", no claim that the author assessed proposals, no new claims. The photos are the owner's choice and show faces of children (see STATUS).
 
+## Mentee testimonials ("In their words", Samsung and GEMASTIK pages)
+
+`components/case-study/voices.tsx` (server): `Voices` takes a `lead` voice (full-width card, 24px quote) and optional `more` (two
+side-by-side cards, 17px), each a `Voice` (`text` in English, optional Indonesian `original` shown under it with `lang="id"`,
+`who`, `role`, `source`). Same flat hairline card and blue quote tile as the rest of the case study; text centered, a hairline,
+then the attribution pinned to the card's last line so both small cards line up (styles `.cs-voices` in `app/mentoring/case-study.css`;
+phones: one column). Placed after the outcome and before "What I'd keep" on both pages. Data next to each page's copy:
+`samsungVoice` (`lib/samsung-case-study.ts`, one unnamed message: the students are minors) and `gemastikVoices`
+(`lib/gemastik-case-study.ts`, three team members by first name). `CaseJsonLd` takes `reviews` (Article `review`: `Review` with
+`reviewBody` and an author; the Samsung author is the team, as an `Organization`). Quotes are lightly edited for spelling and
+capitals, and translated where Indonesian; `public/llms.txt` repeats one line per page.
+
 ## Slide decks (home section and `/slides/<slug>`)
 
 Two decks from the owner's package, newest first. Copy and per-slide alt text are final (`lib/slide-decks.ts`: `slideDecks`, `SlideDeck`, path helpers `deckPath`, `deckCover`, `deckCard`, `deckOg`, `deckPdf`, `slideImage`, `slideThumb`; files in `public/assets/slides/<slug>/<slug>-…`). Add a deck: add its entry and its files, then bake its card (`python3 docs/tools/bake-deck-cards.py <slug>`); home, pages, sitemap and JSON-LD read the list (`public/llms.txt` is by hand).

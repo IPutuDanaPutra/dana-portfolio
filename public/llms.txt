@@ -59,6 +59,7 @@ How I coached a student team from three hard jury comments to 3rd place and Best
 - The questions led to one idea, commit in advance: the user sets the rules while calm, such as blocking gambling sites at night, and the app enforces them at the weak hour. The choice stays voluntary; only its timing changes.
 - After the session: each question about money, law and pricing was sent back to the team's own research; on law, the mentor made clear that law is outside the mentor's expertise and pointed to the source.
 - Session 2 prepared the final: every jury concern needs an answer the team can say out loud.
+- In their words: three team members thanked me in their WhatsApp group (translated from Indonesian), among them Dio: "Thank you so much, Mas, truly. Thank you for all your guidance this whole time."
 - What it shows about how I teach: read between the lines, check the numbers first, ask before advising, send decisions back to the team's research, treat ethics as a feature, say where expertise ends.
 
 ## Case study: Questions first, solutions second
@@ -69,6 +70,7 @@ How I mentored a high school team through design thinking to 3rd place nationall
 - Two technical choices were weighed together, not decided by the mentor: which small computer goes inside (an NVIDIA Jetson Nano replaced by an Intel NUC) and which sensor (LiDAR or ultrasonic).
 - On 14 September the team showed sketches, a 3D render, the robot's body and three tests, including testing with children.
 - The result: CUbots placed 3rd nationally in the high school category (26 October 2024).
+- In their words: a CUbots team member wrote, "Thank you, Mas Putu, for the mentoring and the help. Without the amazing support and help, we wouldn’t make it this far."
 - What it shows about how I teach: ask instead of spoon-feeding, give questions an order, help teams compare rather than copy, keep asking when the same problem returns.
 
 ## Communities I built and co-initiated

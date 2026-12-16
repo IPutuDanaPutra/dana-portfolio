@@ -1,7 +1,8 @@
 // Copy of the GEMASTIK case study, final copy from the owner's handoff package of 2026-12-15; use it verbatim
 // (typographic apostrophes and quotes, "·", "→" included). The page's "More mentoring stories" use the live
 // home-card copy (lib/content.ts), not the package's proposed lines. Confidentiality rules from that package:
-// no team member, advisor or team names, no quotes from the jury's written comments (the three cards are
+// no advisor names, no team member names (except the first names on the thank-you messages, below, which the
+// owner approved on 2026-12-16), no quotes from the jury's written comments (the three cards are
 // paraphrases), nothing about payment or fees, no exact usability scores or survey sizes, no legal
 // conclusions (the page says the author is not a lawyer), no new claims, numbers or quotes.
 
@@ -468,3 +469,34 @@ export const gemastikCase = {
     title: "More mentoring stories",
   },
 } as const;
+
+/** Thank-you messages from the team's WhatsApp group, approved by the owner on 2026-12-16: translated from
+ *  Indonesian, with the original beside them, lightly edited for spelling and capitals. */
+const voiceRole = "LENTERA team · Universitas Airlangga";
+const voiceSource = "Team WhatsApp group";
+export const gemastikVoices = {
+  lead: {
+    text: "Thank you so much, Mas, truly. Thank you for all your guidance this whole time. Mas Dana, honestly, I don’t even know what to say.",
+    original:
+      "Makasih banyak, Mas, ya Allah. Makasih banyak atas bimbingannya selama ini. Mas Dana, sumpah, aku sampai bingung harus ngomong apa lagi.",
+    who: "Dio",
+    role: voiceRole,
+    source: voiceSource,
+  },
+  more: [
+    {
+      text: "Thank you so much, Kak Dana!",
+      original: "Terima kasih banyak, Kak Dana!",
+      who: "Annisa",
+      role: voiceRole,
+      source: voiceSource,
+    },
+    {
+      text: "Mas Dana! Thank you so much, so much, so very much!",
+      original: "Mas Dana! Makasih banyak, banyak, banyak ya, Mas!",
+      who: "Raesutha",
+      role: voiceRole,
+      source: voiceSource,
+    },
+  ],
+};

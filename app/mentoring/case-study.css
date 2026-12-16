@@ -1089,6 +1089,98 @@
   }
 }
 
+/* what the mentees wrote back: hairline cards, a blue quote tile, the words set large and centered; the
+   first card spans both columns, the rest sit side by side, and every name sits on the card's last line */
+.cs-voices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing) * 4);
+  margin: calc(var(--spacing) * 7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-voices > li {
+  display: flex;
+}
+.cs-voices > li[data-lead] {
+  grid-column: 1 / -1;
+}
+.cs-voice {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--cs-card-radius);
+  background: #fff;
+  text-align: center;
+}
+[data-lead] > .cs-voice {
+  padding: calc(var(--spacing) * 10) calc(var(--spacing) * 8) calc(var(--spacing) * 8);
+}
+.cs-voice blockquote {
+  margin: calc(var(--spacing) * 5) 0 calc(var(--spacing) * 6);
+}
+.cs-voice blockquote p {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+[data-lead] > .cs-voice blockquote p:first-child {
+  max-width: 28em;
+  margin-inline: auto;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.cs-voice blockquote p::before {
+  content: "\201C";
+}
+.cs-voice blockquote p::after {
+  content: "\201D";
+}
+.cs-voice blockquote p.cs-voice-orig {
+  margin-top: calc(var(--spacing) * 3);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  color: var(--color-ink-soft);
+}
+.cs-voice figcaption {
+  display: grid;
+  gap: calc(var(--spacing) * 0.5);
+  width: 100%;
+  margin-top: auto;
+  padding-top: calc(var(--spacing) * 4);
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+.cs-voice figcaption strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  color: var(--color-ink);
+}
+@media (max-width: 600px) {
+  .cs-voices {
+    grid-template-columns: 1fr;
+  }
+  [data-lead] > .cs-voice {
+    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+  }
+  [data-lead] > .cs-voice blockquote p:first-child {
+    font-size: 1.1875rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .polaroid,
   .cs-nav-link svg {

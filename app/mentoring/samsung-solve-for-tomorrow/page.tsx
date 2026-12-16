@@ -29,6 +29,7 @@ import {
   QuestionRows,
   TwoCards,
 } from "@/components/case-study/teaching-blocks";
+import { Voices } from "@/components/case-study/voices";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { SiteFooter } from "@/components/site-footer";
@@ -41,6 +42,7 @@ import {
   SAMSUNG_PHOTOS_CAPTION,
   samsungCase as c,
   samsungPhotos,
+  samsungVoice,
 } from "@/lib/samsung-case-study";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
@@ -262,6 +264,10 @@ export default function SamsungCaseStudy() {
             <Paragraphs items={c.outcome.paragraphs} />
           </Section>
 
+          <Section id="words" title="In their words" lead="A message from the team.">
+            <Voices lead={samsungVoice} />
+          </Section>
+
           <Section id="principles" title={c.principles.title}>
             <ol className="cs-principles">
               {c.principles.principles.map((p) => (
@@ -311,6 +317,7 @@ export default function SamsungCaseStudy() {
           place: "Indonesia",
         }}
         mentions={["Samsung R&D Institute Indonesia", "dibimbing.id"]}
+        reviews={[{ text: samsungVoice.text, author: "CUbots team", team: true }]}
         photos={samsungPhotos.map((photo) => ({
           src: `/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
           width: photo.widths[1],
