@@ -75,7 +75,7 @@ moves, call `refreshGlass(region)` once it settles. Check the DOM after: every `
 
 ## Sound (`components/hover-sound.ts`)
 
-Web Audio, synthesized, no file. Browsers keep audio locked until a click or key press, so everything is silent
+Web Audio, synthesized, no file. Browsers keep audio locked until a click, touch or key press, so everything is silent
 before the visitor's first click (hover alone can never unlock it); `unlockAudio()` is also called by a drag's own
 pointerdown. Mouse hover is **silent by default** (owner, 2026-12-14). Only:
 
@@ -87,7 +87,7 @@ pointerdown. Mouse hover is **silent by default** (owner, 2026-12-14). Only:
 - `paperScrub` / `paperTap`: rustle that follows a dragged polaroid, and the pat of setting it down
   (`case-study/polaroid-board.tsx`); a short whisper per arrow-key step.
 
-Levels (analyser at the output): slide peaks 0.02–0.06, drag under 0.035, set-down under 0.03; the tick is 0.035.
+Levels (analyser at the output, since 2026-12-16 when the owner could not hear them): slide peaks 0.08–0.11, drag about 0.05, set-down 0.06–0.09; the tick is 0.07 (`LOUD` in the file scales all of them, the slide has its own gain). Every sound starts 30 ms ahead of the clock (`LEAD`): right after the audio resumes the clock lags and the first sound came out at a fifth of its level. Audio unlock retries on every pointer, touch, click and key until the context runs (a touch's pointerdown does not unlock it, its end does) and again when the system suspends it.
 The old logo drop sound and poster tick were removed; they are in git history before the "hover sound only where
 asked" commit.
 

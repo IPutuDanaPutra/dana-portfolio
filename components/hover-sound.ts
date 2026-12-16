@@ -7,29 +7,54 @@
 //    (components/case-study/polaroid-board.tsx).
 // A water-drop sound for the organization logos and a tick for the poster captions existed until then
 // (git history: components/hover-sound.ts before the "hover sound only where asked" commit).
-// Browsers keep audio locked until the visitor clicks or presses a key, so the context is made then.
+// Browsers keep audio locked until the visitor clicks, touches or presses a key, so the context is made then.
+// A first try can fail (a touch's pointerdown does not unlock audio on iOS or Chrome, only its end does), so every
+// gesture tries again until the context really runs, and again if the system suspends it later (a call, a locked
+// phone, a tab left in the background).
 let ctx: AudioContext | undefined;
 let lastTick = 0;
 let lastPaper = 0;
+/** Every sound is this much louder than the first version (owner, 2026-12-16: "can't hear it"). */
+const LOUD = 1.6;
+/** Sounds start this far ahead of the clock: right after a resume the clock can lag, and the start of the
+ *  envelope would be lost (the first tick came out at a fifth of its level). */
+const LEAD = 0.03;
 
-/** Makes (and starts) the audio context. Called by the first click or key press anywhere, and by anything
- *  that starts on a click itself (a drag), so the first gesture is not lost. */
+const GESTURES = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+
+/** Makes (and starts) the audio context. Called by every gesture until it runs, and by anything that starts
+ *  on a click itself (a drag), so the first gesture is not lost. */
 export function unlockAudio() {
-  ctx ??= new AudioContext();
-  void ctx.resume();
+  try {
+    if (!ctx) {
+      ctx = new AudioContext();
+      ctx.onstatechange = () => {
+        if (ctx?.state !== "running") listen(); // suspended again: wait for the next gesture
+      };
+    }
+    void ctx.resume().then(() => {
+      if (ctx?.state === "running")
+        for (const type of GESTURES) removeEventListener(type, unlock, true);
+    });
+  } catch {
+    // no Web Audio here: stay silent
+  }
 }
 const unlock = unlockAudio;
+function listen() {
+  for (const type of GESTURES) addEventListener(type, unlock, { capture: true, passive: true });
+}
 
 const PARTIALS = [
-  { hz: 1760, peak: 0.035 },
-  { hz: 2637, peak: 0.012 }, // a fifth up, adds the glassy ring
+  { hz: 1760, peak: 0.035 * LOUD },
+  { hz: 2637, peak: 0.012 * LOUD }, // a fifth up, adds the glassy ring
 ];
 
 export function hoverSound() {
   const now = performance.now();
   if (ctx?.state !== "running" || now - lastTick < 60) return;
   lastTick = now;
-  const t = ctx.currentTime;
+  const t = ctx.currentTime + LEAD;
   for (const { hz, peak } of PARTIALS) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -45,8 +70,8 @@ export function hoverSound() {
 
 // Paper. A buffer of soft noise with a crinkly texture (a new "fiber" every few milliseconds, smoothed), kept
 // and reused; every paper sound plays it through a band that keeps the whisper (about 1.5 to 3 kHz) and is
-// softened at both ends. Measured through an analyser at the output: the slide peaks around 0.04 to 0.06
-// (RMS about 0.012), a fast drag stays under 0.035 and the set-down under 0.03; the glass tick is 0.035.
+// softened at both ends. Measured through an analyser at the output: since 2026-12-16 the slide peaks
+// around 0.08 to 0.11 (RMS about 0.025), a fast drag about 0.05 and the set-down 0.06 to 0.09; the glass tick is 0.07.
 let paperBuffer: AudioBuffer | undefined;
 
 function paperNoise(c: AudioContext) {
@@ -96,7 +121,7 @@ export function paperSlide() {
   const now = performance.now();
   if (ctx?.state !== "running" || now - lastPaper < 900) return;
   lastPaper = now;
-  const t = ctx.currentTime;
+  const t = ctx.currentTime + LEAD;
   const source = ctx.createBufferSource();
   source.buffer = paperNoise(ctx);
   const gain = ctx.createGain();
@@ -104,7 +129,7 @@ export function paperSlide() {
   band.frequency.setValueAtTime(2800, t);
   band.frequency.exponentialRampToValueAtTime(1500, t + 0.36);
   gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(0.09, t + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.2, t + 0.08);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
   source.connect(band);
   source.start(t, Math.random() * 0.8);
@@ -114,7 +139,7 @@ export function paperSlide() {
 /** The faint pat of a photo set down. */
 export function paperTap() {
   if (ctx?.state !== "running") return;
-  const t = ctx.currentTime;
+  const t = ctx.currentTime + LEAD;
   const source = ctx.createBufferSource();
   source.buffer = paperNoise(ctx);
   const gain = ctx.createGain();
@@ -122,7 +147,7 @@ export function paperTap() {
   soften.type = "lowpass";
   soften.frequency.value = 900;
   gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(0.2, t + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.2 * LOUD, t + 0.008);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
   source.connect(soften);
   soften.connect(gain);
@@ -153,7 +178,7 @@ export function paperScrub() {
       }
       const loud = Math.min(1, speed / 1.8);
       const t = c.currentTime;
-      gain?.gain.setTargetAtTime(speed < 0.06 ? 0.0001 : 0.025 + 0.125 * loud, t, 0.05);
+      gain?.gain.setTargetAtTime(speed < 0.06 ? 0.0001 : (0.025 + 0.125 * loud) * LOUD, t, 0.05);
       band?.frequency.setTargetAtTime(1500 + 1500 * loud, t, 0.05);
     },
     end() {
@@ -167,6 +192,4 @@ export function paperScrub() {
   };
 }
 
-if (typeof window !== "undefined") {
-  for (const type of ["pointerdown", "keydown"]) addEventListener(type, unlock, { once: true });
-}
+if (typeof window !== "undefined") listen();
