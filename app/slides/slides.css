@@ -271,8 +271,8 @@
     translate: 0 -1px;
   }
   .deck-btn[data-tone="ink"]:hover {
-    border-color: #3a3a3c;
-    background: #3a3a3c;
+    border-color: var(--color-link);
+    background: var(--color-link);
   }
 }
 

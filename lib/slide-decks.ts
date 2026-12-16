@@ -10,7 +10,7 @@ export const SLIDES_PATH = "/slides";
 export type SlideDeck = {
   slug: string;
   title: string;
-  /** The event, as the card's small line shows it. */
+  /** The event (JSON-LD; the page's eyebrow spells it out). */
   event: string;
   /** The line above the page's H1: event, venue (if any), month, setting. */
   eyebrow: string;
@@ -116,7 +116,7 @@ const nn = (n: number) => String(n).padStart(2, "0");
 export const deckPath = (deck: Slug) => `${SLIDES_PATH}/${deck.slug}`;
 export const deckUrl = (deck: Slug) => `${SITE_URL}${deckPath(deck)}`;
 export const deckCover = (deck: Slug) => file(deck, "cover-960.webp");
-/** The home card, frosted foot included (docs/tools/bake-deck-cards.py): 320x336 css px at 1x and 2x. */
+/** The home card, frosted foot included (docs/tools/bake-deck-cards.py): 320x320 css px at 1x and 2x. */
 export const deckCard = (deck: Slug, width: 320 | 640, ext: "avif" | "webp") =>
   file(deck, `card-${width}.${ext}`);
 export const deckOg = (deck: Slug) => file(deck, "og-1200x630.jpg");

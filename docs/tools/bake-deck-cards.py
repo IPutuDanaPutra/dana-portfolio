@@ -4,11 +4,11 @@
   python3 docs/tools/bake-deck-cards.py <slug> [<slug> ...]
 
 Reads public/assets/slides/<slug>/<slug>-cover-960.webp (the first slide, 16:9, clean) and writes
-<slug>-card-{320,640}.{webp,avif} next to it. The card is 320x336 css px: the whole slide on top (never cropped, its
+<slug>-card-{320,640}.{webp,avif} next to it. The card is 320x320 css px: the whole slide on top (never cropped, its
 title sits at the top left), and below it the slide's lower edge carried down, so the picture goes on and can be frosted. The foot is
 then made exactly as the story cards' (`bake-story-cards.py`: noise, six blur bands, a white tint with a smoothstep
-fade, here fully white); it starts 10px above the slide's lower edge and is solid white in its lower 68% (113px), which holds the
-event, title, round arrow and sentence. Needs Pillow with AVIF support. Run `python3` without -I (Pillow lives in
+fade, here fully white); it starts 10px above the slide's lower edge and is solid white in its lower 68% (102px), which holds the
+title, round arrow and sentence. Needs Pillow with AVIF support. Run `python3` without -I (Pillow lives in
 the user site).
 """
 import importlib.util
@@ -23,9 +23,9 @@ stories = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(stories)
 
 K = 2
-CARD = (320 * K, 336 * K)  # css 320x336 (80 x 84 units of 4px)
-FOOT = 166 * K  # starts 10 css px above the slide's lower edge (slide is 180 tall)
-SOLID = 0.68  # solid white in the lower 68% (113px); the fade above it is 53px, long enough for a black slide
+CARD = (320 * K, 320 * K)  # css 320x320 (80 x 80 units of 4px)
+FOOT = 150 * K  # starts 10 css px above the slide's lower edge (slide is 180 tall)
+SOLID = 0.68  # solid white in the lower 68% (102px); the fade above it is 48px, long enough for a black slide
 # The tint is fully white here (the story cards use .94): over a black slide .94 leaves a gray foot, and the two
 # cards must end in the same white as the page.
 
