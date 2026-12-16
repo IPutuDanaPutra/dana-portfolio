@@ -179,6 +179,19 @@ Third case study, same language as the other two, with its own palette. Built un
 
 Package rules kept: no student, school or team names in the copy, no testimonial, "we discussed", never "international", no claim that the author assessed proposals, no new claims. The photos are the owner's choice and show faces of children (see STATUS).
 
+## Mentee testimonials ("In their words", Samsung and GEMASTIK pages)
+
+`components/case-study/voices.tsx` (server): `Voices` shows the real screenshot of the message on a flat hairline card with the
+blue quote tile and who and role under it (no source line). `shot` (`VoiceShot`: `file`, two `widths`, size, `alt` that spells out the message)
+points at `public/assets/mentoring/<file>-<w>.avif|webp` (1x and 2x, lazy). Without `quotes` the screenshot stands alone,
+centered (Samsung: the Instagram bubble, cropped; no avatar, no handles). With `quotes` (the English of what is written in
+Indonesian) the card is split: tile, "In English" and the quotes with first names on the left, the screenshot on the right
+(framed like the home cards: radius, hairline, layered shadow; columns 1fr / 1.2fr), names pinned to the last line; phones
+stack it. Styles `.cs-voice*` in `app/mentoring/case-study.css`. Placed after the outcome and before "What I'd keep". Data
+next to each page's copy: `samsungVoice` (`lib/samsung-case-study.ts`) and `gemastikVoices` (`lib/gemastik-case-study.ts`).
+`CaseJsonLd` takes `reviews` (Article `review`: `Review` with `reviewBody` and an author; the Samsung author is the team, an
+`Organization`); `public/llms.txt` repeats one line per page. To crop a new screenshot: Pillow, then AVIF q60 and WebP q84.
+
 ## Slide decks (home section and `/slides/<slug>`)
 
 Two decks from the owner's package, newest first. Copy and per-slide alt text are final (`lib/slide-decks.ts`: `slideDecks`, `SlideDeck`, path helpers `deckPath`, `deckCover`, `deckCard`, `deckOg`, `deckPdf`, `slideImage`, `slideThumb`; files in `public/assets/slides/<slug>/<slug>-…`). Add a deck: add its entry and its files, then bake its card (`python3 docs/tools/bake-deck-cards.py <slug>`); home, pages, sitemap and JSON-LD read the list (`public/llms.txt` is by hand).

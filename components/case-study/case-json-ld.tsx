@@ -15,6 +15,8 @@ type CaseJsonLdProps = {
   mentions?: readonly string[];
   /** The day the page went live (YYYY-MM-DD). */
   published: string;
+  /** Thank-you messages quoted on the page. `team` when the author is the team, not a person. */
+  reviews?: readonly { text: string; author: string; team?: boolean }[];
   /** Pictures on the page, if any. */
   photos?: readonly { src: string; width: number; height: number; alt: string }[];
 };
@@ -32,6 +34,7 @@ export function CaseJsonLd({
   about,
   mentions,
   published,
+  reviews,
   photos,
 }: CaseJsonLdProps) {
   const page = `${SITE_URL}${path}`;
@@ -62,6 +65,15 @@ export function CaseJsonLd({
         },
         ...(mentions?.length
           ? { mentions: mentions.map((name) => ({ "@type": "Organization", name })) }
+          : {}),
+        ...(reviews?.length
+          ? {
+              review: reviews.map((r) => ({
+                "@type": "Review",
+                reviewBody: r.text,
+                author: { "@type": r.team ? "Organization" : "Person", name: r.author },
+              })),
+            }
           : {}),
         ...(photos?.length
           ? {

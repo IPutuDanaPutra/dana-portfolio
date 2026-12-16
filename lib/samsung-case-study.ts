@@ -2,7 +2,8 @@
 // (content/content.json); use it verbatim (typographic apostrophes and quotes, "·", "→" included). The page's
 // "More mentoring stories" use the live home-card copy (lib/content.ts). Confidentiality rules from that package:
 // the students are minors, so no photos, no student, school or team names and no social accounts (only the
-// project, CUbots, which Samsung published); no names of other winning teams; no testimonial; "we discussed",
+// project, CUbots, which Samsung published); no names of other winning teams; no testimonial (except the one
+// message the owner approved on 2026-12-16, below, unnamed); "we discussed",
 // never "I decided", for the hardware; "3rd nationally, high school category", never "international"; no
 // claim that the author assessed proposals or shaped the evaluation; nothing new: no claims, numbers or quotes.
 
@@ -424,3 +425,19 @@ export const samsungCase = {
     title: "More mentoring stories",
   },
 };
+
+/** The one message the owner approved on 2026-12-16: a screenshot of an Instagram message from a team member,
+ *  cropped to the bubble (no profile picture, no handles: the students are minors, so the page does not name
+ *  them). `text` is the message lightly edited for spelling, for the JSON-LD review. */
+export const samsungVoice = {
+  shot: {
+    file: "samsung-solve-for-tomorrow-cubots-team-thank-you-instagram-message",
+    widths: [560, 848],
+    width: 848,
+    height: 336,
+    alt: "An Instagram message from a CUbots team member: “thank cuu mas putu for the mentoringg and the help. Without the amazing support and help, we wouldnt make this farr. Thankk youu”, ending with a frog and a green heart, and a green heart reaction under it.",
+  },
+  text: "Thank you, Mas Putu, for the mentoring and the help. Without the amazing support and help, we wouldn’t make it this far.",
+  who: "A CUbots team member",
+  role: "Samsung Solve for Tomorrow 2024",
+} as const;

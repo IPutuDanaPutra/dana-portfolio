@@ -1,7 +1,8 @@
 // Copy of the GEMASTIK case study, final copy from the owner's handoff package of 2026-12-15; use it verbatim
 // (typographic apostrophes and quotes, "·", "→" included). The page's "More mentoring stories" use the live
 // home-card copy (lib/content.ts), not the package's proposed lines. Confidentiality rules from that package:
-// no team member, advisor or team names, no quotes from the jury's written comments (the three cards are
+// no advisor names, no team member names (except the first names on the thank-you messages, below, which the
+// owner approved on 2026-12-16), no quotes from the jury's written comments (the three cards are
 // paraphrases), nothing about payment or fees, no exact usability scores or survey sizes, no legal
 // conclusions (the page says the author is not a lawyer), no new claims, numbers or quotes.
 
@@ -467,4 +468,27 @@ export const gemastikCase = {
   more: {
     title: "More mentoring stories",
   },
+} as const;
+
+/** Thank-you messages from the team's WhatsApp group, approved by the owner on 2026-12-16: the screenshot of
+ *  the phone's notifications as it was, and `quotes` the English of what three of the team wrote (the
+ *  Indonesian is in the picture; the English is lightly edited, and used for the JSON-LD reviews too). */
+export const gemastikVoices = {
+  shot: {
+    file: "gemastik-team-thank-you-whatsapp-notifications",
+    widths: [320, 640],
+    width: 640,
+    height: 850,
+    alt: "Five WhatsApp notifications on a phone lock screen, from the group “lezgo gemastik”, in which three students of Universitas Airlangga thank their mentor in Indonesian: “makasih banyak mass yaallah makasih banyak atas bimbingannya selama ini”, “masss makasih banyakk mas danaa sumpah aku sampe bingung harus ngomong apalagi”, “TERIMAKAASSIHH BANYAAKKKKK KAKKK DANAAAAAAAAA”, and “MAS DANAAAAAA HIBUBUUHBUHUHUHUHUHUUHUHHU MAKASII BANYAAAAAKKK BANYAK BANYAK YA MASSSSSS”.",
+  },
+  quotes: [
+    {
+      who: "Dio",
+      text: "Thank you so much, Mas, truly. Thank you for all your guidance this whole time. Mas Dana, honestly, I don’t even know what to say.",
+    },
+    { who: "Annisa", text: "Thank you so much, Kak Dana!" },
+    { who: "Raesutha", text: "Mas Dana! Thank you so much, so much, so very much!" },
+  ],
+  who: "The LENTERA team",
+  role: "Universitas Airlangga",
 } as const;

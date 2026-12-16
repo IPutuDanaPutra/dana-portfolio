@@ -28,6 +28,7 @@ import {
   StrongShaky,
   TwoCards,
 } from "@/components/case-study/teaching-blocks";
+import { Voices } from "@/components/case-study/voices";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { SiteFooter } from "@/components/site-footer";
@@ -39,6 +40,7 @@ import {
   GEMASTIK_PHOTOS_CAPTION,
   gemastikCase as c,
   gemastikPhotos,
+  gemastikVoices,
 } from "@/lib/gemastik-case-study";
 import { stories } from "@/lib/content";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
@@ -246,6 +248,14 @@ export default function GemastikCaseStudy() {
             <Paragraphs items={c.final.paragraphs} />
           </Section>
 
+          <Section
+            id="words"
+            title="In their words"
+            lead="The team’s WhatsApp group, as it lit up my phone."
+          >
+            <Voices {...gemastikVoices} />
+          </Section>
+
           <Section id="principles" title={c.principles.title}>
             <ol className="cs-principles">
               {c.principles.principles.map((p) => (
@@ -290,6 +300,7 @@ export default function GemastikCaseStudy() {
         image={GEMASTIK_CASE_OG_IMAGE}
         about={{ name: "GEMASTIK XIX 2026, UI/UX Design" }}
         mentions={["GEMASTIK XIX", "Universitas Airlangga"]}
+        reviews={gemastikVoices.quotes.map((v) => ({ text: v.text, author: v.who }))}
         photos={gemastikPhotos.map((photo) => ({
           src: `/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
           width: photo.widths[1],
