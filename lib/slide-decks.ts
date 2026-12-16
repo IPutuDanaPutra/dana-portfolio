@@ -31,7 +31,7 @@ export type SlideDeck = {
 
 /** The organizations the "About this session" sentence names, with the link each one gets (the same sites and
  *  favicons as the home page's logo walls; ADPList Bali Chapter is its Instagram, as on the communities row). One
- *  without an entry stays plain text until its link is known. */
+ *  without an entry stays plain text. */
 export const deckOrgs: Record<string, { href: string; icon: string } | undefined> = {
   "underdogs class": { href: "https://underdogs.global/", icon: "/assets/favicons/underdogs.webp" },
   "ADPList Bali Chapter": {
@@ -39,6 +39,19 @@ export const deckOrgs: Record<string, { href: string; icon: string } | undefined
     icon: "/assets/favicons/adplist.webp",
   },
   "Build Club": { href: "https://buildclub.ai/", icon: "/assets/favicons/build-club.webp" },
+  "Garuda Spark Innovation Hub": {
+    href: "https://garudaspark.id/",
+    icon: "/assets/favicons/garuda-spark.webp",
+  },
+  "Learnly Society": {
+    href: "https://learnlysociety.com/",
+    icon: "/assets/favicons/learnly-society.webp",
+  },
+  // Instagram, like the other organizations that have no site of their own on the home page
+  "Stellar Insights Learning Club": {
+    href: "https://www.instagram.com/stellarinsightsid/",
+    icon: "/assets/favicons/instagram.webp",
+  },
 };
 
 export const slideDecks: SlideDeck[] = [

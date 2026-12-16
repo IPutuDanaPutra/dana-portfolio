@@ -1,6 +1,7 @@
 import {
   deckCover,
   deckOg,
+  deckOrgs,
   deckPdf,
   deckUrl,
   slideImage,
@@ -52,7 +53,11 @@ export function DeckJsonLd({ deck }: { deck: SlideDeck }) {
             ? { "@type": "VirtualLocation", name: "Online" }
             : { "@type": "Place", name: deck.place },
         },
-        mentions: deck.mentions.map((name) => ({ "@type": "Organization", name })),
+        mentions: deck.mentions.map((name) => ({
+          "@type": "Organization",
+          name,
+          ...(deckOrgs[name] ? { url: deckOrgs[name].href } : {}),
+        })),
         hasPart: deck.alts.map((alt, i) => ({
           "@type": "ImageObject",
           contentUrl: `${SITE_URL}${slideImage(deck, i + 1)}`,
