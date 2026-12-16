@@ -192,6 +192,25 @@ next to each page's copy: `samsungVoice` (`lib/samsung-case-study.ts`) and `gema
 `CaseJsonLd` takes `reviews` (Article `review`: `Review` with `reviewBody` and an author; the Samsung author is the team, an
 `Organization`); `public/llms.txt` repeats one line per page. To crop a new screenshot: Pillow, then AVIF q60 and WebP q84.
 
+## Selected work (home section, `/work`, image viewer)
+
+From the owner's handoff package of 2026-12-16 (design and structure final). **The projects in `lib/work.ts` are placeholders and
+every one is unpublished, so nothing of this shows on the live site**: no home section (it needs three published, featured
+projects with a sentence), `/work` answers 404, it is not in `sitemap.xml`, and the home JSON-LD does not mention it. To see it
+locally, build and start with `WORK_PREVIEW=1` (publishes every project for that process only; never set on Vercel; to review on a
+Vercel Preview, set it for the Preview environment only). Case study pages (`/work/<slug>`) are not built: a `case` project stays
+unpublished until its page exists.
+
+| Part | Where |
+|---|---|
+| Data and copy | `lib/work.ts`: `workProjects` (slug, title, `kind` `case`/`image`/`ext`, `layout` `wide`/`half`, `published`, `art`, `featured` 1 to 3, `sentence`, `href`, `images`), `publishedWork()`, `featuredWork()`, picture helpers |
+| Card | `components/work/work-card.tsx` (server), styles `.work-grid`, `.work-card*`, `.work-all` in `globals.css`. The whole cover on top (16:9, or 16:10 for half tiles on /work), a frosted, noisy band (10:1, so its height follows the card's width, 69px under the wide card) that carries the cover's lower edge into the white, then title, round ink arrow (Apple blue on hover, arrow `↗` for Behance) and, on the home page, one sentence. Same shadow, hairline and lift as the deck cards; the glass pill says "See the project" / "See the images" / "Open on Behance". Half cards on the home page keep a two-line title row so a pair's sentences line up (not in one column) |
+| Home | `app/page.tsx`: `<section id="selected-work">` after Organizations: wide card, two half cards, "See all work" |
+| /work | `app/work/page.tsx`, `work.css`: round Liquid Glass back button (icon only; it still says "Back to home" to screen readers and in the pill), H1, lede, gallery (2 columns, wide tiles span both), closing block ("Get in touch" is the footer's `mailto:`), footer. `notFound()` when nothing is published |
+| Viewer | `components/work/image-viewer.tsx` (client): a native `<dialog>` (focus trap, Escape, inert page); a tile of kind `image` is a link to `/work?project=<slug>&image=1` that the viewer takes over (without script it reloads with the viewer open); `?project=&image=` follows the visitor (replaceState) and is removed on close; arrows, buttons and a 40px swipe; next image fetched ahead; "Image N of M" live region; ends are `aria-disabled`, not `disabled`; focus returns to the tile |
+| Pictures | `public/assets/work/<art>-cover-16x9-{480,960,1920}`, `-cover-16x10-{480,960,1200}`, `-frost-{16x9,16x10}` (`.avif` + `.webp`), made by `docs/tools/bake-work-cards.py <folder with the exports> <stem>...` from `<stem>-cover-16x9.*` (1920x1080) and `<stem>-cover-16x10.*` (1200x750), both exported, never cropped from each other. Viewer images are the originals (webp, 2400px at most). The placeholders (`placeholder-a`, `placeholder-b`, `placeholder-viewer-image-1600.webp`) are deleted with the placeholder projects |
+| SEO | `/work` title and description from the package, `WorkJsonLd` (CollectionPage + ItemList + breadcrumb), sitemap entry only when published, no `og:image` yet (a JPG of 1200x630 is needed; WebP does not preview everywhere). `public/llms.txt` has no section yet: add one with the real projects |
+
 ## Slide decks (home section and `/slides/<slug>`)
 
 Two decks from the owner's package, newest first. Copy and per-slide alt text are final (`lib/slide-decks.ts`: `slideDecks`, `SlideDeck`, path helpers `deckPath`, `deckCover`, `deckCard`, `deckOg`, `deckPdf`, `slideImage`, `slideThumb`; files in `public/assets/slides/<slug>/<slug>-…`). Add a deck: add its entry and its files, then bake its card (`python3 docs/tools/bake-deck-cards.py <slug>`); home, pages, sitemap and JSON-LD read the list (`public/llms.txt` is by hand).
