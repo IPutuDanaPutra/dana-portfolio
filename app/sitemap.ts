@@ -8,6 +8,7 @@ import {
 import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED, samsungPhotos } from "@/lib/samsung-case-study";
 import { speaking } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
+import { deckCover, deckUrl, slideDecks, slideImage } from "@/lib/slide-decks";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -54,5 +55,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
           },
         ]
       : []),
+    // The slide decks: the cover and every slide, for image search.
+    ...slideDecks.map((deck) => ({
+      url: deckUrl(deck),
+      lastModified: new Date(),
+      images: [deckCover(deck), ...deck.alts.map((_, i) => slideImage(deck, i + 1))].map(
+        (src) => `${SITE_URL}${src}`,
+      ),
+    })),
   ];
 }

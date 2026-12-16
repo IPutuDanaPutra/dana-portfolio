@@ -18,6 +18,28 @@
   --spacing: 0.25rem;
 }
 
+/* the Apple aurora (the case studies' highlight cards, and the glow of every link card that lifts on hover) */
+:root {
+  /* all twelve Apple system colors as a fan from the top right corner (red, orange, brown, yellow, green,
+     mint, teal, cyan, blue, indigo, purple, pink), the signature of the page's two highlighted cards and of
+     the hover light on the links; grain comes from the same noise tile as the home page's frosted foot */
+  --aurora: conic-gradient(
+    from 180deg at 100% 0%,
+    #ff2d55 0deg,
+    #ff3b30 8deg,
+    #ff9500 16deg,
+    #a2845e 24deg,
+    #ffcc00 32deg,
+    #34c759 41deg,
+    #00c7be 49deg,
+    #30b0c7 57deg,
+    #32ade6 65deg,
+    #007aff 73deg,
+    #5856d6 81deg,
+    #af52de 90deg
+  );
+}
+
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -1558,5 +1580,183 @@ footer {
   }
   .edge-fade {
     --height: 40px;
+  }
+}
+
+/* Slide decks: cards with the first slide on top (16:9, never cropped), the event, title and a sentence under
+   it, and the round ink arrow. White with the story cards' soft shadow and gray hairline; on hover or focus the
+   card rises and the Apple aurora grows out of the corner of its foot (the case study's link cards do the same). */
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deck-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+  box-shadow:
+    0 24px 40px -16px rgb(0 0 0 / 0.22),
+    0 8px 16px -8px rgb(0 0 0 / 0.1);
+  color: inherit;
+  font-family: var(--font-system);
+  text-decoration: none;
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+/* the hairline sits over the picture, so no box moves by a pixel (same as .story) */
+.deck-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.deck-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #eceaf0;
+}
+.deck-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* a pale slide would melt into the white foot: one fine line draws the edge */
+.deck-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: rgb(0 0 0 / 0.08);
+}
+.deck-foot {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4);
+}
+.deck-foot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url(/assets/noise.webp), var(--aurora);
+  background-blend-mode: soft-light, normal;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 110% at 100% 0%,
+    rgb(0 0 0 / 0.55) 0%,
+    rgb(0 0 0 / 0.3) 38%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 110% at 100% 0%,
+    rgb(0 0 0 / 0.55) 0%,
+    rgb(0 0 0 / 0.3) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.deck-copy {
+  flex: 1;
+  min-width: 0;
+}
+.deck-event {
+  display: block;
+  margin-bottom: calc(var(--spacing) * 0.5);
+  font-size: 0.75rem;
+  line-height: calc(var(--spacing) * 4);
+  letter-spacing: -0.006em;
+  color: var(--color-ink-soft);
+}
+.deck-card h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: calc(var(--spacing) * 5);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.deck-card p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.8125rem;
+  letter-spacing: -0.016em;
+  line-height: calc(var(--spacing) * 4.5);
+  color: #3c3c3c;
+  text-wrap: pretty;
+}
+.deck-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+.deck-button svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  stroke: currentColor;
+  fill: none;
+  transition: translate 0.25s ease;
+}
+.deck-card:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .deck-card:hover,
+  .deck-card:focus-visible {
+    translate: 0 calc(var(--spacing) * -1);
+    box-shadow:
+      0 32px 48px -18px rgb(0 0 0 / 0.28),
+      0 10px 20px -10px rgb(0 0 0 / 0.12);
+  }
+  .deck-card:hover .deck-foot::before,
+  .deck-card:focus-visible .deck-foot::before {
+    opacity: 1;
+  }
+  .deck-card:hover .deck-button svg,
+  .deck-card:focus-visible .deck-button svg {
+    translate: 2px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-card {
+    transition: none;
+  }
+  .deck-card:hover,
+  .deck-card:focus-visible {
+    translate: none;
+  }
+  .deck-foot::before,
+  .deck-button svg {
+    transition: none;
+  }
+}
+@media (max-width: 40rem) {
+  .deck-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

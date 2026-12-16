@@ -14,11 +14,14 @@ export function GlassBar({
   description,
   href,
   backLabel,
+  cursorText = "Back to stories",
 }: {
   title: string;
   description: string;
   href: string;
   backLabel: string;
+  /** The label of the cursor pill over the back button. */
+  cursorText?: string;
 }) {
   const [armed, arm] = useGlassArmed();
   return (
@@ -31,7 +34,7 @@ export function GlassBar({
           className="cs-nav-link"
           href={href}
           aria-label={backLabel}
-          data-cursor-text="Back to stories"
+          data-cursor-text={cursorText}
           onFocus={arm}
         >
           <Glyph name="arrow-left" />

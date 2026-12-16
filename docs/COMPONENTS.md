@@ -47,7 +47,7 @@ One recipe for every piece of glass on the site. Do not add a second look.
 | Follow | `components/use-follow.ts` | `useFollow(ref, offsetX, offsetY)`: a fixed element trails the pointer (smoothed `translate`, flips at the edges) and calls `redrawGlass` per frame. |
 | CSS recipe | `app/globals.css` `.lg-surface`, `.lg-content`, `.lg-plate` (+ `::before` veil, `::after` sheen, shadow), `.glass`, `.glass-css` | Same veil, rim light, shade and shadow everywhere; reduced-transparency makes the veil solid white. |
 
-Used by: story chips and dots (`components/story-carousel.tsx`, `.story-logos`, `.story-dots`), the case study's back
+Used by: the slide viewer's two arrows (`slide-viewer.tsx`), story chips and dots (`components/story-carousel.tsx`, `.story-logos`, `.story-dots`), the case study's back
 button and info pill (`components/case-study/glass-bar.tsx`, `.cs-nav`, `.cs-info`), the cursor pill
 (`cursor-label.tsx`), the roles tooltip (`roles-tooltip.tsx`), the poster caption (`poster-caption.tsx`).
 
@@ -178,6 +178,19 @@ Third case study, same language as the other two, with its own palette. Built un
 | OG image | `public/assets/mentoring/samsung-solve-for-tomorrow-cubots-why-og-1200x630.jpg` (the package's picture) |
 
 Package rules kept: no student, school or team names in the copy, no testimonial, "we discussed", never "international", no claim that the author assessed proposals, no new claims. The photos are the owner's choice and show faces of children (see STATUS).
+
+## Slide decks (home section and `/slides/<slug>`)
+
+Two decks from the owner's package, newest first. Copy and per-slide alt text are final (`lib/slide-decks.ts`: `slideDecks`, `SlideDeck`, path helpers `deckPath`, `deckCover`, `deckOg`, `deckPdf`, `slideImage`, `slideThumb`; files in `public/assets/slides/<slug>/<slug>-…`). Add a deck: add its entry and files, nothing else (home, pages, sitemap and JSON-LD read the list; `public/llms.txt` is by hand).
+
+| Piece | File |
+| --- | --- |
+| `DeckCard` | `components/slide-decks/deck-card.tsx`; CSS `.deck-*` in `app/globals.css` (the home page and "Read next" share it). White, the story cards' shadow and gray hairline (`::after`), 16:9 cover, foot with event, title, sentence and a round ink arrow; on hover/focus it rises and the aurora grows from the foot's corner (`.deck-foot::before`, same recipe as `.cs-more-card`). The whole card is one link; the cover has `alt=""` because the link text names it |
+| Page | `app/slides/[slug]/page.tsx` (server; metadata, canonical without `?slide`, OG image 1200x630, `GlassBar` back to `/#slide-decks`, hero, viewer, LinkedIn and PDF links, About card, text version, Read next, footer), CSS `app/slides/slides.css` on top of `app/mentoring/case-study.css` |
+| `SlideViewer` (client) | `components/slide-decks/slide-viewer.tsx`: see STATUS 2026-12-16 for behavior. Glass: two `Plate`s over the stage (`data-glass` on their wrapper), `refreshGlass(stage)` after each image load and after full screen settles. Breakout: 960px from 1008px up, +12px each side below, no `vw` |
+| `DeckJsonLd` | `components/slide-decks/deck-json-ld.tsx` |
+
+Rules: no `style=""` (progress is a native `<progress>`), no global key handler, no slide totals in the card copy. `--aurora` lives on `:root`.
 
 ## SEO / GEO map
 
