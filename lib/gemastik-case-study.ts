@@ -491,5 +491,4 @@ export const gemastikVoices = {
   ],
   who: "The LENTERA team",
   role: "Universitas Airlangga",
-  source: "Team WhatsApp group",
 } as const;

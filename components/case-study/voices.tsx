@@ -18,13 +18,11 @@ export function Voices({
   quotes,
   who,
   role,
-  source,
 }: {
   shot: VoiceShot;
   quotes?: readonly { text: string; who: string }[];
   who: string;
   role: string;
-  source: string;
 }) {
   const base = `/assets/mentoring/${shot.file}`;
   const [w1, w2] = shot.widths;
@@ -64,7 +62,6 @@ export function Voices({
       <figcaption>
         <strong>{who}</strong>
         <span>{role}</span>
-        <span>{source}</span>
       </figcaption>
     </figure>
   );

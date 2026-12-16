@@ -440,5 +440,4 @@ export const samsungVoice = {
   text: "Thank you, Mas Putu, for the mentoring and the help. Without the amazing support and help, we wouldn’t make it this far.",
   who: "A CUbots team member",
   role: "Samsung Solve for Tomorrow 2024",
-  source: "Instagram message",
 } as const;

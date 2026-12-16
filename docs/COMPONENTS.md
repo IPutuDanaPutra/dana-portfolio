@@ -182,7 +182,7 @@ Package rules kept: no student, school or team names in the copy, no testimonial
 ## Mentee testimonials ("In their words", Samsung and GEMASTIK pages)
 
 `components/case-study/voices.tsx` (server): `Voices` shows the real screenshot of the message on a flat hairline card with the
-blue quote tile and the names under it. `shot` (`VoiceShot`: `file`, two `widths`, size, `alt` that spells out the message)
+blue quote tile and who and role under it (no source line). `shot` (`VoiceShot`: `file`, two `widths`, size, `alt` that spells out the message)
 points at `public/assets/mentoring/<file>-<w>.avif|webp` (1x and 2x, lazy). Without `quotes` the screenshot stands alone,
 centered (Samsung: the Instagram bubble, cropped; no avatar, no handles). With `quotes` (the English of what is written in
 Indonesian) the card is split: tile, "In English" and the quotes with first names on the left, the screenshot on the right
