@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
-import { SectionHeader } from "@/components/section-header";
+import { Icon } from "@/components/icon";
 import { SiteFooter } from "@/components/site-footer";
 import { BackButton } from "@/components/work/back-button";
 import { ImageViewer } from "@/components/work/image-viewer";
@@ -86,8 +86,12 @@ export default async function WorkPage({ searchParams }: Props) {
           ))}
         </ul>
 
+        {/* one link, `mailto:` the owner's address: the whole card is its target (the link's ::after covers it) */}
         <section className="work-closing">
-          <SectionHeader title={WORK_CLOSING.title} description={WORK_CLOSING.sub} />
+          <div className="work-closing-copy">
+            <h2>{WORK_CLOSING.title}</h2>
+            <p>{WORK_CLOSING.sub}</p>
+          </div>
           <a
             className="work-cta"
             href={mail}
@@ -95,6 +99,9 @@ export default async function WorkPage({ searchParams }: Props) {
             {...outbound("work", mail, "closing")}
           >
             {WORK_CLOSING.button}
+            <span className="work-cta-arrow" aria-hidden="true">
+              <Icon name="arrow-up-right" />
+            </span>
           </a>
         </section>
 

@@ -79,7 +79,6 @@ export default function Home() {
                     project={project}
                     ratio="16x9"
                     size={i === 0 ? "wide" : "half"}
-                    sentence={project.sentence}
                     sizes={
                       i === 0
                         ? "(min-width: 740px) 692px, 100vw"

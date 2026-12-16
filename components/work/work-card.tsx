@@ -10,22 +10,15 @@ import {
 } from "@/lib/work";
 import { Icon } from "../icon";
 
-const CURSOR = {
-  case: "See the project",
-  image: "See the images",
-  ext: "Open on Behance",
-} as const;
-
 /** A project on the home page ("Selected work") and on /work, built like the deck cards and Mentoring stories:
  *  the whole cover on top (never cropped), a frosted, noisy band that carries its lower edge into the white,
- *  and under it the title, a round ink arrow (Apple blue on hover) and, on the home page, one sentence. The
+ *  and under it the title, a round ink arrow (Apple blue on hover). The
  *  whole card is one link: the project page, the viewer (a link to /work that the viewer takes over), or Behance in
  *  a new tab. */
 export function WorkCard({
   project,
   ratio,
   size,
-  sentence,
   level = 3,
   sizes,
   priority,
@@ -33,8 +26,6 @@ export function WorkCard({
   project: WorkProject;
   ratio: Ratio;
   size: "wide" | "half";
-  /** Shown on the home page only. */
-  sentence?: string;
   level?: 2 | 3;
   /** The `sizes` of the cover for the card's width. */
   sizes: string;
@@ -46,8 +37,7 @@ export function WorkCard({
   const className = "work-card";
   const data = {
     "data-size": size,
-    "data-sentence": sentence ? "" : undefined,
-    "data-cursor-text": CURSOR[project.kind],
+    "data-cursor-text": "See details",
   };
   const body = (
     <>
@@ -83,7 +73,6 @@ export function WorkCard({
             <span className="sr-only"> (opens Behance in a new tab)</span>
           ) : null}
         </Heading>
-        {sentence ? <p>{sentence}</p> : null}
         <span className="work-button" aria-hidden="true">
           <Icon name={project.kind === "ext" ? "arrow-up-right" : "arrow-right"} />
         </span>

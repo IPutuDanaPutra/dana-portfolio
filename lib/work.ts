@@ -33,17 +33,14 @@ export type WorkProject = {
   published: boolean;
   /** File stem of its baked pictures in public/assets/work/ (see docs/tools/bake-work-cards.py). */
   art: string;
-  /** 1 is the wide card on the home page, 2 and 3 the half cards (needs `sentence`; `case` or `ext` only). */
+  /** 1 is the wide card on the home page, 2 and 3 the half cards (`case` or `ext` only, as they lead to a page). */
   featured?: 1 | 2 | 3;
-  /** One plain sentence about the outcome, no numbers unless cleared. */
-  sentence?: string;
   /** For `case` and `ext`. */
   href?: string;
   /** For `image`: the originals (webp, 2400px on the long edge at most). */
   images?: WorkImage[];
 };
 
-const sentence = "One sentence on the outcome.";
 const viewerImages: WorkImage[] = [1, 2, 3].map((n) => ({
   src: "/assets/work/placeholder-viewer-image-1600.webp",
   alt: "Placeholder for an image from the project.",
@@ -59,7 +56,6 @@ export const workProjects: WorkProject[] = [
     layout: "wide",
     art: "placeholder-a",
     featured: 1,
-    sentence,
     href: "/work/project-01",
   },
   {
@@ -69,7 +65,6 @@ export const workProjects: WorkProject[] = [
     layout: "half",
     art: "placeholder-b",
     featured: 2,
-    sentence,
     href: "/work/project-02",
   },
   {
@@ -103,7 +98,6 @@ export const workProjects: WorkProject[] = [
     layout: "wide",
     art: "placeholder-b",
     featured: 3,
-    sentence,
     href: "/work/project-06",
   },
   {
@@ -150,7 +144,7 @@ export const publishedWork = (): WorkProject[] =>
 /** The three home cards (wide, half, half), or none: fewer than three featured projects hides the section. */
 export function featuredWork(): WorkProject[] {
   const cards = publishedWork()
-    .filter((p) => p.featured && p.sentence && p.kind !== "image")
+    .filter((p) => p.featured && p.kind !== "image")
     .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
   return cards.length >= 3 ? cards.slice(0, 3) : [];
 }

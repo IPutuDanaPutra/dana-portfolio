@@ -1748,9 +1748,6 @@ footer {
   isolation: isolate;
   border-radius: calc(var(--spacing) * 7);
   background: #fff;
-  box-shadow:
-    0 24px 40px -16px rgb(0 0 0 / 0.22),
-    0 8px 16px -8px rgb(0 0 0 / 0.1);
   color: inherit;
   font-family: var(--font-system);
   text-decoration: none;
@@ -1793,20 +1790,24 @@ footer {
   position: relative;
   z-index: 2;
   flex: 1;
-  /* the first lines sit on the band's last 12px, which is already 90% white */
+  /* the title sits on the band's last 12px, which is already 90% white */
   margin-top: calc(var(--spacing) * -3);
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-rows: minmax(calc(var(--spacing) * 8), auto) auto;
-  align-content: start;
+  align-items: center;
   column-gap: calc(var(--spacing) * 2);
   padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
 }
 .work-copy h2,
 .work-copy h3 {
-  grid-area: 1 / 1;
-  align-self: center;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
   margin: 0;
+  min-height: calc(var(--spacing) * 8);
+  align-content: center;
   font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.024em;
@@ -1814,51 +1815,12 @@ footer {
   color: var(--color-ink);
   text-wrap: balance;
 }
-.work-copy p {
-  grid-area: 2 / 1 / 2 / 3;
-  margin: calc(var(--spacing) * 1) 0 0;
-  font-size: 0.8125rem;
-  letter-spacing: -0.016em;
-  line-height: calc(var(--spacing) * 4.5);
-  color: #3c3c3c;
-  text-wrap: pretty;
-}
-.work-copy h2,
-.work-copy h3,
-.work-copy p {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-}
-/* a card with a sentence: title and button on the first line (the title row is two lines high in half cards, so
-   the sentences of a pair sit on the same line), the sentence under them */
-.work-card[data-sentence] .work-copy h2,
-.work-card[data-sentence] .work-copy h3 {
-  align-self: start;
-}
-.work-card[data-sentence] .work-copy {
-  grid-template-rows: auto auto;
-}
-.work-card[data-size="half"][data-sentence] .work-copy {
-  grid-template-rows: calc(var(--spacing) * 10) auto;
-}
-.work-card[data-size="half"][data-sentence] .work-copy p {
-  min-height: calc(var(--spacing) * 9);
-}
 .work-card[data-size="wide"] .work-copy h2,
 .work-card[data-size="wide"] .work-copy h3 {
   font-size: 1.0625rem;
   line-height: calc(var(--spacing) * 5.5);
 }
-.work-card[data-size="wide"] .work-copy p {
-  font-size: 0.875rem;
-  line-height: calc(var(--spacing) * 5);
-}
 .work-button {
-  grid-area: 1 / 2;
-  align-self: start;
   display: grid;
   place-items: center;
   width: calc(var(--spacing) * 8);
@@ -1867,10 +1829,6 @@ footer {
   background: var(--color-ink);
   color: #fff;
   transition: background-color 0.25s ease;
-}
-.work-card[data-sentence] .work-button {
-  /* centered on the title's first line (20px high), whatever the number of lines */
-  margin-top: calc(var(--spacing) * -1.5);
 }
 .work-button svg {
   width: calc(var(--spacing) * 4);
@@ -1883,13 +1841,13 @@ footer {
   outline: 2px solid var(--color-link);
   outline-offset: 3px;
 }
+/* at rest only the gray hairline; on hover the card rises and takes the same soft, long shadow as the case studies'
+   "More mentoring stories" cards, and the arrow turns Apple blue and leans forward */
 @media (hover: hover) {
   .work-card:hover,
   .work-card:focus-visible {
     translate: 0 calc(var(--spacing) * -1);
-    box-shadow:
-      0 32px 48px -18px rgb(0 0 0 / 0.28),
-      0 10px 20px -10px rgb(0 0 0 / 0.12);
+    box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
   }
   .work-card:hover .work-button,
   .work-card:focus-visible .work-button {
@@ -1937,13 +1895,6 @@ footer {
   }
   .work-grid[data-page] {
     gap: calc(var(--spacing) * 5);
-  }
-  /* one column: nothing sits beside a card, so its title row is as high as its title */
-  .work-card[data-size="half"][data-sentence] .work-copy {
-    grid-template-rows: auto auto;
-  }
-  .work-card[data-size="half"][data-sentence] .work-copy p {
-    min-height: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

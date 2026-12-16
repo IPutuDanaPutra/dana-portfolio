@@ -64,36 +64,128 @@
 .work-page .work-grid {
   margin-top: calc(var(--spacing) * 12);
 }
+/* the closing card: centered, big type, the one ink button under it; the whole card is the link. Flat with a
+   hairline like every card, with the cards' frosted grain rising from its lower edge; on hover it rises with the
+   same soft shadow and the button turns blue. */
 .work-closing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
   margin: calc(var(--spacing) * 18) 0 calc(var(--spacing) * 13);
-  padding-top: calc(var(--spacing) * 8);
-  border-top: 1px solid var(--color-rule);
+  padding: calc(var(--spacing) * 16) calc(var(--spacing) * 8) calc(var(--spacing) * 14);
+  border: 1px solid var(--color-rule);
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+  text-align: center;
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
 }
-.work-closing .section-head {
-  margin-bottom: calc(var(--spacing) * 5);
+.work-closing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
+.work-closing-copy {
+  min-width: 0;
+  max-width: calc(var(--spacing) * 130);
+}
+.work-closing h2 {
+  margin: 0;
+  font-family: var(--font-system);
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 3.75rem;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.work-closing p {
+  margin: calc(var(--spacing) * 4) 0 0;
+  font-family: var(--font-system);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  letter-spacing: -0.014em;
+  color: #3c3c3c;
 }
 .work-cta {
-  display: inline-grid;
-  place-items: center;
-  width: calc(var(--spacing) * 40);
-  height: calc(var(--spacing) * 11);
-  border-radius: calc(var(--spacing) * 6);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * 9);
+  height: calc(var(--spacing) * 14);
+  padding: 0 calc(var(--spacing) * 2) 0 calc(var(--spacing) * 7);
+  border-radius: calc(var(--spacing) * 7);
   background: var(--color-ink);
   color: #fff;
   font-family: var(--font-system);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.014em;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   text-decoration: none;
   transition: background-color 0.25s ease;
 }
-.work-cta:hover,
-.work-cta:focus-visible {
-  background: var(--color-link);
+/* the link's target is the whole card */
+.work-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.work-cta-arrow {
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-ink);
+  transition: color 0.25s ease;
+}
+.work-cta-arrow svg {
+  width: calc(var(--spacing) * 4.5);
+  height: calc(var(--spacing) * 4.5);
+  stroke: currentColor;
+  fill: none;
+  transition: translate 0.25s ease;
 }
 .work-cta:focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 3px;
+}
+.work-closing:has(.work-cta:focus-visible) {
+  translate: 0 calc(var(--spacing) * -1);
+  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
+}
+@media (hover: hover) {
+  .work-closing:hover {
+    translate: 0 calc(var(--spacing) * -1);
+    border-color: rgb(0 0 0 / 0.06);
+    box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
+  }
+  .work-closing:hover .work-cta,
+  .work-cta:focus-visible {
+    background: var(--color-link);
+  }
+  .work-closing:hover .work-cta-arrow,
+  .work-cta:focus-visible .work-cta-arrow {
+    color: var(--color-link);
+  }
+  .work-closing:hover .work-cta-arrow svg,
+  .work-cta:focus-visible .work-cta-arrow svg {
+    translate: 2px -2px;
+  }
 }
 
 /* the image viewer: a native <dialog>, full screen on near black */
@@ -228,10 +320,19 @@ body:has(.work-viewer[open]) {
   }
   .work-closing {
     margin-top: calc(var(--spacing) * 14);
+    padding: calc(var(--spacing) * 10) calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+  }
+  .work-closing h2 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+  .work-closing p {
+    font-size: 1.0625rem;
   }
   .work-cta {
-    display: grid;
-    width: 100%;
+    align-self: stretch;
+    justify-content: space-between;
+    margin-top: calc(var(--spacing) * 7);
   }
   .work-viewer {
     padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4) calc(var(--spacing) * 6);
@@ -254,7 +355,10 @@ body:has(.work-viewer[open]) {
 @media (prefers-reduced-motion: reduce) {
   .work-back a,
   .work-back svg,
+  .work-closing,
   .work-cta,
+  .work-cta-arrow,
+  .work-cta-arrow svg,
   .vw-btn {
     transition: none;
   }

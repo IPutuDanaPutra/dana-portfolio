@@ -178,7 +178,6 @@ const graph = {
               position: index + 1,
               url: workUrl(p),
               name: p.title,
-              description: p.sentence,
               image: `${SITE_URL}${workCover(p.art, "16x9")}`,
             })),
           },
