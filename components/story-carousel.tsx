@@ -104,12 +104,12 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                 <picture>
                   <source
                     type="image/avif"
-                    srcSet={`/assets/stories/${story.image}-card-240.avif 1x, /assets/stories/${story.image}-card-480.avif 2x`}
+                    srcSet={`/assets/stories/${story.image}-cover-240.avif 1x, /assets/stories/${story.image}-cover-480.avif 2x`}
                   />
                   <img
                     className="story-img"
-                    src={`/assets/stories/${story.image}-card-240.webp`}
-                    srcSet={`/assets/stories/${story.image}-card-240.webp 1x, /assets/stories/${story.image}-card-480.webp 2x`}
+                    src={`/assets/stories/${story.image}-cover-240.webp`}
+                    srcSet={`/assets/stories/${story.image}-cover-240.webp 1x, /assets/stories/${story.image}-cover-480.webp 2x`}
                     alt={story.alt}
                     width={240}
                     height={360}
@@ -148,7 +148,6 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                       href={story.href}
                       aria-label={`See details: ${story.title}`}
                     >
-                      See details
                       <Icon name="arrow-right" />
                     </Link>
                   ) : null}
