@@ -1,6 +1,6 @@
 // How loud the paper sounds are, measured at the output with an analyser (no speakers needed): the story
-// cards' slide on the home page and a polaroid drag on the case study. Targets: peaks around 0.04 to 0.06
-// at most (the glass tick is 0.035), drag under 0.035.   node docs/tools/sound-level.mjs
+// cards' slide on the home page and a polaroid drag on the case study. Levels since 2026-12-16: slide 0.08 to 0.11,
+// drag about 0.05, set-down 0.06 to 0.09 (the glass tick is 0.07); the old, quieter levels were too soft to hear.   node docs/tools/sound-level.mjs
 import { BASE, launch, sleep } from "./cdp.mjs";
 
 const c = await launch({ dpr: 1 });
