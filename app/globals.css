@@ -631,8 +631,18 @@ section {
   transform: none;
   box-shadow:
     0 24px 40px -16px rgb(0 0 0 / 0.22),
-    0 8px 16px -8px rgb(0 0 0 / 0.1),
-    0 0 0 1px rgb(0 0 0 / 0.04);
+    0 8px 16px -8px rgb(0 0 0 / 0.1);
+}
+/* A gentle gray hairline around the card, over the picture (a pseudo-element, so no box or text moves by a pixel).
+   It also draws the edge of the white foot against the white page. */
+.story::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: inherit;
+  pointer-events: none;
 }
 .story-img {
   position: absolute;
