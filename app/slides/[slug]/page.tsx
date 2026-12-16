@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Section } from "@/components/case-study/blocks";
+import { Section, Tile } from "@/components/case-study/blocks";
 import { GlassBar } from "@/components/case-study/glass-bar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
@@ -64,8 +64,13 @@ export default async function DeckPage({ params, searchParams }: Props) {
   const asked = Number.parseInt([(await searchParams).slide].flat()[0] ?? "", 10);
   const initial = Math.min(deck.alts.length, Math.max(1, Number.isNaN(asked) ? 1 : asked));
   const next = slideDecks.find((other) => other !== deck);
-  // "478 people registered for…": the count is set large, the sentence stays word for word
-  const [, count, rest] = deck.about.match(/^(\d+) (.*)$/s) ?? [null, null, deck.about];
+  // "478 people registered for this free online session. Hosted by …": the count is set large, the words stay as written
+  const [, count, what, host] = deck.about.match(/^(\d+) ([^.]+\.) (.*)$/s) ?? [
+    null,
+    null,
+    null,
+    deck.about,
+  ];
 
   return (
     <>
@@ -115,9 +120,17 @@ export default async function DeckPage({ params, searchParams }: Props) {
           </div>
 
           <Section id="about" title="About this session">
-            <div className="cs-card deck-about" data-tone="strong">
-              {count ? <p className="deck-about-count">{count}</p> : null}
-              <p>{rest}</p>
+            <div className="cs-card deck-about">
+              {count ? (
+                <div className="deck-about-head">
+                  <Tile glyph="users-round" hue="blue" />
+                  <div>
+                    <p className="deck-about-count">{count}</p>
+                    <p className="deck-about-what">{what}</p>
+                  </div>
+                </div>
+              ) : null}
+              <p className="deck-about-host">{host}</p>
             </div>
           </Section>
 

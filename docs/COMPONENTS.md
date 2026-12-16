@@ -181,16 +181,16 @@ Package rules kept: no student, school or team names in the copy, no testimonial
 
 ## Slide decks (home section and `/slides/<slug>`)
 
-Two decks from the owner's package, newest first. Copy and per-slide alt text are final (`lib/slide-decks.ts`: `slideDecks`, `SlideDeck`, path helpers `deckPath`, `deckCover`, `deckOg`, `deckPdf`, `slideImage`, `slideThumb`; files in `public/assets/slides/<slug>/<slug>-…`). Add a deck: add its entry and files, nothing else (home, pages, sitemap and JSON-LD read the list; `public/llms.txt` is by hand).
+Two decks from the owner's package, newest first. Copy and per-slide alt text are final (`lib/slide-decks.ts`: `slideDecks`, `SlideDeck`, path helpers `deckPath`, `deckCover`, `deckCard`, `deckOg`, `deckPdf`, `slideImage`, `slideThumb`; files in `public/assets/slides/<slug>/<slug>-…`). Add a deck: add its entry and its files, then bake its card (`python3 docs/tools/bake-deck-cards.py <slug>`); home, pages, sitemap and JSON-LD read the list (`public/llms.txt` is by hand).
 
 | Piece | File |
 | --- | --- |
-| `DeckCard` | `components/slide-decks/deck-card.tsx`; CSS `.deck-*` in `app/globals.css` (the home page and "Read next" share it). White, the story cards' shadow and gray hairline (`::after`), 16:9 cover, foot with event, title, sentence and a round ink arrow; on hover/focus it rises and the aurora grows from the foot's corner (`.deck-foot::before`, same recipe as `.cs-more-card`). The whole card is one link; the cover has `alt=""` because the link text names it |
+| `DeckCard` | `components/slide-decks/deck-card.tsx`; CSS `.deck-*` at the end of `app/globals.css` (home and "Read next" share it). Built like `.story`: a baked picture (slide on top, frosted noisy white foot under it, `bake-deck-cards.py`), the text on the foot in the stories' grid, round ink arrow, gray hairline (`::after`), the stories' shadow. The card keeps 320:336 (the foot always holds the text); phones: one column, max 360px. Hover/focus: rises, shadow deepens, arrow turns `--color-link`. One link; the picture has `alt=""` because the link text names it. No aurora and no dark boxes by the owner's review: keep this look quiet |
 | Page | `app/slides/[slug]/page.tsx` (server; metadata, canonical without `?slide`, OG image 1200x630, `GlassBar` back to `/#slide-decks`, hero, viewer, LinkedIn and PDF links, About card, text version, Read next, footer), CSS `app/slides/slides.css` on top of `app/mentoring/case-study.css` |
-| `SlideViewer` (client) | `components/slide-decks/slide-viewer.tsx`: see STATUS 2026-12-16 for behavior. Glass: two `Plate`s over the stage (`data-glass` on their wrapper), `refreshGlass(stage)` after each image load and after full screen settles. Breakout: 960px from 1008px up, +12px each side below, no `vw` |
+| `SlideViewer` (client) | `components/slide-decks/slide-viewer.tsx`: see STATUS 2026-12-16 for behavior. Glass: the two arrows in the control row (`Plate`, `data-glass` on the wrapper); nothing is ever laid over the slide. Breakout: 960px from 1008px up, +12px each side below, no `vw` |
 | `DeckJsonLd` | `components/slide-decks/deck-json-ld.tsx` |
 
-Rules: no `style=""` (progress is a native `<progress>`), no global key handler, no slide totals in the card copy. `--aurora` lives on `:root`.
+Rules: no `style=""` (progress is a native `<progress>`), no global key handler, no slide totals in the card copy.
 
 ## SEO / GEO map
 

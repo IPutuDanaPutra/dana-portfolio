@@ -116,6 +116,9 @@ const nn = (n: number) => String(n).padStart(2, "0");
 export const deckPath = (deck: Slug) => `${SLIDES_PATH}/${deck.slug}`;
 export const deckUrl = (deck: Slug) => `${SITE_URL}${deckPath(deck)}`;
 export const deckCover = (deck: Slug) => file(deck, "cover-960.webp");
+/** The home card, frosted foot included (docs/tools/bake-deck-cards.py): 320x336 css px at 1x and 2x. */
+export const deckCard = (deck: Slug, width: 320 | 640, ext: "avif" | "webp") =>
+  file(deck, `card-${width}.${ext}`);
 export const deckOg = (deck: Slug) => file(deck, "og-1200x630.jpg");
 export const deckPdf = (deck: Slug) => `/assets/slides/${deck.slug}/${deck.slug}.pdf`;
 export const slideImage = (deck: Slug, n: number) => file(deck, `slide-${nn(n)}-1600.webp`);

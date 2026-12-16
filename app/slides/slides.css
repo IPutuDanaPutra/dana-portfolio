@@ -56,23 +56,19 @@
   object-fit: contain;
 }
 
-/* the two arrows: Liquid Glass circles over the slide; at the first and last slide the arrow stays, dimmed
-   (aria-disabled, so it keeps its place and focus) */
+/* the two arrows: Liquid Glass circles in the control row, never over the slide; at the first and last slide the arrow
+   stays, dimmed (aria-disabled, so it keeps its place and focus) */
+.deck-arrows {
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+}
 .deck-nav {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
+  position: relative;
+  flex: none;
   width: calc(var(--spacing) * 10);
   height: calc(var(--spacing) * 10);
-  margin-top: calc(var(--spacing) * -5);
   border-radius: 50%;
   transition: opacity 0.2s ease;
-}
-.deck-nav[data-dir="prev"] {
-  left: calc(var(--spacing) * 3);
-}
-.deck-nav[data-dir="next"] {
-  right: calc(var(--spacing) * 3);
 }
 .deck-nav button {
   position: absolute;
@@ -102,10 +98,10 @@
   .deck-nav button:not([aria-disabled="true"]):hover {
     color: var(--color-link);
   }
-  .deck-nav[data-dir="prev"] button:not([aria-disabled="true"]):hover svg {
+  .deck-nav:first-child button:not([aria-disabled="true"]):hover svg {
     translate: calc(var(--spacing) * -0.5) 0;
   }
-  .deck-nav[data-dir="next"] button:not([aria-disabled="true"]):hover svg {
+  .deck-nav:last-child button:not([aria-disabled="true"]):hover svg {
     translate: calc(var(--spacing) * 0.5) 0;
   }
 }
@@ -115,6 +111,9 @@
     position: absolute;
     inset: calc(var(--spacing) * -1);
   }
+}
+.deck-stage:fullscreen {
+  cursor: pointer;
 }
 
 /* counter, a 3px line that fills as the deck goes on, Full screen, Copy link */
@@ -179,13 +178,13 @@
   }
 }
 
-/* thumbnails: the current one takes a 2px ink ring */
+/* thumbnails: a strip exactly as wide as the stage; the current one takes a 2px ink ring, drawn inside it */
 .deck-thumbs {
   position: relative;
   display: flex;
   gap: calc(var(--spacing) * 2);
-  margin: calc(var(--spacing) * 2) calc(var(--spacing) * -2) 0;
-  padding: calc(var(--spacing) * 2);
+  margin: calc(var(--spacing) * 4) 0 0;
+  padding: 0 0 calc(var(--spacing) * 2);
   overflow-x: auto;
   list-style: none;
   scroll-snap-type: x proximity;
@@ -197,6 +196,7 @@
   scroll-snap-align: center;
 }
 .deck-thumbs button {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -205,12 +205,20 @@
   border: 0;
   border-radius: calc(var(--spacing) * 2);
   background: #eceaf0;
-  box-shadow: 0 0 0 1px #d9d7de;
   cursor: pointer;
-  transition: box-shadow 0.2s ease;
 }
-.deck-thumbs button[aria-current="true"] {
-  box-shadow: 0 0 0 2px var(--color-ink);
+.deck-thumbs button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: inherit;
+  transition:
+    border-color 0.2s ease,
+    border-width 0.2s ease;
+}
+.deck-thumbs button[aria-current="true"]::after {
+  border: 2px solid var(--color-ink);
 }
 .deck-thumbs img {
   display: block;
@@ -268,43 +276,53 @@
   }
 }
 
-/* About this session: the page's one highlighted card. Its aurora is kept to the right third, so the text
-   (white, in the dark part) never sits on the colors. */
+/* About this session: a white card with the gray hairline (the case studies' stat language): an Apple blue tile, the
+   registered count large, what it counts, and under a hairline who hosted it. */
 .deck-about {
-  padding: calc(var(--spacing) * 7) calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 7);
 }
-.cs-card.deck-about::before {
-  -webkit-mask-image: radial-gradient(
-    ellipse 55% 130% at 100% 0%,
-    #000 0%,
-    rgb(0 0 0 / 0.78) 30%,
-    transparent 62%
-  );
-  mask-image: radial-gradient(
-    ellipse 55% 130% at 100% 0%,
-    #000 0%,
-    rgb(0 0 0 / 0.78) 30%,
-    transparent 62%
-  );
+.deck-about-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+.deck-about .cs-tile {
+  flex: none;
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+  border-radius: calc(var(--spacing) * 3);
+}
+.deck-about .cs-tile svg {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
 }
 .deck-about p {
-  max-width: calc(var(--spacing) * 104);
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  letter-spacing: -0.011em;
-  text-wrap: pretty;
 }
 .deck-about .deck-about-count {
-  margin-bottom: calc(var(--spacing) * 1);
-  font-size: 3.5rem;
+  font-size: 2.75rem;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.045em;
+  color: var(--color-ink);
   font-variant-numeric: tabular-nums;
 }
-.cs .deck-about + * {
-  margin-top: 0;
+.deck-about .deck-about-what {
+  margin-top: calc(var(--spacing) * 1);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  color: var(--color-ink-soft);
+}
+.deck-about .deck-about-host {
+  margin-top: calc(var(--spacing) * 5);
+  padding-top: calc(var(--spacing) * 5);
+  border-top: 1px solid var(--color-rule);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  color: var(--cs-body);
+  text-wrap: pretty;
 }
 .cs-section > .deck-about {
   margin-top: calc(var(--spacing) * 6);
@@ -356,25 +374,10 @@
     flex-direction: column;
   }
   .deck-about {
-    padding: calc(var(--spacing) * 6);
-  }
-  /* the card is narrow, so the text runs under the colors: they stay in the corner, above the sentence */
-  .cs-card.deck-about::before {
-    -webkit-mask-image: radial-gradient(
-      ellipse 62% 48% at 100% 0%,
-      #000 0%,
-      rgb(0 0 0 / 0.78) 30%,
-      transparent 62%
-    );
-    mask-image: radial-gradient(
-      ellipse 62% 48% at 100% 0%,
-      #000 0%,
-      rgb(0 0 0 / 0.78) 30%,
-      transparent 62%
-    );
+    padding: calc(var(--spacing) * 5);
   }
   .deck-about .deck-about-count {
-    font-size: 3rem;
+    font-size: 2.25rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -6,20 +6,21 @@ import {
   useState,
   useSyncExternalStore,
   type KeyboardEvent,
+  type MouseEvent,
   type TouchEvent,
 } from "react";
 import { Glyph } from "../case-study/glyph";
 import { Plate } from "../glass-plate";
-import { refreshGlass } from "../glass/redraw";
 import { useGlassArmed } from "../use-glass-armed";
 import { slideImage, slideThumb, type SlideDeck } from "@/lib/slide-decks";
 
 const SWIPE = 40; // px of horizontal travel that counts as a swipe
 
-/** One deck, one slide at a time: the stage (16:9, the slide is never cropped) with two glass arrows over it,
- *  a counter and progress line, Full screen and Copy link, and a strip of thumbnails. It works with the
- *  arrow keys (while focus is inside it), a swipe, the arrows and the thumbnails; `?slide=N` opens that slide
- *  and follows the visitor. The server renders the slide the URL names, so there is no jump on load. */
+/** One deck, one slide at a time: the stage (16:9, the slide is never cropped, nothing laid over it), and under it
+ *  a row with two glass arrows, the counter, a progress line, Full screen and Copy link, then a strip of
+ *  thumbnails. It works with the arrow keys (while focus is inside it), a swipe, the arrows and the thumbnails (in
+ *  full screen a click on the slide too); `?slide=N` opens that slide and follows the visitor. The server renders
+ *  the slide the URL names, so there is no jump on load. */
 export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: number }) {
   const total = deck.alts.length;
   const [n, setN] = useState(initial);
@@ -62,19 +63,10 @@ export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: numbe
     first.current = false;
   }, [n, total, deck]);
 
-  // The glass arrows read a picture of the page, which changes shape with the stage, so it is painted again once it settled.
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    const onChange = () => {
-      setFull(document.fullscreenElement === stage.current);
-      clearTimeout(timer);
-      timer = setTimeout(() => refreshGlass(stage.current), 250);
-    };
+    const onChange = () => setFull(document.fullscreenElement === stage.current);
     document.addEventListener("fullscreenchange", onChange);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("fullscreenchange", onChange);
-    };
+    return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
   useEffect(() => {
@@ -108,6 +100,13 @@ export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: numbe
     if (Math.abs(dx) > SWIPE) go(n + (dx < 0 ? 1 : -1));
   };
 
+  // In full screen there are no buttons: the left third goes back, the rest goes on
+  const onStageClick = (e: MouseEvent) => {
+    if (!full) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    go(e.clientX - box.left < box.width / 3 ? n - 1 : n + 1);
+  };
+
   const toggleFull = () => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void stage.current?.requestFullscreen?.();
@@ -135,6 +134,7 @@ export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: numbe
         ref={stage}
         onTouchStart={(e) => (swipeFrom.current = e.touches[0]?.clientX ?? null)}
         onTouchEnd={onTouchEnd}
+        onClick={onStageClick}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- 1600x900 WebP, the slide itself */}
         <img
@@ -144,29 +144,27 @@ export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: numbe
           height={900}
           decoding="async"
           fetchPriority="high"
-          onLoad={() => refreshGlass(stage.current)}
         />
-        {(["prev", "next"] as const).map((dir) => {
-          const disabled = dir === "prev" ? n === 1 : n === total;
-          return (
+      </div>
+
+      <div className="deck-bar">
+        <div className="deck-arrows">
+          {(["prev", "next"] as const).map((dir) => (
             // data-glass keeps the arrow out of the picture the glass reads (its own icon would smear in the rim)
-            <div className="deck-nav" data-dir={dir} data-glass="" key={dir}>
+            <div className="deck-nav" data-glass="" key={dir}>
               <Plate armed={armed} />
               <button
                 type="button"
                 aria-label={dir === "prev" ? "Previous slide" : "Next slide"}
-                aria-disabled={disabled}
+                aria-disabled={dir === "prev" ? n === 1 : n === total}
                 onClick={() => go(dir === "prev" ? n - 1 : n + 1)}
                 onFocus={arm}
               >
                 <Glyph name={dir === "prev" ? "arrow-left" : "arrow-right"} />
               </button>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="deck-bar">
+          ))}
+        </div>
         <p className="deck-count">
           {n} / {total}
         </p>

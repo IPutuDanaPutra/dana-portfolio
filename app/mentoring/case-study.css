@@ -12,6 +12,24 @@
   --cs-faint: #a8a5a0;
   --cs-card-radius: calc(var(--spacing) * 5);
   --cs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* all twelve Apple system colors as a fan from the top right corner (red, orange, brown, yellow, green,
+     mint, teal, cyan, blue, indigo, purple, pink), the signature of the page's two highlighted cards and of
+     the hover light on the links; grain comes from the same noise tile as the home page's frosted foot */
+  --aurora: conic-gradient(
+    from 180deg at 100% 0%,
+    #ff2d55 0deg,
+    #ff3b30 8deg,
+    #ff9500 16deg,
+    #a2845e 24deg,
+    #ffcc00 32deg,
+    #34c759 41deg,
+    #00c7be 49deg,
+    #30b0c7 57deg,
+    #32ade6 65deg,
+    #007aff 73deg,
+    #5856d6 81deg,
+    #af52de 90deg
+  );
   font-family: var(--font-system);
   letter-spacing: -0.011em;
 }
