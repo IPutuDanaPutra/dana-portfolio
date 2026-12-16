@@ -8,13 +8,13 @@ reproduces that recipe (same order: noise, six blurs each masked to a band, then
   python3 docs/tools/bake-story-cards.py <clean-picture-480.webp> <name>
 
   <clean-picture-480.webp>  the card's picture (480x664 is what we keep), no foot; it is cropped to the 480x720 of the card
-  <name>                    writes public/assets/stories/<name>-card-{240,480}.{webp,avif}
+  <name>                    writes public/assets/stories/<name>-cover-{240,480}.{webp,avif}
 
 Needs Pillow (pip install pillow, with AVIF support). Keep the clean `-480.webp` of every story: the JSON-LD
 ImageObject points at it (a picture without the white foot), and this script reads it again when the recipe changes.
-Foot height 192 css px (the solid part, 76% of it = 146px, holds the text block: title, text, button);
-the mask stops are those of the old `.story-frost` CSS, the tint's solid part was lengthened to fit the button (see git history of
-app/globals.css before "bake the frosted foot").
+Foot height 152 css px: a solid part (72% of it = 109px) holds the text block (title with the round arrow button beside it, then the
+text), and a soft smoothstep fade of 43px lets the photo come through, so the picture keeps most of the card. The six blur
+bands are those of the old `.story-frost` CSS (see git history of app/globals.css before "bake the frosted foot").
 """
 import math
 import sys
@@ -24,18 +24,17 @@ from PIL import Image, ImageFilter, ImageOps
 
 K = 2  # the picture is 2x of the css card
 CARD = (240 * K, 360 * K)  # the css card, 240x360 (90 * 4px); the clean picture is cropped to fit it
-FOOT = 192 * K  # css px of the foot (48 * 4px): title, text and the "See details" button sit in its solid part
+FOOT = 152 * K  # css px of the foot (38 * 4px): title, button and text sit in its solid part (the lower 72%)
 BLURS = [2, 4, 8, 12, 18, 24]  # css px, in paint order
-TINT = [(0, 0.96), (0.76, 0.95), (0.84, 0.76), (0.91, 0.44), (0.96, 0.14), (1, 0)]  # (t from bottom, alpha)
+SOLID = 0.72  # the foot is solid up to this t (from its bottom), then fades out to the top
+TINT = 0.94  # alpha of the white in the solid part: text stays above 9:1 on any picture
 NOISE_OPACITY = 0.1
 
 
-def ramp(stops, t):
-    """Piecewise-linear value at t (0 bottom of the foot, 1 top)."""
-    for (t0, v0), (t1, v1) in zip(stops, stops[1:]):
-        if t <= t1:
-            return v0 + (v1 - v0) * ((t - t0) / (t1 - t0) if t1 > t0 else 0)
-    return stops[-1][1]
+def tint_at(t):
+    """White tint at t (0 bottom of the foot, 1 top): solid, then a smoothstep fade (no visible knee)."""
+    u = max(0, min(1, (t - SOLID) / (1 - SOLID)))
+    return TINT * (1 - u * u * (3 - 2 * u))
 
 
 def column_mask(width, height, foot, alpha_at):
@@ -81,12 +80,12 @@ def bake(src: Path, noise: Path, name: str, out: Path):
         mask = column_mask(w, h, FOOT, lambda t, end=end: 1 if t <= end - 1 / 6 else max(0, (end - t) / (1 / 6)))
         img = Image.composite(img.filter(ImageFilter.GaussianBlur(blur * K)), img, mask)
     # 3. the white tint, easing out upward
-    mask = column_mask(w, h, FOOT, lambda t: ramp(TINT, t))
+    mask = column_mask(w, h, FOOT, tint_at)
     img = Image.composite(Image.new("RGB", (w, h), "white"), img, mask)
     for width in (480, 240):
         r = img if width == w else img.resize((width, round(h * width / w)), Image.LANCZOS)
-        r.save(out / f"{name}-card-{width}.webp", quality=78, method=6)
-        r.save(out / f"{name}-card-{width}.avif", quality=52)
+        r.save(out / f"{name}-cover-{width}.webp", quality=78, method=6)
+        r.save(out / f"{name}-cover-{width}.avif", quality=52)
 
 
 if __name__ == "__main__":

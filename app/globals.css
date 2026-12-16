@@ -759,10 +759,17 @@ section {
   position: absolute;
   inset: auto calc(var(--spacing) * 4) calc(var(--spacing) * 4);
   z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  column-gap: calc(var(--spacing) * 2);
+  row-gap: calc(var(--spacing) * 1);
   font-family: var(--font-system);
 }
 .story-copy h3 {
-  margin: 0 0 calc(var(--spacing) * 1);
+  grid-area: 1 / 1;
+  margin: 0;
+  min-height: calc(var(--spacing) * 10);
   font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.024em;
@@ -771,7 +778,9 @@ section {
   text-wrap: balance;
 }
 .story-copy p {
+  grid-area: 2 / 1 / 2 / 3;
   margin: 0;
+  min-height: calc(var(--spacing) * 9);
   font-size: 0.8125rem;
   letter-spacing: -0.016em;
   line-height: calc(var(--spacing) * 4.5);
@@ -786,31 +795,23 @@ section {
   line-clamp: 2;
   overflow: hidden;
 }
-.story-copy h3 {
-  min-height: calc(var(--spacing) * 10);
-}
-/* A story with its own page: a visible button under the text (no hover needed to find it), the same size and
-   place on every card. A solid ink pill; touch gets a 44px hit area. */
+/* A story with its own page: a round ink button with an arrow beside the title (visible without hover, same size
+   and place on every card; the link's aria-label names it). Touch gets a 44px hit area. */
 .story-button {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  gap: calc(var(--spacing) * 1.5);
+  grid-area: 1 / 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 8);
   height: calc(var(--spacing) * 8);
-  margin-top: calc(var(--spacing) * 3);
-  padding: 0 calc(var(--spacing) * 3.5) 0 calc(var(--spacing) * 4);
-  border-radius: calc(var(--spacing) * 4);
+  border-radius: 50%;
   background: var(--color-ink);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  line-height: 1;
   color: #fff;
   transition: background-color 0.2s ease;
 }
 .story-button svg {
-  width: calc(var(--spacing) * 3.5);
-  height: calc(var(--spacing) * 3.5);
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
   stroke: currentColor;
   fill: none;
   transition: translate 0.2s ease;
@@ -834,11 +835,8 @@ section {
   .story-button::after {
     content: "";
     position: absolute;
-    inset: calc(var(--spacing) * -1.5) calc(var(--spacing) * -2);
+    inset: calc(var(--spacing) * -1.5);
   }
-}
-.story-copy p {
-  min-height: calc(var(--spacing) * 9);
 }
 /* The dots: three buttons (24px targets) over a Liquid Glass pill. */
 .story-dots {
