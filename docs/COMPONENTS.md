@@ -47,8 +47,8 @@ One recipe for every piece of glass on the site. Do not add a second look.
 | Follow | `components/use-follow.ts` | `useFollow(ref, offsetX, offsetY)`: a fixed element trails the pointer (smoothed `translate`, flips at the edges) and calls `redrawGlass` per frame. |
 | CSS recipe | `app/globals.css` `.lg-surface`, `.lg-content`, `.lg-plate` (+ `::before` veil, `::after` sheen, shadow), `.glass`, `.glass-css` | Same veil, rim light, shade and shadow everywhere; reduced-transparency makes the veil solid white. |
 
-Used by: story chips and dots (`components/story-carousel.tsx`, `.story-logos`, `.story-dots`), the case study's back
-button and info pill (`components/case-study/glass-bar.tsx`, `.cs-nav`, `.cs-info`), the cursor pill
+Used by: the slide viewer's two arrows (`slide-viewer.tsx`), story chips and dots (`components/story-carousel.tsx`, `.story-logos`, `.story-dots`), the case study's back
+button (always "Back to home") and info pill (`components/case-study/glass-bar.tsx`, `.cs-nav`, `.cs-info`), the cursor pill
 (`cursor-label.tsx`), the roles tooltip (`roles-tooltip.tsx`), the poster caption (`poster-caption.tsx`).
 
 **Add a piece of glass:** a host with a border radius (and `position: relative`), then either
@@ -101,7 +101,7 @@ asked" commit.
 | `OrgLogos` | `components/org-logos.tsx` | Logo wall; each logo links out and has a CSS-only tooltip. |
 | `SpeakingStrip` + `MarqueeDrive` (client) + `CaptionText` | `speaking-strip.tsx`, `marquee-drive.tsx`, `caption-text.tsx` | Posters drifting sideways, slowing to a stop under pointer/focus (WCAG 2.2.2); state-driven, no CSS animation. |
 | `PosterCaption` (client) | `components/poster-caption.tsx` | Glass caption that trails the pointer over a poster; the same text is an `sr-only` figcaption. |
-| `StoryCarousel` (client) | `components/story-carousel.tsx` | Mentoring stories: native scroll-snap scroller, side cards `scale(.86)`, current card with a gentle shadow, a 1px gray hairline on every card (`.story::after`), glass dots, glass logo chips, arrow keys. Opens on the middle card, or on the card named by `#story-<image>`. A story with `href` gets a round ink arrow button beside the title (`.story-button`, 32px, the same place on every card, 44px touch target, named by the link's `aria-label` "See details: <title>"; no hover needed, the whole card is not a link). Cards are 240x360; the baked foot is 152 css px, solid in its lower 72% (109px, holds title, button and text) and a smoothstep fade above, so the picture keeps about 60% of the card and no text sits over the sharp picture (`docs/tools/bake-story-cards.py`; the clean `<image>-480.webp` is cropped to 480x720 for the card). Check after changing the copy block: `title top from the card bottom` (now 96px) must stay under 109px. |
+| `StoryCarousel` (client) | `components/story-carousel.tsx` | Mentoring stories: native scroll-snap scroller, side cards `scale(.86)`, current card with a gentle shadow, a 1px gray hairline on every card (`.story::after`), glass dots, glass logo chips, arrow keys. Opens on the middle card, or on the card named by `#story-<image>`. A story with `href` gets a round ink arrow button beside the title (`.story-button`, 32px, turns Apple blue on hover and keyboard focus, the same place on every card, 44px touch target, named by the link's `aria-label` "See details: <title>"; no hover needed, the whole card is not a link). Cards are 240x360; the baked foot is 152 css px, solid in its lower 72% (109px, holds title, button and text) and a smoothstep fade above, so the picture keeps about 60% of the card and no text sits over the sharp picture (`docs/tools/bake-story-cards.py`; the clean `<image>-480.webp` is cropped to 480x720 for the card). Check after changing the copy block: `title top from the card bottom` (now 96px) must stay under 109px. |
 | `WorkItem` | `components/work-item.tsx` | Row of Experiments, Writings, Communities: glyph or photo tile, title, one-liner, link over the row. |
 | `CursorLabel` (client) | `components/cursor-label.tsx` | Glass pill trailing the mouse over any link with `data-cursor-text="…"`. |
 | `SiteFooter` | `components/site-footer.tsx` | © + three icon links with hover pills. |
@@ -178,6 +178,21 @@ Third case study, same language as the other two, with its own palette. Built un
 | OG image | `public/assets/mentoring/samsung-solve-for-tomorrow-cubots-why-og-1200x630.jpg` (the package's picture) |
 
 Package rules kept: no student, school or team names in the copy, no testimonial, "we discussed", never "international", no claim that the author assessed proposals, no new claims. The photos are the owner's choice and show faces of children (see STATUS).
+
+## Slide decks (home section and `/slides/<slug>`)
+
+Two decks from the owner's package, newest first. Copy and per-slide alt text are final (`lib/slide-decks.ts`: `slideDecks`, `SlideDeck`, path helpers `deckPath`, `deckCover`, `deckCard`, `deckOg`, `deckPdf`, `slideImage`, `slideThumb`; files in `public/assets/slides/<slug>/<slug>-…`). Add a deck: add its entry and its files, then bake its card (`python3 docs/tools/bake-deck-cards.py <slug>`); home, pages, sitemap and JSON-LD read the list (`public/llms.txt` is by hand).
+
+| Piece | File |
+| --- | --- |
+| `DeckCard` | `components/slide-decks/deck-card.tsx`; CSS `.deck-*` at the end of `app/globals.css` (home and "Read next" share it). Built like `.story`: a baked picture (slide on top, frosted noisy white foot under it, `bake-deck-cards.py`), the text on the foot in the stories' grid, round ink arrow, gray hairline (`::after`), the stories' shadow. The card keeps its square 320:320 shape (the foot always holds the text); no event line on it; phones: one column, max 360px. Hover/focus: rises, shadow deepens, arrow turns `--color-link`, and so does every ink button (`.story-button`, `.deck-btn[data-tone="ink"]`): keep them in step. One link; the picture has `alt=""` because the link text names it. No aurora and no dark boxes by the owner's review: keep this look quiet |
+| Page | `app/slides/[slug]/page.tsx` (server; metadata, canonical without `?slide`, OG image 1200x630, `GlassBar` back to `/#slide-decks`, hero, viewer, LinkedIn and PDF links, About card, text version, Read next, footer), CSS `app/slides/slides.css` on top of `app/mentoring/case-study.css` |
+| `SlideViewer` (client) | `components/slide-decks/slide-viewer.tsx`: see STATUS 2026-12-16 for behavior. Glass: the two arrows in the control row (`Plate`, `data-glass` on the wrapper); nothing is ever laid over the slide. Breakout: 960px from 1008px up, +12px each side below, no `vw` |
+| `OrgText` (client) | `components/slide-decks/org-text.tsx`: an organization named inside a sentence, a link with the logo wall's tooltip (`.org-link.org-text`, `.org-tip*`); on hover/focus the script sets `--tip-shift` so the bubble stays inside `[data-tip-bounds]` (the caret keeps pointing at the word). Links and favicons: `deckOrgs` in `lib/slide-decks.ts` (no entry = plain text; all six organizations of the two decks have one) |
+| Text version | `<details class="deck-text">` under the About card: a bordered card with a tile and chevron, the slides' alt texts as numbered rows |
+| `DeckJsonLd` | `components/slide-decks/deck-json-ld.tsx` |
+
+Rules: no `style=""` (progress is a native `<progress>`), no global key handler, no slide totals in the card copy.
 
 ## SEO / GEO map
 

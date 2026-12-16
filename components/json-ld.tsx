@@ -13,6 +13,13 @@ import {
   stories,
 } from "@/lib/content";
 import {
+  deckCover,
+  deckUrl,
+  SLIDES_DESCRIPTION,
+  SLIDES_TITLE,
+  slideDecks,
+} from "@/lib/slide-decks";
+import {
   ABOUT,
   FIGMA_URL,
   GITHUB_URL,
@@ -29,6 +36,7 @@ const home = `${SITE_URL}/`;
 const personId = `${home}#person`;
 const speakingId = `${home}#speaking`;
 const storiesId = `${home}#stories`;
+const slidesId = `${home}#slide-decks`;
 const websiteId = `${home}#website`;
 
 // One graph: the page is a ProfilePage about the Person, on a WebSite the Person publishes.
@@ -54,6 +62,7 @@ const graph = {
       hasPart: [
         { "@id": speakingId },
         { "@id": storiesId },
+        { "@id": slidesId },
         // the published case study (its Article is described on its own page)
         ...(BRI_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${BRI_CASE_PATH}#article` }] : []),
         ...(GEMASTIK_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${GEMASTIK_CASE_PATH}#article` }] : []),
@@ -127,6 +136,27 @@ const graph = {
           caption: story.text,
           description: story.alt,
           mentions: story.logos.map((logo) => ({ "@type": "Thing", name: logo.name })),
+        },
+      })),
+    },
+    // The slide decks on the page: each links to its own page, where its PresentationDigitalDocument is described.
+    {
+      "@type": "ItemList",
+      "@id": slidesId,
+      name: SLIDES_TITLE,
+      description: SLIDES_DESCRIPTION,
+      numberOfItems: slideDecks.length,
+      itemListElement: slideDecks.map((deck, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: deckUrl(deck),
+        item: {
+          "@type": "PresentationDigitalDocument",
+          "@id": `${deckUrl(deck)}#deck`,
+          name: deck.title,
+          description: deck.sentence,
+          url: deckUrl(deck),
+          thumbnailUrl: `${SITE_URL}${deckCover(deck)}`,
         },
       })),
     },

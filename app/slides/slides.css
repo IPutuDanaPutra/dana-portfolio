@@ -1,0 +1,478 @@
+/* Slide deck pages (/slides/<slug>). Loaded with these routes only, on top of the case studies' CSS
+   (app/mentoring/case-study.css: the glass bar, hero, aurora card, sections), so it holds only what is new:
+   the viewer, its buttons and the text under it. */
+
+.deck-hero {
+  margin-bottom: calc(var(--spacing) * 10);
+}
+
+/* The viewer breaks out of the 644px text column: 960px on wide screens, the main column plus 12px each side
+   on tablets, the screen with a 12px gutter on phones (no vw, so no horizontal scroll). */
+.deck-viewer {
+  margin-inline: calc(var(--spacing) * -3);
+}
+@media (min-width: 63rem) {
+  .deck-viewer {
+    margin-inline: calc((100% - 960px) / 2);
+  }
+}
+
+.deck-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: calc(var(--spacing) * 5);
+  background: #eceaf0;
+  box-shadow:
+    0 24px 40px -16px rgb(0 0 0 / 0.22),
+    0 8px 16px -8px rgb(0 0 0 / 0.1);
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* the gray hairline over the slide (a pale slide would melt into the white page) */
+.deck-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.deck-stage:fullscreen {
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+}
+.deck-stage:fullscreen::after {
+  display: none;
+}
+.deck-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* the two arrows: Liquid Glass circles in the control row, never over the slide; at the first and last slide the arrow
+   stays, dimmed (aria-disabled, so it keeps its place and focus) */
+.deck-arrows {
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+}
+.deck-nav {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border-radius: 50%;
+  transition: opacity 0.2s ease;
+}
+.deck-nav button {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.deck-nav button[aria-disabled="true"] {
+  cursor: default;
+}
+.deck-nav:has(button[aria-disabled="true"]) {
+  opacity: 0.6;
+}
+.deck-nav svg {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+  transition: translate 0.25s var(--cs-ease);
+}
+@media (hover: hover) {
+  .deck-nav button:not([aria-disabled="true"]):hover {
+    color: var(--color-link);
+  }
+  .deck-nav:first-child button:not([aria-disabled="true"]):hover svg {
+    translate: calc(var(--spacing) * -0.5) 0;
+  }
+  .deck-nav:last-child button:not([aria-disabled="true"]):hover svg {
+    translate: calc(var(--spacing) * 0.5) 0;
+  }
+}
+@media (pointer: coarse) {
+  .deck-nav button::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--spacing) * -1);
+  }
+}
+.deck-stage:fullscreen {
+  cursor: pointer;
+}
+
+/* counter, a 3px line that fills as the deck goes on, Full screen, Copy link */
+.deck-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * 4);
+}
+.deck-count {
+  min-width: calc(var(--spacing) * 12);
+  margin: 0;
+  font-family: var(--font-system);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.deck-progress {
+  flex: 1;
+  min-width: 0;
+  height: 3px;
+  appearance: none;
+  border: 0;
+  border-radius: 2px;
+  background: #e7e5ec;
+  color: var(--color-ink);
+}
+.deck-progress::-webkit-progress-bar {
+  border-radius: 2px;
+  background: #e7e5ec;
+}
+.deck-progress::-webkit-progress-value {
+  border-radius: 2px;
+  background: var(--color-ink);
+  transition: width 0.25s ease;
+}
+.deck-progress::-moz-progress-bar {
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+.deck-tool {
+  height: calc(var(--spacing) * 10);
+  padding: 0 calc(var(--spacing) * 4);
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-system);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    translate 0.3s var(--cs-ease);
+}
+@media (hover: hover) {
+  .deck-tool:hover {
+    border-color: rgb(0 0 0 / 0.24);
+    translate: 0 -1px;
+  }
+}
+
+/* thumbnails: a strip exactly as wide as the stage; the current one takes a 2px ink ring, drawn inside it */
+.deck-thumbs {
+  position: relative;
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+  margin: calc(var(--spacing) * 4) 0 0;
+  padding: 0 0 calc(var(--spacing) * 2);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.deck-thumbs li {
+  flex: none;
+  width: calc(var(--spacing) * 30);
+  scroll-snap-align: center;
+}
+.deck-thumbs button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--spacing) * 2);
+  background: #eceaf0;
+  cursor: pointer;
+}
+.deck-thumbs button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: inherit;
+  transition:
+    border-color 0.2s ease,
+    border-width 0.2s ease;
+}
+.deck-thumbs button[aria-current="true"]::after {
+  border: 2px solid var(--color-ink);
+}
+.deck-thumbs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* View on LinkedIn (white, hairline) and Download PDF (ink) */
+.deck-actions {
+  display: flex;
+  gap: calc(var(--spacing) * 3);
+  margin: calc(var(--spacing) * 8) 0 calc(var(--spacing) * 22);
+}
+.deck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 1.5);
+  height: calc(var(--spacing) * 11);
+  padding: 0 calc(var(--spacing) * 5);
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-system);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    translate 0.3s var(--cs-ease);
+}
+.deck-btn[data-tone="ink"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: #fff;
+}
+.deck-btn svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  stroke: currentColor;
+  fill: none;
+}
+@media (hover: hover) {
+  .deck-btn:hover {
+    border-color: rgb(0 0 0 / 0.24);
+    translate: 0 -1px;
+  }
+  .deck-btn[data-tone="ink"]:hover {
+    border-color: var(--color-link);
+    background: var(--color-link);
+  }
+}
+
+/* About this session: a white card with the gray hairline (the case studies' stat language): an Apple blue tile, the
+   registered count large, what it counts, and under a hairline who hosted it. */
+.deck-about {
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 7);
+}
+.deck-about-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+.deck-about .cs-tile {
+  flex: none;
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 12);
+  border-radius: calc(var(--spacing) * 3);
+}
+.deck-about .cs-tile svg {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+}
+.deck-about p {
+  margin: 0;
+}
+.deck-about .deck-about-count {
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.deck-about .deck-about-what {
+  margin-top: calc(var(--spacing) * 1);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  color: var(--color-ink-soft);
+}
+.deck-about .deck-about-host {
+  margin-top: calc(var(--spacing) * 5);
+  padding-top: calc(var(--spacing) * 5);
+  border-top: 1px solid var(--color-rule);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  color: var(--cs-body);
+  text-wrap: pretty;
+}
+.cs-section > .deck-about {
+  margin-top: calc(var(--spacing) * 6);
+}
+
+/* the slides as plain text: one bordered group (the case studies' white card, gray hairline) that opens in place */
+.deck-text {
+  margin-top: calc(var(--spacing) * 4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--cs-card-radius);
+  background: #fff;
+  font-family: var(--font-system);
+  transition: border-color 0.3s ease;
+}
+@media (hover: hover) {
+  .deck-text:hover {
+    border-color: rgb(0 0 0 / 0.16);
+  }
+}
+.deck-text summary {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5);
+  border-radius: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.016em;
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+}
+.deck-text summary::-webkit-details-marker {
+  display: none;
+}
+.deck-text summary::after {
+  content: "";
+  flex: none;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  margin: 0 calc(var(--spacing) * 1) 0 auto;
+  border: solid var(--color-ink-soft);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition:
+    rotate 0.3s var(--cs-ease),
+    translate 0.3s var(--cs-ease);
+}
+.deck-text[open] summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+.deck-text summary:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+.deck-text ol {
+  margin: 0;
+  padding: 0 calc(var(--spacing) * 5);
+  border-top: 1px solid var(--color-rule);
+  list-style: none;
+  counter-reset: slide;
+}
+.deck-text li {
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 8) 1fr;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4) 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  color: var(--cs-body);
+  counter-increment: slide;
+  text-wrap: pretty;
+}
+.deck-text li:last-child {
+  border-bottom: 0;
+}
+.deck-text li::before {
+  content: counter(slide);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 6);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-faint);
+}
+/* an organization named in a sentence: a link with the logo wall's tooltip; a soft gray underline, ink and an
+   Apple blue underline on hover */
+.org-text {
+  display: inline;
+  border-radius: 2px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 0.28);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+.org-text .org-tip-box {
+  translate: calc(-50% + var(--tip-shift, 0px)) 0;
+  white-space: normal;
+}
+@media (hover: hover) {
+  .org-text:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-link);
+  }
+}
+.org-text:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+.cs-section > .deck-grid {
+  margin-top: calc(var(--spacing) * 6);
+}
+
+@media (max-width: 40rem) {
+  .deck-viewer {
+    margin-inline: calc(var(--spacing) * -3);
+  }
+  .deck-tool {
+    display: none;
+  }
+  .deck-thumbs li {
+    width: calc(var(--spacing) * 22);
+  }
+  .deck-actions {
+    flex-direction: column;
+  }
+  .deck-about {
+    padding: calc(var(--spacing) * 5);
+  }
+  .deck-about .deck-about-count {
+    font-size: 2.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-progress::-webkit-progress-value,
+  .deck-nav svg,
+  .deck-btn,
+  .deck-tool {
+    transition: none;
+  }
+  .deck-btn:hover,
+  .deck-tool:hover {
+    translate: none;
+  }
+}

@@ -826,13 +826,17 @@ section {
   fill: none;
   transition: translate 0.2s ease;
 }
+/* hover or keyboard focus: Apple blue, the same response as the slide deck cards' arrow */
 @media (hover: hover) {
   .story-button:hover {
-    background: #3a3a3c;
+    background: var(--color-link);
   }
   .story-button:hover svg {
     translate: 2px 0;
   }
+}
+.story-button:focus-visible {
+  background: var(--color-link);
 }
 .story-button:focus-visible {
   outline: 2px solid var(--color-link);
@@ -1558,5 +1562,159 @@ footer {
   }
   .edge-fade {
     --height: 40px;
+  }
+}
+
+/* Slide decks: cards built like the Mentoring stories. One picture with the frosted, noisy white foot baked into
+   it (docs/tools/bake-deck-cards.py): the whole first slide on top, the foot under it. The text sits on the foot,
+   the same grid as .story-copy (title with the round arrow beside it, then the sentence). The
+   card keeps the picture's square shape at any width, so the foot always holds the text. */
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deck-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+  box-shadow:
+    0 24px 40px -16px rgb(0 0 0 / 0.22),
+    0 8px 16px -8px rgb(0 0 0 / 0.1);
+  color: inherit;
+  font-family: var(--font-system);
+  text-decoration: none;
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+/* the gray hairline over the picture, drawn by a pseudo-element so nothing moves (same as .story) */
+.deck-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.deck-card picture,
+.deck-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.deck-img {
+  object-fit: cover;
+}
+.deck-copy {
+  position: absolute;
+  /* 12px at the sides: the slides keep about that margin themselves, so the text lines up with the slide's title */
+  inset: auto calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  /* the title row is two lines high in both cards, so titles, sentences and arrows sit on the same lines */
+  grid-template-rows: calc(var(--spacing) * 10) auto;
+  align-items: start;
+  column-gap: calc(var(--spacing) * 2);
+  row-gap: calc(var(--spacing) * 1);
+}
+.deck-copy h3 {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: calc(var(--spacing) * 5);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.deck-copy p {
+  grid-area: 2 / 1 / 2 / 3;
+  margin: 0;
+  min-height: calc(var(--spacing) * 9);
+  font-size: 0.8125rem;
+  letter-spacing: -0.016em;
+  line-height: calc(var(--spacing) * 4.5);
+  color: #3c3c3c;
+  text-wrap: pretty;
+}
+.deck-copy h3,
+.deck-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.deck-button {
+  grid-area: 1 / 2;
+  /* centered on the title's first line (20px high), whatever the number of lines */
+  align-self: start;
+  margin-top: calc(var(--spacing) * -1.5);
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
+  transition: background-color 0.25s ease;
+}
+.deck-button svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  stroke: currentColor;
+  fill: none;
+  transition: translate 0.25s ease;
+}
+.deck-card:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+/* on hover or focus the card rises, its shadow deepens, and the arrow turns Apple blue and leans forward */
+@media (hover: hover) {
+  .deck-card:hover,
+  .deck-card:focus-visible {
+    translate: 0 calc(var(--spacing) * -1);
+    box-shadow:
+      0 32px 48px -18px rgb(0 0 0 / 0.28),
+      0 10px 20px -10px rgb(0 0 0 / 0.12);
+  }
+  .deck-card:hover .deck-button,
+  .deck-card:focus-visible .deck-button {
+    background: var(--color-link);
+  }
+  .deck-card:hover .deck-button svg,
+  .deck-card:focus-visible .deck-button svg {
+    translate: 2px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-card,
+  .deck-button,
+  .deck-button svg {
+    transition: none;
+  }
+  .deck-card:hover,
+  .deck-card:focus-visible {
+    translate: none;
+  }
+}
+/* one column on phones; a card never grows past its 320px design size (the foot would outgrow the text) */
+@media (max-width: 40rem) {
+  .deck-grid {
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
   }
 }

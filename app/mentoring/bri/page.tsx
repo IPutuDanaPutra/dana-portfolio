@@ -163,14 +163,7 @@ export default function BriCaseStudy() {
       <EdgeFade edge="top" />
       <EdgeFade edge="bottom" />
       <main className="cs">
-        {card ? (
-          <GlassBar
-            title={card.title}
-            description={card.text}
-            href="/#stories"
-            backLabel="Back to Mentoring stories"
-          />
-        ) : null}
+        {card ? <GlassBar title={card.title} description={card.text} href="/#stories" /> : null}
 
         <article>
           <header className="cs-hero">

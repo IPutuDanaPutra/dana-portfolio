@@ -6,6 +6,7 @@ import { OrgLogos } from "@/components/org-logos";
 import { PosterCaption } from "@/components/poster-caption";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
+import { DeckCard } from "@/components/slide-decks/deck-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SpeakingStrip } from "@/components/speaking-strip";
 import { StoryCarousel } from "@/components/story-carousel";
@@ -24,6 +25,7 @@ import {
   writings,
 } from "@/lib/content";
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
+import { SLIDES_DESCRIPTION, SLIDES_TITLE, slideDecks } from "@/lib/slide-decks";
 
 export default function Home() {
   return (
@@ -99,6 +101,17 @@ export default function Home() {
           {writings.map((w) => (
             <WorkItem key={w.href} work={w} />
           ))}
+        </section>
+
+        <section id="slide-decks">
+          <SectionHeader title={SLIDES_TITLE} description={SLIDES_DESCRIPTION} />
+          <ul className="deck-grid">
+            {slideDecks.map((deck) => (
+              <li key={deck.slug}>
+                <DeckCard deck={deck} />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <SiteFooter />

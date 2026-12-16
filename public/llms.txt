@@ -97,6 +97,11 @@ Notes on how design works in practice, and how it can work better.
 - [How I turned a static design system into an AI teammate](https://medium.com/design-bootcamp/how-i-turned-a-static-design-system-into-an-ai-teammate-a1e87feb43a9): A solo designer turns a design system into leverage.
 - [Optimize your design engine: getting started with DesignOps (even as a team of one)](https://medium.com/optimize-your-design-engine-getting-started-with-designops-even-as-a-team-of-one-2df346595471): A practical guide to building scalable DesignOps as a team of one.
 
+## Slide decks
+Talks I shared publicly, readable slide by slide. On the page they are two cards; each opens a viewer with every slide.
+- [Orchestrating AI to Build Products Faster](https://dana-engineering-portfolio.vercel.app/slides/orchestrating-ai-to-build-products-faster): Shared context and reusable skills, from brief to working interface. underdogs class, April 2026, online. Treat AI like a director would: set the context once, then keep every prompt short. 478 people registered for this free online session; hosted by underdogs class, with Garuda Spark Innovation Hub, ADPList Bali Chapter and Build Club. Every slide is readable on the page as text, and the original PDF can be downloaded.
+- [Genius Needs a Brief](https://dana-engineering-portfolio.vercel.app/slides/genius-needs-a-brief): Understand how AI works. Then brief it with sources of truth. The Art of Prompting, Outpost Ubud, September 2025 ("Genius Needs a Brief: Making AI Your Controlled Engineering Partner"): how AI works, and what to say so it delivers. 89 people registered for this session; hosted by Learnly Society and Stellar Insights Learning Club, with ADPList Bali Chapter and Build Club. Every slide is readable on the page as text, and the original PDF can be downloaded.
+
 ## Elsewhere
 - [LinkedIn](https://www.linkedin.com/in/iputudanaputra/)
 - [GitHub](https://github.com/IPutuDanaPutra)
