@@ -5,7 +5,7 @@ import { Plate } from "../glass-plate";
 import { useGlassArmed } from "../use-glass-armed";
 import { Glyph } from "./glyph";
 
-/** The page's top bar: two separate pieces of Liquid Glass that sit in the flow at first, then float at the
+/** The page's top bar (the back button is always "Back to home"; `href` is the section it returns to): two separate pieces of Liquid Glass that sit in the flow at first, then float at the
  *  top while the page scrolls under them. A round back button, and next to it the story card's title and
  *  description in a pill as wide and tall as its content (up to a limit), each line ending in an ellipsis
  *  when it does not fit. */
@@ -13,15 +13,10 @@ export function GlassBar({
   title,
   description,
   href,
-  backLabel,
-  cursorText = "Back to stories",
 }: {
   title: string;
   description: string;
   href: string;
-  backLabel: string;
-  /** The label of the cursor pill over the back button. */
-  cursorText?: string;
 }) {
   const [armed, arm] = useGlassArmed();
   return (
@@ -33,8 +28,8 @@ export function GlassBar({
         <Link
           className="cs-nav-link"
           href={href}
-          aria-label={backLabel}
-          data-cursor-text={cursorText}
+          aria-label="Back to home"
+          data-cursor-text="Back to home"
           onFocus={arm}
         >
           <Glyph name="arrow-left" />

@@ -6,12 +6,21 @@ import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
 import { Icon } from "@/components/icon";
 import { DeckCard } from "@/components/slide-decks/deck-card";
+import { OrgText } from "@/components/slide-decks/org-text";
 import { DeckJsonLd } from "@/components/slide-decks/deck-json-ld";
 import { SlideViewer } from "@/components/slide-decks/slide-viewer";
 import { SiteFooter } from "@/components/site-footer";
 import { outbound, track } from "@/lib/analytics";
 import { PERSON_NAME, SITE_NAME } from "@/lib/site";
-import { deckOg, deckPath, deckPdf, findDeck, SLIDES_TITLE, slideDecks } from "@/lib/slide-decks";
+import {
+  deckOg,
+  deckOrgs,
+  deckPath,
+  deckPdf,
+  findDeck,
+  SLIDES_TITLE,
+  slideDecks,
+} from "@/lib/slide-decks";
 import "../../mentoring/case-study.css";
 import "../slides.css";
 
@@ -58,6 +67,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** The sentence with every organization it names turned into a link (where its address is known). */
+function withOrgs(text: string, names: readonly string[]) {
+  const pattern = new RegExp(
+    `(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+  );
+  return text.split(pattern).map((part, i) => {
+    const org = deckOrgs[part];
+    return org ? <OrgText key={i} name={part} href={org.href} icon={org.icon} /> : part;
+  });
+}
+
 export default async function DeckPage({ params, searchParams }: Props) {
   const deck = findDeck((await params).slug);
   if (!deck) notFound();
@@ -77,13 +97,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
       <EdgeFade edge="top" />
       <EdgeFade edge="bottom" />
       <main className="cs">
-        <GlassBar
-          title={deck.title}
-          description={SLIDES_TITLE}
-          href="/#slide-decks"
-          backLabel={`Back to ${SLIDES_TITLE}`}
-          cursorText="Back to slide decks"
-        />
+        <GlassBar title={deck.title} description={SLIDES_TITLE} href="/#slide-decks" />
 
         <article>
           <header className="cs-hero deck-hero">
@@ -120,7 +134,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
           </div>
 
           <Section id="about" title="About this session">
-            <div className="cs-card deck-about">
+            <div className="cs-card deck-about" data-tip-bounds="">
               {count ? (
                 <div className="deck-about-head">
                   <Tile glyph="users-round" hue="blue" />
@@ -130,18 +144,20 @@ export default async function DeckPage({ params, searchParams }: Props) {
                   </div>
                 </div>
               ) : null}
-              <p className="deck-about-host">{host}</p>
+              <p className="deck-about-host">{withOrgs(host, deck.mentions)}</p>
             </div>
+            <details className="deck-text">
+              <summary>
+                <Tile glyph="file-text" hue="neutral" />
+                Read the slides as text
+              </summary>
+              <ol>
+                {deck.alts.map((alt) => (
+                  <li key={alt}>{alt}</li>
+                ))}
+              </ol>
+            </details>
           </Section>
-
-          <details className="deck-text">
-            <summary>Read the slides as text</summary>
-            <ol>
-              {deck.alts.map((alt) => (
-                <li key={alt}>{alt}</li>
-              ))}
-            </ol>
-          </details>
         </article>
 
         {next ? (

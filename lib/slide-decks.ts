@@ -29,6 +29,18 @@ export type SlideDeck = {
   alts: string[];
 };
 
+/** The organizations the "About this session" sentence names, with the link each one gets (the same sites and
+ *  favicons as the home page's logo walls; ADPList Bali Chapter is its Instagram, as on the communities row). One
+ *  without an entry stays plain text until its link is known. */
+export const deckOrgs: Record<string, { href: string; icon: string } | undefined> = {
+  "underdogs class": { href: "https://underdogs.global/", icon: "/assets/favicons/underdogs.webp" },
+  "ADPList Bali Chapter": {
+    href: "https://www.instagram.com/adplist.bali/",
+    icon: "/assets/favicons/adplist.webp",
+  },
+  "Build Club": { href: "https://buildclub.ai/", icon: "/assets/favicons/build-club.webp" },
+};
+
 export const slideDecks: SlideDeck[] = [
   {
     slug: "orchestrating-ai-to-build-products-faster",

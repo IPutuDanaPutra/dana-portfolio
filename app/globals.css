@@ -1618,11 +1618,12 @@ footer {
 }
 .deck-copy {
   position: absolute;
-  inset: auto calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+  /* 12px at the sides: the slides keep about that margin themselves, so the text lines up with the slide's title */
+  inset: auto calc(var(--spacing) * 3) calc(var(--spacing) * 4);
   z-index: 2;
   display: grid;
   grid-template-columns: 1fr auto;
-  /* the title row is the height of two lines, so the arrow centers on it and a one-line title centers with it */
+  /* the title row is two lines high in both cards, so titles, sentences and arrows sit on the same lines */
   grid-template-rows: calc(var(--spacing) * 10) auto;
   align-items: start;
   column-gap: calc(var(--spacing) * 2);
@@ -1630,7 +1631,6 @@ footer {
 }
 .deck-copy h3 {
   grid-area: 1 / 1;
-  align-self: center;
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -1659,7 +1659,9 @@ footer {
 }
 .deck-button {
   grid-area: 1 / 2;
-  align-self: center;
+  /* centered on the title's first line (20px high), whatever the number of lines */
+  align-self: start;
+  margin-top: calc(var(--spacing) * -1.5);
   display: grid;
   place-items: center;
   width: calc(var(--spacing) * 8);

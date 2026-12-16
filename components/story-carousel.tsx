@@ -147,6 +147,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                       className="story-button"
                       href={story.href}
                       aria-label={`See details: ${story.title}`}
+                      data-cursor-text="See story"
                     >
                       <Icon name="arrow-right" />
                     </Link>

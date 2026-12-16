@@ -328,33 +328,117 @@
   margin-top: calc(var(--spacing) * 6);
 }
 
-/* the slides as plain text: the same words as each slide's alt text */
+/* the slides as plain text: one bordered group (the case studies' white card, gray hairline) that opens in place */
 .deck-text {
-  margin: calc(var(--spacing) * -10) 0 calc(var(--spacing) * 22);
+  margin-top: calc(var(--spacing) * 4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--cs-card-radius);
+  background: #fff;
   font-family: var(--font-system);
+  transition: border-color 0.3s ease;
+}
+@media (hover: hover) {
+  .deck-text:hover {
+    border-color: rgb(0 0 0 / 0.16);
+  }
 }
 .deck-text summary {
-  width: fit-content;
-  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5);
+  border-radius: inherit;
+  font-size: 1rem;
   font-weight: 500;
   letter-spacing: -0.016em;
-  color: var(--color-ink-soft);
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.deck-text summary:hover {
   color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+}
+.deck-text summary::-webkit-details-marker {
+  display: none;
+}
+.deck-text summary::after {
+  content: "";
+  flex: none;
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  margin: 0 calc(var(--spacing) * 1) 0 auto;
+  border: solid var(--color-ink-soft);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition:
+    rotate 0.3s var(--cs-ease),
+    translate 0.3s var(--cs-ease);
+}
+.deck-text[open] summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+.deck-text summary:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
 }
 .deck-text ol {
-  margin: calc(var(--spacing) * 4) 0 0;
-  padding-left: calc(var(--spacing) * 5);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--cs-body);
+  margin: 0;
+  padding: 0 calc(var(--spacing) * 5);
+  border-top: 1px solid var(--color-rule);
+  list-style: none;
+  counter-reset: slide;
 }
 .deck-text li {
-  margin-bottom: calc(var(--spacing) * 2);
-  padding-left: calc(var(--spacing) * 1);
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 8) 1fr;
+  gap: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 4) 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  color: var(--cs-body);
+  counter-increment: slide;
+  text-wrap: pretty;
+}
+.deck-text li:last-child {
+  border-bottom: 0;
+}
+.deck-text li::before {
+  content: counter(slide);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 6);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-faint);
+}
+/* an organization named in a sentence: a link with the logo wall's tooltip; a soft gray underline, ink and an
+   Apple blue underline on hover */
+.org-text {
+  display: inline;
+  border-radius: 2px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(0 0 0 / 0.28);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+.org-text .org-tip-box {
+  translate: calc(-50% + var(--tip-shift, 0px)) 0;
+  white-space: normal;
+}
+@media (hover: hover) {
+  .org-text:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-link);
+  }
+}
+.org-text:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
 }
 .cs-section > .deck-grid {
   margin-top: calc(var(--spacing) * 6);
