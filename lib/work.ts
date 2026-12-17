@@ -21,6 +21,15 @@ export type WorkKind = "case" | "ext";
 
 export type WorkImage = { src: string; alt: string; caption: string };
 
+/** The organization's wordmark on the card's glass chip (an SVG of public/assets/logos/, 12px high). */
+export type WorkLogo = { name: string; src: string; width: number; height: number };
+const FARMACARE: WorkLogo = {
+  name: "Farmacare",
+  src: "/assets/logos/farmacare.svg",
+  width: 77,
+  height: 12,
+};
+
 export type WorkProject = {
   slug: string;
   title: string;
@@ -33,6 +42,8 @@ export type WorkProject = {
   /** Order on the home page. */
   featured?: 1 | 2;
   href?: string;
+  /** A glass chip with this logo, top left of the cover. */
+  logo?: WorkLogo;
 };
 
 export const workProjects: WorkProject[] = [
@@ -45,6 +56,7 @@ export const workProjects: WorkProject[] = [
     art: "farmacare-design-system",
     featured: 1,
     href: "/work/farmacare-design-system",
+    logo: FARMACARE,
   },
   {
     slug: "farmacare-ocr",
@@ -55,6 +67,7 @@ export const workProjects: WorkProject[] = [
     art: "farmacare-ocr",
     featured: 2,
     href: "/work/farmacare-ocr",
+    logo: FARMACARE,
   },
 ];
 
