@@ -1,3 +1,4 @@
+import { featuredWork, WORK_DESCRIPTION, WORK_TITLE, workCover, workUrl } from "@/lib/work";
 import { BRI_CASE_PATH, BRI_CASE_PUBLISHED } from "@/lib/bri-case-study";
 import { GEMASTIK_CASE_PATH, GEMASTIK_CASE_PUBLISHED } from "@/lib/gemastik-case-study";
 import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED } from "@/lib/samsung-case-study";
@@ -37,6 +38,8 @@ const personId = `${home}#person`;
 const speakingId = `${home}#speaking`;
 const storiesId = `${home}#stories`;
 const slidesId = `${home}#slide-decks`;
+const workId = `${home}#selected-work`;
+const selectedWork = featuredWork(); // empty until three projects are published
 const websiteId = `${home}#website`;
 
 // One graph: the page is a ProfilePage about the Person, on a WebSite the Person publishes.
@@ -63,6 +66,7 @@ const graph = {
         { "@id": speakingId },
         { "@id": storiesId },
         { "@id": slidesId },
+        ...(selectedWork.length ? [{ "@id": workId }] : []),
         // the published case study (its Article is described on its own page)
         ...(BRI_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${BRI_CASE_PATH}#article` }] : []),
         ...(GEMASTIK_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${GEMASTIK_CASE_PATH}#article` }] : []),
@@ -160,6 +164,25 @@ const graph = {
         },
       })),
     },
+    // The selected work on the page (only when it is shown): each card links to its page or to Behance.
+    ...(selectedWork.length
+      ? [
+          {
+            "@type": "ItemList",
+            "@id": workId,
+            name: WORK_TITLE,
+            description: WORK_DESCRIPTION,
+            numberOfItems: selectedWork.length,
+            itemListElement: selectedWork.map((p, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              url: workUrl(p),
+              name: p.title,
+              image: `${SITE_URL}${workCover(p.art, "16x9")}`,
+            })),
+          },
+        ]
+      : []),
     // The communities the Person built and co-initiated (same data as the visible section).
     ...communities.map((c) => ({
       "@type": "Organization",

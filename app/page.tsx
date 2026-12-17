@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
+import { Icon } from "@/components/icon";
 import { JsonLd } from "@/components/json-ld";
 import { OrgLogos } from "@/components/org-logos";
 import { PosterCaption } from "@/components/poster-caption";
@@ -10,6 +12,7 @@ import { DeckCard } from "@/components/slide-decks/deck-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SpeakingStrip } from "@/components/speaking-strip";
 import { StoryCarousel } from "@/components/story-carousel";
+import { WorkCard } from "@/components/work/work-card";
 import { WorkItem } from "@/components/work-item";
 import {
   collaborators,
@@ -26,8 +29,10 @@ import {
 } from "@/lib/content";
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
 import { SLIDES_DESCRIPTION, SLIDES_TITLE, slideDecks } from "@/lib/slide-decks";
+import { featuredWork, WORK_DESCRIPTION, WORK_PATH, WORK_TITLE } from "@/lib/work";
 
 export default function Home() {
+  const selectedWork = featuredWork(); // empty (no section) until three projects are published
   return (
     <>
       <EdgeFade edge="top" />
@@ -85,6 +90,34 @@ export default function Home() {
           <p className="section-note">{COLLABORATION}</p>
           <OrgLogos logos={collaborators} className="centered" />
         </section>
+
+        {selectedWork.length ? (
+          <section id="selected-work">
+            <SectionHeader title={WORK_TITLE} description={WORK_DESCRIPTION} />
+            <ul className="work-grid">
+              {selectedWork.map((project, i) => (
+                <li key={project.slug} data-size={i === 0 ? "wide" : "half"}>
+                  <WorkCard
+                    project={project}
+                    ratio="16x9"
+                    size={i === 0 ? "wide" : "half"}
+                    sizes={
+                      i === 0
+                        ? "(min-width: 740px) 692px, 100vw"
+                        : "(min-width: 740px) 338px, (min-width: 640px) 45vw, 100vw"
+                    }
+                  />
+                </li>
+              ))}
+            </ul>
+            <p className="work-all">
+              <Link href={WORK_PATH} data-cursor-text="See all work">
+                See all work
+                <Icon name="arrow-right" />
+              </Link>
+            </p>
+          </section>
+        ) : null}
 
         <section data-hover-sound>
           <SectionHeader title="Experiments" description="Where ideas become working things." />

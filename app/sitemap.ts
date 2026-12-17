@@ -9,6 +9,7 @@ import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED, samsungPhotos } from "@/lib/
 import { speaking } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { deckCover, deckUrl, slideDecks, slideImage } from "@/lib/slide-decks";
+import { publishedWork, WORK_PATH, workCover } from "@/lib/work";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -19,6 +20,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // The posters on the page, for image search.
       images: speaking.map((poster) => `${SITE_URL}/assets/speaking/${poster.slug}-512.webp`),
     },
+    // /work is there only when at least one project is published.
+    ...(publishedWork().length
+      ? [
+          {
+            url: `${SITE_URL}${WORK_PATH}`,
+            lastModified: new Date(),
+            images: publishedWork().map((p) => `${SITE_URL}${workCover(p.art, "16x9")}`),
+          },
+        ]
+      : []),
     // The case study stays out until it is published (see BRI_CASE_PUBLISHED).
     ...(BRI_CASE_PUBLISHED
       ? [

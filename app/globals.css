@@ -1718,3 +1718,191 @@ footer {
     justify-content: center;
   }
 }
+
+/* Selected work (home) and the /work gallery: the cover on top, a frosted, noisy band that carries its lower edge
+   into the white, then the title, round ink arrow and (home only) one sentence. Same card, shadow and hover as the
+   deck cards. The grid is wide cards across both columns and half cards in pairs. */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-grid > li {
+  min-width: 0;
+}
+.work-grid > li[data-size="wide"] {
+  grid-column: 1 / -1;
+}
+.work-grid[data-page] {
+  gap: calc(var(--spacing) * 6);
+}
+.work-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+  color: inherit;
+  font-family: var(--font-system);
+  text-decoration: none;
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s ease;
+}
+/* the gray hairline over the picture, drawn by a pseudo-element so nothing moves (same as .story) */
+.work-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.work-cover,
+.work-frost,
+.work-cover img,
+.work-frost img {
+  display: block;
+  width: 100%;
+}
+.work-cover img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.work-cover[data-ratio="16x10"] img {
+  aspect-ratio: 16 / 10;
+}
+/* the band is baked 960x96 and shown at its own 10:1 (never stretched): 69px under the wide card, about 34px in
+   a half card. The title starts on its last 12px, which is already 90% white */
+.work-frost img {
+  height: auto;
+  aspect-ratio: 10 / 1;
+}
+.work-copy {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  /* the title sits on the band's last 12px, which is already 90% white */
+  margin-top: calc(var(--spacing) * -3);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: calc(var(--spacing) * 2);
+  padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+}
+.work-copy h2,
+.work-copy h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  min-height: calc(var(--spacing) * 8);
+  align-content: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: calc(var(--spacing) * 5);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.work-card[data-size="wide"] .work-copy h2,
+.work-card[data-size="wide"] .work-copy h3 {
+  font-size: 1.0625rem;
+  line-height: calc(var(--spacing) * 5.5);
+}
+.work-button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
+  transition: background-color 0.25s ease;
+}
+.work-button svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  stroke: currentColor;
+  fill: none;
+  transition: translate 0.25s ease;
+}
+.work-card:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+/* at rest only the gray hairline; on hover the card rises and takes the same soft, long shadow as the case studies'
+   "More mentoring stories" cards, and the arrow turns Apple blue and leans forward */
+@media (hover: hover) {
+  .work-card:hover,
+  .work-card:focus-visible {
+    translate: 0 calc(var(--spacing) * -1);
+    box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
+  }
+  .work-card:hover .work-button,
+  .work-card:focus-visible .work-button {
+    background: var(--color-link);
+  }
+  .work-card:hover .work-button svg,
+  .work-card:focus-visible .work-button svg {
+    translate: 2px 0;
+  }
+}
+.work-all {
+  display: flex;
+  justify-content: flex-end;
+  margin: calc(var(--spacing) * 6) 0 0;
+}
+.work-all a {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  font-family: var(--font-system);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.014em;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.work-all a:hover,
+.work-all a:focus-visible {
+  color: var(--color-link);
+}
+.work-all svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  stroke: currentColor;
+  fill: none;
+  transition: translate 0.25s ease;
+}
+.work-all a:hover svg {
+  translate: 2px 0;
+}
+@media (max-width: 40rem) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-grid[data-page] {
+    gap: calc(var(--spacing) * 5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-card,
+  .work-button,
+  .work-button svg,
+  .work-all a,
+  .work-all svg {
+    transition: none;
+  }
+}
