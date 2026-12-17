@@ -1,15 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
-import { DS_OPEN_PATH, DS_PATH } from "@/lib/farmacare-pages";
-import { EMAIL } from "@/lib/site";
+import { DS_FRAMEWORK_PATH, DS_OPEN_PATH, DS_PATH } from "@/lib/farmacare-pages";
 
 // The access card of the locked brief: one password field. The password is checked on the server
-// (app/work/farmacare-design-system/unlock); it is never kept, logged or sent anywhere else. Asking for access is
-// a plain mailto link, so nothing is collected here.
+// (app/work/farmacare-design-system/unlock); it is never kept, logged or sent anywhere else. Nobody can ask for
+// access here: whoever has no password is sent to the open case study, so nothing is collected.
 
 const WRONG = "That password does not match. Please check it and try again.";
-const ASK = `mailto:${EMAIL}?subject=${encodeURIComponent("Access to the Farmacare Design System")}`;
 
 const icon = {
   viewBox: "0 0 18 18",
@@ -103,12 +102,12 @@ export function AccessGate() {
       </form>
       <div className="pj-access-foot">
         <span>Do not have a password?</span>
-        <a className="pj-link" href={ASK} data-cursor-text="Email me">
-          Ask me for access
+        <Link className="pj-link" href={DS_FRAMEWORK_PATH} data-cursor-text="Read the case study">
+          Read the case study
           <svg {...icon} strokeWidth={1.8}>
             <path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" />
           </svg>
-        </a>
+        </Link>
       </div>
     </section>
   );
