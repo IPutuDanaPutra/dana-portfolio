@@ -1810,24 +1810,6 @@ footer {
   font-size: 1.0625rem;
   line-height: calc(var(--spacing) * 6);
 }
-/* the organization's logo on a chip of Liquid Glass, top left of the cover: 8px from both edges, 28px high, a pill
-   (the story cards' chip with one logo, smaller so it clears the artwork, which starts 7% of the card's width down). */
-.work-logo {
-  position: absolute;
-  top: calc(var(--spacing) * 2);
-  left: calc(var(--spacing) * 2);
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  height: calc(var(--spacing) * 7);
-  padding: 0 calc(var(--spacing) * 3);
-  border-radius: calc(var(--spacing) * 4);
-}
-.work-logo img {
-  position: relative;
-  z-index: 1;
-  display: block;
-}
 .work-button {
   display: grid;
   place-items: center;
@@ -1898,11 +1880,6 @@ footer {
   translate: 2px 0;
 }
 @media (max-width: 40rem) {
-  /* the covers scale down with the card and their artwork starts 7% of the width from the top (25px on a phone):
-     the chip would sit on it, so phones go without */
-  .work-logo {
-    display: none;
-  }
   .work-grid {
     grid-template-columns: minmax(0, 1fr);
   }

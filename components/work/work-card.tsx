@@ -9,7 +9,6 @@ import {
   type WorkProject,
 } from "@/lib/work";
 import { Icon } from "../icon";
-import { WorkLogo } from "./work-logo";
 
 /** A project on the home page ("Selected work") and on /work, built like the deck cards and Mentoring stories:
  *  the whole cover on top (never cropped), a frosted, noisy band that carries its lower edge into the white,
@@ -70,7 +69,6 @@ export function WorkCard({
           decoding="async"
         />
       </picture>
-      {project.logo ? <WorkLogo logo={project.logo} /> : null}
       <span className="work-copy">
         <span className="work-text">
           <Heading>
