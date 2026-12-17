@@ -508,8 +508,43 @@
 .pj-next > .pj-access {
   margin-top: calc(var(--spacing) * 8);
 }
-.pj-next > .pj-access + .work-card {
-  margin-top: calc(var(--spacing) * 4);
+.pj-bridge {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  margin: calc(var(--spacing) * 8) 0 calc(var(--spacing) * 4);
+  font-size: 0.95rem;
+  letter-spacing: -0.018em;
+  line-height: calc(var(--spacing) * 6);
+  color: #767676; /* 4.5:1, as .pj-next-sub */
+}
+.pj-bridge svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+.pj-bridge + .work-card {
+  margin-top: 0;
+}
+.pj-lock {
+  margin-top: calc(var(--spacing) * 10);
+  font-size: 0.8125rem;
+  line-height: calc(var(--spacing) * 5);
+  color: #767676;
+}
+.pj-lock button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.pj-lock button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 /* buttons: the ink pill of the site, and a light one for the second choice */
@@ -679,12 +714,19 @@
 .pj-access input[aria-invalid="true"] {
   border-color: #b3361f;
 }
+.pj-help,
 .pj-error {
   margin: calc(var(--spacing) * 2) 0 0;
   font-size: 0.8125rem;
   line-height: calc(var(--spacing) * 5);
+}
+.pj-help {
+  color: #767676;
+}
+.pj-error {
   color: #b3361f;
 }
+.pj-help[hidden],
 .pj-error[hidden] {
   display: none;
 }

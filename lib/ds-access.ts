@@ -1,15 +1,14 @@
 import { createHmac, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import { DS_PATH } from "./farmacare-pages";
+import { DS_COOKIE_DAYS, DS_PATH } from "./farmacare-pages";
 
-export { DS_PATH };
+export { DS_COOKIE_DAYS, DS_PATH };
 
 // The gate of /work/farmacare-design-system/open. The password itself is nowhere in the repo: only its scrypt
 // hash lives in the host's environment (DS_PASSWORD_HASH, made with docs/tools/hash-password.mjs). A correct
 // password sets a signed, HttpOnly cookie; the open page and its pictures check that cookie on the server.
 
 export const DS_COOKIE = "ds_access";
-export const DS_COOKIE_DAYS = 7;
 
 const hash = () => process.env.DS_PASSWORD_HASH;
 const b64 = (buf: Buffer) => buf.toString("base64url");

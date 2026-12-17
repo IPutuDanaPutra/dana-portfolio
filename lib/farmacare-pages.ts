@@ -9,6 +9,8 @@ export const OCR_PATH = `${WORK_PATH}/farmacare-ocr`;
 export const DS_PATH = `${WORK_PATH}/farmacare-design-system`;
 export const DS_OPEN_PATH = `${DS_PATH}/open`;
 export const DS_FRAMEWORK_PATH = `${DS_PATH}/framework`;
+/** How long the password unlocks the open page on one device (the cookie's life; the cards say it too). */
+export const DS_COOKIE_DAYS = 7;
 
 /** The three screenshots of real people's messages (names, photos, headlines). The owner confirmed on 2026-12-17
  *  that all of them agreed, so they show; set this false to hide them again. */
@@ -193,7 +195,8 @@ export const DS_LOCKED = {
   },
   deeper: {
     title: "Go deeper",
-    sub: "The live system is for the Farmacare team. No password? Read the story behind it below.",
+    sub: "The live system is shared with a password. How it was built is open to everyone.",
+    bridge: "No password? Read the story behind it.",
   },
   framework: {
     title: "From style guide to AI teammate",

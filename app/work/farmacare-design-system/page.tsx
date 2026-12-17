@@ -58,6 +58,20 @@ export default function DesignSystemPage() {
           <h2 id="deeper-title">{DS_LOCKED.deeper.title}</h2>
           <p className="pj-next-sub">{DS_LOCKED.deeper.sub}</p>
           <AccessGate />
+          <p className="pj-bridge">
+            {DS_LOCKED.deeper.bridge}
+            <svg
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 3.5v11M4.5 10 9 14.5 13.5 10" />
+            </svg>
+          </p>
           <WorkCard
             project={framework}
             ratio="16x9"
