@@ -525,27 +525,6 @@
 .pj-bridge + .work-card {
   margin-top: 0;
 }
-.pj-lock {
-  margin-top: calc(var(--spacing) * 10);
-  font-size: 0.8125rem;
-  line-height: calc(var(--spacing) * 5);
-  color: #767676;
-}
-.pj-lock button {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-.pj-lock button:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-}
 
 /* buttons: the ink pill of the site, and a light one for the second choice */
 .pj-pill {

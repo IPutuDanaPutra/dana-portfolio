@@ -4,7 +4,6 @@ import { Figure, viewable, viewerStart } from "@/components/project/figure";
 import { projectMetadata } from "@/components/project/metadata";
 import { ProjectPage } from "@/components/project/project-page";
 import { ReadNext } from "@/components/project/read-next";
-import { AccessLock } from "@/components/project/access-lock";
 import { Testimonials } from "@/components/project/testimonials";
 import { ImageViewer } from "@/components/work/image-viewer";
 import { DS_OPEN, DS_OPEN_PATH, DS_PATH, SHARED, type Pic } from "@/lib/farmacare-pages";
@@ -123,7 +122,6 @@ export default async function DesignSystemOpenPage({ searchParams }: Props) {
         <Testimonials />
 
         <ReadNext slug="farmacare-ocr" {...SHARED.readNext} />
-        <AccessLock />
       </ProjectPage>
       <ImageViewer projects={[viewable(SLUG, DS_OPEN.title, list)]} initial={initial} />
     </>
