@@ -1811,8 +1811,7 @@ footer {
   line-height: calc(var(--spacing) * 6);
 }
 /* the organization's logo on a chip of Liquid Glass, top left of the cover: 8px from both edges, 28px high, a pill
-   (the story cards' chip with one logo, smaller so it clears the artwork, which starts 7% of the card's width down). Over the dark teal covers the glass alone
-   reads gray, so a white wash sits on it, inside its rim (the rim keeps bending the picture), under the wordmark. */
+   (the story cards' chip with one logo, smaller so it clears the artwork, which starts 7% of the card's width down). */
 .work-logo {
   position: absolute;
   top: calc(var(--spacing) * 2);
@@ -1823,13 +1822,6 @@ footer {
   height: calc(var(--spacing) * 7);
   padding: 0 calc(var(--spacing) * 3);
   border-radius: calc(var(--spacing) * 4);
-}
-.work-logo::after {
-  content: "";
-  position: absolute;
-  inset: calc(var(--spacing) * 1);
-  border-radius: inherit;
-  background: rgb(255 255 255 / 0.78);
 }
 .work-logo img {
   position: relative;
