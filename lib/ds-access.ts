@@ -9,6 +9,7 @@ export { DS_PATH };
 // password sets a signed, HttpOnly cookie; the open page and its pictures check that cookie on the server.
 
 export const DS_COOKIE = "ds_access";
+/** How long the password unlocks the open page on one device (the cookie's life). */
 export const DS_COOKIE_DAYS = 7;
 
 const hash = () => process.env.DS_PASSWORD_HASH;

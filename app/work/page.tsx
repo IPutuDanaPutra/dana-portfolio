@@ -19,6 +19,13 @@ import {
 } from "@/lib/work";
 import "./work.css";
 
+const WORK_OG = {
+  url: "/assets/work/farmacare-design-system-og-1200x630.jpg",
+  width: 1200,
+  height: 630,
+  alt: "A grid of Farmacare design system components: buttons, chips, badges, colour, input, typography, price and table row.",
+};
+
 export const metadata: Metadata = {
   title: WORK_META_TITLE,
   description: WORK_LEDE,
@@ -35,8 +42,14 @@ export const metadata: Metadata = {
     description: WORK_LEDE,
     url: WORK_PATH,
     locale: "en_US",
+    images: [WORK_OG],
   },
-  twitter: { card: "summary", title: WORK_META_TITLE, description: WORK_LEDE },
+  twitter: {
+    card: "summary_large_image",
+    title: WORK_META_TITLE,
+    description: WORK_LEDE,
+    images: [WORK_OG.url],
+  },
 };
 
 export default function WorkPage() {

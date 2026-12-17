@@ -7,12 +7,16 @@ export function projectMetadata({
   description,
   path,
   index = true,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
   index?: boolean;
+  /** Social picture: the file stem in public/assets/work/ (`<stem>-og-1200x630.jpg`) and what it shows. */
+  image?: { stem: string; alt: string };
 }): Metadata {
+  const og = image ? `/assets/work/${image.stem}-og-1200x630.jpg` : undefined;
   const full = `${title} | ${PERSON_NAME}`;
   return {
     title: full,
@@ -32,7 +36,13 @@ export function projectMetadata({
       description,
       url: path,
       locale: "en_US",
+      ...(og && image ? { images: [{ url: og, width: 1200, height: 630, alt: image.alt }] } : {}),
     },
-    twitter: { card: "summary", title: full, description },
+    twitter: {
+      card: og ? "summary_large_image" : "summary",
+      title: full,
+      description,
+      ...(og ? { images: [og] } : {}),
+    },
   };
 }

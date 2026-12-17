@@ -1593,8 +1593,8 @@ footer {
   z-index: 2;
   display: grid;
   grid-template-columns: 1fr auto;
-  /* the title row is two lines high in both cards, so titles, sentences and arrows sit on the same lines */
-  grid-template-rows: calc(var(--spacing) * 10) auto;
+  /* the title row is two lines high (2 x 24px) in both cards, so titles, sentences and arrows sit on the same lines */
+  grid-template-rows: calc(var(--spacing) * 12) auto;
   align-items: start;
   column-gap: calc(var(--spacing) * 2);
   row-gap: calc(var(--spacing) * 1);

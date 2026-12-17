@@ -82,7 +82,15 @@ export const Rows = ({ items }: { items: readonly Row[] }) => (
     {items.map((row) => (
       <li key={row.when + row.text}>
         <span className="pj-row-when">{row.when}</span>
-        <span className="pj-row-text">{row.text}</span>
+        <span className="pj-row-text">
+          {row.href ? (
+            <a href={row.href} target="_blank" rel="noopener">
+              {row.text}
+            </a>
+          ) : (
+            row.text
+          )}
+        </span>
       </li>
     ))}
   </ul>

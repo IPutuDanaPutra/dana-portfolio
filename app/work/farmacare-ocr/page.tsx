@@ -22,6 +22,10 @@ export const metadata = projectMetadata({
   title: OCR.title,
   description: OCR.lede,
   path: OCR_PATH,
+  image: {
+    stem: "farmacare-ocr",
+    alt: "The Farmacare OCR invoice draft on a desktop and a phone, with its two steps: choose the method, and match to the catalog.",
+  },
 });
 
 type Props = { searchParams: Promise<{ project?: string | string[]; image?: string | string[] }> };

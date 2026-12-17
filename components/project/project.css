@@ -249,7 +249,6 @@
   height: calc(var(--spacing) * 4);
 }
 .pj-expand:focus-visible,
-.pj-link:focus-visible,
 .pj-pill:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
@@ -280,6 +279,21 @@
   line-height: calc(var(--spacing) * 6);
   letter-spacing: -0.018em;
   color: var(--pj-body);
+}
+
+.pj-row-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.pj-row-text a:hover {
+  text-decoration-color: currentColor;
+}
+.pj-row-text a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 /* three short columns */
@@ -494,8 +508,22 @@
 .pj-next > .pj-access {
   margin-top: calc(var(--spacing) * 8);
 }
-.pj-next > .pj-access + .work-card {
-  margin-top: calc(var(--spacing) * 4);
+.pj-bridge {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  margin: calc(var(--spacing) * 8) 0 calc(var(--spacing) * 4);
+  font-size: 0.95rem;
+  letter-spacing: -0.018em;
+  line-height: calc(var(--spacing) * 6);
+  color: #767676; /* 4.5:1, as .pj-next-sub */
+}
+.pj-bridge svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+.pj-bridge + .work-card {
+  margin-top: 0;
 }
 
 /* buttons: the ink pill of the site, and a light one for the second choice */
@@ -576,15 +604,11 @@
     0 0 0 0.5px rgb(0 0 0 / 0.14);
   color: var(--color-ink);
 }
-button.pj-round {
-  cursor: pointer;
-}
 .pj-round svg {
   width: calc(var(--spacing) * 5);
   height: calc(var(--spacing) * 5);
 }
-.pj-access h3,
-.pj-sheet h2 {
+.pj-access h3 {
   margin: 0;
   font-size: 1.0625rem;
   font-weight: 600;
@@ -597,18 +621,10 @@ button.pj-round {
   line-height: calc(var(--spacing) * 5);
   color: var(--color-ink-soft);
 }
-.pj-access-text {
-  margin: calc(var(--spacing) * 4) 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  letter-spacing: -0.018em;
-  color: var(--pj-body);
-}
 .pj-access form {
-  margin-top: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * 5);
 }
-.pj-access label,
-.pj-sheet label {
+.pj-access label {
   display: block;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -619,13 +635,46 @@ button.pj-round {
   gap: calc(var(--spacing) * 3);
   margin-top: calc(var(--spacing) * 2);
 }
-.pj-access input,
-.pj-sheet input,
-.pj-sheet textarea {
+.pj-access-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.pj-reveal {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--spacing) * 2);
+  display: grid;
+  place-items: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  translate: 0 -50%;
+  transition: color 0.2s ease;
+}
+.pj-reveal svg {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+}
+@media (hover: hover) {
+  .pj-reveal:hover {
+    color: var(--color-ink);
+  }
+}
+.pj-reveal:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 0;
+}
+.pj-access input {
   width: 100%;
   min-width: 0;
   height: calc(var(--spacing) * 12);
-  padding: 0 calc(var(--spacing) * 5);
+  padding: 0 calc(var(--spacing) * 12) 0 calc(var(--spacing) * 5);
   border: 1px solid #d6d3cd;
   border-radius: 999px;
   background: #fff;
@@ -634,14 +683,10 @@ button.pj-round {
   letter-spacing: -0.018em;
   color: var(--color-ink);
 }
-.pj-access input::placeholder,
-.pj-sheet input::placeholder,
-.pj-sheet textarea::placeholder {
+.pj-access input::placeholder {
   color: var(--color-ink-faint);
 }
-.pj-access input:focus-visible,
-.pj-sheet input:focus-visible,
-.pj-sheet textarea:focus-visible {
+.pj-access input:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
@@ -652,144 +697,13 @@ button.pj-round {
   margin: calc(var(--spacing) * 2) 0 0;
   font-size: 0.8125rem;
   line-height: calc(var(--spacing) * 5);
+}
+.pj-error {
   color: #b3361f;
 }
 .pj-error[hidden] {
   display: none;
 }
-.pj-error a {
-  color: inherit;
-  text-decoration: underline;
-}
-.pj-access-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: calc(var(--spacing) * 5);
-  padding-top: calc(var(--spacing) * 4);
-  border-top: 1px solid var(--color-rule);
-  font-size: 0.9375rem;
-  color: var(--color-ink-soft);
-}
-.pj-link {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--color-ink);
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.pj-link svg {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-  transition: translate 0.25s ease;
-}
-.pj-link:hover {
-  color: var(--color-link);
-}
-.pj-link:hover svg {
-  translate: 2px 0;
-}
-
-/* the request sheet: a native <dialog>, centered on desktop, a bottom sheet on phones */
-.pj-sheet {
-  position: fixed;
-  inset: 0;
-  width: min(calc(var(--spacing) * 130), calc(100% - var(--spacing) * 8));
-  max-height: calc(100dvh - var(--spacing) * 10);
-  margin: auto;
-  padding: calc(var(--spacing) * 7);
-  overflow: auto;
-  border: 0;
-  border-radius: calc(var(--spacing) * 8);
-  background: #fff;
-  box-shadow: 0 40px 80px -24px rgb(0 0 0 / 0.4);
-  color: var(--color-ink);
-  font-family: var(--font-system);
-}
-.pj-sheet::backdrop {
-  background: rgb(22 22 22 / 0.4);
-}
-body:has(.pj-sheet[open]) {
-  overflow: hidden;
-}
-.pj-sheet h2 {
-  font-size: 1.5rem;
-  line-height: calc(var(--spacing) * 7);
-  letter-spacing: -0.03em;
-  padding-right: calc(var(--spacing) * 12);
-}
-.pj-sheet-close {
-  position: absolute;
-  top: calc(var(--spacing) * 5);
-  right: calc(var(--spacing) * 5);
-  width: calc(var(--spacing) * 9);
-  height: calc(var(--spacing) * 9);
-}
-.pj-sheet-lede,
-.pj-sent p {
-  margin: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 4);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  letter-spacing: -0.018em;
-  color: var(--pj-body);
-}
-.pj-sheet label {
-  margin-top: calc(var(--spacing) * 4);
-}
-.pj-sheet input,
-.pj-sheet textarea {
-  margin-top: calc(var(--spacing) * 2);
-}
-.pj-sheet textarea {
-  height: auto;
-  min-height: calc(var(--spacing) * 28);
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 5);
-  border-radius: calc(var(--spacing) * 5);
-  line-height: 1.5;
-  resize: vertical;
-}
-.pj-honey {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-.pj-sheet-actions {
-  display: flex;
-  gap: calc(var(--spacing) * 3);
-  margin-top: calc(var(--spacing) * 5);
-}
-.pj-foot {
-  margin: calc(var(--spacing) * 3) 0 0;
-  font-size: 0.8125rem;
-  color: var(--color-ink-soft);
-}
-.pj-check {
-  display: grid;
-  place-items: center;
-  width: calc(var(--spacing) * 11);
-  height: calc(var(--spacing) * 11);
-  margin-bottom: calc(var(--spacing) * 5);
-  border-radius: 50%;
-  background: var(--color-ink);
-  color: #fff;
-}
-.pj-check svg {
-  width: calc(var(--spacing) * 5);
-  height: calc(var(--spacing) * 5);
-}
-.pj-sent h2 {
-  padding-right: 0;
-}
-
 @media (max-width: 40rem) {
   .pj {
     padding: calc(var(--spacing) * 8) calc(var(--spacing) * 5) calc(var(--spacing) * 18);
@@ -842,35 +756,10 @@ body:has(.pj-sheet[open]) {
   .pj-access-row .pj-pill {
     width: 100%;
   }
-  .pj-sheet {
-    inset: auto 0 0;
-    width: 100%;
-    max-width: none;
-    max-height: 92dvh;
-    margin: 0;
-    padding: calc(var(--spacing) * 5) calc(var(--spacing) * 5) calc(var(--spacing) * 6);
-    border-radius: calc(var(--spacing) * 7) calc(var(--spacing) * 7) 0 0;
-  }
-  .pj-sheet::before {
-    content: "";
-    display: block;
-    width: calc(var(--spacing) * 9);
-    height: calc(var(--spacing) * 1);
-    margin: calc(var(--spacing) * -2) auto calc(var(--spacing) * 4);
-    border-radius: 999px;
-    background: var(--color-rule);
-  }
-  .pj-sheet-actions {
-    flex-direction: column;
-  }
-  .pj-sheet-actions .pj-pill {
-    width: 100%;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .pj-pill,
-  .pj-link,
-  .pj-link svg {
+  .pj-reveal {
     transition: none;
   }
 }
