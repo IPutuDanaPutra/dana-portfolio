@@ -43,10 +43,31 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
+def calm(edge: Image.Image) -> Image.Image:
+    """Where something other than the background crosses the cover's lower edge (a phone's dark bezel), carried
+    straight down it would smear into a dark blot under the card. Columns far from the row's local background (a
+    sliding median) are painted over with that background, a little wider than the object, so the band stays calm."""
+    w = edge.width
+    px = list(edge.getdata())
+    half = 240
+    bg = []
+    for x in range(w):
+        win = px[max(0, x - half) : x + half + 1]
+        bg.append(tuple(sorted(p[c] for p in win)[len(win) // 2] for c in range(3)))
+    far = [max(abs(px[x][c] - bg[x][c]) for c in range(3)) for x in range(w)]
+    mask = [smooth(min(1, max(0, (d - 24) / 48))) for d in far]
+    grown = [max(mask[max(0, x - 28) : x + 29]) for x in range(w)]  # wider than the object
+    soft = [sum(grown[max(0, x - 20) : x + 21]) / len(grown[max(0, x - 20) : x + 21]) for x in range(w)]
+    out = Image.new("RGB", (w, 1))
+    out.putdata([tuple(round(px[x][c] * (1 - soft[x]) + bg[x][c] * soft[x]) for c in range(3)) for x in range(w)])
+    return out
+
+
 def frost(cover: Image.Image) -> Image.Image:
     w, h = FROST
     base = cover.resize((w, round(cover.height * w / cover.width)), Image.LANCZOS)
     edge = base.crop((0, base.height - 6, w, base.height)).resize((w, 1), Image.BOX)
+    edge = calm(edge)
     edge = edge.resize((w // 24, 1), Image.BOX).resize((w, 1), Image.BICUBIC)  # smooth sideways
     img = edge.resize((w, h))
     tile = Image.open(root / "public/assets/noise.webp").convert("RGBA").resize((128, 128))

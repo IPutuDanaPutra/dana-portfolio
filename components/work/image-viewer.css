@@ -1,0 +1,138 @@
+/* the image viewer: a native <dialog>, full screen on near black */
+.work-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 10) calc(var(--spacing) * 8);
+  border: 0;
+  background: #1b1b1b;
+  color: #fff;
+  font-family: var(--font-system);
+  overflow: auto;
+}
+.work-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body:has(.work-viewer[open]) {
+  overflow: hidden;
+}
+.vw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.vw-count {
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: #bdbdbd;
+  font-variant-numeric: tabular-nums;
+}
+.vw-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--spacing) * 11);
+  height: calc(var(--spacing) * 11);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.vw-btn:hover,
+.vw-btn:focus-visible {
+  color: var(--color-link);
+}
+.vw-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.vw-btn svg {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+}
+.vw-btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}
+.vw-btn[aria-disabled="true"]:hover {
+  color: var(--color-ink);
+}
+.vw-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 6);
+  width: 100%;
+  max-width: 1000px;
+  margin-top: calc(var(--spacing) * 4);
+}
+.vw-stage {
+  flex: 1;
+  min-width: 0;
+  max-width: 860px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--spacing) * 3);
+  background: #3a3a3a;
+  touch-action: pan-y;
+  user-select: none;
+}
+.vw-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.vw-cap {
+  width: 100%;
+  max-width: 908px;
+  margin-top: calc(var(--spacing) * 6);
+}
+.vw-cap h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.022em;
+}
+.vw-cap p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.875rem;
+  line-height: calc(var(--spacing) * 5);
+  color: #bdbdbd;
+}
+
+@media (max-width: 40rem) {
+  .work-viewer {
+    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  }
+  .vw-main {
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 4);
+  }
+  .vw-stage {
+    flex: 1 1 100%;
+    order: 1;
+  }
+  .vw-main .prev {
+    order: 2;
+  }
+  .vw-main .next {
+    order: 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vw-btn {
+    transition: none;
+  }
+}

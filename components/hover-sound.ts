@@ -2,18 +2,16 @@
 // default; sound is a deliberate, local choice (owner, 2026-12-14):
 //  - hoverSound: a glass "tick" when the mouse enters a link of the home page's Experiments and Writings
 //    sections (the sections carry `data-hover-sound`; components/cursor-label.tsx checks for it).
-//  - paperSlide: one slow paper stroke when the mouse comes onto the home page's story cards.
 //  - paperScrub, paperTap: paper rustling under a dragged polaroid and the pat of setting it down
 //    (components/case-study/polaroid-board.tsx).
-// A water-drop sound for the organization logos and a tick for the poster captions existed until then
-// (git history: components/hover-sound.ts before the "hover sound only where asked" commit).
+// A water-drop sound for the organization logos, a tick for the poster captions and a paper slide over the home
+// story cards existed (the slide went on 2026-12-17, owner's call; git history has all three).
 // Browsers keep audio locked until the visitor clicks, touches or presses a key, so the context is made then.
 // A first try can fail (a touch's pointerdown does not unlock audio on iOS or Chrome, only its end does), so every
 // gesture tries again until the context really runs, and again if the system suspends it later (a call, a locked
 // phone, a tab left in the background).
 let ctx: AudioContext | undefined;
 let lastTick = 0;
-let lastPaper = 0;
 /** Every sound is this much louder than the first version (owner, 2026-12-16: "can't hear it"). */
 const LOUD = 1.6;
 /** Sounds start this far ahead of the clock: right after a resume the clock can lag, and the start of the
@@ -70,8 +68,8 @@ export function hoverSound() {
 
 // Paper. A buffer of soft noise with a crinkly texture (a new "fiber" every few milliseconds, smoothed), kept
 // and reused; every paper sound plays it through a band that keeps the whisper (about 1.5 to 3 kHz) and is
-// softened at both ends. Measured through an analyser at the output: since 2026-12-16 the slide peaks
-// around 0.08 to 0.11 (RMS about 0.025), a fast drag about 0.05 and the set-down 0.06 to 0.09; the glass tick is 0.07.
+// softened at both ends. Measured through an analyser at the output: since 2026-12-16 a fast drag peaks
+// about 0.05 and the set-down 0.06 to 0.09; the glass tick is 0.07.
 let paperBuffer: AudioBuffer | undefined;
 
 function paperNoise(c: AudioContext) {
@@ -114,26 +112,6 @@ function paperChain(c: AudioContext, out: GainNode, centre: number) {
   low.connect(out);
   out.connect(c.destination);
   return band;
-}
-
-/** One slow stroke of a sheet of paper, when the mouse comes onto a set of cards (not again within 0.9 s). */
-export function paperSlide() {
-  const now = performance.now();
-  if (ctx?.state !== "running" || now - lastPaper < 900) return;
-  lastPaper = now;
-  const t = ctx.currentTime + LEAD;
-  const source = ctx.createBufferSource();
-  source.buffer = paperNoise(ctx);
-  const gain = ctx.createGain();
-  const band = paperChain(ctx, gain, 2800);
-  band.frequency.setValueAtTime(2800, t);
-  band.frequency.exponentialRampToValueAtTime(1500, t + 0.36);
-  gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(0.2, t + 0.08);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-  source.connect(band);
-  source.start(t, Math.random() * 0.8);
-  source.stop(t + 0.46);
 }
 
 /** The faint pat of a photo set down. */

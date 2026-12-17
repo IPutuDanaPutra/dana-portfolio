@@ -2,16 +2,17 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import type { WorkImage } from "@/lib/work";
+import "./image-viewer.css";
 
 const SWIPE = 40; // px of horizontal travel that counts as a swipe
 
 export type Viewable = { slug: string; title: string; images: WorkImage[] };
 
-/** The images of a project in a full-screen modal (a native `<dialog>`: it traps focus, takes Escape, makes the
- *  page inert and gives focus back). A tile of the gallery is a link to `/work?project=<slug>&image=1`: with
- *  script this takes the click over, without it the page reloads with the viewer open. The URL follows the
- *  visitor (`?project=&image=`, replaceState) so an image can be linked, and loses both when it closes. Arrow
- *  keys, buttons and swipe go through the images; the next one is fetched ahead. */
+/** The figures of a project page in a full-screen modal (a native `<dialog>`: it traps focus, takes Escape, makes
+ *  the page inert and gives focus back). The expand button of a figure (`data-work-image="<slug>"`,
+ *  `data-image-n="<n>"`, shown on phones) opens it at that figure. The URL follows the visitor
+ *  (`?project=&image=`, replaceState) so an image can be linked, and loses both when it closes. Arrow keys,
+ *  buttons and swipe go through the images; the next one is fetched ahead. */
 export function ImageViewer({
   projects,
   initial,
@@ -38,7 +39,7 @@ export function ImageViewer({
       if (!link?.dataset.workImage) return;
       e.preventDefault();
       trigger.current = link;
-      setView({ slug: link.dataset.workImage, n: 1 });
+      setView({ slug: link.dataset.workImage, n: Number(link.dataset.imageN) || 1 });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

@@ -13,8 +13,7 @@ import { Icon } from "../icon";
 /** A project on the home page ("Selected work") and on /work, built like the deck cards and Mentoring stories:
  *  the whole cover on top (never cropped), a frosted, noisy band that carries its lower edge into the white,
  *  and under it the title, a round ink arrow (Apple blue on hover). The
- *  whole card is one link: the project page, the viewer (a link to /work that the viewer takes over), or Behance in
- *  a new tab. */
+ *  whole card is one link: the project page, or Behance in a new tab. */
 export function WorkCard({
   project,
   ratio,
@@ -22,6 +21,7 @@ export function WorkCard({
   level = 3,
   sizes,
   priority,
+  note,
 }: {
   project: WorkProject;
   ratio: Ratio;
@@ -31,6 +31,9 @@ export function WorkCard({
   sizes: string;
   /** The first picture of a page loads at once. */
   priority?: boolean;
+  /** A line under the title. The cards of the home page and /work have none; a card that points at a secondary
+   *  page (the framework, from the locked Design System page) may. */
+  note?: string;
 }) {
   const Heading = level === 2 ? "h2" : "h3";
   const href = workHref(project);
@@ -67,12 +70,15 @@ export function WorkCard({
         />
       </picture>
       <span className="work-copy">
-        <Heading>
-          {project.title}
-          {project.kind === "ext" ? (
-            <span className="sr-only"> (opens Behance in a new tab)</span>
-          ) : null}
-        </Heading>
+        <span className="work-text">
+          <Heading>
+            {project.title}
+            {project.kind === "ext" ? (
+              <span className="sr-only"> (opens Behance in a new tab)</span>
+            ) : null}
+          </Heading>
+          {note ? <span className="work-note">{note}</span> : null}
+        </span>
         <span className="work-button" aria-hidden="true">
           <Icon name={project.kind === "ext" ? "arrow-up-right" : "arrow-right"} />
         </span>
@@ -87,23 +93,16 @@ export function WorkCard({
       </Link>
     );
   }
-  if (project.kind === "ext") {
-    return (
-      <a
-        className={className}
-        href={href}
-        target="_blank"
-        rel="noopener"
-        {...data}
-        {...outbound("work", href, project.title)}
-      >
-        {body}
-      </a>
-    );
-  }
-  // A plain link to /work?project=<slug>&image=1: without script it reloads the page with the viewer open
+  // Behance, in a new tab
   return (
-    <a className={className} href={href} data-work-image={project.slug} {...data}>
+    <a
+      className={className}
+      href={href}
+      target="_blank"
+      rel="noopener"
+      {...data}
+      {...outbound("work", href, project.title)}
+    >
       {body}
     </a>
   );

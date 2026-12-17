@@ -5,7 +5,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from
 import { type Story } from "@/lib/content";
 import { Icon } from "./icon";
 import { Plate } from "./glass-plate";
-import { paperSlide } from "./hover-sound";
 import { refreshGlass } from "./glass/redraw";
 import { useGlassArmed } from "./use-glass-armed";
 
@@ -82,13 +81,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
   };
 
   return (
-    <div
-      className="stories"
-      onPointerEnter={(e) => {
-        // a sheet of paper slides when the mouse comes onto the cards (silent until the visitor has clicked)
-        if (e.pointerType === "mouse") paperSlide();
-      }}
-    >
+    <div className="stories">
       <div
         ref={track}
         className="stories-track"
