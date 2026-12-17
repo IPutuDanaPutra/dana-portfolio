@@ -18,32 +18,31 @@ export const viewable = (slug: string, title: string, pics: readonly Pic[]): Vie
 });
 
 /** A figure of the page: the picture (AVIF, WebP fallback, 960 and 1920 wide) in a 20px frame with the gentle site
- *  shadow, then the caption. The caption is also its alt text. On phones a round button at the top right opens the
- *  full-size image in the viewer (`list` is the page's `viewable` order, `slug` its name there); on desktop the
- *  figure is not a button. */
+ *  shadow, then a row under it: the caption (also its alt text) centered between two equal columns, and in the
+ *  right one a round button that opens the full-size image in the viewer (`list` is the page's `viewable` order,
+ *  `slug` its name there). The button sits beside the caption, never over the picture. */
 export function Figure({
   pic,
   slug,
   list,
   priority,
   size = "wide",
-  expand = size !== "half",
+  expand = true,
 }: {
   pic: Pic;
   slug: string;
   /** The page's figures in the viewer's order. */
   list: readonly Pic[];
   priority?: boolean;
-  /** `wide`: 912px; `column`: the text column (644px); `half`: half of the wide column (a decision's picture). */
-  size?: "wide" | "column" | "half";
-  /** The phone's expand button (not for a card-sized picture or a decorative one). */
+  /** Both are the 644px column. */
+  size?: "wide" | "column";
+  /** The expand button (not for a card-sized picture or a decorative one). */
   expand?: boolean;
 }) {
   const base = picBase(pic);
   const sizes = {
-    wide: "(min-width: 960px) 912px, calc(100vw - 24px)",
-    column: "(min-width: 692px) 644px, calc(100vw - 40px)",
-    half: "(min-width: 960px) 436px, calc(100vw - 40px)",
+    wide: "(min-width: 692px) 644px, calc(100vw - 48px)",
+    column: "(min-width: 692px) 644px, calc(100vw - 48px)",
   }[size];
   const set = (ext: string) => `${base}-960.${ext} 960w, ${base}-1920.${ext} 1920w`;
   return (
@@ -63,29 +62,29 @@ export function Figure({
             decoding="async"
           />
         </picture>
-        {expand ? (
-          <button
-            type="button"
-            className="pj-expand"
-            aria-label="Open image"
-            data-work-image={slug}
-            data-image-n={list.indexOf(pic) + 1}
-          >
-            <svg
-              viewBox="0 0 18 18"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10.5 3.5h4v4M7.5 14.5h-4v-4M14.5 3.5 10 8M3.5 14.5 8 10" />
-            </svg>
-          </button>
-        ) : null}
       </div>
       {pic.caption ? <figcaption>{pic.caption}</figcaption> : null}
+      {expand ? (
+        <button
+          type="button"
+          className="pj-expand"
+          aria-label="Open image"
+          data-work-image={slug}
+          data-image-n={list.indexOf(pic) + 1}
+        >
+          <svg
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10.5 3.5h4v4M7.5 14.5h-4v-4M14.5 3.5 10 8M3.5 14.5 8 10" />
+          </svg>
+        </button>
+      ) : null}
     </figure>
   );
 }

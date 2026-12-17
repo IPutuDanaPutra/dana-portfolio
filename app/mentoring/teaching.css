@@ -93,7 +93,7 @@
   margin-left: auto;
   font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
   color: #fff;
   text-align: right;
 }
@@ -266,7 +266,7 @@
   margin: calc(var(--spacing) * 6) 0 0;
   font-size: 0.8125rem;
   line-height: 1.5;
-  letter-spacing: -0.006em;
+  letter-spacing: -0.012em;
   color: var(--color-ink-soft);
   text-align: center;
   text-wrap: balance;

@@ -68,7 +68,7 @@ export default async function FarmacareOcrPage({ searchParams }: Props) {
                     <h3>{d.title}</h3>
                     <p>{d.text}</p>
                   </div>
-                  <Figure pic={d.pic} slug={SLUG} list={list} size="half" />
+                  <Figure pic={d.pic} slug={SLUG} list={list} size="wide" />
                 </li>
               ))}
             </ol>

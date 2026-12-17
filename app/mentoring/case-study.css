@@ -170,7 +170,7 @@
   margin: calc(var(--spacing) * 5) 0 0;
   font-size: 1.1875rem;
   line-height: 1.55;
-  letter-spacing: -0.016em;
+  letter-spacing: -0.024em;
   color: var(--cs-body);
   text-wrap: pretty;
 }
@@ -348,7 +348,7 @@
   font-size: 1.1875rem;
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: -0.017em;
+  letter-spacing: -0.024em;
   text-wrap: pretty;
 }
 .cs-p {
@@ -412,7 +412,7 @@
   margin: 0;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: -0.004em;
+  letter-spacing: -0.008em;
   color: color-mix(in srgb, var(--hue-text, var(--color-ink-soft)) 82%, black);
 }
 .cs-chip {
@@ -426,7 +426,7 @@
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: -0.004em;
+  letter-spacing: -0.008em;
   white-space: nowrap;
 }
 .cs-chip[data-style="filled"] {
@@ -746,7 +746,7 @@
   margin: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2) 0;
   font-size: 0.9375rem;
   line-height: 1.55;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.018em;
   color: var(--color-ink-soft);
   text-wrap: pretty;
 }
@@ -1125,7 +1125,7 @@
 .cs-voice figcaption strong {
   font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: -0.014em;
+  letter-spacing: -0.018em;
   color: var(--color-ink);
 }
 .cs-voice[data-split] {

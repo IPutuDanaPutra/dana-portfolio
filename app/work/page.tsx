@@ -62,11 +62,7 @@ export default function WorkPage() {
                 level={2}
                 size={project.layout}
                 ratio={project.layout === "wide" ? "16x9" : "16x10"}
-                sizes={
-                  project.layout === "wide"
-                    ? "(min-width: 960px) 912px, 100vw"
-                    : "(min-width: 960px) 444px, (min-width: 640px) 50vw, 100vw"
-                }
+                sizes="(min-width: 692px) 644px, calc(100vw - 48px)"
                 priority={i === 0}
               />
             </li>

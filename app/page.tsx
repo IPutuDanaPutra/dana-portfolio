@@ -101,7 +101,7 @@ export default function Home() {
                     project={project}
                     ratio="16x9"
                     size="wide"
-                    sizes="(min-width: 740px) 692px, 100vw"
+                    sizes="(min-width: 692px) 644px, calc(100vw - 48px)"
                   />
                 </li>
               ))}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Col as TextCol, Glance, Row, Stat } from "@/lib/farmacare-pages";
 
 // The parts of a project page (Farmacare OCR, the Design System, the framework page), all server components. Two
-// columns: `.pj-col` (text, 644px) and `.pj-wide` (figures, 912px). Styles: components/project/project.css.
+// columns: `.pj-col` (text) and `.pj-wide` (figures), both 644px like the home page. Styles: components/project/project.css.
 
 export const Col = ({ children }: { children: ReactNode }) => (
   <div className="pj-col">{children}</div>

@@ -6,7 +6,7 @@
   margin: 0 0 calc(var(--spacing) * 2);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: -0.004em;
+  letter-spacing: -0.012em;
   color: var(--color-ink-soft);
 }
 

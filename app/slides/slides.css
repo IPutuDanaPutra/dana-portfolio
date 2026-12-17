@@ -6,17 +6,6 @@
   margin-bottom: calc(var(--spacing) * 10);
 }
 
-/* The viewer breaks out of the 644px text column: 960px on wide screens, the main column plus 12px each side
-   on tablets, the screen with a 12px gutter on phones (no vw, so no horizontal scroll). */
-.deck-viewer {
-  margin-inline: calc(var(--spacing) * -3);
-}
-@media (min-width: 63rem) {
-  .deck-viewer {
-    margin-inline: calc((100% - 960px) / 2);
-  }
-}
-
 .deck-stage {
   position: relative;
   isolation: isolate;
@@ -24,9 +13,7 @@
   overflow: hidden;
   border-radius: calc(var(--spacing) * 5);
   background: #eceaf0;
-  box-shadow:
-    0 24px 40px -16px rgb(0 0 0 / 0.22),
-    0 8px 16px -8px rgb(0 0 0 / 0.1);
+  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
@@ -237,7 +224,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--spacing) * 1.5);
+  gap: calc(var(--spacing) * 2);
   height: calc(var(--spacing) * 11);
   padding: 0 calc(var(--spacing) * 5);
   border: 1px solid var(--color-rule);
@@ -311,7 +298,7 @@
   margin-top: calc(var(--spacing) * 1);
   font-size: 0.9375rem;
   line-height: 1.4;
-  letter-spacing: -0.014em;
+  letter-spacing: -0.018em;
   color: var(--color-ink-soft);
 }
 .deck-about .deck-about-host {
@@ -320,7 +307,7 @@
   border-top: 1px solid var(--color-rule);
   font-size: 1rem;
   line-height: 1.6;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.02em;
   color: var(--cs-body);
   text-wrap: pretty;
 }
@@ -350,7 +337,7 @@
   border-radius: inherit;
   font-size: 1rem;
   font-weight: 500;
-  letter-spacing: -0.016em;
+  letter-spacing: -0.02em;
   color: var(--color-ink);
   cursor: pointer;
   list-style: none;
@@ -395,7 +382,7 @@
   border-bottom: 1px solid var(--color-rule);
   font-size: 0.9375rem;
   line-height: 1.6;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.018em;
   color: var(--cs-body);
   counter-increment: slide;
   text-wrap: pretty;
@@ -445,9 +432,6 @@
 }
 
 @media (max-width: 40rem) {
-  .deck-viewer {
-    margin-inline: calc(var(--spacing) * -3);
-  }
   .deck-tool {
     display: none;
   }

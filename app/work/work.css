@@ -2,7 +2,7 @@
    route only. */
 
 .work-page {
-  max-width: 960px;
+  max-width: 692px;
   padding: calc(var(--spacing) * 14) calc(var(--spacing) * 6) calc(var(--spacing) * 24);
 }
 .work-page h1 {
@@ -12,7 +12,7 @@
   font-size: 2.75rem;
   font-weight: 600;
   line-height: 3rem;
-  letter-spacing: -0.037em;
+  letter-spacing: -0.041em;
   color: var(--color-ink);
   text-wrap: balance;
 }
@@ -22,7 +22,7 @@
   font-family: var(--font-system);
   font-size: 1.0625rem;
   line-height: 1.55;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.022em;
   color: #3c3c3c;
   text-wrap: pretty;
 }
@@ -71,7 +71,7 @@
   font-size: 3.5rem;
   font-weight: 600;
   line-height: 3.75rem;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.042em;
   color: var(--color-ink);
   text-wrap: balance;
 }
@@ -80,7 +80,7 @@
   font-family: var(--font-system);
   font-size: 1.1875rem;
   line-height: 1.5;
-  letter-spacing: -0.014em;
+  letter-spacing: -0.024em;
   color: #3c3c3c;
 }
 .work-cta {
@@ -119,8 +119,8 @@
   transition: color 0.25s ease;
 }
 .work-cta-arrow svg {
-  width: calc(var(--spacing) * 4.5);
-  height: calc(var(--spacing) * 4.5);
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
   stroke: currentColor;
   fill: none;
   transition: translate 0.25s ease;
@@ -161,7 +161,7 @@
     margin-top: calc(var(--spacing) * 6);
     font-size: 2rem;
     line-height: 2.25rem;
-    letter-spacing: -0.034em;
+    letter-spacing: -0.036em;
   }
   .work-lede {
     font-size: 1rem;
