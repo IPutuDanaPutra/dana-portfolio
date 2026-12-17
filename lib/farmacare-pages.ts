@@ -10,9 +10,9 @@ export const DS_PATH = `${WORK_PATH}/farmacare-design-system`;
 export const DS_OPEN_PATH = `${DS_PATH}/open`;
 export const DS_FRAMEWORK_PATH = `${DS_PATH}/framework`;
 
-/** The three screenshots of real people's messages (names, photos, headlines). They stay hidden until the owner
- *  confirms each person agreed, or blurs names and faces; then bake them (see TESTIMONIALS) and set this true. */
-export const SHOW_TESTIMONIALS = false;
+/** The three screenshots of real people's messages (names, photos, headlines). The owner confirmed on 2026-12-17
+ *  that all of them agreed, so they show; set this false to hide them again. */
+export const SHOW_TESTIMONIALS = true;
 
 export type Pic = {
   /** Baked file name, without the width and the extension. */
@@ -28,7 +28,8 @@ export type Pic = {
   locked?: boolean;
 };
 export type Stat = { n: string; text: string };
-export type Row = { when: string; text: string };
+/** `href`: the line is a link to an article elsewhere. */
+export type Row = { when: string; text: string; href?: string };
 export type Col = { title: string; text: string };
 /** `span`: the value is long, so it takes two columns of the at-a-glance row. */
 export type Glance = { label: string; value: string; span?: boolean }[];
@@ -439,6 +440,7 @@ export const DS_OPEN = {
       {
         when: "Jul 2026",
         text: "Article in Bootcamp by UX Collective: “How I turned a static design system into an AI teammate”.",
+        href: "https://medium.com/design-bootcamp/how-i-turned-a-static-design-system-into-an-ai-teammate-a1e87feb43a9",
       },
       {
         when: "27 Jun 2026",
@@ -578,7 +580,7 @@ export const FRAMEWORK = {
   },
 } as const;
 
-/** The three screenshots, hidden while SHOW_TESTIMONIALS is false. Bake each with
+/** The three screenshots (shown while SHOW_TESTIMONIALS is true). Bake each with
  *  `python3 docs/tools/bake-project-images.py <folder> public/assets/work <stem>=<file>` (the page shows `<file>-full.webp`). */
 export const TESTIMONIALS = [
   {

@@ -282,6 +282,21 @@
   color: var(--pj-body);
 }
 
+.pj-row-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.pj-row-text a:hover {
+  text-decoration-color: currentColor;
+}
+.pj-row-text a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 /* three short columns */
 .pj-cols {
   display: grid;
