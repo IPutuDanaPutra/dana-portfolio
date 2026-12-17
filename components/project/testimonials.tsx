@@ -24,6 +24,17 @@ export function Testimonials() {
                   />
                 </picture>
               </div>
+              <picture className="pj-said-frost">
+                <source type="image/avif" srcSet={`/assets/work/${item.file}-frost.avif`} />
+                <img
+                  src={`/assets/work/${item.file}-frost.webp`}
+                  alt=""
+                  width={1188}
+                  height={160}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <figcaption>
                 <span className="pj-said-who">{item.who}</span>
                 <span className="pj-said-meta">{item.meta}</span>

@@ -447,12 +447,26 @@
   width: 100%;
   height: auto;
 }
+/* under each screenshot a frosted, noisy band (baked by docs/tools/bake-said-frost.py): the picture's lower edge carried
+   down, grain over it, fading to white, like the work cards and the Mentoring stories. It sits below the picture, never
+   over it (a screenshot's last lines stay readable); the caption starts on its last 12px, already 90% white. */
+.pj-said-frost,
+.pj-said-frost img {
+  display: block;
+  width: 100%;
+  height: calc(var(--spacing) * 20);
+}
+.pj-said-frost img {
+  object-fit: cover;
+}
 .pj-said figcaption {
+  position: relative;
   flex: 1;
   display: grid;
   align-content: start;
   gap: calc(var(--spacing) * 1);
-  padding: calc(var(--spacing) * 4);
+  margin-top: calc(var(--spacing) * -3);
+  padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
 }
 .pj-said-who {
   font-size: 0.9375rem;
