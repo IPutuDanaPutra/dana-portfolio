@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { DS_COOKIE_DAYS, DS_OPEN_PATH, DS_PATH } from "@/lib/farmacare-pages";
+import { DS_OPEN_PATH, DS_PATH } from "@/lib/farmacare-pages";
 
 // The access card of the locked brief: one password field. The password is checked on the server
 // (app/work/farmacare-design-system/unlock); it is never kept, logged or sent anywhere else. Nobody asks for access
@@ -91,10 +91,6 @@ export function AccessGate() {
             Unlock
           </button>
         </div>
-        {/* one slot under the field: how long it stays unlocked, or (never both) the calm error */}
-        <p className="pj-help" hidden={wrong}>
-          Stays unlocked on this device for {DS_COOKIE_DAYS} days.
-        </p>
         {/* a calm line, never a lockout or a counter; it stays in the page so a screen reader hears it */}
         <p className="pj-error" id="ds-password-error" role="alert" hidden={!wrong}>
           {wrong ? WRONG : null}

@@ -693,19 +693,14 @@
 .pj-access input[aria-invalid="true"] {
   border-color: #b3361f;
 }
-.pj-help,
 .pj-error {
   margin: calc(var(--spacing) * 2) 0 0;
   font-size: 0.8125rem;
   line-height: calc(var(--spacing) * 5);
 }
-.pj-help {
-  color: #767676;
-}
 .pj-error {
   color: #b3361f;
 }
-.pj-help[hidden],
 .pj-error[hidden] {
   display: none;
 }
