@@ -1605,7 +1605,7 @@ footer {
   font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.024em;
-  line-height: calc(var(--spacing) * 5);
+  line-height: calc(var(--spacing) * 6);
   color: var(--color-ink);
   text-wrap: balance;
 }
@@ -1629,9 +1629,9 @@ footer {
 }
 .deck-button {
   grid-area: 1 / 2;
-  /* centered on the title's first line (20px high), whatever the number of lines */
+  /* centered on the title's first line (24px high), whatever the number of lines */
   align-self: start;
-  margin-top: calc(var(--spacing) * -1.5);
+  margin-top: calc(var(--spacing) * -1);
   display: grid;
   place-items: center;
   width: calc(var(--spacing) * 8);
@@ -1755,6 +1755,15 @@ footer {
 .work-frost img {
   height: auto;
   aspect-ratio: 10 / 1;
+}
+/* the band slides 24px up over the cover and fades in over those 24px, so the cover's lower edge (a phone, a card
+   cut by the frame) melts into the frost instead of ending in a straight line */
+.work-frost {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--spacing) * -6);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--spacing) * 6));
+  mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--spacing) * 6));
 }
 .work-copy {
   position: relative;

@@ -25,7 +25,7 @@
   list-style: none;
 }
 .cs-jury-cards .cs-card {
-  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4);
   border-radius: calc(var(--spacing) * 4);
 }
 .cs-jury-top {
@@ -35,7 +35,7 @@
   gap: calc(var(--spacing) * 2);
 }
 .cs-jury .cs-card p.cs-jury-text {
-  margin: calc(var(--spacing) * 1.5) 0 0;
+  margin: calc(var(--spacing) * 2) 0 0;
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--color-ink);
@@ -48,8 +48,8 @@
   translate: none;
 }
 .cs-jury > .cs-next svg {
-  width: calc(var(--spacing) * 4.5);
-  height: calc(var(--spacing) * 4.5);
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
 }
 .cs-jury > .cs-card {
   align-self: center;
@@ -83,7 +83,7 @@
   letter-spacing: -0.02em;
 }
 .cs-card .cs-points p {
-  margin: calc(var(--spacing) * 0.5) 0 0;
+  margin: calc(var(--spacing) * 1) 0 0;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
@@ -93,12 +93,12 @@
   place-items: center;
   width: calc(var(--spacing) * 5);
   height: calc(var(--spacing) * 5);
-  margin-top: calc(var(--spacing) * 0.5);
+  margin-top: calc(var(--spacing) * 1);
   border-radius: 50%;
 }
 .cs-mark svg {
-  width: calc(var(--spacing) * 3.5);
-  height: calc(var(--spacing) * 3.5);
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
 }
 .cs-mark[data-mark="ok"] {
   background: #248a3d;
@@ -252,7 +252,7 @@
 }
 .cs-two-art {
   overflow: hidden;
-  border-radius: calc(var(--spacing) * 3.5);
+  border-radius: calc(var(--spacing) * 4);
 }
 .cs-two-art svg {
   display: block;
@@ -290,7 +290,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--spacing) * 1.5);
+  gap: calc(var(--spacing) * 2);
   min-width: 0;
   height: calc(var(--spacing) * 10);
   border-radius: calc(var(--spacing) * 3);

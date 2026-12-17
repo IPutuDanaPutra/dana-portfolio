@@ -381,43 +381,43 @@
   text-wrap: balance;
 }
 
-/* what people said (hidden until the owner agrees; see SHOW_TESTIMONIALS) */
+/* what people said (hidden until the owner agrees; see SHOW_TESTIMONIALS). Each picture shows whole, at its own
+   ratio, never cropped or letterboxed: the two portrait ones share a row in columns sized by their ratios (0.68 and
+   0.79 of 1072 and 1158 high, 728 and 916 wide), which makes both exactly as tall; the wide one runs under them. */
 .pj-said {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 0.68fr 0.79fr;
   gap: calc(var(--spacing) * 4);
   margin: calc(var(--spacing) * 6) 0 0;
   padding: 0;
   list-style: none;
 }
+.pj-said li {
+  min-width: 0;
+}
 .pj-said li[data-ratio="wide"] {
   grid-column: 1 / -1;
 }
 .pj-said figure {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   margin: 0;
   overflow: hidden;
+  border: 1px solid var(--color-rule);
   border-radius: calc(var(--spacing) * 5);
   background: #fff;
   box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
 }
-.pj-said-pic {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  background: #f4f1ec;
-}
-.pj-said li[data-ratio="wide"] .pj-said-pic {
-  aspect-ratio: 3 / 1;
-}
 .pj-said-pic img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
 }
 .pj-said figcaption {
+  flex: 1;
   display: grid;
+  align-content: start;
   gap: calc(var(--spacing) * 1);
   padding: calc(var(--spacing) * 4);
 }
