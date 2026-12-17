@@ -9,7 +9,7 @@ import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED, samsungPhotos } from "@/lib/
 import { speaking } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { deckCover, deckUrl, slideDecks, slideImage } from "@/lib/slide-decks";
-import { publishedWork, WORK_PATH, workCover } from "@/lib/work";
+import { publishedWork, WORK_PATH, workCover, workUrl } from "@/lib/work";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -30,6 +30,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
           },
         ]
       : []),
+    // The project pages. Not listed: the password-protected page and the unlisted framework page.
+    ...publishedWork()
+      .filter((p) => p.kind === "case")
+      .map((p) => ({
+        url: workUrl(p),
+        lastModified: new Date(),
+        images: [`${SITE_URL}${workCover(p.art, "16x9")}`],
+      })),
     // The case study stays out until it is published (see BRI_CASE_PUBLISHED).
     ...(BRI_CASE_PUBLISHED
       ? [

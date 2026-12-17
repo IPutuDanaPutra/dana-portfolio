@@ -1,0 +1,36 @@
+/* the round Liquid Glass back button above the H1 of /work and of the project pages */
+.work-back {
+  position: relative;
+  width: calc(var(--spacing) * 11);
+  height: calc(var(--spacing) * 11);
+  border-radius: 50%;
+}
+.work-back a {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-ink);
+  transition: color 0.2s ease;
+}
+.work-back a:hover {
+  color: var(--color-link);
+}
+.work-back a:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+.work-back svg {
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+  transition: translate 0.25s ease;
+}
+.work-back a:hover svg {
+  translate: calc(var(--spacing) * -0.5) 0;
+}
+.work-back a::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * -1);
+}

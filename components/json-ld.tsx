@@ -39,7 +39,7 @@ const speakingId = `${home}#speaking`;
 const storiesId = `${home}#stories`;
 const slidesId = `${home}#slide-decks`;
 const workId = `${home}#selected-work`;
-const selectedWork = featuredWork(); // empty until three projects are published
+const selectedWork = featuredWork(); // empty until two projects are published
 const websiteId = `${home}#website`;
 
 // One graph: the page is a ProfilePage about the Person, on a WebSite the Person publishes.

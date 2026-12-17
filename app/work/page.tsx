@@ -5,7 +5,6 @@ import { EdgeFade } from "@/components/edge-fade";
 import { Icon } from "@/components/icon";
 import { SiteFooter } from "@/components/site-footer";
 import { BackButton } from "@/components/work/back-button";
-import { ImageViewer } from "@/components/work/image-viewer";
 import { WorkCard } from "@/components/work/work-card";
 import { WorkJsonLd } from "@/components/work/work-json-ld";
 import { outbound } from "@/lib/analytics";
@@ -19,8 +18,6 @@ import {
   WORK_PATH,
 } from "@/lib/work";
 import "./work.css";
-
-type Props = { searchParams: Promise<{ project?: string | string[]; image?: string | string[] }> };
 
 export const metadata: Metadata = {
   title: WORK_META_TITLE,
@@ -42,20 +39,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: WORK_META_TITLE, description: WORK_LEDE },
 };
 
-const first = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value);
-
-export default async function WorkPage({ searchParams }: Props) {
+export default function WorkPage() {
   const projects = publishedWork();
   if (!projects.length) notFound(); // nothing is published: the page does not exist yet
 
-  const viewable = projects.flatMap((p) =>
-    p.images ? [{ slug: p.slug, title: p.title, images: p.images }] : [],
-  );
-  const query = await searchParams;
-  const slug = first(query.project);
-  const n = Number.parseInt(first(query.image) ?? "1", 10);
-  const initial =
-    slug && viewable.some((p) => p.slug === slug) ? { slug, n: Number.isNaN(n) ? 1 : n } : null;
   const mail = `mailto:${EMAIL}`;
 
   return (
@@ -108,7 +95,6 @@ export default async function WorkPage({ searchParams }: Props) {
         <SiteFooter />
         <CursorLabel />
       </main>
-      <ImageViewer projects={viewable} initial={initial} />
       <WorkJsonLd projects={projects} />
     </>
   );
