@@ -24,7 +24,7 @@ const list: Pic[] = [
   FRAMEWORK.impact.pic,
 ];
 
-// Public and linked only from the locked Design System page and the "request sent" screen; it is not in the sitemap.
+// Public and linked only from the locked Design System page; it is not in the sitemap.
 // It has no `noindex` (the owner decides that), so a search engine that finds the link may still list it.
 export const metadata = projectMetadata({
   title: FRAMEWORK.title,
