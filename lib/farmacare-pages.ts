@@ -34,11 +34,11 @@ export type Col = { title: string; text: string };
 export type Glance = { label: string; value: string; span?: boolean }[];
 
 export const OCR = {
-  eyebrow: "Farmacare · Product Designer",
+  eyebrow: "Farmacare · Lead Product Designer",
   title: "Farmacare OCR",
   lede: "A photo of a supplier invoice becomes a draft the owner can check line by line. Entering an invoice now takes about half the time.",
   glance: [
-    { label: "Role", value: "Product Designer" },
+    { label: "Role", value: "Lead Product Designer" },
     { label: "Scope", value: "Interaction design, V1 to V3" },
     { label: "Team", value: "PM, tech lead, developers, QA" },
     { label: "Platform", value: "Web, tablet, mobile web" },
