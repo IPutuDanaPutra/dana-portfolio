@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
-import { DS_FRAMEWORK_PATH, DS_OPEN_PATH, DS_PATH } from "@/lib/farmacare-pages";
+import { DS_OPEN_PATH, DS_PATH } from "@/lib/farmacare-pages";
 
 // The access card of the locked brief: one password field. The password is checked on the server
-// (app/work/farmacare-design-system/unlock); it is never kept, logged or sent anywhere else. Nobody can ask for
-// access here: whoever has no password is sent to the open case study, so nothing is collected.
+// (app/work/farmacare-design-system/unlock); it is never kept, logged or sent anywhere else. Nobody asks for access
+// here: the line above the card sends whoever has no password to the open case study under it.
 
 const WRONG = "That password does not match. Please check it and try again.";
 
@@ -54,12 +53,9 @@ export function AccessGate() {
         </span>
         <div>
           <h3 id="access-title">Password protected</h3>
-          <p>The live system is shared with the team and its collaborators.</p>
+          <p>Enter the password you received to open the live system.</p>
         </div>
       </div>
-      <p className="pj-access-text">
-        Enter the password you received to explore the components, tokens and documentation.
-      </p>
       <form onSubmit={unlock} noValidate>
         <label htmlFor="ds-password">Password</label>
         <div className="pj-access-row">
@@ -100,15 +96,6 @@ export function AccessGate() {
           {wrong ? WRONG : null}
         </p>
       </form>
-      <div className="pj-access-foot">
-        <span>Do not have a password?</span>
-        <Link className="pj-link" href={DS_FRAMEWORK_PATH} data-cursor-text="Read the case study">
-          Read the case study
-          <svg {...icon} strokeWidth={1.8}>
-            <path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" />
-          </svg>
-        </Link>
-      </div>
     </section>
   );
 }

@@ -193,7 +193,7 @@ export const DS_LOCKED = {
   },
   deeper: {
     title: "Go deeper",
-    sub: "The live system is for the Farmacare team. The story behind it is open.",
+    sub: "The live system is for the Farmacare team. No password? Read the story behind it below.",
   },
   framework: {
     title: "From style guide to AI teammate",
