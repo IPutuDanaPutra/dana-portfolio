@@ -384,6 +384,39 @@
 /* what people said (hidden until the owner agrees; see SHOW_TESTIMONIALS). Each picture shows whole, at its own
    ratio, never cropped or letterboxed: the two portrait ones share a row in columns sized by their ratios (0.68 and
    0.79 of 1072 and 1158 high, 728 and 916 wide), which makes both exactly as tall; the wide one runs under them. */
+/* the section is a panel: a hairline, 28px corners and the site's grain rising from its foot (as in the closing card),
+   the cards float on it with the gentle shadow, and a big ink quotation mark opens it. Drawn by CSS, so it is no text. */
+.pj-said-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 6) calc(var(--spacing) * 6);
+  border: 1px solid var(--color-rule);
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+}
+.pj-said-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
+.pj-said-section h2::before {
+  content: "\201C";
+  display: block;
+  height: calc(var(--spacing) * 10);
+  margin-bottom: calc(var(--spacing) * 2);
+  font-size: 5rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 20);
+  letter-spacing: 0;
+  color: var(--color-ink);
+}
 .pj-said {
   display: grid;
   grid-template-columns: 0.68fr 0.79fr;
@@ -778,6 +811,10 @@ body:has(.pj-sheet[open]) {
   }
   .pj-numeral {
     font-size: 3.5rem;
+  }
+  .pj-said-section {
+    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+    border-radius: calc(var(--spacing) * 6);
   }
   .pj-said {
     grid-template-columns: 1fr;

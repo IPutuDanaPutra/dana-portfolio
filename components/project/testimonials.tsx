@@ -5,7 +5,7 @@ import { SHOW_TESTIMONIALS, SHARED, TESTIMONIALS } from "@/lib/farmacare-pages";
 export function Testimonials() {
   if (!SHOW_TESTIMONIALS) return null;
   return (
-    <section className="pj-wide pj-section" aria-labelledby="said-title">
+    <section className="pj-wide pj-section pj-said-section" aria-labelledby="said-title">
       <h2 id="said-title">{SHARED.testimonialsTitle}</h2>
       <p className="pj-sub">{SHARED.testimonialsSub}</p>
       <ul className="pj-said">
