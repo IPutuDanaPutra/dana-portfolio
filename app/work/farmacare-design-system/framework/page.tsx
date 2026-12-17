@@ -30,6 +30,10 @@ export const metadata = projectMetadata({
   title: FRAMEWORK.title,
   description: FRAMEWORK.lede,
   path: DS_FRAMEWORK_PATH,
+  image: {
+    stem: "design-system-framework",
+    alt: "Before and after: every idea waits for one designer, then every idea runs through the design system.",
+  },
 });
 
 type Props = { searchParams: Promise<{ project?: string | string[]; image?: string | string[] }> };
