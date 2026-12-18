@@ -52,7 +52,8 @@ const recommendations: Testimonial[] = [
       "Dana is a hard worker with out-of-the-box thinking. His art sense is vital to the running of the Media Division in Sekolah Tanpa Gedung. With his design abilities, Sekolah Tanpa Gedung was able to upload various flyers or videos on social media.",
     ],
     who: "Gio Arjuna",
-    role: "Litigation Head, PT Bank Oke Indonesia Tbk",
+    // non-breaking spaces keep the company name whole when the line wraps after the comma
+    role: "Litigation Head, PT\u00A0Bank\u00A0Oke\u00A0Indonesia\u00A0Tbk",
     face: face("gio-arjuna"),
   },
   {
@@ -63,7 +64,7 @@ const recommendations: Testimonial[] = [
       "I highly recommend Dana for his outstanding ability to transform concepts into visually compelling and user-friendly products.",
     ],
     who: "I Putu Bagus Merta Sentana",
-    role: "Senior Software Engineer, Wine Adore Singapore",
+    role: "Senior Software Engineer, Wine\u00A0Adore\u00A0Singapore",
     face: face("i-putu-bagus-merta-sentana"),
   },
   {
@@ -130,7 +131,8 @@ const chat: Testimonial = {
     height: liveChat.h,
     alt: liveChat.alt,
   },
-  who: "Underdogs Indonesia",
+  who: "Various event participants",
+  role: "Underdogs Indonesia",
 };
 // Kania's LinkedIn message, typed like the recommendations; her photo is cropped from the screenshot of that message (her
 // LinkedIn profile needs a sign-in), so the owner may replace it with the one from her profile.
@@ -142,7 +144,7 @@ const kania: Testimonial = {
     "thank you bgt insightnya mas, makin pede aku hehehe",
   ],
   who: "Kania Benada Septiani",
-  role: "Underdogs Indonesia",
+  role: "Vallidge Consulting",
   face: face("kania-benada-septiani"),
 };
 
@@ -155,10 +157,11 @@ export function testimonials(): Testimonial[] {
   );
 }
 
-/** The width of a typed card follows the length of the words; the type size follows it too (all cards are as tall). */
-export function sizeOf(words: string[]): "m" | "s" | "xs" | "xl" {
+/** Typed cards use two type sizes only: short words (Gio's, Kania's) are `l`, large; the recommendations are `m` (16px,
+ *  460px wide) and, for the very longest, `xl` (16px, 540px wide: a wider card, not smaller type). */
+export function sizeOf(words: string[]): "l" | "m" | "xl" {
   const n = words.join(" ").length;
-  return n <= 200 ? "m" : n <= 320 ? "s" : n <= 520 ? "xs" : "xl";
+  return n <= 300 ? "l" : n <= 600 ? "m" : "xl";
 }
 
 /** A screenshot card's width follows its shape. */
