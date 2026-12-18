@@ -30,7 +30,7 @@ function Card({ item, copy }: { item: Testimonial; copy: boolean }) {
         <figcaption className="voice-foot" data-bare="">
           <span className="voice-who">
             <span className="voice-name">{item.who}</span>
-            <span className="voice-role">{item.role}</span>
+            {item.role ? <span className="voice-role">{item.role}</span> : null}
           </span>
         </figcaption>
       </figure>
@@ -44,21 +44,15 @@ function Card({ item, copy }: { item: Testimonial; copy: boolean }) {
         ))}
       </blockquote>
       <figcaption className="voice-foot">
-        {item.face ? (
-          // eslint-disable-next-line @next/next/no-img-element -- the writer's 80px photo, shown at 40px
-          <img
-            className="voice-avatar"
-            src={item.face}
-            alt=""
-            width={40}
-            height={40}
-            decoding="async"
-          />
-        ) : (
-          <span className="voice-avatar voice-initial" aria-hidden="true">
-            {item.initial}
-          </span>
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element -- the writer's 80px photo, shown at 40px */}
+        <img
+          className="voice-avatar"
+          src={item.face}
+          alt=""
+          width={40}
+          height={40}
+          decoding="async"
+        />
         <span className="voice-who">
           <span className="voice-name">{item.who}</span>
           <span className="voice-role">{item.role}</span>
