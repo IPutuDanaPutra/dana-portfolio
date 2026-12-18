@@ -16,6 +16,7 @@ import {
   WORK_META_TITLE,
   WORK_PAGE_TITLE,
   WORK_PATH,
+  WORK_SIZES,
 } from "@/lib/work";
 import "./work.css";
 
@@ -75,7 +76,7 @@ export default function WorkPage() {
                 level={2}
                 size={project.layout}
                 ratio={project.layout === "wide" ? "16x9" : "16x10"}
-                sizes="(min-width: 692px) 644px, calc(100vw - 48px)"
+                sizes={WORK_SIZES[project.layout]}
                 priority={i === 0}
               />
             </li>

@@ -83,6 +83,9 @@
   padding: calc(var(--spacing) * 5) 0;
   border-block: 1px solid var(--color-rule);
 }
+.pj-glance[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .pj-glance > div {
   min-width: 0;
 }
@@ -493,6 +496,161 @@
   color: var(--color-ink-soft);
 }
 
+/* "Live on the App Store and Google Play": the closing card, built like the work cards (same cover, same fluid melt,
+   same hairline and shadow). The title sits on the melt's last 12px, centered; under it the two official badges,
+   equal height, centered as a pair with a 24px gap, with no box around them, and a light pill with Wine Adore's wordmark */
+.pj-live {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
+}
+.pj-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pj-live-body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  margin-top: calc(var(--spacing) * -3);
+  padding: 0 calc(var(--spacing) * 8) calc(var(--spacing) * 10);
+}
+.pj .pj-live h2 {
+  text-align: center;
+  text-wrap: balance;
+}
+.pj-stores {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * 8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pj-store {
+  display: block;
+  border-radius: calc(var(--spacing) * 3);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.35s ease;
+}
+/* the badges keep their own look; both are 56px high (Apple and Google ask for the same height side by side) */
+.pj-store img {
+  display: block;
+  width: auto;
+  height: calc(var(--spacing) * 14);
+}
+.pj-site {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 12);
+  margin-top: calc(var(--spacing) * 6);
+  padding: 0 calc(var(--spacing) * 2) 0 calc(var(--spacing) * 5);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  text-decoration: none;
+  box-shadow:
+    0 10px 22px -8px rgb(0 0 0 / 0.26),
+    0 2px 6px rgb(0 0 0 / 0.08),
+    0 0 0 0.5px rgb(0 0 0 / 0.14);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+/* wide: the wordmark, a hairline and the invitation on one line; on phones the label sits under the wordmark */
+.pj-site-text {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  min-width: 0;
+}
+.pj-site-text img {
+  display: block;
+  width: auto;
+  height: calc(var(--spacing) * 4);
+}
+.pj-site-label {
+  padding-left: calc(var(--spacing) * 4);
+  border-left: 1px solid var(--color-rule);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.02em;
+}
+.pj-store-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
+  transition: background-color 0.25s ease;
+}
+.pj-store-go svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  stroke: currentColor;
+  fill: none;
+  transition: translate 0.25s ease;
+}
+.pj-store:focus-visible,
+.pj-site:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .pj-store:hover,
+  .pj-store:focus-visible {
+    translate: 0 calc(var(--spacing) * -1);
+    filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.22));
+  }
+  .pj-site:hover,
+  .pj-site:focus-visible {
+    translate: 0 calc(var(--spacing) * -0.5);
+    box-shadow: 0 14px 24px -14px rgb(0 0 0 / 0.4);
+  }
+  .pj-site:hover .pj-store-go,
+  .pj-site:focus-visible .pj-store-go {
+    background: var(--color-link);
+  }
+  .pj-site:hover svg {
+    translate: 2px -2px;
+  }
+}
+
+/* the note on what shipped: quiet, flat, no icon and no accent; it speaks as the team */
+.pj-note {
+  margin-top: calc(var(--spacing) * 14);
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid #ebe9e4;
+  border-radius: calc(var(--spacing) * 5);
+  background: #f6f5f2;
+}
+.pj .pj-note h2 {
+  font-size: 0.9375rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.018em;
+}
+.pj-note .pj-p {
+  margin: calc(var(--spacing) * 2) 0 0;
+  font-size: 0.9375rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.018em;
+}
+
 /* the end of a page: Read next, Go deeper, Applied in practice */
 .pj-next {
   margin-top: calc(var(--spacing) * 18);
@@ -716,11 +874,13 @@
   .pj-lede {
     font-size: 1.0625rem;
   }
-  .pj-glance {
+  .pj-glance,
+  .pj-glance[data-cols="3"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pj-glance > [data-span="2"] {
-    grid-column: 1 / -1;
+  .pj-glance > [data-span="2"],
+  .pj-glance[data-cols="3"] > :first-child {
+    grid-column: 1 / -1; /* the long first value (a role) takes the row; the other two share the next */
   }
   .pj-section {
     margin-top: calc(var(--spacing) * 12);
@@ -747,6 +907,44 @@
   .pj-said {
     grid-template-columns: 1fr;
   }
+  .pj-live {
+    border-radius: calc(var(--spacing) * 6);
+  }
+  .pj-live-body {
+    padding: 0 calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+  }
+  .pj-stores {
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing) * 5);
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .pj-store img {
+    height: calc(var(--spacing) * 12);
+  }
+  .pj-site {
+    width: 100%;
+    justify-content: space-between;
+    height: calc(var(--spacing) * 16);
+    padding: 0 calc(var(--spacing) * 4) 0 calc(var(--spacing) * 5);
+    border-radius: calc(var(--spacing) * 5);
+  }
+  .pj-site-text {
+    display: grid;
+    gap: calc(var(--spacing) * 1);
+  }
+  .pj-site-label {
+    padding-left: 0;
+    border-left: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: #767676; /* 4.5:1, as .pj-next-sub */
+  }
+  .pj-note {
+    margin-top: calc(var(--spacing) * 10);
+    padding: calc(var(--spacing) * 5);
+  }
   .pj-access {
     padding: calc(var(--spacing) * 5);
   }
@@ -759,6 +957,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pj-pill,
+  .pj-store,
+  .pj-site,
+  .pj-store-go,
+  .pj-store-go svg,
   .pj-reveal {
     transition: none;
   }

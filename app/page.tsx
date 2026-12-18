@@ -29,10 +29,10 @@ import {
 } from "@/lib/content";
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
 import { SLIDES_DESCRIPTION, SLIDES_TITLE, slideDecks } from "@/lib/slide-decks";
-import { featuredWork, WORK_DESCRIPTION, WORK_PATH, WORK_TITLE } from "@/lib/work";
+import { featuredWork, WORK_DESCRIPTION, WORK_PATH, WORK_SIZES, WORK_TITLE } from "@/lib/work";
 
 export default function Home() {
-  const selectedWork = featuredWork(); // empty (no section) until two projects are published
+  const selectedWork = featuredWork(); // empty (no section) until three projects are published
   return (
     <>
       <EdgeFade edge="top" />
@@ -96,12 +96,12 @@ export default function Home() {
             <SectionHeader title={WORK_TITLE} description={WORK_DESCRIPTION} />
             <ul className="work-grid">
               {selectedWork.map((project) => (
-                <li key={project.slug} data-size="wide">
+                <li key={project.slug} data-size={project.layout}>
                   <WorkCard
                     project={project}
                     ratio="16x9"
-                    size="wide"
-                    sizes="(min-width: 692px) 644px, calc(100vw - 48px)"
+                    size={project.layout}
+                    sizes={WORK_SIZES[project.layout]}
                   />
                 </li>
               ))}

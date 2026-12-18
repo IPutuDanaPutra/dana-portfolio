@@ -52,9 +52,9 @@ export const Paragraphs = ({ items }: { items: readonly string[] }) =>
     </p>
   ));
 
-/** The row under the title: role, scope, team... Two columns on phones. */
+/** The row under the title: role, scope, team... Four columns (three when it holds three items); two on phones. */
 export const GlanceRow = ({ items }: { items: Glance }) => (
-  <dl className="pj-glance">
+  <dl className="pj-glance" data-cols={items.length}>
     {items.map((item) => (
       <div key={item.label} data-span={item.span ? "2" : undefined}>
         <dt>{item.label}</dt>
