@@ -197,7 +197,7 @@ next to each page's copy: `samsungVoice` (`lib/samsung-case-study.ts`) and `gema
 
 ## Full screen on phones (viewport and safe areas)
 
-`app/layout.tsx` exports `viewport` (`viewport-fit=cover`, `themeColor` `#ffffff`, `colorScheme` light). `globals.css`: `html` white with `text-size-adjust: 100%`; `body` pads itself with `env(safe-area-inset-*)` and has `min-height: 100dvh` (after a `100vh` fallback); `.edge-fade.top/.bottom` are taller by the inset; `.work-viewer` pads with `max(its own, inset)`. Any new fixed element that touches a screen edge must add the matching inset. The insets are 0 on desktop and in portrait Safari with its toolbars, so only a notch phone in landscape (or a Home Screen app) sees them. Test with Chrome's `Emulation.setSafeAreaInsetsOverride`.
+`app/layout.tsx` exports `viewport` (`viewport-fit=cover`, `themeColor` `#ffffff`, `colorScheme` light). `globals.css`: `html` white with `text-size-adjust: 100%`; `body` pads itself with `env(safe-area-inset-*)` and has `min-height: 100dvh` (after a `100vh` fallback); `.edge-fade.top/.bottom` are taller by the inset; `.work-viewer` pads with `max(its own, inset)`. Any new fixed element that touches a screen edge must add the matching inset, and on touch screens should not touch the edge at all: iOS 26 Safari then treats the strip under its floating toolbar as a surface of its own and the page stops at a hard line above the toolbar. That is why `.edge-fade` and `.pj-progress` are hidden under `(pointer: coarse)`. The insets are 0 on desktop and in portrait Safari with its toolbars, so only a notch phone in landscape (or a Home Screen app) sees them. Test with Chrome's `Emulation.setSafeAreaInsetsOverride`.
 
 ## Selected work (home section, `/work`) and the project pages
 
