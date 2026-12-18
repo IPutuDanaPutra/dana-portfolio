@@ -1541,10 +1541,10 @@ footer {
    own soft shadow, and under it who wrote it; a typed card is the words as written, then who. Widths follow the content:
    a screenshot's shape, a text's length (and its type size). */
 .marquee-voices {
-  --voice-h: calc(var(--spacing) * 105);
+  --voice-h: calc(var(--spacing) * 108);
   --voice-foot: calc(var(--spacing) * 10); /* the foot's content: a 40px face, or two 20px lines */
   --fade: calc(var(--spacing) * 14);
-  --marquee-s: 124s;
+  --marquee-s: 135s;
 }
 /* room above and below the cards for their soft shadow (the strip clips at its box); the negative margins give it back.
    Above, 32px: the cards sit 32px under the header like the posters, and the strip's box starts at the header's foot, so
@@ -1610,6 +1610,9 @@ footer {
 .voice[data-size="xs"] {
   --voice-w: calc(var(--spacing) * 115);
 }
+.voice[data-size="xl"] {
+  --voice-w: calc(var(--spacing) * 135);
+}
 /* the matte: the screenshot centered and whole, as big as the matte allows, with a small, soft shadow of its own that
    ends inside the matte (the matte's padding is more than the shadow reaches) */
 .voice-mat {
@@ -1670,7 +1673,8 @@ footer {
   line-height: calc(var(--spacing) * 7);
   letter-spacing: -0.024em;
 }
-.voice[data-size="xs"] .voice-text {
+.voice[data-size="xs"] .voice-text,
+.voice[data-size="xl"] .voice-text {
   font-size: 1rem;
   line-height: calc(var(--spacing) * 6);
   letter-spacing: -0.02em;
@@ -1722,11 +1726,11 @@ footer {
 @media (max-width: 35.99rem) {
   .marquee-voices {
     --voice-h: calc(
-      var(--spacing) * 128
-    ); /* the longest recommendation, at 15px in a 352px card, needs about 510px */
+      var(--spacing) * 148
+    ); /* the longest recommendation, at 15px in a 352px card, needs about 565px; 592px leaves a little air */
     --voice-foot: calc(var(--spacing) * 15); /* a role may take two lines here */
     --fade: calc(var(--spacing) * 10);
-    --marquee-s: 106s;
+    --marquee-s: 108s;
   }
   .voice[data-kind="shot"][data-shape="portrait"] {
     --voice-w: calc(var(--spacing) * 72);
@@ -1740,7 +1744,8 @@ footer {
   .voice[data-size="s"] {
     --voice-w: calc(var(--spacing) * 80);
   }
-  .voice[data-size="xs"] {
+  .voice[data-size="xs"],
+  .voice[data-size="xl"] {
     --voice-w: calc(var(--spacing) * 88);
   }
   .voice-text::before {
@@ -1757,7 +1762,8 @@ footer {
     font-size: 1.0625rem;
     line-height: calc(var(--spacing) * 6);
   }
-  .voice[data-size="xs"] .voice-text {
+  .voice[data-size="xs"] .voice-text,
+  .voice[data-size="xl"] .voice-text {
     font-size: 0.9375rem;
   }
 }

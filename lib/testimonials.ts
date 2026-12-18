@@ -32,8 +32,8 @@ export type Testimonial =
 
 const face = (slug: string) => `/assets/testimonials/${slug}.webp`;
 
-// The LinkedIn recommendations, typed from the owner's screenshot. LinkedIn cuts two of them with "more" in it (Bagus's
-// and Audi's), so they are given up to their last complete sentence, and the owner needs to paste the rest.
+// The LinkedIn recommendations, in full: Cassiel's, Gio's and the start of Bagus's and Audi's typed from the owner's
+// screenshot, and the rest of those two pasted by the owner (typos such as "posses" are the writer's own).
 const recommendations: Testimonial[] = [
   {
     kind: "text",
@@ -59,7 +59,8 @@ const recommendations: Testimonial[] = [
     kind: "text",
     id: "bagus-merta",
     text: [
-      "I’ve had the pleasure of working closely with Dana on various projects, and he’s an outstanding product designer known for his exceptional focus on crafting top-quality designs. His extensive experience and genuine care for users shine through in every project he undertakes.",
+      "I\u2019ve had the pleasure of working closely with Dana on various projects, and he\u2019s an outstanding product designer known for his exceptional focus on crafting top-quality designs. His extensive experience and genuine care for users shine through in every project he undertakes. Dana possesses a rare talent for seamlessly blending functionality and aesthetics, resulting in products that not only address user pain points but also captivate with their design. His dedication to creating meaningful user experiences sets him apart in the field of product design.",
+      "I highly recommend Dana for his outstanding ability to transform concepts into visually compelling and user-friendly products.",
     ],
     who: "I Putu Bagus Merta Sentana",
     role: "Senior Software Engineer, Wine Adore Singapore",
@@ -69,7 +70,7 @@ const recommendations: Testimonial[] = [
     kind: "text",
     id: "audi-pasuatmadi",
     text: [
-      "I have been working with Dana Putra on various projects and competitions since 2020, and it is always a great experience to work with him. Dana is positive, enthusiastic, eager, and has a good sense of humor as a person.",
+      "I have been working with Dana Putra on various projects and competitions since 2020, and it is always a great experience to work with him. Dana is positive, enthusiastic, eager, and has a good sense of humor as a person. As a professional, he posses a great skill in UI/UX in which he studied and created design systems, design philosophies, and other UI/UX aspects. Other than that, his design is also realistic for the engineering team to follow. It has been an honor to work with him.",
     ],
     who: "Putu Audi Pasuatmadi",
     role: "Senior Software Engineer, Unit4 · Ex-Shopee",
@@ -155,9 +156,9 @@ export function testimonials(): Testimonial[] {
 }
 
 /** The width of a typed card follows the length of the words; the type size follows it too (all cards are as tall). */
-export function sizeOf(words: string[]): "m" | "s" | "xs" {
+export function sizeOf(words: string[]): "m" | "s" | "xs" | "xl" {
   const n = words.join(" ").length;
-  return n <= 200 ? "m" : n <= 320 ? "s" : "xs";
+  return n <= 200 ? "m" : n <= 320 ? "s" : n <= 520 ? "xs" : "xl";
 }
 
 /** A screenshot card's width follows its shape. */
