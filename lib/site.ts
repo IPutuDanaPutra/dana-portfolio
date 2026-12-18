@@ -1,5 +1,5 @@
-// Single source of truth for the production URL. Change it here when the custom domain arrives.
-export const SITE_URL = "https://dana-engineering-portfolio.vercel.app";
+// Single source of truth for the production URL (the custom domain since 2026-12-19; the old vercel.app address redirects to it).
+export const SITE_URL = "https://danaputra.com";
 export const SITE_NAME = "Dana";
 export const EMAIL = "danaputu09@gmail.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/iputudanaputra/";
