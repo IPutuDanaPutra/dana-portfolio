@@ -496,86 +496,93 @@
   color: var(--color-ink-soft);
 }
 
-/* "Live on the App Store and Google Play": a panel like the testimonials' (hairline, 28px corners, the grain blooming
-   from its foot in an ellipse, not a straight line) with three white tiles floating on it, all 80px high: the two
-   official badges, equal height and centered in equal cells, and Wine Adore's wordmark with the link to its site */
+/* "Live on the App Store and Google Play": the closing card, built like the work cards (same cover, same fluid melt,
+   same hairline and shadow). The title sits on the melt's last 12px, centered; under it the two official badges,
+   equal height, centered as a pair with a 24px gap, with no box around them, and a light pill with Wine Adore's wordmark */
 .pj-live {
   position: relative;
-  display: grid;
-  gap: calc(var(--spacing) * 4);
   overflow: hidden;
   isolation: isolate;
-  margin-top: calc(var(--spacing) * 8);
-  padding: calc(var(--spacing) * 6);
-  border: 1px solid var(--color-rule);
   border-radius: calc(var(--spacing) * 7);
   background: #fff;
+  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
 }
-.pj-live::before {
+.pj-live::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: url(/assets/noise.webp);
-  opacity: 0.4;
-  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 120%, #000, transparent 72%);
-  mask-image: radial-gradient(ellipse 80% 90% at 50% 120%, #000, transparent 72%);
+  z-index: 3;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: inherit;
   pointer-events: none;
 }
-.pj-stores {
+.pj-live-body {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--spacing) * 4);
-  margin: 0;
+  justify-items: center;
+  margin-top: calc(var(--spacing) * -3);
+  padding: 0 calc(var(--spacing) * 8) calc(var(--spacing) * 10);
+}
+.pj .pj-live h2 {
+  text-align: center;
+  text-wrap: balance;
+}
+.pj-stores {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * 8) 0 0;
   padding: 0;
   list-style: none;
 }
-.pj-store,
+.pj-store {
+  display: block;
+  border-radius: calc(var(--spacing) * 3);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.35s ease;
+}
+/* the badges keep their own look; both are 56px high (Apple and Google ask for the same height side by side) */
+.pj-store img {
+  display: block;
+  width: auto;
+  height: calc(var(--spacing) * 14);
+}
 .pj-site {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  height: calc(var(--spacing) * 20);
-  border-radius: calc(var(--spacing) * 5);
+  gap: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 12);
+  margin-top: calc(var(--spacing) * 6);
+  padding: 0 calc(var(--spacing) * 2) 0 calc(var(--spacing) * 5);
+  border-radius: 999px;
   background: #fff;
   color: var(--color-ink);
   text-decoration: none;
   box-shadow:
-    0 10px 22px -8px rgb(0 0 0 / 0.2),
-    0 2px 6px rgb(0 0 0 / 0.06),
+    0 10px 22px -8px rgb(0 0 0 / 0.26),
+    0 2px 6px rgb(0 0 0 / 0.08),
     0 0 0 0.5px rgb(0 0 0 / 0.14);
   transition:
     translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 0.35s ease;
 }
-.pj-store {
-  justify-content: center;
-}
-/* the badges keep their own look; both are 48px high (Apple and Google ask for the same height side by side) */
-.pj-store img {
-  display: block;
-  width: auto;
-  height: calc(var(--spacing) * 12);
-}
-.pj-site {
-  justify-content: space-between;
-  gap: calc(var(--spacing) * 4);
-  padding: 0 calc(var(--spacing) * 5) 0 calc(var(--spacing) * 6);
-}
-/* wide: the wordmark on the left, the invitation and the arrow on the right; on phones the label sits under the wordmark */
+/* wide: the wordmark, a hairline and the invitation on one line; on phones the label sits under the wordmark */
 .pj-site-text {
   display: flex;
-  flex: 1;
   align-items: center;
-  justify-content: space-between;
   gap: calc(var(--spacing) * 4);
   min-width: 0;
 }
 .pj-site-text img {
   display: block;
   width: auto;
-  height: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 4);
 }
 .pj-site-label {
+  padding-left: calc(var(--spacing) * 4);
+  border-left: 1px solid var(--color-rule);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: calc(var(--spacing) * 5);
@@ -602,17 +609,18 @@
 .pj-store:focus-visible,
 .pj-site:focus-visible {
   outline: 2px solid var(--color-link);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 @media (hover: hover) {
   .pj-store:hover,
-  .pj-store:focus-visible,
+  .pj-store:focus-visible {
+    translate: 0 calc(var(--spacing) * -1);
+    filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.22));
+  }
   .pj-site:hover,
   .pj-site:focus-visible {
     translate: 0 calc(var(--spacing) * -0.5);
-    box-shadow:
-      0 14px 24px -14px rgb(0 0 0 / 0.4),
-      0 0 0 0.5px rgb(0 0 0 / 0.14);
+    box-shadow: 0 14px 24px -14px rgb(0 0 0 / 0.4);
   }
   .pj-site:hover .pj-store-go,
   .pj-site:focus-visible .pj-store-go {
@@ -900,21 +908,34 @@
     grid-template-columns: 1fr;
   }
   .pj-live {
-    padding: calc(var(--spacing) * 4);
     border-radius: calc(var(--spacing) * 6);
   }
+  .pj-live-body {
+    padding: 0 calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+  }
   .pj-stores {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing) * 5);
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .pj-store img {
+    height: calc(var(--spacing) * 12);
   }
   .pj-site {
+    width: 100%;
+    justify-content: space-between;
+    height: calc(var(--spacing) * 16);
     padding: 0 calc(var(--spacing) * 4) 0 calc(var(--spacing) * 5);
+    border-radius: calc(var(--spacing) * 5);
   }
   .pj-site-text {
     display: grid;
-    justify-content: start;
     gap: calc(var(--spacing) * 1);
   }
   .pj-site-label {
+    padding-left: 0;
+    border-left: 0;
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: -0.012em;

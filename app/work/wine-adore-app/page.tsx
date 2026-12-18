@@ -99,11 +99,7 @@ export default async function WineAdorePage({ searchParams }: Props) {
           {fig(WINE_ADORE.web.pic)}
         </Section>
 
-        <Section id="live" title={WINE_ADORE.live.title}>
-          <Col>
-            <StoreLinks {...WINE_ADORE.live} />
-          </Col>
-        </Section>
+        <StoreLinks {...WINE_ADORE.live} />
 
         <Col>
           <aside className="pj-note" aria-labelledby="note-title">
