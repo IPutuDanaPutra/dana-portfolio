@@ -1689,7 +1689,7 @@ footer {
   }
 }
 
-/* Selected work (home) and the /work gallery: the cover on top, a frosted, noisy band that carries its lower edge
+/* Selected work (home) and the /work gallery: the cover on top, a frosted, noisy melt of its lower edge
    into the white, then the title, round ink arrow and (home only) one sentence. Same card, shadow and hover as the
    deck cards. The grid is wide cards across both columns and half cards in pairs (equal height: the grid stretches
    both cells and the card fills its cell). */
@@ -1751,20 +1751,18 @@ footer {
 .work-cover[data-ratio="16x10"] img {
   aspect-ratio: 16 / 10;
 }
-/* the band is baked 960x96 and shown at its own 10:1 (never stretched): 69px under the wide card, about 34px in
-   a half card. The title starts on its last 12px, which is already 90% white */
+/* the melt is baked 960x160 and shown at its own 6:1 (never stretched): 107px under the wide card, 52px in a half
+   card. Its first 88/960 of the card's width lies over the cover's last rows (the percentage margin is that, of the
+   card's width) and is the same picture, blurred more and more, so there is no seam and no mask; the white arrives
+   along a wavy line and the title starts on its last 12px, which is pure white */
 .work-frost img {
   height: auto;
-  aspect-ratio: 10 / 1;
+  aspect-ratio: 6 / 1;
 }
-/* the band slides 24px up over the cover and fades in over those 24px, so the cover's lower edge (a phone, a card
-   cut by the frame) melts into the frost instead of ending in a straight line */
 .work-frost {
   position: relative;
   z-index: 1;
-  margin-top: calc(var(--spacing) * -6);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--spacing) * 6));
-  mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--spacing) * 6));
+  margin-top: -9.1667%;
 }
 .work-copy {
   position: relative;

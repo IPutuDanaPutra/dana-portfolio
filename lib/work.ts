@@ -86,7 +86,7 @@ export const workUrl = (p: WorkProject) =>
 
 // Pictures are public/assets/work/<art>-<kind>-<ratio>-<width>.(avif|webp), baked from the cover exports by
 // docs/tools/bake-work-cards.py: the 16:9 cover (home cards and wide tiles), the 16:10 one (half tiles), and the
-// thin frosted band under each (stretched to the card's width).
+// frosted melt under each (the cover's last rows blurred into white; shown at the card's width, 6:1).
 export type Ratio = "16x9" | "16x10";
 export const COVER_WIDTHS: Record<Ratio, readonly number[]> = {
   "16x9": [480, 960, 1920],
@@ -103,4 +103,4 @@ export const workCoverSet = (art: string, ratio: Ratio, ext: "avif" | "webp") =>
 export const workCover = (art: string, ratio: Ratio) =>
   `${file(art, `cover-${ratio}-${COVER_WIDTHS[ratio][1]}`)}.webp`;
 export const workFrost = (art: string, ratio: Ratio, ext: "avif" | "webp") =>
-  `${file(art, `frost-${ratio}`)}.${ext}`;
+  `${file(art, `frost-fluid-${ratio}`)}.${ext}`;

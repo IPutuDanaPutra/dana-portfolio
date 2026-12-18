@@ -11,7 +11,7 @@ import {
 import { Icon } from "../icon";
 
 /** A project on the home page ("Selected work") and on /work, built like the deck cards and Mentoring stories:
- *  the whole cover on top (never cropped), a frosted, noisy band that carries its lower edge into the white,
+ *  the whole cover on top (never cropped) that melts into the white through a frosted, noisy glass,
  *  and under it the title, a round ink arrow (Apple blue on hover). The
  *  whole card is one link: the project page, or Behance in a new tab. */
 export function WorkCard({
@@ -64,7 +64,7 @@ export function WorkCard({
           src={workFrost(project.art, ratio, "webp")}
           alt=""
           width={960}
-          height={96}
+          height={160}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
         />

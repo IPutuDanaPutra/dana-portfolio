@@ -4,7 +4,8 @@ import { WORK_PATH } from "./work";
 // The copy and pictures of the Wine Adore App page, from the owner's handoff of 2026-12-18. The copy is final
 // (verbatim, first person except the note, which speaks as the team): change a string only when the owner says so.
 // Pictures are baked by docs/tools/bake-project-images.py into public/assets/work/. The only strings that are not
-// from the package are the alt texts of the three decision pictures (they have no caption).
+// from the package are the alt texts of the three decision pictures (they have no caption). The store badges are
+// the official files (Apple's and Google's marketing resources, self-hosted in public/assets/badges/).
 
 export const WINE_ADORE_PATH = `${WORK_PATH}/wine-adore-app`;
 
@@ -153,8 +154,9 @@ export const WINE_ADORE = {
   },
   live: {
     title: "Live on the App Store and Google Play",
-    appStore: "App Store",
-    googlePlay: "Google Play",
+    // The badges' own wording (their alt text); "Visit wineadore.com" is the owner's.
+    appStore: "Download on the App Store",
+    googlePlay: "Get it on Google Play",
     website: "Visit wineadore.com",
   },
   note: {
