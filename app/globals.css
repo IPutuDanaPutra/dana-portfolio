@@ -1535,18 +1535,19 @@ footer {
   }
 }
 
-/* Wall of testimonials (home): the real screenshot of each message, whole, on a card like the work cards (hairline, 28px
-   corners, the gentle shadow), then the same fluid melt under it (never over it: a screenshot's last lines stay
-   readable), then the quote in English when there is one, and who wrote it. The two columns are 0.68 : 0.79, the ratio of
-   the first two screenshots, so those two are exactly as tall; the tall one (c) stands beside the two (d, e) that stack,
-   and the grid stretches d and e to its height. One column on phones, in reading order. */
+/* Wall of testimonials (home): a bento. The feature (f) opens it: one of the owner's English quotes in large type with the
+   screenshot it reads. Then the real screenshots, whole, on cards like the work cards (hairline, 28px corners, the
+   gentle shadow) with the fluid melt under them (never over a screenshot: its last lines stay readable); a and b are as
+   tall as each other (the columns are 0.68 : 0.79, the ratio of their screenshots); the second quote (q) is a type panel
+   beside its screenshot (c) and stretches to it; the wide screenshot (e) closes. One column on phones, in reading order. */
 .wall-grid {
   display: grid;
   grid-template-columns: 0.68fr 0.79fr;
   grid-template-areas:
+    "f f"
     "a b"
-    "c d"
-    "c e";
+    "c q"
+    "e e";
   gap: calc(var(--spacing) * 4);
   margin: 0;
   padding: 0;
@@ -1554,6 +1555,9 @@ footer {
 }
 .wall-grid > li {
   min-width: 0;
+}
+.wall-grid > li[data-area="f"] {
+  grid-area: f;
 }
 .wall-grid > li[data-area="a"] {
   grid-area: a;
@@ -1564,13 +1568,14 @@ footer {
 .wall-grid > li[data-area="c"] {
   grid-area: c;
 }
-.wall-grid > li[data-area="d"] {
-  grid-area: d;
+.wall-grid > li[data-area="q"] {
+  grid-area: q;
 }
 .wall-grid > li[data-area="e"] {
   grid-area: e;
 }
-.wall-card {
+.wall-card,
+.wall-panel {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1583,7 +1588,8 @@ footer {
   box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
   font-family: var(--font-system);
 }
-.wall-card::after {
+.wall-card::after,
+.wall-panel::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1613,26 +1619,23 @@ footer {
   object-fit: cover;
   object-position: top;
 }
-/* the caption starts on the melt's last 12px, which is pure white */
-.wall-cap {
+/* the wide card keeps the melt's own 6:1 (107px): at 48px only its dark top would show, and the caption would sit on it */
+.wall-grid > li[data-area="e"] .wall-frost img {
+  height: auto;
+  aspect-ratio: 6 / 1;
+}
+/* the caption of a screenshot starts on the melt's last 12px, which is pure white */
+.wall-card .wall-cap {
   position: relative;
   z-index: 2;
   flex: 1;
-  display: grid;
-  align-content: start;
-  gap: calc(var(--spacing) * 1);
   margin-top: calc(var(--spacing) * -3);
   padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
 }
-.wall-quote {
-  display: block;
-  margin-bottom: calc(var(--spacing) * 2);
-  font-size: 0.9375rem;
-  line-height: calc(var(--spacing) * 6);
-  letter-spacing: -0.018em;
-  color: #3c3c3c;
-  text-wrap: pretty;
-  quotes: none;
+.wall-cap {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--spacing) * 1);
 }
 .wall-who {
   font-size: 0.9375rem;
@@ -1647,10 +1650,80 @@ footer {
   letter-spacing: -0.012em;
   color: #767676; /* 4.5:1, as the project pages' sub lines */
 }
+/* a quote panel: the grain of the closing cards blooming from its foot, a big ink quotation mark drawn by CSS (it is
+   no text), the quote in large, tight type, who and what under it */
+.wall-panel {
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 6) calc(var(--spacing) * 6);
+}
+.wall-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  opacity: 0.4;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 118%, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 118%, #000, transparent 72%);
+  pointer-events: none;
+}
+.wall-big {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 8);
+  letter-spacing: -0.034em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+.wall-big::before {
+  content: "\201C";
+  display: block;
+  height: calc(var(--spacing) * 10);
+  margin-bottom: calc(var(--spacing) * 2);
+  font-size: 5rem;
+  line-height: calc(var(--spacing) * 20);
+  letter-spacing: 0;
+}
+.wall-panel .wall-cap {
+  margin-top: calc(var(--spacing) * 5);
+}
+/* the beside-quote stands in the middle of its tall panel, and who wrote it is pinned to the foot */
+.wall-panel:not([data-feature]) {
+  justify-content: space-between;
+}
+.wall-panel:not([data-feature]) .wall-big {
+  font-size: 2.125rem;
+  line-height: calc(var(--spacing) * 10);
+  letter-spacing: -0.04em;
+}
+.wall-panel:not([data-feature]) .wall-cap {
+  margin-top: calc(var(--spacing) * 6);
+}
+/* the feature: the largest type of the wall */
+.wall-panel[data-feature] {
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 8);
+}
+.wall-panel[data-feature] .wall-big {
+  max-width: 24ch;
+  font-size: 2rem;
+  line-height: calc(var(--spacing) * 10);
+  letter-spacing: -0.038em;
+}
 @media (max-width: 40rem) {
   .wall-grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "a" "b" "c" "d" "e";
+    grid-template-areas: "f" "a" "b" "c" "q" "e";
+  }
+  .wall-panel,
+  .wall-panel[data-feature] {
+    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 5);
+  }
+  .wall-panel[data-feature] .wall-big {
+    font-size: 1.625rem;
+    line-height: calc(var(--spacing) * 8);
+  }
+  .wall-big {
+    font-size: 1.5rem;
   }
 }
 
