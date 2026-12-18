@@ -144,7 +144,7 @@ const kania: Testimonial = {
     "thank you bgt insightnya mas, makin pede aku hehehe",
   ],
   who: "Kania Benada Septiani",
-  role: "Vallidge Consulting",
+  role: "UI/UX Designer, Vallidge\u00A0Consulting",
   face: face("kania-benada-septiani"),
 };
 
