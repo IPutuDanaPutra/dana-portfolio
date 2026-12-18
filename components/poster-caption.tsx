@@ -31,7 +31,7 @@ export function PosterCaption() {
   // instead of re-uploading all of it, which froze the strip for about 0.3 s at the first hover after
   // a scroll. Far from the strip, or without a mouse, it stays hidden and costs nothing.
   useEffect(() => {
-    const strip = document.querySelector(".marquee");
+    const strip = document.querySelector(".marquee[data-posters]");
     if (!strip || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const watch = new IntersectionObserver(([entry]) => setNear(!!entry?.isIntersecting), {
       rootMargin: "50% 0px",
@@ -42,7 +42,7 @@ export function PosterCaption() {
 
   useEffect(() => {
     if (!near || !armed) return;
-    const strip = document.querySelector(".marquee");
+    const strip = document.querySelector(".marquee[data-posters]");
     const frame = requestAnimationFrame(() => refreshGlass(strip));
     return () => cancelAnimationFrame(frame);
   }, [near, armed]);

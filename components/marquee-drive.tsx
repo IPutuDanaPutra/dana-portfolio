@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { advance, ease } from "@/lib/drift";
 
 const SPEED = 28; // px/s, the strip's cruising speed
 const EASE_S = 0.45; // time constant: about 95% stopped (or back up to speed) after three of these
 const MAX_STEP_MS = 64; // a hitch must not move the strip or snap the ease in one big step
 
-/** Drives the poster strip: it drifts at SPEED, slows to a stop under the pointer or keyboard focus and
+/** Drives the drifting strip it sits in (the posters, the testimonials): it drifts at SPEED, slows to a stop under the pointer or keyboard focus and
  *  eases back up to speed on leaving. The position is plain state here, written as the track's transform
  *  each frame, so nothing in the browser (a CSS animation's clock, its playback rate, a layer change on
  *  hover) can rewind it to the first poster, which an animation-based version did on the owner's machine
@@ -15,8 +15,9 @@ const MAX_STEP_MS = 64; // a hitch must not move the strip or snap the ease in o
  *  hover pause stops it); with reduced motion this does nothing and the strip is a plain scroll. It only
  *  runs while the strip is on screen and the tab is visible. */
 export function MarqueeDrive() {
+  const mark = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const marquee = document.querySelector<HTMLElement>(".marquee");
+    const marquee = mark.current?.closest<HTMLElement>(".marquee");
     const track = marquee?.querySelector<HTMLElement>(".marquee-track");
     const set = track?.querySelector<HTMLElement>(".marquee-set");
     if (!marquee || !track || !set || matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -87,5 +88,5 @@ export function MarqueeDrive() {
     };
   }, []);
 
-  return null;
+  return <span ref={mark} hidden />;
 }

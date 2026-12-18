@@ -1535,77 +1535,31 @@ footer {
   }
 }
 
-/* Wall of testimonials (home): one row of cards, all the same kind, built like the Mentoring stories (`.stories`): a native
-   scroller that snaps the current card to the center, the neighbors smaller and fainter, the glass dots under it. A card
-   is what was written, in full and as typed, then a hairline and who wrote it (a face, an organization's mark or an
-   initial), where they work, and the logos in gray. All cards are as tall as the tallest, and the type size follows the
-   length of the words (short ones large), so a short card is a poster and the longest recommendation reads comfortably; the mark and the first line sit at the same
-   place in every card. */
-.voices {
-  --voice-w: min(calc(100vw - var(--spacing) * 16), calc(var(--spacing) * 120));
-  margin-inline: calc(var(--spacing) * -6);
-  font-family: var(--font-system);
-}
-.voices-track {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  padding: calc(var(--spacing) * 3) calc(50% - var(--voice-w) / 2) calc(var(--spacing) * 10);
-  margin-bottom: calc(var(--spacing) * -4);
-  border-radius: calc(var(--spacing) * 8);
-}
-.voices-track::-webkit-scrollbar {
-  display: none;
-}
-.voices-track:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: calc(var(--spacing) * -1);
-}
-.voices-track > ul {
-  display: flex;
-  gap: calc(var(--spacing) * 4);
-  width: max-content;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.voices-track > ul > li {
-  display: flex;
-  flex: none;
-  width: var(--voice-w);
-  scroll-snap-align: center;
+/* Wall of testimonials (home): cards drifting sideways like the poster strip (`.marquee`, the same two-set loop, the same
+   28px/s and the same ease to a stop under the pointer; the duration below is the width of one set over 28). All cards
+   are one height and none is cropped. A screenshot card is a calm matte (a warm gray) holding the screenshot whole with its
+   own soft shadow, and under it who wrote it; a typed card is the words as written, then who. Widths follow the content:
+   a screenshot's shape, a text's length (and its type size). */
+.marquee-voices {
+  --voice-h: calc(var(--spacing) * 105);
+  --marquee-s: 124s;
 }
 .voice {
   position: relative;
   display: flex;
-  flex: 1;
   flex-direction: column;
+  box-sizing: border-box;
+  width: var(--voice-w);
+  height: var(--voice-h);
   margin: 0;
-  padding: calc(var(--spacing) * 7);
+  padding: calc(var(--spacing) * 5);
   overflow: hidden;
   isolation: isolate;
   border-radius: calc(var(--spacing) * 7);
   background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
-  opacity: 0.5;
-  transform: scale(0.92);
-  transition:
-    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.5s ease,
-    box-shadow 0.5s ease;
+  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
+  font-family: var(--font-system);
 }
-.voice[data-current="true"] {
-  opacity: 1;
-  transform: none;
-  box-shadow:
-    0 24px 40px -16px rgb(0 0 0 / 0.22),
-    0 8px 16px -8px rgb(0 0 0 / 0.1);
-}
-.voices-track > ul > li:has(.voice[data-current="false"]) {
-  cursor: pointer;
-}
-/* the gray hairline over the card, a pseudo-element so nothing moves (as .story) */
 .voice::after {
   content: "";
   position: absolute;
@@ -1615,26 +1569,64 @@ footer {
   border-radius: inherit;
   pointer-events: none;
 }
-/* the grain of the closing cards blooming from the foot of the card */
-.voice::before {
+/* the grain of the closing cards blooming from the foot of a typed card */
+.voice[data-kind="text"]::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: url(/assets/noise.webp);
   opacity: 0.4;
-  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 112%, #000, transparent 72%);
-  mask-image: radial-gradient(ellipse 80% 55% at 50% 112%, #000, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 45% at 50% 112%, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 45% at 50% 112%, #000, transparent 72%);
   pointer-events: none;
 }
-/* the words: a big ink quotation mark drawn by CSS (it is no text), then every paragraph as it was typed; the mark and
-   the first line sit at the same place in every card */
+.voice[data-kind="shot"][data-shape="portrait"] {
+  --voice-w: calc(var(--spacing) * 76);
+}
+.voice[data-kind="shot"][data-shape="wide"] {
+  --voice-w: calc(var(--spacing) * 112);
+}
+.voice[data-size="m"] {
+  --voice-w: calc(var(--spacing) * 85);
+}
+.voice[data-size="s"] {
+  --voice-w: calc(var(--spacing) * 98);
+}
+.voice[data-size="xs"] {
+  --voice-w: calc(var(--spacing) * 115);
+}
+/* the matte: the screenshot centered and whole, shown as big as the matte allows, with its own soft shadow */
+.voice-mat {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  padding: calc(var(--spacing) * 4);
+  border-radius: calc(var(--spacing) * 5);
+  background: #f4f3f0;
+}
+.marquee-voices .voice-mat img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  /* the card's height less its padding, the foot and the matte's padding */
+  max-height: calc(var(--voice-h) - var(--spacing) * 46);
+  border-radius: calc(var(--spacing) * 3);
+  background: transparent;
+  box-shadow:
+    0 14px 26px -12px rgb(0 0 0 / 0.35),
+    0 0 0 1px rgb(0 0 0 / 0.06);
+}
+/* the words: a big ink quotation mark drawn by CSS (it is no text), then every paragraph as it was typed */
 .voice-text {
   display: grid;
   flex: 1;
   align-content: start;
   gap: calc(var(--spacing) * 3);
   margin: 0;
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 1) 0;
   font-weight: 500;
   color: var(--color-ink);
   text-wrap: pretty;
@@ -1650,11 +1642,6 @@ footer {
 }
 .voice-text p {
   margin: 0;
-}
-.voice[data-size="l"] .voice-text {
-  font-size: 1.75rem;
-  line-height: calc(var(--spacing) * 9);
-  letter-spacing: -0.034em;
 }
 .voice[data-size="m"] .voice-text {
   font-size: 1.375rem;
@@ -1673,15 +1660,22 @@ footer {
 }
 .voice-foot {
   display: grid;
-  grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr) auto;
+  grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr);
   align-items: center;
   column-gap: calc(var(--spacing) * 3);
   min-height: calc(var(--spacing) * 10);
-  margin-top: calc(var(--spacing) * 6);
-  padding-top: calc(var(--spacing) * 5);
+  margin-top: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 1) 0;
   border-top: 1px solid var(--color-rule);
 }
-.voice-avatar {
+/* under a screenshot there is no face: the words start at the card's edge */
+.voice-foot[data-bare] {
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 0;
+  margin-top: calc(var(--spacing) * 3);
+  padding: 0 calc(var(--spacing) * 1);
+}
+.marquee-voices .voice-avatar {
   display: grid;
   place-items: center;
   width: calc(var(--spacing) * 10);
@@ -1717,87 +1711,32 @@ footer {
   color: #767676; /* 4.5:1, as the project pages' sub lines */
   text-wrap: balance;
 }
-/* the logos in gray like the logo wall; heights in the 4px scale come from the data (`data-h`) */
-.voice-logos {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 3);
-  padding-left: calc(var(--spacing) * 2);
-}
-.voice-logos img {
-  display: block;
-  width: auto;
-  max-width: calc(var(--spacing) * 24);
-  filter: grayscale(1);
-  opacity: 0.6;
-  transition:
-    filter 0.4s ease,
-    opacity 0.4s ease;
-}
-.voice-logos img[data-h="16"] {
-  height: calc(var(--spacing) * 4);
-}
-.voice-logos img[data-h="20"] {
-  height: calc(var(--spacing) * 5);
-}
-.voice-logos img[data-h="24"] {
-  height: calc(var(--spacing) * 6);
-}
-.voice-logos img[data-h="28"] {
-  height: calc(var(--spacing) * 7);
-}
-.voice[data-current="true"] .voice-logos img {
-  filter: none;
-  opacity: 1;
-}
-.voices-more {
-  display: flex;
-  justify-content: flex-end;
-  margin: calc(var(--spacing) * 2) 0 0;
-}
-.voices-more a {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: calc(var(--spacing) * 6);
-  letter-spacing: -0.016em;
-  color: var(--color-ink);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-.voices-more svg {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-  stroke: currentColor;
-  fill: none;
-  transition: translate 0.25s ease;
-}
-.voices-more a:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: 4px;
-}
-@media (hover: hover) {
-  .voices-more a:hover {
-    color: var(--color-link);
+@media (max-width: 35.99rem) {
+  .marquee-voices {
+    --voice-h: calc(
+      var(--spacing) * 128
+    ); /* the longest recommendation, at 15px in a 352px card, needs about 510px */
+    --marquee-s: 102s;
   }
-  .voices-more a:hover svg {
-    translate: 2px -2px;
+  .voice[data-kind="shot"][data-shape="portrait"] {
+    --voice-w: calc(var(--spacing) * 64);
   }
-}
-@media (max-width: 560px) {
-  .voices {
-    margin-inline: calc(var(--spacing) * -5);
+  .voice[data-kind="shot"][data-shape="wide"] {
+    --voice-w: calc(var(--spacing) * 88);
   }
-}
-@media (max-width: 40rem) {
-  .voice {
-    padding: calc(var(--spacing) * 6);
+  .voice[data-size="m"] {
+    --voice-w: calc(var(--spacing) * 72);
   }
-  .voice[data-size="l"] .voice-text {
-    font-size: 1.5rem;
-    line-height: calc(var(--spacing) * 8);
+  .voice[data-size="s"] {
+    --voice-w: calc(var(--spacing) * 80);
+  }
+  .voice[data-size="xs"] {
+    --voice-w: calc(var(--spacing) * 88);
+  }
+  .voice-text::before {
+    height: calc(var(--spacing) * 8);
+    font-size: 4rem;
+    line-height: calc(var(--spacing) * 14);
   }
   .voice[data-size="m"] .voice-text {
     font-size: 1.25rem;
@@ -1809,21 +1748,6 @@ footer {
   }
   .voice[data-size="xs"] .voice-text {
     font-size: 0.9375rem;
-  }
-  /* the logos move under the name when the card is narrow */
-  .voice-foot {
-    grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr);
-    row-gap: calc(var(--spacing) * 3);
-  }
-  .voice-logos {
-    grid-column: 2;
-    padding-left: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .voice,
-  .voice-logos img {
-    transition: none;
   }
 }
 
