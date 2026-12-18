@@ -77,7 +77,7 @@ const graph = {
       "@type": "Person",
       "@id": personId,
       name: PERSON_NAME,
-      alternateName: SITE_NAME,
+      alternateName: ["Dana Putra", SITE_NAME], // the nickname and the domain's name: one person, so search and AI do not split it
       url: home,
       image: `${SITE_URL}/assets/avatar/Center.webp`,
       jobTitle: [...ROLES],
