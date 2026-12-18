@@ -43,12 +43,12 @@ export type WallQuoteItem = {
 export type WallItem = WallShotItem | WallQuoteItem;
 
 /** The four recommendations the owner has on LinkedIn, in the writers' own words (typed from the owner's screenshot of
- *  them; the two that LinkedIn cuts with "more" are given up to their last complete sentence, `excerpt`, and the block
- *  links to the full text). They are public on the owner's profile; `SHOW_RECOMMENDATIONS` hides the block, photos
- *  included, if a writer ever asks. */
+ *  them). Each shows its warmest moment: one or two complete sentences, word for word and in the writer's order, with
+ *  nothing cut inside a sentence; the block links to the full text on LinkedIn. They are public on the owner's
+ *  profile; `SHOW_RECOMMENDATIONS` hides the block, photos included, if a writer ever asks. */
 export const SHOW_RECOMMENDATIONS = true;
 export const RECOMMENDATIONS_LABEL = "Recommendations on LinkedIn";
-export const RECOMMENDATIONS_MORE = "Read them all on LinkedIn";
+export const RECOMMENDATIONS_MORE = "Read them in full on LinkedIn";
 export const RECOMMENDATIONS_HREF = `${LINKEDIN_URL}details/recommendations/`;
 
 export type Recommendation = {
@@ -57,8 +57,8 @@ export type Recommendation = {
   role: string;
   /** Month and year, then how they know the owner. */
   meta: string;
+  /** One or two complete sentences of what they wrote. */
   text: string;
-  excerpt?: boolean;
   /** The writer's LinkedIn photo (80px, shown at 40px). */
   photo: string;
 };
@@ -71,7 +71,7 @@ export const recommendations: Recommendation[] = [
     name: "Cassiel Thom",
     role: "Design Director",
     meta: "April 2024 · Client",
-    text: "Working with Dana was a fantastic experience! He helped us design an engaging and responsive website for Azura Indonesia, a social enterprise dedicated to protecting coastlines with electrical propulsion engines. Dana has a deep and intuitive understanding of UX practices, and it\u2019s evident that he genuinely empathizes with the user\u2019s perspective. Most impressively, Dana maintained a \u201Ccan-do\u201D and enthusiastic approach throughout the project, keeping the process fresh and exciting at every step. I am eager to collaborate with him again on future projects!",
+    text: "Most impressively, Dana maintained a \u201Ccan-do\u201D and enthusiastic approach throughout the project, keeping the process fresh and exciting at every step.",
     photo: avatar("cassiel-thom"),
   },
   {
@@ -79,8 +79,7 @@ export const recommendations: Recommendation[] = [
     name: "I Putu Bagus Merta Sentana",
     role: "Software Engineer",
     meta: "March 2024 · Same team",
-    text: "I\u2019ve had the pleasure of working closely with Dana on various projects, and he\u2019s an outstanding product designer known for his exceptional focus on crafting top-quality designs. His extensive experience and genuine care for users shine through in every project he undertakes.",
-    excerpt: true,
+    text: "His extensive experience and genuine care for users shine through in every project he undertakes.",
     photo: avatar("i-putu-bagus-merta-sentana"),
   },
   {
@@ -88,7 +87,7 @@ export const recommendations: Recommendation[] = [
     name: "Gio Arjuna",
     role: "Litigation Head | Advocate",
     meta: "November 2021 · Same team",
-    text: "Dana is a hard worker with out-of-the-box thinking. His art sense is vital to the running of the Media Division in Sekolah Tanpa Gedung. With his design abilities, Sekolah Tanpa Gedung was able to upload various flyers or videos on social media.",
+    text: "Dana is a hard worker with out-of-the-box thinking. His art sense is vital to the running of the Media Division in Sekolah Tanpa Gedung.",
     photo: avatar("gio-arjuna"),
   },
   {
@@ -96,8 +95,7 @@ export const recommendations: Recommendation[] = [
     name: "Putu Audi Pasuatmadi",
     role: "Senior Software Engineer",
     meta: "September 2021 · Same team",
-    text: "I have been working with Dana Putra on various projects and competitions since 2020, and it is always a great experience to work with him. Dana is positive, enthusiastic, eager, and has a good sense of humor as a person.",
-    excerpt: true,
+    text: "Dana is positive, enthusiastic, eager, and has a good sense of humor as a person.",
     photo: avatar("putu-audi-pasuatmadi"),
   },
 ];
