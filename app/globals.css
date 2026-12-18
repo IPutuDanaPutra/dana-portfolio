@@ -1691,7 +1691,8 @@ footer {
 
 /* Selected work (home) and the /work gallery: the cover on top, a frosted, noisy band that carries its lower edge
    into the white, then the title, round ink arrow and (home only) one sentence. Same card, shadow and hover as the
-   deck cards. The grid is wide cards across both columns and half cards in pairs. */
+   deck cards. The grid is wide cards across both columns and half cards in pairs (equal height: the grid stretches
+   both cells and the card fills its cell). */
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1879,12 +1880,18 @@ footer {
 .work-all a:hover svg {
   translate: 2px 0;
 }
+/* one column on phones: every card is as wide as the column, so a half card takes the wide card's title size */
 @media (max-width: 40rem) {
   .work-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .work-grid[data-page] {
     gap: calc(var(--spacing) * 5);
+  }
+  .work-card[data-size="half"] .work-copy h2,
+  .work-card[data-size="half"] .work-copy h3 {
+    font-size: 1.0625rem;
+    line-height: calc(var(--spacing) * 6);
   }
 }
 @media (prefers-reduced-motion: reduce) {

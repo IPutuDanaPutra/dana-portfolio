@@ -83,6 +83,9 @@
   padding: calc(var(--spacing) * 5) 0;
   border-block: 1px solid var(--color-rule);
 }
+.pj-glance[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .pj-glance > div {
   min-width: 0;
 }
@@ -493,6 +496,151 @@
   color: var(--color-ink-soft);
 }
 
+/* "Live on the App Store and Google Play": a panel like the testimonials' (hairline, 28px corners, the grain rising
+   from its foot) with one white button per store, the site's round ink arrow in each, and a quiet link under them */
+.pj-live {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid var(--color-rule);
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+}
+.pj-live::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
+.pj-stores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pj-store {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 16);
+  padding: 0 calc(var(--spacing) * 4) 0 calc(var(--spacing) * 5);
+  border-radius: calc(var(--spacing) * 5);
+  background: #fff;
+  color: var(--color-ink);
+  text-decoration: none;
+  box-shadow:
+    0 10px 22px -8px rgb(0 0 0 / 0.2),
+    0 2px 6px rgb(0 0 0 / 0.06),
+    0 0 0 0.5px rgb(0 0 0 / 0.14);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+.pj-store-text {
+  display: grid;
+  min-width: 0;
+}
+.pj-store-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.02em;
+}
+.pj-store-sub {
+  font-size: 0.8125rem;
+  line-height: calc(var(--spacing) * 4);
+  letter-spacing: -0.012em;
+  color: #767676; /* 4.5:1, as .pj-next-sub */
+}
+.pj-store-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
+  transition: background-color 0.25s ease;
+}
+.pj-store-go svg,
+.pj-live-site svg {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  stroke: currentColor;
+  fill: none;
+  transition: translate 0.25s ease;
+}
+.pj-live-site {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  margin-top: calc(var(--spacing) * 5);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.016em;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.pj-store:focus-visible,
+.pj-live-site:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .pj-store:hover,
+  .pj-store:focus-visible {
+    translate: 0 calc(var(--spacing) * -0.5);
+    box-shadow:
+      0 14px 24px -14px rgb(0 0 0 / 0.4),
+      0 0 0 0.5px rgb(0 0 0 / 0.14);
+  }
+  .pj-store:hover .pj-store-go,
+  .pj-store:focus-visible .pj-store-go {
+    background: var(--color-link);
+  }
+  .pj-store:hover svg,
+  .pj-live-site:hover svg {
+    translate: 2px -2px;
+  }
+  .pj-live-site:hover,
+  .pj-live-site:focus-visible {
+    color: var(--color-link);
+  }
+}
+
+/* the note on what shipped: quiet, flat, no icon and no accent; it speaks as the team */
+.pj-note {
+  margin-top: calc(var(--spacing) * 14);
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid #ebe9e4;
+  border-radius: calc(var(--spacing) * 5);
+  background: #f6f5f2;
+}
+.pj .pj-note h2 {
+  font-size: 0.9375rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.018em;
+}
+.pj-note .pj-p {
+  margin: calc(var(--spacing) * 2) 0 0;
+  font-size: 0.9375rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.018em;
+}
+
 /* the end of a page: Read next, Go deeper, Applied in practice */
 .pj-next {
   margin-top: calc(var(--spacing) * 18);
@@ -716,11 +864,13 @@
   .pj-lede {
     font-size: 1.0625rem;
   }
-  .pj-glance {
+  .pj-glance,
+  .pj-glance[data-cols="3"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pj-glance > [data-span="2"] {
-    grid-column: 1 / -1;
+  .pj-glance > [data-span="2"],
+  .pj-glance[data-cols="3"] > :first-child {
+    grid-column: 1 / -1; /* the long first value (a role) takes the row; the other two share the next */
   }
   .pj-section {
     margin-top: calc(var(--spacing) * 12);
@@ -747,6 +897,17 @@
   .pj-said {
     grid-template-columns: 1fr;
   }
+  .pj-live {
+    padding: calc(var(--spacing) * 4);
+    border-radius: calc(var(--spacing) * 6);
+  }
+  .pj-stores {
+    grid-template-columns: 1fr;
+  }
+  .pj-note {
+    margin-top: calc(var(--spacing) * 10);
+    padding: calc(var(--spacing) * 5);
+  }
   .pj-access {
     padding: calc(var(--spacing) * 5);
   }
@@ -759,6 +920,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pj-pill,
+  .pj-store,
+  .pj-store-go,
+  .pj-store-go svg,
+  .pj-live-site,
+  .pj-live-site svg,
   .pj-reveal {
     transition: none;
   }

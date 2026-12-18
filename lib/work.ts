@@ -1,7 +1,7 @@
 import { SITE_URL } from "./site";
 
-// The "Selected work" section of the home page and the /work page. The two projects are the Farmacare ones
-// (owner's handoff of 2026-12-17: copy and structure final); a `case` project is published once its page ships.
+// The "Selected work" section of the home page and the /work page. The projects are the Farmacare ones (owner's
+// handoff of 2026-12-17) and Wine Adore App (handoff of 2026-12-18); a `case` project is published once its page ships.
 
 export const WORK_TITLE = "Selected work";
 export const WORK_DESCRIPTION = "Products and systems built for real use.";
@@ -31,7 +31,7 @@ export type WorkProject = {
   /** File stem of its baked pictures in public/assets/work/ (see docs/tools/bake-work-cards.py). */
   art: string;
   /** Order on the home page. */
-  featured?: 1 | 2;
+  featured?: 1 | 2 | 3;
   href?: string;
 };
 
@@ -50,23 +50,33 @@ export const workProjects: WorkProject[] = [
     slug: "farmacare-ocr",
     title: "Farmacare OCR",
     kind: "case",
-    layout: "wide",
+    layout: "half",
     published: true,
     art: "farmacare-ocr",
     featured: 2,
     href: "/work/farmacare-ocr",
+  },
+  {
+    slug: "wine-adore-app",
+    title: "Wine Adore App",
+    kind: "case",
+    layout: "half",
+    published: true,
+    art: "wine-adore-app",
+    featured: 3,
+    href: "/work/wine-adore-app",
   },
 ];
 
 /** The projects a visitor may see, in gallery order. */
 export const publishedWork = (): WorkProject[] => workProjects.filter((p) => p.published);
 
-/** The home cards (all wide, equal), or none: fewer than two featured projects hides the section. */
+/** The home cards (a wide one, then half cards in pairs), or none: fewer than three featured projects hides the section. */
 export function featuredWork(): WorkProject[] {
   const cards = publishedWork()
     .filter((p) => p.featured)
     .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
-  return cards.length >= 2 ? cards : [];
+  return cards.length >= 3 ? cards : [];
 }
 
 /** Where a tile leads: the project page or Behance. */
@@ -82,6 +92,11 @@ export const COVER_WIDTHS: Record<Ratio, readonly number[]> = {
   "16x9": [480, 960, 1920],
   "16x10": [480, 960, 1200],
 };
+/** The `sizes` of a card's cover: the 644px column, or half of it (the grid is one column below 641px). */
+export const WORK_SIZES = {
+  wide: "(min-width: 692px) 644px, calc(100vw - 48px)",
+  half: "(min-width: 692px) 314px, (min-width: 641px) calc((100vw - 64px) / 2), calc(100vw - 48px)",
+} as const;
 const file = (art: string, name: string) => `/assets/work/${art}-${name}`;
 export const workCoverSet = (art: string, ratio: Ratio, ext: "avif" | "webp") =>
   COVER_WIDTHS[ratio].map((w) => `${file(art, `cover-${ratio}-${w}`)}.${ext} ${w}w`).join(", ");
