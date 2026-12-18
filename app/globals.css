@@ -1535,38 +1535,55 @@ footer {
   }
 }
 
-/* Slide decks: cards built like the Mentoring stories. One picture with the frosted, noisy white foot baked into
-   it (docs/tools/bake-deck-cards.py): the whole first slide on top, the foot under it. The text sits on the foot,
-   the same grid as .story-copy (title with the round arrow beside it, then the sentence). The
-   card keeps the picture's square shape at any width, so the foot always holds the text. */
-.deck-grid {
+/* Wall of testimonials (home): the real screenshot of each message, whole, on a card like the work cards (hairline, 28px
+   corners, the gentle shadow), then the same fluid melt under it (never over it: a screenshot's last lines stay
+   readable), then the quote in English when there is one, and who wrote it. The two columns are 0.68 : 0.79, the ratio of
+   the first two screenshots, so those two are exactly as tall; the tall one (c) stands beside the two (d, e) that stack,
+   and the grid stretches d and e to its height. One column on phones, in reading order. */
+.wall-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 0.68fr 0.79fr;
+  grid-template-areas:
+    "a b"
+    "c d"
+    "c e";
   gap: calc(var(--spacing) * 4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.deck-card {
+.wall-grid > li {
+  min-width: 0;
+}
+.wall-grid > li[data-area="a"] {
+  grid-area: a;
+}
+.wall-grid > li[data-area="b"] {
+  grid-area: b;
+}
+.wall-grid > li[data-area="c"] {
+  grid-area: c;
+}
+.wall-grid > li[data-area="d"] {
+  grid-area: d;
+}
+.wall-grid > li[data-area="e"] {
+  grid-area: e;
+}
+.wall-card {
   position: relative;
-  display: block;
-  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
   overflow: hidden;
   isolation: isolate;
   border-radius: calc(var(--spacing) * 7);
   background: #fff;
-  box-shadow:
-    0 24px 40px -16px rgb(0 0 0 / 0.22),
-    0 8px 16px -8px rgb(0 0 0 / 0.1);
-  color: inherit;
+  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
   font-family: var(--font-system);
-  text-decoration: none;
-  transition:
-    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.5s ease;
 }
-/* the gray hairline over the picture, drawn by a pseudo-element so nothing moves (same as .story) */
-.deck-card::after {
+.wall-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1575,121 +1592,69 @@ footer {
   border-radius: inherit;
   pointer-events: none;
 }
-.deck-card picture,
-.deck-img {
-  position: absolute;
-  inset: 0;
+.wall-shot,
+.wall-shot img,
+.wall-frost,
+.wall-frost img {
   display: block;
   width: 100%;
-  height: 100%;
 }
-.deck-img {
+.wall-shot img {
+  height: auto;
+}
+.wall-frost {
+  position: relative;
+  z-index: 1;
+}
+/* the melt is 48px high in every card (the columns differ in width, and the captions of a row must start on one line);
+   baked 6:1, it loses only its pure white foot where a card is wider than 288px */
+.wall-frost img {
+  height: calc(var(--spacing) * 12);
   object-fit: cover;
+  object-position: top;
 }
-.deck-copy {
-  position: absolute;
-  /* 12px at the sides: the slides keep about that margin themselves, so the text lines up with the slide's title */
-  inset: auto calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+/* the caption starts on the melt's last 12px, which is pure white */
+.wall-cap {
+  position: relative;
   z-index: 2;
+  flex: 1;
   display: grid;
-  grid-template-columns: 1fr auto;
-  /* the title row is two lines high (2 x 24px) in both cards, so titles, sentences and arrows sit on the same lines */
-  grid-template-rows: calc(var(--spacing) * 12) auto;
-  align-items: start;
-  column-gap: calc(var(--spacing) * 2);
-  row-gap: calc(var(--spacing) * 1);
+  align-content: start;
+  gap: calc(var(--spacing) * 1);
+  margin-top: calc(var(--spacing) * -3);
+  padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
 }
-.deck-copy h3 {
-  grid-area: 1 / 1;
-  margin: 0;
+.wall-quote {
+  display: block;
+  margin-bottom: calc(var(--spacing) * 2);
   font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.024em;
   line-height: calc(var(--spacing) * 6);
-  color: var(--color-ink);
-  text-wrap: balance;
-}
-.deck-copy p {
-  grid-area: 2 / 1 / 2 / 3;
-  margin: 0;
-  min-height: calc(var(--spacing) * 9);
-  font-size: 0.8125rem;
-  letter-spacing: -0.016em;
-  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.018em;
   color: #3c3c3c;
   text-wrap: pretty;
+  quotes: none;
 }
-.deck-copy h3,
-.deck-copy p {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
+.wall-who {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
 }
-.deck-button {
-  grid-area: 1 / 2;
-  /* centered on the title's first line (24px high), whatever the number of lines */
-  align-self: start;
-  margin-top: calc(var(--spacing) * -1);
-  display: grid;
-  place-items: center;
-  width: calc(var(--spacing) * 8);
-  height: calc(var(--spacing) * 8);
-  border-radius: 50%;
-  background: var(--color-ink);
-  color: #fff;
-  transition: background-color 0.25s ease;
+.wall-meta {
+  font-size: 0.8125rem;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.012em;
+  color: #767676; /* 4.5:1, as the project pages' sub lines */
 }
-.deck-button svg {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-  stroke: currentColor;
-  fill: none;
-  transition: translate 0.25s ease;
-}
-.deck-card:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: 3px;
-}
-/* on hover or focus the card rises, its shadow deepens, and the arrow turns Apple blue and leans forward */
-@media (hover: hover) {
-  .deck-card:hover,
-  .deck-card:focus-visible {
-    translate: 0 calc(var(--spacing) * -1);
-    box-shadow:
-      0 32px 48px -18px rgb(0 0 0 / 0.28),
-      0 10px 20px -10px rgb(0 0 0 / 0.12);
-  }
-  .deck-card:hover .deck-button,
-  .deck-card:focus-visible .deck-button {
-    background: var(--color-link);
-  }
-  .deck-card:hover .deck-button svg,
-  .deck-card:focus-visible .deck-button svg {
-    translate: 2px 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .deck-card,
-  .deck-button,
-  .deck-button svg {
-    transition: none;
-  }
-  .deck-card:hover,
-  .deck-card:focus-visible {
-    translate: none;
-  }
-}
-/* one column on phones; a card never grows past its 320px design size (the foot would outgrow the text) */
 @media (max-width: 40rem) {
-  .deck-grid {
-    grid-template-columns: minmax(0, 360px);
-    justify-content: center;
+  .wall-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "a" "b" "c" "d" "e";
   }
 }
 
-/* Selected work (home) and the /work gallery: the cover on top, a frosted, noisy melt of its lower edge
+/* Selected work (home), the /work gallery and the Slide decks (home and "Read next"): the cover on top, a frosted, noisy melt of its lower edge
    into the white, then the title, round ink arrow and (home only) one sentence. Same card, shadow and hover as the
    deck cards. The grid is wide cards across both columns and half cards in pairs (equal height: the grid stretches
    both cells and the card fills its cell). */
@@ -1763,6 +1728,10 @@ footer {
   position: relative;
   z-index: 1;
   margin-top: -9.1667%;
+}
+/* a picture that must stay readable to its last row (a slide: its date and logos sit there): the melt starts under it */
+.work-frost[data-over="0"] {
+  margin-top: 0;
 }
 .work-copy {
   position: relative;

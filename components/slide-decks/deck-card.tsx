@@ -1,32 +1,50 @@
 import Link from "next/link";
-import { deckCard, deckPath, type SlideDeck } from "@/lib/slide-decks";
+import { deckCardCover, deckCardFrost, deckPath, type SlideDeck } from "@/lib/slide-decks";
+import { WORK_SIZES } from "@/lib/work";
 import { Icon } from "../icon";
 
-/** A deck on the home page and under "Read next", built like a Mentoring story: one picture with a frosted, noisy
- *  white foot baked in (the whole first slide on top, never cropped), and the title, round ink arrow and sentence on the foot. The whole card is one link. */
+/** A deck on the home page and under "Read next": the work cards' own card (`.work-card`, styles in globals.css).
+ *  The whole first slide on top, never cropped, then the same fluid, noisy melt into the white (it lies under the slide,
+ *  not over it: a slide's last row holds its date and logos), then the title with the round ink arrow on one row and
+ *  the sentence right under it. The whole card is one link. */
 export function DeckCard({ deck }: { deck: SlideDeck }) {
+  const set = (ext: "avif" | "webp") =>
+    `${deckCardCover(deck, 480, ext)} 480w, ${deckCardCover(deck, 960, ext)} 960w`;
   return (
-    <Link className="deck-card" href={deckPath(deck)} data-cursor-text="Read the slides">
-      <picture>
-        <source
-          type="image/avif"
-          srcSet={`${deckCard(deck, 320, "avif")} 1x, ${deckCard(deck, 640, "avif")} 2x`}
-        />
+    <Link
+      className="work-card"
+      data-size="half"
+      href={deckPath(deck)}
+      data-cursor-text="Read the slides"
+    >
+      <picture className="work-cover" data-ratio="16x9">
+        <source type="image/avif" srcSet={set("avif")} sizes={WORK_SIZES.half} />
         <img
-          className="deck-img"
-          src={deckCard(deck, 320, "webp")}
-          srcSet={`${deckCard(deck, 320, "webp")} 1x, ${deckCard(deck, 640, "webp")} 2x`}
+          src={deckCardCover(deck, 960, "webp")}
+          srcSet={set("webp")}
+          sizes={WORK_SIZES.half}
           alt=""
-          width={320}
-          height={320}
+          width={960}
+          height={540}
           loading="lazy"
           decoding="async"
         />
       </picture>
-      <span className="deck-copy">
+      <picture className="work-frost" data-over="0">
+        <source type="image/avif" srcSet={deckCardFrost(deck, "avif")} />
+        <img
+          src={deckCardFrost(deck, "webp")}
+          alt=""
+          width={960}
+          height={160}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <span className="work-copy">
         <h3>{deck.title}</h3>
-        <p>{deck.sentence}</p>
-        <span className="deck-button" aria-hidden="true">
+        <span className="work-note">{deck.sentence}</span>
+        <span className="work-button" aria-hidden="true">
           <Icon name="arrow-right" />
         </span>
       </span>

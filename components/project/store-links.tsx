@@ -8,7 +8,7 @@ const ART = "wine-adore-app";
 /** "Live on the App Store and Google Play": the page's closing card, built from the work cards' own recipe. The
  *  project's cover on top melts into the white through the same fluid frost, then the title (centered, on the melt's
  *  last 12px), the two official badges (Apple's and Google's files, never recolored or redrawn; equal height, centered
- *  as a pair, no boxes around them) and Wine Adore's wordmark in a light pill that links to the website. Every
+ *  as a pair, no boxes around them) and a light pill, "Visit wineadore.com" with the round ink arrow, that links to the website. Every
  *  link opens in a new tab. */
 export function StoreLinks({
   title,
@@ -103,18 +103,7 @@ export function StoreLinks({
             data-cursor-text="Open wineadore.com"
             {...outbound("wine-adore-app", WINE_ADORE_LINKS.website, "website")}
           >
-            <span className="pj-site-text">
-              {/* eslint-disable-next-line @next/next/no-img-element -- Wine Adore's own SVG wordmark, self-hosted */}
-              <img
-                src="/assets/work/wine-adore-app-logo-wordmark.svg"
-                alt=""
-                width={162}
-                height={20}
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="pj-site-label">{website}</span>
-            </span>
+            <span className="pj-site-label">{website}</span>
             <span className="pj-store-go" aria-hidden="true">
               <Icon name="arrow-up-right" />
             </span>

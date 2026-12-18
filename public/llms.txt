@@ -111,6 +111,14 @@ Talks I shared publicly, readable slide by slide. On the page they are two cards
 - [Orchestrating AI to Build Products Faster](https://dana-engineering-portfolio.vercel.app/slides/orchestrating-ai-to-build-products-faster): Shared context and reusable skills, from brief to working interface. underdogs class, April 2026, online. Treat AI like a director would: set the context once, then keep every prompt short. 478 people registered for this free online session; hosted by underdogs class, with Garuda Spark Innovation Hub, ADPList Bali Chapter and Build Club. Every slide is readable on the page as text, and the original PDF can be downloaded.
 - [Genius Needs a Brief](https://dana-engineering-portfolio.vercel.app/slides/genius-needs-a-brief): Understand how AI works. Then brief it with sources of truth. The Art of Prompting, Outpost Ubud, September 2025 ("Genius Needs a Brief: Making AI Your Controlled Engineering Partner"): how AI works, and what to say so it delivers. 89 people registered for this session; hosted by Learnly Society and Stellar Insights Learning Club, with ADPList Bali Chapter and Build Club. Every slide is readable on the page as text, and the original PDF can be downloaded.
 
+## Wall of testimonials
+In their own words, from the people I taught and worked with. Each one is the real screenshot of the message on the home page.
+- The Autonomous Blueprint (27 Jun 2026, Figma Config Watch Party, Friends of Figma Bali, 120+ registrants): an attendee's Instagram story about the talk, "Workshopnya kurang lama tp insightful bgttt" (in Indonesian: the workshop was too short, but very insightful).
+- Underdogs Indonesia (Jun-Jul 2026, live chat during the session, 400+ and 200+ registrants across two sessions): attendees in the live chat praise the material and ask for the next session.
+- Underdogs Indonesia (Jun-Jul 2026, message on LinkedIn after the session): an attendee thanks me for the insights of the session on automating a design system with Claude.
+- The LENTERA team, Universitas Airlangga (GEMASTIK XIX): three students thank their mentor on WhatsApp. Raesutha: "Mas Dana! Thank you so much, so much, so very much!"
+- A CUbots team member, Samsung Solve for Tomorrow 2024: "Thank you, Mas Putu, for the mentoring and the help. Without the amazing support and help, we wouldn't make it this far."
+
 ## Elsewhere
 - [LinkedIn](https://www.linkedin.com/in/iputudanaputra/)
 - [GitHub](https://github.com/IPutuDanaPutra)
