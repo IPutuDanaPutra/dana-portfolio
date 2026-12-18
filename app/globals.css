@@ -1482,6 +1482,15 @@ footer {
     transparent var(--end)
   );
 }
+/* Not on touch screens: iOS 26 Safari lays its own floating toolbar over the page and blurs the page's edge itself. A
+   fixed element flush with the bottom edge makes it treat the strip under the toolbar as a surface of its own, so the page
+   stopped at a hard line above the toolbar instead of running under it (owner's screenshot). Safari's own edge effect
+   does the job there, and a phone has no mouse-hover polish to protect. */
+@media (pointer: coarse) {
+  .edge-fade {
+    display: none;
+  }
+}
 .edge-fade i:nth-child(1) {
   --blur: 0.5px;
   --end: 100%;

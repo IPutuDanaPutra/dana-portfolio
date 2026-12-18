@@ -42,6 +42,13 @@
     animation-timeline: scroll(root);
   }
 }
+/* Not on touch screens, for the reason in `.edge-fade` (globals.css): a fixed strip flush with the top edge makes iOS 26
+   Safari paint its gray behind the status bar. */
+@media (pointer: coarse) {
+  .pj-progress {
+    display: none;
+  }
+}
 @keyframes pj-progress {
   from {
     transform: scaleX(0);
