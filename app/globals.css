@@ -1548,12 +1548,12 @@ footer {
 }
 /* room above and below the cards for their soft shadow (the strip clips at its box); the negative margins give it back.
    Above, 32px: the cards sit 32px under the header like the posters, and the strip's box starts at the header's foot, so
-   its blurred ends never touch the header's text. Below, 40px, which the shadow needs. */
+   its blurred ends never touch the header's text. Below, 48px: the shadow is 0.3% of its strength at 44px, so the strip's edge cuts nothing you can see. */
 .marquee-voices {
-  margin-block: calc(var(--spacing) * -8) calc(var(--spacing) * -10);
+  margin-block: calc(var(--spacing) * -8) calc(var(--spacing) * -12);
 }
 .marquee-voices .marquee-track {
-  padding-block: calc(var(--spacing) * 8) calc(var(--spacing) * 10);
+  padding-block: calc(var(--spacing) * 8) calc(var(--spacing) * 12);
 }
 .voice {
   position: relative;
