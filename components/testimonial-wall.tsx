@@ -75,30 +75,38 @@ function Item({ item }: { item: WallItem }) {
 function Letters() {
   return (
     <>
-      <ul className="wall-letters" role="group" tabIndex={0} aria-label={RECOMMENDATIONS_LABEL}>
-        {recommendations.map((rec) => (
-          <li key={rec.id}>
-            <figure className="wall-panel wall-letter">
-              <figcaption className="wall-letter-who">
-                {/* eslint-disable-next-line @next/next/no-img-element -- the writer's 80px photo, shown at 40px */}
-                <img
-                  className="wall-avatar"
-                  src={rec.photo}
-                  alt=""
-                  width={40}
-                  height={40}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="wall-who">{rec.name}</span>
-                <span className="wall-meta">{rec.role}</span>
-              </figcaption>
-              <blockquote className="wall-letter-text">{rec.text}</blockquote>
-              <p className="wall-meta wall-letter-meta">{rec.meta}</p>
-            </figure>
-          </li>
-        ))}
-      </ul>
+      {/* the row scrolls on phones, so the wrapper is focusable (arrow keys) and named; the list inside stays a list */}
+      <div
+        className="wall-letters-scroll"
+        role="group"
+        tabIndex={0}
+        aria-label={RECOMMENDATIONS_LABEL}
+      >
+        <ul className="wall-letters">
+          {recommendations.map((rec) => (
+            <li key={rec.id}>
+              <figure className="wall-panel wall-letter">
+                <figcaption className="wall-letter-who">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- the writer's 80px photo, shown at 40px */}
+                  <img
+                    className="wall-avatar"
+                    src={rec.photo}
+                    alt=""
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="wall-who">{rec.name}</span>
+                  <span className="wall-meta">{rec.role}</span>
+                </figcaption>
+                <blockquote className="wall-letter-text">{rec.text}</blockquote>
+                <p className="wall-meta wall-letter-meta">{rec.meta}</p>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
       <p className="wall-letters-more">
         <a
           href={RECOMMENDATIONS_HREF}
