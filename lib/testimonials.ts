@@ -10,8 +10,8 @@ import { samsungVoice } from "./samsung-case-study";
 export const WALL_TITLE = "Wall of testimonials";
 export const WALL_DESCRIPTION = "In their own words, from the people I taught and worked with.";
 
-/** The four LinkedIn recommendations are typed text. The screenshots of the Farmacare talks (story, live chat) follow
- *  the owner's consent flag, as on the framework page. */
+/** The four LinkedIn recommendations and Kania's LinkedIn message are typed text. The Farmacare talks' messages (story,
+ *  live chat, Kania) follow the owner's consent flag, as on the framework page. */
 export const SHOW_RECOMMENDATIONS = true;
 
 export type Shot = { webp: string; avif?: string; width: number; height: number; alt: string };
@@ -131,11 +131,25 @@ const chat: Testimonial = {
   },
   who: "Underdogs Indonesia",
 };
+// Kania's LinkedIn message, typed like the recommendations; her photo is cropped from the screenshot of that message (her
+// LinkedIn profile needs a sign-in), so the owner may replace it with the one from her profile.
+const kania: Testimonial = {
+  kind: "text",
+  id: "kania",
+  text: [
+    "Hi mas Putu, thank you for accept my connection.. still rented in my mind untuk sesi Automation design system pakai claude..",
+    "thank you bgt insightnya mas, makin pede aku hehehe",
+  ],
+  who: "Kania Benada Septiani",
+  role: "Underdogs Indonesia",
+  face: face("kania-benada-septiani"),
+};
+
 /** Screenshots and typed words alternate, so the strip never shows two of a kind side by side. */
 export function testimonials(): Testimonial[] {
   const [cassiel, gio, bagus, audi] = SHOW_RECOMMENDATIONS ? recommendations : [];
-  const [s1, s2] = SHOW_TESTIMONIALS ? [story, chat] : [];
-  return [samsung, cassiel, gemastik, gio, s1, bagus, s2, audi].filter((t): t is Testimonial =>
+  const [s1, s2, k] = SHOW_TESTIMONIALS ? [story, chat, kania] : [];
+  return [samsung, cassiel, gemastik, gio, s1, bagus, s2, audi, k].filter((t): t is Testimonial =>
     Boolean(t),
   );
 }

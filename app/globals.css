@@ -1544,7 +1544,7 @@ footer {
   --voice-h: calc(var(--spacing) * 105);
   --voice-foot: calc(var(--spacing) * 10); /* the foot's content: a 40px face, or two 20px lines */
   --fade: calc(var(--spacing) * 14);
-  --marquee-s: 112s;
+  --marquee-s: 124s;
 }
 /* room above and below the cards for their soft shadow (the strip clips at its box); the negative margins give it back.
    Above, 32px: the cards sit 32px under the header like the posters, and the strip's box starts at the header's foot, so
@@ -1726,7 +1726,7 @@ footer {
     ); /* the longest recommendation, at 15px in a 352px card, needs about 510px */
     --voice-foot: calc(var(--spacing) * 15); /* a role may take two lines here */
     --fade: calc(var(--spacing) * 10);
-    --marquee-s: 95s;
+    --marquee-s: 106s;
   }
   .voice[data-kind="shot"][data-shape="portrait"] {
     --voice-w: calc(var(--spacing) * 72);
