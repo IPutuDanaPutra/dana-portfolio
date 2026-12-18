@@ -24,7 +24,6 @@ function Card({ item, copy }: { item: Testimonial; copy: boolean }) {
               width={shot.width}
               height={shot.height}
               decoding="async"
-              fetchPriority="low"
             />
           </picture>
         </div>
@@ -54,7 +53,6 @@ function Card({ item, copy }: { item: Testimonial; copy: boolean }) {
             width={40}
             height={40}
             decoding="async"
-            fetchPriority="low"
           />
         ) : (
           <span className="voice-avatar voice-initial" aria-hidden="true">

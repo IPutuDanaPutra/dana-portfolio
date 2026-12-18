@@ -1542,7 +1542,18 @@ footer {
    a screenshot's shape, a text's length (and its type size). */
 .marquee-voices {
   --voice-h: calc(var(--spacing) * 105);
+  --voice-foot: calc(var(--spacing) * 10); /* the foot's content: a 40px face, or two 20px lines */
+  --fade: calc(var(--spacing) * 14);
   --marquee-s: 124s;
+}
+/* room above and below the cards for their soft shadow (the strip clips at its box); the negative margins give it back.
+   Above, 32px: the cards sit 32px under the header like the posters, and the strip's box starts at the header's foot, so
+   its blurred ends never touch the header's text. Below, 40px, which the shadow needs. */
+.marquee-voices {
+  margin-block: calc(var(--spacing) * -8) calc(var(--spacing) * -10);
+}
+.marquee-voices .marquee-track {
+  padding-block: calc(var(--spacing) * 8) calc(var(--spacing) * 10);
 }
 .voice {
   position: relative;
@@ -1557,7 +1568,10 @@ footer {
   isolation: isolate;
   border-radius: calc(var(--spacing) * 7);
   background: #fff;
-  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
+  /* gentle: a long, low, very soft shadow that stays inside the room the strip leaves for it */
+  box-shadow:
+    0 12px 32px -16px rgb(0 0 0 / 0.16),
+    0 1px 3px rgb(0 0 0 / 0.04);
   font-family: var(--font-system);
 }
 .voice::after {
@@ -1565,7 +1579,7 @@ footer {
   position: absolute;
   inset: 0;
   z-index: 3;
-  border: 1px solid rgb(0 0 0 / 0.1);
+  border: 1px solid rgb(0 0 0 / 0.08);
   border-radius: inherit;
   pointer-events: none;
 }
@@ -1596,13 +1610,14 @@ footer {
 .voice[data-size="xs"] {
   --voice-w: calc(var(--spacing) * 115);
 }
-/* the matte: the screenshot centered and whole, shown as big as the matte allows, with its own soft shadow */
+/* the matte: the screenshot centered and whole, as big as the matte allows, with a small, soft shadow of its own that
+   ends inside the matte (the matte's padding is more than the shadow reaches) */
 .voice-mat {
   display: grid;
   flex: 1;
   place-items: center;
   min-height: 0;
-  padding: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 5);
   border-radius: calc(var(--spacing) * 5);
   background: #f4f3f0;
 }
@@ -1611,22 +1626,22 @@ footer {
   width: auto;
   max-width: 100%;
   height: auto;
-  /* the card's height less its padding, the foot and the matte's padding */
-  max-height: calc(var(--voice-h) - var(--spacing) * 46);
+  /* the card's height, less its padding (40), the foot (12 + 1 + 12 + its content) and the matte's padding (40) */
+  max-height: calc(var(--voice-h) - var(--spacing) * 23 - var(--voice-foot));
   border-radius: calc(var(--spacing) * 3);
   background: transparent;
   box-shadow:
-    0 14px 26px -12px rgb(0 0 0 / 0.35),
-    0 0 0 1px rgb(0 0 0 / 0.06);
+    0 4px 14px -6px rgb(0 0 0 / 0.22),
+    0 0 0 1px rgb(0 0 0 / 0.05);
 }
-/* the words: a big ink quotation mark drawn by CSS (it is no text), then every paragraph as it was typed */
+/* the words: a big ink quotation mark drawn by CSS (it is no text), then every paragraph as it was typed; the words, the
+   hairline and the face share one left edge */
 .voice-text {
   display: grid;
   flex: 1;
   align-content: start;
   gap: calc(var(--spacing) * 3);
   margin: 0;
-  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 1) 0;
   font-weight: 500;
   color: var(--color-ink);
   text-wrap: pretty;
@@ -1634,6 +1649,8 @@ footer {
 }
 .voice-text::before {
   content: "\201C";
+  /* the mark's own leading would leave 30px above it and 18px under the face: 12px up makes both 18 */
+  margin-top: calc(var(--spacing) * -3);
   height: calc(var(--spacing) * 10);
   font-size: 5rem;
   font-weight: 600;
@@ -1658,22 +1675,20 @@ footer {
   line-height: calc(var(--spacing) * 6);
   letter-spacing: -0.02em;
 }
+/* the foot is the same in every card: a hairline, 12px, then the content (a face and two lines, or two lines), so the
+   names of all cards sit on one line */
 .voice-foot {
   display: grid;
   grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   column-gap: calc(var(--spacing) * 3);
-  min-height: calc(var(--spacing) * 10);
-  margin-top: calc(var(--spacing) * 4);
-  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 1) 0;
+  min-height: var(--voice-foot);
+  margin-top: calc(var(--spacing) * 3);
+  padding-top: calc(var(--spacing) * 3);
   border-top: 1px solid var(--color-rule);
 }
-/* under a screenshot there is no face: the words start at the card's edge */
 .voice-foot[data-bare] {
   grid-template-columns: minmax(0, 1fr);
-  border-top: 0;
-  margin-top: calc(var(--spacing) * 3);
-  padding: 0 calc(var(--spacing) * 1);
 }
 .marquee-voices .voice-avatar {
   display: grid;
@@ -1684,8 +1699,8 @@ footer {
   object-fit: cover;
   background: #f2f0ec;
   box-shadow:
-    0 6px 14px -6px rgb(0 0 0 / 0.3),
-    0 0 0 1px rgb(0 0 0 / 0.08);
+    0 4px 10px -4px rgb(0 0 0 / 0.25),
+    0 0 0 1px rgb(0 0 0 / 0.06);
 }
 .voice-initial {
   font-size: 1rem;
@@ -1716,10 +1731,12 @@ footer {
     --voice-h: calc(
       var(--spacing) * 128
     ); /* the longest recommendation, at 15px in a 352px card, needs about 510px */
-    --marquee-s: 102s;
+    --voice-foot: calc(var(--spacing) * 15); /* a role may take two lines here */
+    --fade: calc(var(--spacing) * 10);
+    --marquee-s: 106s;
   }
   .voice[data-kind="shot"][data-shape="portrait"] {
-    --voice-w: calc(var(--spacing) * 64);
+    --voice-w: calc(var(--spacing) * 72);
   }
   .voice[data-kind="shot"][data-shape="wide"] {
     --voice-w: calc(var(--spacing) * 88);
@@ -1734,6 +1751,7 @@ footer {
     --voice-w: calc(var(--spacing) * 88);
   }
   .voice-text::before {
+    margin-top: 0;
     height: calc(var(--spacing) * 8);
     font-size: 4rem;
     line-height: calc(var(--spacing) * 14);
