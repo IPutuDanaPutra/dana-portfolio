@@ -1535,161 +1535,234 @@ footer {
   }
 }
 
-/* Slide decks: cards built like the Mentoring stories. One picture with the frosted, noisy white foot baked into
-   it (docs/tools/bake-deck-cards.py): the whole first slide on top, the foot under it. The text sits on the foot,
-   the same grid as .story-copy (title with the round arrow beside it, then the sentence). The
-   card keeps the picture's square shape at any width, so the foot always holds the text. */
-.deck-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--spacing) * 4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Wall of testimonials (home): cards drifting sideways like the poster strip (`.marquee`, the same two-set loop, the same
+   28px/s and the same ease to a stop under the pointer; the duration below is the width of one set over 28). All cards
+   are one height and none is cropped. A screenshot card is a calm matte (a warm gray) holding the screenshot whole with its
+   own soft shadow, and under it who wrote it; a typed card is the words as written, then who. Widths follow the content:
+   a screenshot's shape, a text's length (and its type size). */
+.marquee-voices {
+  --voice-h: calc(var(--spacing) * 105);
+  --voice-foot: calc(var(--spacing) * 10); /* the foot's content: a 40px face, or two 20px lines */
+  --fade: calc(var(--spacing) * 14);
+  --marquee-s: 124s;
 }
-.deck-card {
+/* room above and below the cards for their soft shadow (the strip clips at its box); the negative margins give it back.
+   Above, 32px: the cards sit 32px under the header like the posters, and the strip's box starts at the header's foot, so
+   its blurred ends never touch the header's text. Below, 48px: the shadow is 0.3% of its strength at 44px, so the strip's edge cuts nothing you can see. */
+.marquee-voices {
+  margin-block: calc(var(--spacing) * -8) calc(var(--spacing) * -12);
+}
+.marquee-voices .marquee-track {
+  padding-block: calc(var(--spacing) * 8) calc(var(--spacing) * 12);
+}
+.voice {
   position: relative;
-  display: block;
-  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--voice-w);
+  height: var(--voice-h);
+  margin: 0;
+  padding: calc(var(--spacing) * 5);
   overflow: hidden;
   isolation: isolate;
   border-radius: calc(var(--spacing) * 7);
   background: #fff;
+  /* gentle: a long, low, very soft shadow that stays inside the room the strip leaves for it */
   box-shadow:
-    0 24px 40px -16px rgb(0 0 0 / 0.22),
-    0 8px 16px -8px rgb(0 0 0 / 0.1);
-  color: inherit;
+    0 12px 32px -16px rgb(0 0 0 / 0.16),
+    0 1px 3px rgb(0 0 0 / 0.04);
   font-family: var(--font-system);
-  text-decoration: none;
-  transition:
-    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.5s ease;
 }
-/* the gray hairline over the picture, drawn by a pseudo-element so nothing moves (same as .story) */
-.deck-card::after {
+.voice::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 3;
-  border: 1px solid rgb(0 0 0 / 0.1);
+  border: 1px solid rgb(0 0 0 / 0.08);
   border-radius: inherit;
   pointer-events: none;
 }
-.deck-card picture,
-.deck-img {
+/* the grain of the closing cards blooming from the foot of a typed card */
+.voice[data-kind="text"]::before {
+  content: "";
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  opacity: 0.4;
+  -webkit-mask-image: radial-gradient(ellipse 80% 45% at 50% 112%, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 45% at 50% 112%, #000, transparent 72%);
+  pointer-events: none;
 }
-.deck-img {
-  object-fit: cover;
+.voice[data-kind="shot"][data-shape="portrait"] {
+  --voice-w: calc(var(--spacing) * 76);
 }
-.deck-copy {
-  position: absolute;
-  /* 12px at the sides: the slides keep about that margin themselves, so the text lines up with the slide's title */
-  inset: auto calc(var(--spacing) * 3) calc(var(--spacing) * 4);
-  z-index: 2;
+.voice[data-kind="shot"][data-shape="wide"] {
+  --voice-w: calc(var(--spacing) * 112);
+}
+.voice[data-size="m"] {
+  --voice-w: calc(var(--spacing) * 85);
+}
+.voice[data-size="s"] {
+  --voice-w: calc(var(--spacing) * 98);
+}
+.voice[data-size="xs"] {
+  --voice-w: calc(var(--spacing) * 115);
+}
+/* the matte: the screenshot centered and whole, as big as the matte allows, with a small, soft shadow of its own that
+   ends inside the matte (the matte's padding is more than the shadow reaches) */
+.voice-mat {
   display: grid;
-  grid-template-columns: 1fr auto;
-  /* the title row is two lines high (2 x 24px) in both cards, so titles, sentences and arrows sit on the same lines */
-  grid-template-rows: calc(var(--spacing) * 12) auto;
-  align-items: start;
-  column-gap: calc(var(--spacing) * 2);
-  row-gap: calc(var(--spacing) * 1);
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  padding: calc(var(--spacing) * 5);
+  border-radius: calc(var(--spacing) * 5);
+  background: #f4f3f0;
 }
-.deck-copy h3 {
-  grid-area: 1 / 1;
+.marquee-voices .voice-mat img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  /* the card's height, less its padding (40), the foot (12 + 1 + 12 + its content) and the matte's padding (40) */
+  max-height: calc(var(--voice-h) - var(--spacing) * 23 - var(--voice-foot));
+  border-radius: calc(var(--spacing) * 3);
+  background: transparent;
+  box-shadow:
+    0 4px 14px -6px rgb(0 0 0 / 0.22),
+    0 0 0 1px rgb(0 0 0 / 0.05);
+}
+/* the words: a big ink quotation mark drawn by CSS (it is no text), then every paragraph as it was typed; the words, the
+   hairline and the face share one left edge */
+.voice-text {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: calc(var(--spacing) * 3);
   margin: 0;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.voice-text::before {
+  content: "\201C";
+  /* the mark's own leading would leave 30px above it and 18px under the face: 12px up makes both 18 */
+  margin-top: calc(var(--spacing) * -3);
+  height: calc(var(--spacing) * 10);
+  font-size: 5rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 18);
+  letter-spacing: 0;
+}
+.voice-text p {
+  margin: 0;
+}
+.voice[data-size="m"] .voice-text {
+  font-size: 1.375rem;
+  line-height: calc(var(--spacing) * 8);
+  letter-spacing: -0.03em;
+}
+.voice[data-size="s"] .voice-text {
+  font-size: 1.125rem;
+  line-height: calc(var(--spacing) * 7);
+  letter-spacing: -0.024em;
+}
+.voice[data-size="xs"] .voice-text {
+  font-size: 1rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.02em;
+}
+/* the foot is the same in every card: a hairline, 12px, then the content (a face and two lines, or two lines), so the
+   names of all cards sit on one line */
+.voice-foot {
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr);
+  align-items: start;
+  column-gap: calc(var(--spacing) * 3);
+  min-height: var(--voice-foot);
+  margin-top: calc(var(--spacing) * 3);
+  padding-top: calc(var(--spacing) * 3);
+  border-top: 1px solid var(--color-rule);
+}
+.voice-foot[data-bare] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.marquee-voices .voice-avatar {
+  display: block;
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f2f0ec;
+  box-shadow:
+    0 4px 10px -4px rgb(0 0 0 / 0.25),
+    0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.voice-who {
+  display: grid;
+  min-width: 0;
+}
+.voice-name {
   font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: -0.024em;
-  line-height: calc(var(--spacing) * 6);
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.02em;
   color: var(--color-ink);
+}
+.voice-role {
+  font-size: 0.8125rem;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.012em;
+  color: #767676; /* 4.5:1, as the project pages' sub lines */
   text-wrap: balance;
 }
-.deck-copy p {
-  grid-area: 2 / 1 / 2 / 3;
-  margin: 0;
-  min-height: calc(var(--spacing) * 9);
-  font-size: 0.8125rem;
-  letter-spacing: -0.016em;
-  line-height: calc(var(--spacing) * 5);
-  color: #3c3c3c;
-  text-wrap: pretty;
-}
-.deck-copy h3,
-.deck-copy p {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-}
-.deck-button {
-  grid-area: 1 / 2;
-  /* centered on the title's first line (24px high), whatever the number of lines */
-  align-self: start;
-  margin-top: calc(var(--spacing) * -1);
-  display: grid;
-  place-items: center;
-  width: calc(var(--spacing) * 8);
-  height: calc(var(--spacing) * 8);
-  border-radius: 50%;
-  background: var(--color-ink);
-  color: #fff;
-  transition: background-color 0.25s ease;
-}
-.deck-button svg {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-  stroke: currentColor;
-  fill: none;
-  transition: translate 0.25s ease;
-}
-.deck-card:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: 3px;
-}
-/* on hover or focus the card rises, its shadow deepens, and the arrow turns Apple blue and leans forward */
-@media (hover: hover) {
-  .deck-card:hover,
-  .deck-card:focus-visible {
-    translate: 0 calc(var(--spacing) * -1);
-    box-shadow:
-      0 32px 48px -18px rgb(0 0 0 / 0.28),
-      0 10px 20px -10px rgb(0 0 0 / 0.12);
+@media (max-width: 35.99rem) {
+  .marquee-voices {
+    --voice-h: calc(
+      var(--spacing) * 128
+    ); /* the longest recommendation, at 15px in a 352px card, needs about 510px */
+    --voice-foot: calc(var(--spacing) * 15); /* a role may take two lines here */
+    --fade: calc(var(--spacing) * 10);
+    --marquee-s: 106s;
   }
-  .deck-card:hover .deck-button,
-  .deck-card:focus-visible .deck-button {
-    background: var(--color-link);
+  .voice[data-kind="shot"][data-shape="portrait"] {
+    --voice-w: calc(var(--spacing) * 72);
   }
-  .deck-card:hover .deck-button svg,
-  .deck-card:focus-visible .deck-button svg {
-    translate: 2px 0;
+  .voice[data-kind="shot"][data-shape="wide"] {
+    --voice-w: calc(var(--spacing) * 88);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .deck-card,
-  .deck-button,
-  .deck-button svg {
-    transition: none;
+  .voice[data-size="m"] {
+    --voice-w: calc(var(--spacing) * 72);
   }
-  .deck-card:hover,
-  .deck-card:focus-visible {
-    translate: none;
+  .voice[data-size="s"] {
+    --voice-w: calc(var(--spacing) * 80);
   }
-}
-/* one column on phones; a card never grows past its 320px design size (the foot would outgrow the text) */
-@media (max-width: 40rem) {
-  .deck-grid {
-    grid-template-columns: minmax(0, 360px);
-    justify-content: center;
+  .voice[data-size="xs"] {
+    --voice-w: calc(var(--spacing) * 88);
+  }
+  .voice-text::before {
+    margin-top: 0;
+    height: calc(var(--spacing) * 8);
+    font-size: 4rem;
+    line-height: calc(var(--spacing) * 14);
+  }
+  .voice[data-size="m"] .voice-text {
+    font-size: 1.25rem;
+    line-height: calc(var(--spacing) * 7);
+  }
+  .voice[data-size="s"] .voice-text {
+    font-size: 1.0625rem;
+    line-height: calc(var(--spacing) * 6);
+  }
+  .voice[data-size="xs"] .voice-text {
+    font-size: 0.9375rem;
   }
 }
 
-/* Selected work (home) and the /work gallery: the cover on top, a frosted, noisy melt of its lower edge
+/* Selected work (home), the /work gallery and the Slide decks (home and "Read next"): the cover on top, a frosted, noisy melt of its lower edge
    into the white, then the title, round ink arrow and (home only) one sentence. Same card, shadow and hover as the
    deck cards. The grid is wide cards across both columns and half cards in pairs (equal height: the grid stretches
    both cells and the card fills its cell). */
@@ -1763,6 +1836,10 @@ footer {
   position: relative;
   z-index: 1;
   margin-top: -9.1667%;
+}
+/* a picture that must stay readable to its last row (a slide: its date and logos sit there): the melt starts under it */
+.work-frost[data-over="0"] {
+  margin-top: 0;
 }
 .work-copy {
   position: relative;

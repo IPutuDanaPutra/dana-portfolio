@@ -427,7 +427,7 @@
   outline: 2px solid var(--color-link);
   outline-offset: 2px;
 }
-.cs-section > .deck-grid {
+.cs-section > .work-grid {
   margin-top: calc(var(--spacing) * 6);
 }
 

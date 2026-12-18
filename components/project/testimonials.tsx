@@ -25,11 +25,11 @@ export function Testimonials() {
                 </picture>
               </div>
               <picture className="pj-said-frost">
-                <source type="image/avif" srcSet={`/assets/work/${item.file}-frost.avif`} />
+                <source type="image/avif" srcSet={`/assets/work/${item.file}-frost-fluid.avif`} />
                 <img
-                  src={`/assets/work/${item.file}-frost.webp`}
+                  src={`/assets/work/${item.file}-frost-fluid.webp`}
                   alt=""
-                  width={1188}
+                  width={960}
                   height={160}
                   loading="lazy"
                   decoding="async"

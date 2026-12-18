@@ -9,6 +9,7 @@ import { PosterCaption } from "@/components/poster-caption";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { DeckCard } from "@/components/slide-decks/deck-card";
+import { TestimonialWall } from "@/components/testimonial-wall";
 import { SiteFooter } from "@/components/site-footer";
 import { SpeakingStrip } from "@/components/speaking-strip";
 import { StoryCarousel } from "@/components/story-carousel";
@@ -134,14 +135,16 @@ export default function Home() {
 
         <section id="slide-decks">
           <SectionHeader title={SLIDES_TITLE} description={SLIDES_DESCRIPTION} />
-          <ul className="deck-grid">
+          <ul className="work-grid">
             {slideDecks.map((deck) => (
-              <li key={deck.slug}>
+              <li key={deck.slug} data-size="half">
                 <DeckCard deck={deck} />
               </li>
             ))}
           </ul>
         </section>
+
+        <TestimonialWall />
 
         <SiteFooter />
 

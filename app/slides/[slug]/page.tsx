@@ -162,8 +162,8 @@ export default async function DeckPage({ params, searchParams }: Props) {
 
         {next ? (
           <Section id="next" title="Read next">
-            <ul className="deck-grid">
-              <li>
+            <ul className="work-grid">
+              <li data-size="half">
                 <DeckCard deck={next} />
               </li>
             </ul>
