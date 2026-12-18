@@ -1,196 +1,178 @@
-import { SHOW_TESTIMONIALS, TESTIMONIALS } from "./farmacare-pages";
-import { gemastikVoices } from "./gemastik-case-study";
+import { SHOW_TESTIMONIALS } from "./farmacare-pages";
 import { LINKEDIN_URL } from "./site";
-import { samsungVoice } from "./samsung-case-study";
 
-// The "Wall of testimonials" on the home page: every testimonial the site already shows. The people, roles, meta lines
-// and English quotes are the owner's, taken from the pages that already carry them (Farmacare, Samsung Solve for
-// Tomorrow, GEMASTIK); only the section's title and description are new.
+// The "Wall of testimonials" on the home page: one row of cards, all the same kind. Every card is the words as they were
+// written, in full, typed from the message itself, nothing translated, shortened or cleaned; who wrote them, and where
+// they work or what it was about; and the logos that go with it. Only the section's title and description are new copy.
 
 export const WALL_TITLE = "Wall of testimonials";
 export const WALL_DESCRIPTION = "In their own words, from the people I taught and worked with.";
 
-export type WallShot = { webp: string; avif?: string; width: number; height: number; alt: string };
-export type WallFrost = { webp: string; avif: string };
-
-/** Where an item sits in `.wall-grid` (globals.css): f is the feature across the top, a and b share a row (their
- *  screenshots are as tall as each other), r is the list of LinkedIn recommendations, c and q share a row (q stretches
- *  to c), e closes across the bottom. */
-type Area = "f" | "a" | "b" | "r" | "c" | "q" | "e";
-
-/** A real screenshot of a message, whole, with the melt under it and who wrote it. */
-export type WallShotItem = {
-  kind: "shot";
-  id: string;
-  area: Area;
-  shot: WallShot;
-  /** The melt under the screenshot (docs/tools/bake-said-frost.py). */
-  frost: WallFrost;
-  who: string;
-  meta: string;
-};
-
-/** The English of a message, set large. */
-export type WallQuoteItem = {
-  kind: "quote";
-  id: string;
-  area: Area;
-  quote: string;
-  who: string;
-  meta: string;
-};
-
-export type WallItem = WallShotItem | WallQuoteItem;
-
-/** The four recommendations the owner has on LinkedIn, in the writers' own words (typed from the owner's screenshot of
- *  them). Each shows its warmest moment: one or two complete sentences, word for word and in the writer's order, with
- *  nothing cut inside a sentence; the block links to the full text on LinkedIn. They are public on the owner's
- *  profile; `SHOW_RECOMMENDATIONS` hides the block, photos included, if a writer ever asks. */
+/** The three kinds of message that come from the Farmacare talks (Instagram story, live chat, LinkedIn message) follow
+ *  the owner's consent flag, as on the framework page. The four LinkedIn recommendations follow their own. */
 export const SHOW_RECOMMENDATIONS = true;
-export const RECOMMENDATIONS_LABEL = "Recommendations on LinkedIn";
-export const RECOMMENDATIONS_MORE = "Read them in full on LinkedIn";
 export const RECOMMENDATIONS_HREF = `${LINKEDIN_URL}details/recommendations/`;
 
-export type Recommendation = {
+export type Logo = { name: string; src: string; w: number; h: number; height: 16 | 20 | 24 | 28 };
+
+export type Voice = {
   id: string;
-  name: string;
+  /** What was written, one paragraph per line break, as typed. */
+  text: string[];
+  who: string;
+  /** Where they work, or what it was about. */
   role: string;
-  /** Month and year, then how they know the owner. */
-  meta: string;
-  /** One or two complete sentences of what they wrote. */
-  text: string;
-  /** The writer's LinkedIn photo (80px, shown at 40px). */
-  photo: string;
+  /** The writer's photo (80px, shown at 40px), or an organization's mark when the writer is not named. */
+  avatar?: { src: string; round?: boolean };
+  /** Without an avatar the writer's initial stands in. */
+  initial?: string;
+  logos: Logo[];
 };
 
-const avatar = (slug: string) => `/assets/work/linkedin-recommendation-${slug}-avatar.webp`;
+const logo = (name: string, src: string, w: number, h: number, height: Logo["height"]): Logo => ({
+  name,
+  src,
+  w,
+  h,
+  height,
+});
+// Logos: each company's or organization's own file, self-hosted. YelloTek's is from yellotek.com, Shopee's from
+// Wikimedia Commons (its official file), Unit4's from Wikidata's logo (a JPEG), Wine Adore's the one the Wine Adore
+// page's cards use; shown in gray like the logo wall of the home page, in color on hover.
+const L = {
+  yellotek: logo("YelloTek", "/assets/testimonials/yellotek.svg", 136, 38, 20),
+  wineAdore: logo("Wine Adore", "/assets/logos/wine-adore.svg", 2554, 1204, 28),
+  unit4: logo("Unit4", "/assets/testimonials/unit4.webp", 768, 295, 24),
+  shopee: logo("Shopee", "/assets/testimonials/shopee.svg", 264, 375, 28),
+  underdogs: logo("underdogs", "/assets/logos/underdogs.svg", 148, 24, 16),
+  samsung: logo(
+    "Samsung Solve for Tomorrow",
+    "/assets/logos/samsung-solve-for-tomorrow.svg",
+    2742,
+    1134,
+    24,
+  ),
+  unair: logo("Universitas Airlangga", "/assets/logos/universitas-airlangga.webp", 112, 112, 28),
+};
 
-export const recommendations: Recommendation[] = [
+const face = (slug: string) => ({ src: `/assets/testimonials/${slug}.webp`, round: true });
+
+// The four LinkedIn recommendations are typed from the owner's screenshot of them. LinkedIn cuts two of them with
+// "more" in that screenshot; they are given here up to the last complete sentence, so that no sentence is cut. The
+// owner can paste the rest.
+const recommendations: Voice[] = [
   {
     id: "cassiel-thom",
-    name: "Cassiel Thom",
-    role: "Design Director",
-    meta: "April 2024 · Client",
-    text: "Most impressively, Dana maintained a \u201Ccan-do\u201D and enthusiastic approach throughout the project, keeping the process fresh and exciting at every step.",
-    photo: avatar("cassiel-thom"),
+    text: [
+      "Working with Dana was a fantastic experience! He helped us design an engaging and responsive website for Azura Indonesia, a social enterprise dedicated to protecting coastlines with electrical propulsion engines. Dana has a deep and intuitive understanding of UX practices, and it’s evident that he genuinely empathizes with the user’s perspective. Most impressively, Dana maintained a “can-do” and enthusiastic approach throughout the project, keeping the process fresh and exciting at every step. I am eager to collaborate with him again on future projects!",
+    ],
+    who: "Cassiel Thom",
+    role: "Head of Design, YelloTek",
+    avatar: face("cassiel-thom"),
+    logos: [L.yellotek],
   },
   {
-    id: "bagus",
-    name: "I Putu Bagus Merta Sentana",
-    role: "Software Engineer",
-    meta: "March 2024 · Same team",
-    text: "His extensive experience and genuine care for users shine through in every project he undertakes.",
-    photo: avatar("i-putu-bagus-merta-sentana"),
+    id: "gio-arjuna",
+    text: [
+      "Dana is a hard worker with out-of-the-box thinking. His art sense is vital to the running of the Media Division in Sekolah Tanpa Gedung. With his design abilities, Sekolah Tanpa Gedung was able to upload various flyers or videos on social media.",
+    ],
+    who: "Gio Arjuna",
+    role: "Litigation Head, PT Bank Oke Indonesia Tbk",
+    avatar: face("gio-arjuna"),
+    logos: [],
   },
   {
-    id: "gio",
-    name: "Gio Arjuna",
-    role: "Litigation Head | Advocate",
-    meta: "November 2021 · Same team",
-    text: "Dana is a hard worker with out-of-the-box thinking. His art sense is vital to the running of the Media Division in Sekolah Tanpa Gedung.",
-    photo: avatar("gio-arjuna"),
+    id: "bagus-merta",
+    text: [
+      "I’ve had the pleasure of working closely with Dana on various projects, and he’s an outstanding product designer known for his exceptional focus on crafting top-quality designs. His extensive experience and genuine care for users shine through in every project he undertakes.",
+    ],
+    who: "I Putu Bagus Merta Sentana",
+    role: "Senior Software Engineer, Wine Adore Singapore",
+    avatar: face("i-putu-bagus-merta-sentana"),
+    logos: [L.wineAdore],
   },
   {
-    id: "audi",
-    name: "Putu Audi Pasuatmadi",
-    role: "Senior Software Engineer",
-    meta: "September 2021 · Same team",
-    text: "Dana is positive, enthusiastic, eager, and has a good sense of humor as a person.",
-    photo: avatar("putu-audi-pasuatmadi"),
+    id: "audi-pasuatmadi",
+    text: [
+      "I have been working with Dana Putra on various projects and competitions since 2020, and it is always a great experience to work with him. Dana is positive, enthusiastic, eager, and has a good sense of humor as a person.",
+    ],
+    who: "Putu Audi Pasuatmadi",
+    role: "Senior Software Engineer, Unit4 · Ex-Shopee",
+    avatar: face("putu-audi-pasuatmadi"),
+    logos: [L.unit4, L.shopee],
   },
 ];
 
-const work = (file: string, w: number, h: number, alt: string) => ({
-  // the Farmacare screenshots are baked as one WebP only
-  shot: { webp: `/assets/work/${file}-full.webp`, width: w, height: h, alt },
-  frost: {
-    webp: `/assets/work/${file}-frost-fluid.webp`,
-    avif: `/assets/work/${file}-frost-fluid.avif`,
-  },
-});
-const mentoring = (file: string, width: number, w: number, h: number, alt: string) => ({
-  shot: {
-    webp: `/assets/mentoring/${file}-${width}.webp`,
-    avif: `/assets/mentoring/${file}-${width}.avif`,
-    width: w,
-    height: h,
-    alt,
-  },
-  frost: {
-    webp: `/assets/mentoring/${file}-frost-fluid.webp`,
-    avif: `/assets/mentoring/${file}-frost-fluid.avif`,
-  },
-});
-
-const [blueprint, liveChat, linkedin] = TESTIMONIALS;
-// the shortest of the three quotes the GEMASTIK page shows
-const raesutha = gemastikVoices.quotes[2];
-const gemastik = mentoring(
-  gemastikVoices.shot.file,
-  640,
-  gemastikVoices.shot.width,
-  gemastikVoices.shot.height,
-  gemastikVoices.shot.alt,
-);
-
-export const wallItems: WallItem[] = [
-  // the owner's own English, set large (its screenshot is already English, so it would only say the same twice, and
-  // stays on the Samsung page)
+// The messages, typed from their screenshots (the case studies and the framework page still show the screenshots).
+const samsung: Voice = {
+  id: "samsung",
+  text: [
+    "thank cuu mas putu for the mentoringg and the help. Without the amazing support and help, we wouldnt make this farr. Thankk youu \u{1F438}\u{1F49A}",
+  ],
+  who: "A CUbots team member",
+  role: "Samsung Solve for Tomorrow 2024",
+  avatar: { src: "/assets/favicons/samsung.webp" },
+  logos: [],
+};
+const dio: Voice = {
+  id: "dio",
+  text: [
+    "masss makasih banyakkk mas danaa sumpah aku sampe bingung harus ngomong apalagi\u{1F979}\u{1F979}\u{1F979}\u{1F979}",
+    "makasih banyak mass yaallah makasih banyak atas bimbingannya selama ini",
+  ],
+  who: "Dio",
+  role: "Universitas Airlangga",
+  initial: "D",
+  logos: [L.unair],
+};
+const farmacareMessages: Voice[] = [
   {
-    kind: "quote",
-    id: "samsung",
-    area: "f",
-    quote: samsungVoice.text,
-    who: samsungVoice.who,
-    meta: samsungVoice.role,
-  },
-  // the three Farmacare screenshots show only while the owner's consent flag is on
-  ...(SHOW_TESTIMONIALS
-    ? ([
-        {
-          kind: "shot",
-          id: "blueprint",
-          area: "a",
-          ...work(blueprint.file, blueprint.w, blueprint.h, blueprint.alt),
-          who: blueprint.who,
-          meta: blueprint.meta,
-        },
-        {
-          kind: "shot",
-          id: "live-chat",
-          area: "b",
-          ...work(liveChat.file, liveChat.w, liveChat.h, liveChat.alt),
-          who: liveChat.who,
-          meta: liveChat.meta,
-        },
-      ] satisfies WallShotItem[])
-    : []),
-  {
-    kind: "shot",
-    id: "gemastik",
-    area: "c",
-    ...gemastik,
-    who: gemastikVoices.who,
-    meta: gemastikVoices.role,
+    id: "friends-of-figma-bali",
+    text: [
+      "Workshopnya kurang lama tp insightful bgttt \u{1F62D}\u{1F590}️\u{1F590}️\u{1F590}️",
+      "Thank you kaa @danaputra09",
+    ],
+    who: "An attendee",
+    role: "Instagram story, Friends of Figma Bali",
+    avatar: { src: "/assets/communities/fof-bali.webp" },
+    logos: [],
   },
   {
-    kind: "quote",
-    id: "gemastik-quote",
-    area: "q",
-    quote: raesutha.text,
-    who: raesutha.who,
-    meta: gemastikVoices.role,
+    id: "handaru",
+    text: [
+      "wah sesi ini beneran oke banget sih. seneng bgt nemu. jadi clear skrg buat integrate workflow designing dengan ai gimana",
+    ],
+    who: "Handaru",
+    role: "Underdogs Indonesia, live chat",
+    initial: "H",
+    logos: [L.underdogs],
   },
-  ...(SHOW_TESTIMONIALS
-    ? ([
-        {
-          kind: "shot",
-          id: "linkedin",
-          area: "e",
-          ...work(linkedin.file, linkedin.w, linkedin.h, linkedin.alt),
-          who: linkedin.who,
-          meta: linkedin.meta,
-        },
-      ] satisfies WallShotItem[])
-    : []),
+  {
+    id: "kania",
+    text: [
+      "Hi mas Putu, thank you for accept my connection.. still rented in my mind untuk sesi Automation design system pakai claude..",
+      "thank you bgt insightnya mas, makin pede aku hehehe",
+    ],
+    who: "Kania",
+    role: "Underdogs Indonesia, LinkedIn message",
+    initial: "K",
+    logos: [L.underdogs],
+  },
 ];
+
+/** The order is an arc: a warm message, a client, the students, a colleague, a talk, a colleague, a live chat, a
+ *  colleague, a LinkedIn message. */
+export function voices(): Voice[] {
+  const [cassiel, gio, bagus, audi] = SHOW_RECOMMENDATIONS ? recommendations : [];
+  const [story, handaru, kania] = SHOW_TESTIMONIALS ? farmacareMessages : [];
+  return [samsung, cassiel, dio, gio, story, bagus, handaru, audi, kania].filter((v): v is Voice =>
+    Boolean(v),
+  );
+}
+
+/** The type size of a card follows the length of what was written: short words are large, a long recommendation is read
+ *  comfortably smaller (all cards are the same height). */
+export function sizeOf(voice: Voice): "l" | "m" | "s" | "xs" {
+  const n = voice.text.join(" ").length;
+  return n <= 90 ? "l" : n <= 200 ? "m" : n <= 320 ? "s" : "xs";
+}

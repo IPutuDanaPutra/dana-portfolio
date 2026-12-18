@@ -1535,65 +1535,78 @@ footer {
   }
 }
 
-/* Wall of testimonials (home): a bento. The feature (f) opens it: one of the owner's English quotes in large type with the
-   screenshot it reads. Then the real screenshots, whole, on cards like the work cards (hairline, 28px corners, the
-   gentle shadow) with the fluid melt under them (never over a screenshot: its last lines stay readable); a and b are as
-   tall as each other (the columns are 0.68 : 0.79, the ratio of their screenshots); the second quote (q) is a type panel
-   beside its screenshot (c) and stretches to it; the wide screenshot (e) closes. One column on phones, in reading order. */
-.wall-grid {
-  display: grid;
-  grid-template-columns: 0.68fr 0.79fr;
-  grid-template-areas:
-    "f f"
-    "a b"
-    "r r"
-    "c q"
-    "e e";
+/* Wall of testimonials (home): one row of cards, all the same kind, built like the Mentoring stories (`.stories`): a native
+   scroller that snaps the current card to the center, the neighbors smaller and fainter, the glass dots under it. A card
+   is what was written, in full and as typed, then a hairline and who wrote it (a face, an organization's mark or an
+   initial), where they work, and the logos in gray. All cards are as tall as the tallest, and the type size follows the
+   length of the words (short ones large), so a short card is a poster and the longest recommendation reads comfortably; the mark and the first line sit at the same
+   place in every card. */
+.voices {
+  --voice-w: min(calc(100vw - var(--spacing) * 16), calc(var(--spacing) * 120));
+  margin-inline: calc(var(--spacing) * -6);
+  font-family: var(--font-system);
+}
+.voices-track {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: calc(var(--spacing) * 3) calc(50% - var(--voice-w) / 2) calc(var(--spacing) * 10);
+  margin-bottom: calc(var(--spacing) * -4);
+  border-radius: calc(var(--spacing) * 8);
+}
+.voices-track::-webkit-scrollbar {
+  display: none;
+}
+.voices-track:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: calc(var(--spacing) * -1);
+}
+.voices-track > ul {
+  display: flex;
   gap: calc(var(--spacing) * 4);
+  width: max-content;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.wall-grid > li {
-  min-width: 0;
+.voices-track > ul > li {
+  display: flex;
+  flex: none;
+  width: var(--voice-w);
+  scroll-snap-align: center;
 }
-.wall-grid > li[data-area="f"] {
-  grid-area: f;
-}
-.wall-grid > li[data-area="a"] {
-  grid-area: a;
-}
-.wall-grid > li[data-area="b"] {
-  grid-area: b;
-}
-.wall-grid > li[data-area="r"] {
-  grid-area: r;
-}
-.wall-grid > li[data-area="c"] {
-  grid-area: c;
-}
-.wall-grid > li[data-area="q"] {
-  grid-area: q;
-}
-.wall-grid > li[data-area="e"] {
-  grid-area: e;
-}
-.wall-card,
-.wall-panel {
+.voice {
   position: relative;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  height: 100%;
   margin: 0;
+  padding: calc(var(--spacing) * 7);
   overflow: hidden;
   isolation: isolate;
   border-radius: calc(var(--spacing) * 7);
   background: #fff;
-  box-shadow: 0 22px 38px -24px rgb(0 0 0 / 0.28);
-  font-family: var(--font-system);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  opacity: 0.5;
+  transform: scale(0.92);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.5s ease,
+    box-shadow 0.5s ease;
 }
-.wall-card::after,
-.wall-panel::after {
+.voice[data-current="true"] {
+  opacity: 1;
+  transform: none;
+  box-shadow:
+    0 24px 40px -16px rgb(0 0 0 / 0.22),
+    0 8px 16px -8px rgb(0 0 0 / 0.1);
+}
+.voices-track > ul > li:has(.voice[data-current="false"]) {
+  cursor: pointer;
+}
+/* the gray hairline over the card, a pseudo-element so nothing moves (as .story) */
+.voice::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1602,186 +1615,147 @@ footer {
   border-radius: inherit;
   pointer-events: none;
 }
-.wall-shot,
-.wall-shot img,
-.wall-frost,
-.wall-frost img {
-  display: block;
-  width: 100%;
-}
-.wall-shot img {
-  height: auto;
-}
-.wall-frost {
-  position: relative;
-  z-index: 1;
-}
-/* the melt is 48px high in every card (the columns differ in width, and the captions of a row must start on one line);
-   baked 6:1, it loses only its pure white foot where a card is wider than 288px */
-.wall-frost img {
-  height: calc(var(--spacing) * 12);
-  object-fit: cover;
-  object-position: top;
-}
-/* the wide card keeps the melt's own 6:1 (107px): at 48px only its dark top would show, and the caption would sit on it */
-.wall-grid > li[data-area="e"] .wall-frost img {
-  height: auto;
-  aspect-ratio: 6 / 1;
-}
-/* the caption of a screenshot starts on the melt's last 12px, which is pure white */
-.wall-card .wall-cap {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  margin-top: calc(var(--spacing) * -3);
-  padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
-}
-.wall-cap {
-  display: grid;
-  align-content: start;
-  gap: calc(var(--spacing) * 1);
-}
-.wall-who {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: calc(var(--spacing) * 5);
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-}
-.wall-meta {
-  font-size: 0.8125rem;
-  line-height: calc(var(--spacing) * 5);
-  letter-spacing: -0.012em;
-  color: #767676; /* 4.5:1, as the project pages' sub lines */
-}
-/* a quote panel: the grain of the closing cards blooming from its foot, a big ink quotation mark drawn by CSS (it is
-   no text), the quote in large, tight type, who and what under it */
-.wall-panel {
-  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 6) calc(var(--spacing) * 6);
-}
-.wall-panel::before {
+/* the grain of the closing cards blooming from the foot of the card */
+.voice::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: url(/assets/noise.webp);
   opacity: 0.4;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 118%, #000, transparent 72%);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 118%, #000, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 112%, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 112%, #000, transparent 72%);
   pointer-events: none;
 }
-.wall-big {
+/* the words: a big ink quotation mark drawn by CSS (it is no text), then every paragraph as it was typed; the mark and
+   the first line sit at the same place in every card */
+.voice-text {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: calc(var(--spacing) * 3);
   margin: 0;
-  font-size: 1.625rem;
-  font-weight: 600;
-  line-height: calc(var(--spacing) * 8);
-  letter-spacing: -0.034em;
+  font-weight: 500;
   color: var(--color-ink);
-  text-wrap: balance;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
-.wall-big::before {
+.voice-text::before {
   content: "\201C";
-  display: block;
   height: calc(var(--spacing) * 10);
-  margin-bottom: calc(var(--spacing) * 2);
   font-size: 5rem;
-  line-height: calc(var(--spacing) * 20);
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 18);
   letter-spacing: 0;
 }
-.wall-panel .wall-cap {
-  margin-top: calc(var(--spacing) * 5);
-}
-/* the beside-quote stands in the middle of its tall panel, and who wrote it is pinned to the foot */
-.wall-panel:not([data-feature]) {
-  justify-content: space-between;
-}
-.wall-panel:not([data-feature]) .wall-big {
-  font-size: 2.125rem;
-  line-height: calc(var(--spacing) * 10);
-  letter-spacing: -0.04em;
-}
-.wall-panel:not([data-feature]) .wall-cap {
-  margin-top: calc(var(--spacing) * 6);
-}
-/* the feature: the largest type of the wall */
-.wall-panel[data-feature] {
-  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 8);
-}
-.wall-panel[data-feature] .wall-big {
-  max-width: 24ch;
-  font-size: 2rem;
-  line-height: calc(var(--spacing) * 10);
-  letter-spacing: -0.038em;
-}
-/* the LinkedIn recommendations: four small letters, two by two (a swipeable row on phones). Each is a type panel: the
-   writer's face (40px, a hairline and the gentle shadow), name and role, their warmest sentence or two in 18px, and how
-   they know the owner at the foot; the grain blooms from each foot as in the other panels */
-.wall-letters {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--spacing) * 4);
+.voice-text p {
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
-.wall-letters > li {
-  min-width: 0;
+.voice[data-size="l"] .voice-text {
+  font-size: 1.75rem;
+  line-height: calc(var(--spacing) * 9);
+  letter-spacing: -0.034em;
 }
-.wall-letters-scroll:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: 4px;
-  border-radius: calc(var(--spacing) * 7);
+.voice[data-size="m"] .voice-text {
+  font-size: 1.375rem;
+  line-height: calc(var(--spacing) * 8);
+  letter-spacing: -0.03em;
 }
-.wall-letter {
-  padding: calc(var(--spacing) * 5) calc(var(--spacing) * 6) calc(var(--spacing) * 5);
+.voice[data-size="s"] .voice-text {
+  font-size: 1.125rem;
+  line-height: calc(var(--spacing) * 7);
+  letter-spacing: -0.024em;
 }
-.wall-letter-who {
+.voice[data-size="xs"] .voice-text {
+  font-size: 1rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.02em;
+}
+.voice-foot {
   display: grid;
-  grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr);
-  grid-template-areas:
-    "face who"
-    "face role";
-  align-content: center;
+  grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr) auto;
+  align-items: center;
   column-gap: calc(var(--spacing) * 3);
+  min-height: calc(var(--spacing) * 10);
+  margin-top: calc(var(--spacing) * 6);
+  padding-top: calc(var(--spacing) * 5);
+  border-top: 1px solid var(--color-rule);
 }
-.wall-avatar {
-  grid-area: face;
-  display: block;
+.voice-avatar {
+  display: grid;
+  place-items: center;
   width: calc(var(--spacing) * 10);
   height: calc(var(--spacing) * 10);
   border-radius: 50%;
   object-fit: cover;
+  background: #f2f0ec;
   box-shadow:
     0 6px 14px -6px rgb(0 0 0 / 0.3),
     0 0 0 1px rgb(0 0 0 / 0.08);
 }
-.wall-letter-who .wall-who {
-  grid-area: who;
-  align-self: end;
+.voice-initial {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-soft);
 }
-.wall-letter-who .wall-meta {
-  grid-area: role;
-  align-self: start;
+.voice-who {
+  display: grid;
+  min-width: 0;
 }
-.wall-letter-text {
-  flex: 1;
-  margin: calc(var(--spacing) * 5) 0 0;
-  font-size: 1.125rem;
-  font-weight: 500;
-  line-height: calc(var(--spacing) * 7);
-  letter-spacing: -0.028em;
+.voice-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.02em;
   color: var(--color-ink);
-  text-wrap: pretty;
 }
-.wall-letter-meta {
-  margin: calc(var(--spacing) * 5) 0 0;
+.voice-role {
+  font-size: 0.8125rem;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.012em;
+  color: #767676; /* 4.5:1, as the project pages' sub lines */
+  text-wrap: balance;
 }
-.wall-letters-more {
+/* the logos in gray like the logo wall; heights in the 4px scale come from the data (`data-h`) */
+.voice-logos {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+  padding-left: calc(var(--spacing) * 2);
+}
+.voice-logos img {
+  display: block;
+  width: auto;
+  max-width: calc(var(--spacing) * 24);
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition:
+    filter 0.4s ease,
+    opacity 0.4s ease;
+}
+.voice-logos img[data-h="16"] {
+  height: calc(var(--spacing) * 4);
+}
+.voice-logos img[data-h="20"] {
+  height: calc(var(--spacing) * 5);
+}
+.voice-logos img[data-h="24"] {
+  height: calc(var(--spacing) * 6);
+}
+.voice-logos img[data-h="28"] {
+  height: calc(var(--spacing) * 7);
+}
+.voice[data-current="true"] .voice-logos img {
+  filter: none;
+  opacity: 1;
+}
+.voices-more {
   display: flex;
   justify-content: flex-end;
-  margin: calc(var(--spacing) * 5) 0 0;
+  margin: calc(var(--spacing) * 2) 0 0;
 }
-.wall-letters-more a {
+.voices-more a {
   display: inline-flex;
   align-items: center;
   gap: calc(var(--spacing) * 2);
@@ -1793,65 +1767,63 @@ footer {
   text-decoration: none;
   transition: color 0.2s ease;
 }
-.wall-letters-more svg {
+.voices-more svg {
   width: calc(var(--spacing) * 4);
   height: calc(var(--spacing) * 4);
   stroke: currentColor;
   fill: none;
   transition: translate 0.25s ease;
 }
-.wall-letters-more a:focus-visible {
+.voices-more a:focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 4px;
 }
 @media (hover: hover) {
-  .wall-letters-more a:hover {
+  .voices-more a:hover {
     color: var(--color-link);
   }
-  .wall-letters-more a:hover svg {
+  .voices-more a:hover svg {
     translate: 2px -2px;
   }
 }
+@media (max-width: 560px) {
+  .voices {
+    margin-inline: calc(var(--spacing) * -5);
+  }
+}
 @media (max-width: 40rem) {
-  .wall-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "f" "a" "b" "r" "c" "q" "e";
+  .voice {
+    padding: calc(var(--spacing) * 6);
   }
-  .wall-panel,
-  .wall-panel[data-feature] {
-    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 5);
-  }
-  .wall-panel[data-feature] .wall-big {
-    font-size: 1.625rem;
+  .voice[data-size="l"] .voice-text {
+    font-size: 1.5rem;
     line-height: calc(var(--spacing) * 8);
   }
-  .wall-big {
-    font-size: 1.5rem;
+  .voice[data-size="m"] .voice-text {
+    font-size: 1.25rem;
+    line-height: calc(var(--spacing) * 7);
   }
-  /* the letters become one swipeable row: each card 85% of the column, the next one peeking, snapping at its start */
-  .wall-letters-scroll {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-    padding-bottom: calc(var(--spacing) * 6); /* room for the cards' shadows */
-    margin-bottom: calc(var(--spacing) * -6);
+  .voice[data-size="s"] .voice-text {
+    font-size: 1.0625rem;
+    line-height: calc(var(--spacing) * 6);
   }
-  .wall-letters-scroll::-webkit-scrollbar {
-    display: none;
+  .voice[data-size="xs"] .voice-text {
+    font-size: 0.9375rem;
   }
-  .wall-letters {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 85%;
-    gap: calc(var(--spacing) * 3);
+  /* the logos move under the name when the card is narrow */
+  .voice-foot {
+    grid-template-columns: calc(var(--spacing) * 10) minmax(0, 1fr);
+    row-gap: calc(var(--spacing) * 3);
   }
-  .wall-letters > li {
-    display: flex;
-    scroll-snap-align: start;
+  .voice-logos {
+    grid-column: 2;
+    padding-left: 0;
   }
-  .wall-letter {
-    padding: calc(var(--spacing) * 5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice,
+  .voice-logos img {
+    transition: none;
   }
 }
 
