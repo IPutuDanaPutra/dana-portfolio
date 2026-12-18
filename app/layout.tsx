@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Analytics } from "@/components/analytics";
 import { IconSprite } from "@/components/icon-sprite";
@@ -36,6 +36,17 @@ export const metadata: Metadata = {
     ],
     apple: "/assets/favicon/apple-touch-icon.png?v=2",
   },
+};
+
+// Full screen on a phone: `viewport-fit=cover` lets the page fill the whole display, notch sides included (without it Safari
+// letterboxes the page in landscape with black bars); the content keeps clear of the notch and the home indicator through
+// `env(safe-area-inset-*)` in globals.css. The page is white, so the status bar and the toolbars take white too.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

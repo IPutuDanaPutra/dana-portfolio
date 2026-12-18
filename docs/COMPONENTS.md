@@ -195,6 +195,10 @@ next to each page's copy: `samsungVoice` (`lib/samsung-case-study.ts`) and `gema
 `CaseJsonLd` takes `reviews` (Article `review`: `Review` with `reviewBody` and an author; the Samsung author is the team, an
 `Organization`); `public/llms.txt` repeats one line per page. To crop a new screenshot: Pillow, then AVIF q60 and WebP q84.
 
+## Full screen on phones (viewport and safe areas)
+
+`app/layout.tsx` exports `viewport` (`viewport-fit=cover`, `themeColor` `#ffffff`, `colorScheme` light). `globals.css`: `html` white with `text-size-adjust: 100%`; `body` pads itself with `env(safe-area-inset-*)` and has `min-height: 100dvh` (after a `100vh` fallback); `.edge-fade.top/.bottom` are taller by the inset; `.work-viewer` pads with `max(its own, inset)`. Any new fixed element that touches a screen edge must add the matching inset. The insets are 0 on desktop and in portrait Safari with its toolbars, so only a notch phone in landscape (or a Home Screen app) sees them. Test with Chrome's `Emulation.setSafeAreaInsetsOverride`.
+
 ## Selected work (home section, `/work`) and the project pages
 
 From the owner's handoff packages of 2026-12-16 (the section, final design) and 2026-12-17 (the two Farmacare projects and
