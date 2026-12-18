@@ -26,9 +26,19 @@
 * {
   box-sizing: border-box;
 }
+html {
+  background: #fff; /* the overscroll bounce and the area behind the notch are white too, never a different color */
+  -webkit-text-size-adjust: 100%; /* Safari must not enlarge the text when the phone turns sideways */
+  text-size-adjust: 100%;
+}
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh; /* the visible height, as Safari's toolbars collapse and return */
+  /* the page fills the whole screen (viewport-fit=cover in layout.tsx); the content keeps clear of the notch (landscape)
+     and the home indicator */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
   background: #fff;
   color: var(--color-ink);
   font-family: var(--font-system);
@@ -1449,10 +1459,12 @@ footer {
 }
 .edge-fade.top {
   top: 0;
+  height: calc(var(--height) + env(safe-area-inset-top));
   --dir: to bottom;
 }
 .edge-fade.bottom {
   bottom: 0;
+  height: calc(var(--height) + env(safe-area-inset-bottom));
   --dir: to top;
 }
 .edge-fade i {

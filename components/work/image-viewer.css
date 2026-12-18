@@ -7,7 +7,10 @@
   height: 100%;
   max-height: none;
   margin: 0;
-  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 10) calc(var(--spacing) * 8);
+  padding: max(calc(var(--spacing) * 6), env(safe-area-inset-top))
+    max(calc(var(--spacing) * 10), env(safe-area-inset-right))
+    max(calc(var(--spacing) * 8), env(safe-area-inset-bottom))
+    max(calc(var(--spacing) * 10), env(safe-area-inset-left));
   border: 0;
   background: #1b1b1b;
   color: #fff;
