@@ -1953,12 +1953,13 @@ footer {
     translate: 2px 0;
   }
 }
-/* the strip under a card (a project's `impact`): the card is ink, and the copy block (title row) is the white face with
-   rounded lower corners, so the ink shows below it and in those corners: the strip is tucked under the card with the
-   card's own radius. It is as tall as its text (12px above and below: 44px for one line, 64px for two) and its text
-   starts on the title's own left edge. Keep the strips of two cards in one row to the same number of lines. */
+/* the strip under a card (a project's `impact`): the card is a soft Apple gray, and the copy block (title row) is the
+   white face with rounded lower corners, so the gray shows below it and in those corners: the strip is tucked under
+   the card with the card's own radius. A hairline outlines the face where it meets the gray. The strip is as tall as
+   its text (12px above and below: 44px for one line, 64px for two) and its text starts on the title's left edge. Keep
+   the strips of two cards in one row to the same number of lines. */
 .work-card[data-impact] {
-  background: var(--color-ink);
+  background: #f5f5f7;
 }
 .work-card[data-impact] .work-copy {
   flex: 1;
@@ -1969,6 +1970,7 @@ footer {
   padding-top: calc(var(--spacing) * 2);
   background: #fff;
   border-radius: 0 0 calc(var(--spacing) * 7) calc(var(--spacing) * 7);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06); /* only below: a line on top would show over the frost */
 }
 .work-impact {
   display: block;
@@ -1977,7 +1979,7 @@ footer {
   font-size: 0.8125rem;
   letter-spacing: -0.012em;
   line-height: calc(var(--spacing) * 5);
-  color: rgb(255 255 255 / 0.78);
+  color: var(--color-ink-soft);
   text-wrap: pretty;
 }
 .work-impact > span {
@@ -1989,7 +1991,7 @@ footer {
 }
 .work-impact b {
   font-weight: 600;
-  color: #fff;
+  color: var(--color-ink);
 }
 .work-all {
   display: flex;

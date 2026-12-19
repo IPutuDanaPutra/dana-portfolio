@@ -118,17 +118,18 @@ export const workProjects: WorkProject[] = [
     featured: 3,
     href: "/work/wine-adore-app",
   },
-  // Chapter 3, drafts: each is a live site or released app, opened in a new tab (`ext`). They stay unpublished until the
-  // owner's 16:9 covers are baked (docs/tools/bake-work-cards.py, stem = `art`). The roles are the owner's; the Karwa
-  // figures are the public Play Store listing (500K+ downloads, 4.7 from 16K reviews, read 2026-12-19).
+  // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
+  // live site or store page in a new tab (`ext`); covers by the owner, baked with bake-work-cards.py (stem = `art`).
+  // The roles are the owner's; the Karwa figure is the public Play Store listing (500K+ downloads, 4.7 from 16K
+  // reviews, read 2026-12-19); EASY7 is UK-based (its own footer).
   {
-    slug: "azura-indonesia",
+    slug: "azura-indonesia-website",
     section: "lead",
-    title: "Azura Indonesia",
+    title: "Azura Indonesia Website",
     kind: "ext",
     layout: "half",
-    published: false,
-    art: "azura-indonesia",
+    published: true,
+    art: "azura-indonesia-website",
     href: "https://azuraindonesia.id/",
     impact: {
       figure: "Visual Director and Designer",
@@ -136,45 +137,45 @@ export const workProjects: WorkProject[] = [
     },
   },
   {
-    slug: "sic-unud",
+    slug: "karwa-taxi-mobile-app",
     section: "lead",
-    title: "SIC UNUD",
+    title: "Karwa Taxi Mobile App",
     kind: "ext",
     layout: "half",
-    published: false,
-    art: "sic-unud",
-    href: "https://sicunud.com/",
-    impact: {
-      figure: "Visual Director and Design Lead",
-      text: "for Udayana's Informatics student community.",
-    },
-  },
-  {
-    slug: "easy7",
-    section: "lead",
-    title: "EASY7",
-    kind: "ext",
-    layout: "half",
-    published: false,
-    art: "easy7",
-    href: "https://www.easy7ibsciences.com/",
-    impact: {
-      figure: "Project Manager",
-      text: "guiding the designers behind a learning platform for IB students.",
-    },
-  },
-  {
-    slug: "karwa-taxi-app",
-    section: "lead",
-    title: "Karwa Taxi App",
-    kind: "ext",
-    layout: "half",
-    published: false,
-    art: "karwa-taxi-app",
+    published: true,
+    art: "karwa-taxi-mobile-app",
     href: "https://play.google.com/store/apps/details?id=com.karwatechnologies.karwataxi",
     impact: {
       figure: "Assistant Project Manager",
       text: "on Qatar's Karwa taxi app, now at 500K+ downloads.",
+    },
+  },
+  {
+    slug: "easy7-science-web-app",
+    section: "lead",
+    title: "EASY7 Science Web App",
+    kind: "ext",
+    layout: "half",
+    published: true,
+    art: "easy7-science-web-app",
+    href: "https://www.easy7ibsciences.com/",
+    impact: {
+      figure: "Project Manager",
+      text: "guiding the designers of a UK platform for IB students.",
+    },
+  },
+  {
+    slug: "sic-udayana-university-website",
+    section: "lead",
+    title: "SIC Udayana University Website",
+    kind: "ext",
+    layout: "half",
+    published: true,
+    art: "sic-udayana-university-website",
+    href: "https://sicunud.com/",
+    impact: {
+      figure: "Visual Director and Design Lead",
+      text: "for Udayana's Informatics student community.",
     },
   },
 ];
