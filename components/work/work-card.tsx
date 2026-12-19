@@ -41,7 +41,7 @@ export function WorkCard({
   const data = {
     "data-size": size,
     "data-impact": project.impact ? "" : undefined,
-    "data-cursor-text": "See details",
+    "data-cursor-text": project.cursorText ?? "See details",
   };
   const body = (
     <>

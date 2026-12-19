@@ -65,6 +65,8 @@ export type WorkProject = {
   published: boolean;
   /** File stem of its baked pictures in public/assets/work/ (see docs/tools/bake-work-cards.py). */
   art: string;
+  /** The label of the cursor over the card; "See details" when absent. */
+  cursorText?: string;
   /** The strip under the card; every figure is on the project's page. */
   impact?: WorkImpact;
   /** Order on the home page. */
@@ -132,6 +134,7 @@ export const workProjects: WorkProject[] = [
     layout: "half",
     published: true,
     art: "azura-indonesia-website",
+    cursorText: "Visit website",
     href: "https://azuraindonesia.id/",
     impact: {
       figure: "Directed and designed the story",
@@ -146,6 +149,7 @@ export const workProjects: WorkProject[] = [
     layout: "half",
     published: true,
     art: "karwa-taxi-mobile-app",
+    cursorText: "Visit the Google Play Store",
     href: "https://play.google.com/store/apps/details?id=com.karwatechnologies.karwataxi",
     impact: {
       figure: "Supported the design team",
@@ -160,6 +164,7 @@ export const workProjects: WorkProject[] = [
     layout: "half",
     published: true,
     art: "easy7-science-web-app",
+    cursorText: "Visit website",
     href: "https://www.easy7ibsciences.com/",
     impact: {
       figure: "Led the designers",
@@ -174,6 +179,7 @@ export const workProjects: WorkProject[] = [
     layout: "half",
     published: true,
     art: "sic-udayana-university-website",
+    cursorText: "Visit website",
     href: "https://sicunud.com/",
     impact: {
       figure: "Set the direction and led design",
