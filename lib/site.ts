@@ -1,7 +1,7 @@
 // Single source of truth for the production URL (the custom domain since 2026-12-19; the old vercel.app address redirects to it).
 export const SITE_URL = "https://danaputra.com";
 export const SITE_NAME = "Dana";
-export const EMAIL = "danaputu09@gmail.com";
+export const EMAIL = "hello@danaputra.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/iputudanaputra/";
 export const GITHUB_URL = "https://github.com/IPutuDanaPutra";
 export const MEDIUM_URL = "https://medium.com/@iputudanaputra";
