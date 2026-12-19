@@ -21,23 +21,23 @@ export const WORK_SECTIONS: readonly {
   {
     key: "work",
     eyebrow: "2023 to today",
-    title: "Designing with real teams",
+    title: "Designing products, and the systems behind them",
     description:
-      "Inside product teams, from a first MVP to a design system that builds. Every project here was made together with real people.",
+      "From the first wireframe to the shipped screen, and the design systems that keep a product consistent as it grows.",
   },
   {
     key: "campus",
     eyebrow: "University years",
-    title: "Where it began",
+    title: "Where it all began",
     description:
-      "At university I started to build, including startups of my own. Small teams, open questions, and a great deal learned by making.",
+      "Learning by building. While still at university I started ventures of my own, and learned how products, teams and people come together by doing.",
   },
   {
     key: "lead",
     eyebrow: "University years to today",
     title: "Leading the team",
     description:
-      "On some projects I stepped back from the screen and led as project manager, guiding the designers and the visual direction.",
+      "Some projects asked for a different role. As project manager I led the whole team, designers included, and kept the visual direction clear from start to finish.",
   },
 ];
 export const WORK_CLOSING = {
@@ -83,7 +83,7 @@ export const workProjects: WorkProject[] = [
     art: "farmacare-design-system",
     impact: {
       figure: "Over 95% faster",
-      text: "from brief to working interface, on-brand from the start.",
+      text: "from brief to working interface, on‑brand from the start.",
     },
     featured: 1,
     href: "/work/farmacare-design-system",
