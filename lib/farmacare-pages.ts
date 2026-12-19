@@ -173,7 +173,7 @@ export const DS_LOCKED = {
     title: "The result",
     lead: "The design system stopped being a document. It became a teammate that builds.",
     stats: [
-      { n: "100%", text: "Match to a real screen, from a screenshot or a Figma frame." },
+      { n: "99.7%", text: "Match to a real screen, from a screenshot or a Figma frame." },
       { n: "244", text: "Components in the Figma library, 63 linked to production code." },
       { n: "177", text: "Icons, each with its code name." },
     ] satisfies Stat[],
@@ -247,7 +247,7 @@ export const DS_OPEN = {
     title: "The result",
     lead: "One system, kept in step across Figma, Storybook and production.",
     stats: [
-      { n: "100%", text: "Match to a real screen, from a screenshot or a Figma frame." },
+      { n: "99.7%", text: "Match to a real screen, from a screenshot or a Figma frame." },
       { n: "244", text: "Components in the Figma library, version 0.5.0." },
       { n: "177", text: "Icons, each with its code name." },
       { n: "63", text: "Components linked to production code with Code Connect." },
@@ -471,7 +471,7 @@ export const FRAMEWORK = {
     title: "The result",
     lead: "Every idea used to wait for a designer. Now it runs through the system.",
     stats: [
-      { n: "100%", text: "Match to a real screen from a screenshot or a Figma frame." },
+      { n: "99.7%", text: "Match to a real screen from a screenshot or a Figma frame." },
       { n: "73%", text: "Match from a text brief with the skill, up from 39% without." },
       { n: "5", text: "Layers, from Figma to an agentic skill, feed one another." },
     ] satisfies Stat[],

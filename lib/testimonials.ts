@@ -107,7 +107,7 @@ const gemastik: Testimonial = {
     alt: gemastikVoices.shot.alt,
   },
   who: gemastikVoices.who,
-  role: gemastikVoices.role,
+  role: "Airlangga\u00A0University, Surabaya", // the Wall's own wording; the case study page keeps "Universitas Airlangga"
 };
 // The Farmacare screenshots are baked as one WebP each.
 const story: Testimonial = {

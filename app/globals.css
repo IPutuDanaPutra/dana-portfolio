@@ -1953,6 +1953,46 @@ footer {
     translate: 2px 0;
   }
 }
+/* the strip under a card (a project's `impact`): the card is a soft Apple gray, and the copy block (title row) is the
+   white face with rounded lower corners, so the gray shows below it and in those corners: the strip is tucked under
+   the card with the card's own radius. A hairline outlines the face where it meets the gray. The strip is as tall as
+   its text (12px above and below: 44px for one line, 64px for two) and its text starts on the title's left edge. Keep
+   the strips of two cards in one row to the same number of lines. */
+.work-card[data-impact] {
+  background: #f5f5f7;
+}
+.work-card[data-impact] .work-copy {
+  flex: 1;
+  /* when a neighbor's longer title makes this card taller, the title row sits in the middle of the white, not on top */
+  align-content: center;
+  /* the title row sits in the middle of the white under the frost's fade (measured on the rendered pixels: 8px on top
+     balances the 16px below, because the frost is still fading in the copy's first 12px) */
+  padding-top: calc(var(--spacing) * 2);
+  background: #fff;
+  border-radius: 0 0 calc(var(--spacing) * 7) calc(var(--spacing) * 7);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06); /* only below: a line on top would show over the frost */
+}
+.work-impact {
+  display: block;
+  flex: none;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  font-size: 0.8125rem;
+  letter-spacing: -0.012em;
+  line-height: calc(var(--spacing) * 5);
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+.work-impact > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.work-impact b {
+  font-weight: 600;
+  color: var(--color-ink);
+}
 .work-all {
   display: flex;
   justify-content: flex-end;

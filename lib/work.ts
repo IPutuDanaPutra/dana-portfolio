@@ -10,26 +10,65 @@ export const WORK_PAGE_TITLE = "Products and systems";
 export const WORK_LEDE =
   "A selection of projects across product design and design systems. Each starts with a real problem and ends with the result.";
 export const WORK_META_TITLE = "Products and systems | I Putu Dana Putra";
+/** /work tells three chapters; a chapter with no published project is not shown. */
+export type WorkSection = "work" | "campus" | "lead";
+export const WORK_SECTIONS: readonly {
+  key: WorkSection;
+  eyebrow: string;
+  title: string;
+  description: string;
+}[] = [
+  {
+    key: "work",
+    eyebrow: "2023 to today",
+    title: "Designing products, and the systems behind them",
+    description:
+      "From the first wireframe to the shipped screen, and the design systems that keep a product consistent as it grows.",
+  },
+  {
+    key: "campus",
+    eyebrow: "University years",
+    title: "Where it all began",
+    description:
+      "Learning by building. While still at university I started ventures of my own, and learned how products, teams and people come together by doing.",
+  },
+  {
+    key: "lead",
+    eyebrow: "University years to today",
+    title: "Leading beyond the screen",
+    description:
+      "From visual director at university to assistant project manager and project manager: guiding designers, shaping the visual direction, and taking websites and apps live.",
+  },
+];
 export const WORK_CLOSING = {
   title: "Have a project in mind?",
   sub: "I would be glad to hear about it.",
   button: "Get in touch",
 };
 
-/** `case`: a project page at /work/<slug> (keep it unpublished until the page ships); `ext`: Behance, in a new tab. */
+/** `case`: a project page at /work/<slug> (keep it unpublished until the page ships); `ext`: a live site or store page, in a new tab. */
 export type WorkKind = "case" | "ext";
 
 export type WorkImage = { src: string; alt: string; caption: string };
 
+/** The black strip under a card: one figure in bold and the sentence that finishes it (two lines at most on a half card). */
+export type WorkImpact = { figure: string; text: string };
+
 export type WorkProject = {
   slug: string;
   title: string;
+  /** The chapter of /work it belongs to. */
+  section: WorkSection;
   kind: WorkKind;
   /** `wide` spans both columns of /work; keep `half` tiles in pairs between wides so every row is full. */
   layout: "wide" | "half";
   published: boolean;
   /** File stem of its baked pictures in public/assets/work/ (see docs/tools/bake-work-cards.py). */
   art: string;
+  /** The label of the cursor over the card; "See details" when absent. */
+  cursorText?: string;
+  /** The strip under the card; every figure is on the project's page. */
+  impact?: WorkImpact;
   /** Order on the home page. */
   featured?: 1 | 2 | 3;
   href?: string;
@@ -38,33 +77,114 @@ export type WorkProject = {
 export const workProjects: WorkProject[] = [
   {
     slug: "farmacare-design-system",
+    section: "work",
     title: "Farmacare Autonomous Design System",
     kind: "case",
     layout: "wide",
     published: true,
     art: "farmacare-design-system",
+    impact: {
+      figure: "Over 95% faster",
+      text: "from brief to working interface, on‑brand from the start.",
+    },
     featured: 1,
     href: "/work/farmacare-design-system",
   },
   {
     slug: "farmacare-ocr",
+    section: "work",
     title: "Farmacare OCR",
     kind: "case",
     layout: "half",
     published: true,
     art: "farmacare-ocr",
+    impact: {
+      figure: "49% less time",
+      text: "to enter an invoice at the median, up to 73% at best.",
+    },
     featured: 2,
     href: "/work/farmacare-ocr",
   },
   {
     slug: "wine-adore-app",
+    section: "work",
     title: "Wine Adore App",
     kind: "case",
     layout: "half",
     published: true,
     art: "wine-adore-app",
+    impact: {
+      figure: "1,000+ customers",
+      text: "won quickly, with steady monthly revenue of SGD 8–14K.",
+    },
     featured: 3,
     href: "/work/wine-adore-app",
+  },
+  // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
+  // live site or store page in a new tab (`ext`); covers by the owner, baked with bake-work-cards.py (stem = `art`).
+  // The strips describe the owner's role in words (the titles stay in llms.txt) and give a figure each, all public:
+  // Azura's own site (70% lower operating costs, a claim of the company), the Play Store listing of Karwa (500K+
+  // downloads, 4.7 from 16K reviews, read 2026-12-19), EASY7's FAQ (the May crash course covers the syllabus in 5 days;
+  // it is UK-based, its footer) and SIC's site (active since 2006).
+  {
+    slug: "azura-indonesia-website",
+    section: "lead",
+    title: "Azura Indonesia Website",
+    kind: "ext",
+    layout: "half",
+    published: true,
+    art: "azura-indonesia-website",
+    cursorText: "Visit website",
+    href: "https://azuraindonesia.id/",
+    impact: {
+      figure: "Directed and designed the story",
+      text: "of an engine that cuts fishers' costs by 70%.",
+    },
+  },
+  {
+    slug: "karwa-taxi-mobile-app",
+    section: "lead",
+    title: "Karwa Taxi Mobile App",
+    kind: "ext",
+    layout: "half",
+    published: true,
+    art: "karwa-taxi-mobile-app",
+    cursorText: "Visit the Google Play Store",
+    href: "https://play.google.com/store/apps/details?id=com.karwatechnologies.karwataxi",
+    impact: {
+      figure: "Supported the design team",
+      text: "on Qatar's taxi app: 500K+ downloads, rated 4.7.",
+    },
+  },
+  {
+    slug: "easy7-science-web-app",
+    section: "lead",
+    title: "EASY7 Science Web App",
+    kind: "ext",
+    layout: "half",
+    published: true,
+    art: "easy7-science-web-app",
+    cursorText: "Visit website",
+    href: "https://www.easy7ibsciences.com/",
+    impact: {
+      figure: "Led the designers",
+      text: "behind a UK platform of 5‑day IB crash courses.",
+    },
+  },
+  {
+    slug: "sic-udayana-university-website",
+    section: "lead",
+    title: "SIC Udayana University Website",
+    kind: "ext",
+    layout: "half",
+    published: true,
+    art: "sic-udayana-university-website",
+    cursorText: "Visit website",
+    href: "https://sicunud.com/",
+    impact: {
+      figure: "Set the direction and led design",
+      text: "for a student community active since 2006.",
+    },
   },
 ];
 

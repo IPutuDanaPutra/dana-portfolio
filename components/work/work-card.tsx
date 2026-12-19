@@ -12,8 +12,8 @@ import { Icon } from "../icon";
 
 /** A project on the home page ("Selected work") and on /work, built like the deck cards and Mentoring stories:
  *  the whole cover on top (never cropped) that melts into the white through a frosted, noisy glass,
- *  and under it the title, a round ink arrow (Apple blue on hover). The
- *  whole card is one link: the project page, or Behance in a new tab. */
+ *  and under it the title, a round ink arrow (Apple blue on hover). A project with an `impact` gets a black strip
+ *  tucked under the card (same radius). The whole card is one link: the project page, or Behance in a new tab. */
 export function WorkCard({
   project,
   ratio,
@@ -40,7 +40,8 @@ export function WorkCard({
   const className = "work-card";
   const data = {
     "data-size": size,
-    "data-cursor-text": "See details",
+    "data-impact": project.impact ? "" : undefined,
+    "data-cursor-text": project.cursorText ?? "See details",
   };
   const body = (
     <>
@@ -73,9 +74,7 @@ export function WorkCard({
         <span className="work-text">
           <Heading>
             {project.title}
-            {project.kind === "ext" ? (
-              <span className="sr-only"> (opens Behance in a new tab)</span>
-            ) : null}
+            {project.kind === "ext" ? <span className="sr-only"> (opens in a new tab)</span> : null}
           </Heading>
           {note ? <span className="work-note">{note}</span> : null}
         </span>
@@ -83,6 +82,13 @@ export function WorkCard({
           <Icon name={project.kind === "ext" ? "arrow-up-right" : "arrow-right"} />
         </span>
       </span>
+      {project.impact ? (
+        <span className="work-impact">
+          <span>
+            <b>{project.impact.figure}</b> {project.impact.text}
+          </span>
+        </span>
+      ) : null}
     </>
   );
 
@@ -93,7 +99,7 @@ export function WorkCard({
       </Link>
     );
   }
-  // Behance, in a new tab
+  // a live site or a store page, in a new tab
   return (
     <a
       className={className}

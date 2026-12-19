@@ -16,6 +16,7 @@ import {
   WORK_META_TITLE,
   WORK_PAGE_TITLE,
   WORK_PATH,
+  WORK_SECTIONS,
   WORK_SIZES,
 } from "@/lib/work";
 import "./work.css";
@@ -61,20 +62,38 @@ export default function WorkPage() {
         <h1>{WORK_PAGE_TITLE}</h1>
         <p className="work-lede">{WORK_LEDE}</p>
 
-        <ul className="work-grid" data-page="">
-          {projects.map((project, i) => (
-            <li key={project.slug} data-size={project.layout}>
-              <WorkCard
-                project={project}
-                level={2}
-                size={project.layout}
-                ratio={project.layout === "wide" ? "16x9" : "16x10"}
-                sizes={WORK_SIZES[project.layout]}
-                priority={i === 0}
-              />
-            </li>
-          ))}
-        </ul>
+        {WORK_SECTIONS.map((section) => {
+          const items = projects.filter((p) => p.section === section.key);
+          if (!items.length) return null;
+          return (
+            <section
+              key={section.key}
+              className="work-section"
+              aria-labelledby={`work-${section.key}`}
+            >
+              <div className="work-section-head">
+                <p className="work-eyebrow">{section.eyebrow}</p>
+                <h2 id={`work-${section.key}`}>{section.title}</h2>
+                <p>{section.description}</p>
+              </div>
+              {/* two cards a row, all 16:9 and half width, so every row is full and equal */}
+              <ul className="work-grid" data-page="">
+                {items.map((project) => (
+                  <li key={project.slug} data-size="half">
+                    <WorkCard
+                      project={project}
+                      level={3}
+                      size="half"
+                      ratio="16x9"
+                      sizes={WORK_SIZES.half}
+                      priority={project === projects[0] || project === projects[1]}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
 
         {/* one link, `mailto:` the owner's address: the whole card is its target (the link's ::after covers it) */}
         <section className="work-closing">
