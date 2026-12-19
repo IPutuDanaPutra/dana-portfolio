@@ -12,10 +12,6 @@ export const metadata = projectMetadata({
   title: DS_LOCKED.title,
   description: DS_LOCKED.lede,
   path: DS_PATH,
-  image: {
-    stem: "farmacare-design-system",
-    alt: "A grid of Farmacare design system components: buttons, chips, badges, colour, input, typography, price and table row.",
-  },
 });
 
 // The framework page is not a project (no card on Home or /work, not in the sitemap): its card is made here.

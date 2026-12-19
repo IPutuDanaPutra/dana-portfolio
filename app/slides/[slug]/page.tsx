@@ -11,16 +11,8 @@ import { DeckJsonLd } from "@/components/slide-decks/deck-json-ld";
 import { SlideViewer } from "@/components/slide-decks/slide-viewer";
 import { SiteFooter } from "@/components/site-footer";
 import { outbound, track } from "@/lib/analytics";
-import { PERSON_NAME, SITE_NAME } from "@/lib/site";
-import {
-  deckOg,
-  deckOrgs,
-  deckPath,
-  deckPdf,
-  findDeck,
-  SLIDES_TITLE,
-  slideDecks,
-} from "@/lib/slide-decks";
+import { OG_IMAGE, PERSON_NAME, SITE_NAME } from "@/lib/site";
+import { deckOrgs, deckPath, deckPdf, findDeck, SLIDES_TITLE, slideDecks } from "@/lib/slide-decks";
 import "../../mentoring/case-study.css";
 import "../slides.css";
 
@@ -56,13 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_US",
       authors: [PERSON_NAME],
       publishedTime: deck.date,
-      images: [{ url: deckOg(deck), width: 1200, height: 630, alt: deck.alts[0] }],
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: deck.sentence,
-      images: [deckOg(deck)],
+      images: [OG_IMAGE.url],
     },
   };
 }
