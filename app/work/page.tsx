@@ -12,6 +12,7 @@ import { EMAIL, OG_IMAGE, SITE_NAME } from "@/lib/site";
 import {
   publishedWork,
   WORK_CLOSING,
+  WORK_EXPERIENCE,
   WORK_LEDE,
   WORK_META_TITLE,
   WORK_PAGE_TITLE,
@@ -61,20 +62,27 @@ export default function WorkPage() {
         <h1>{WORK_PAGE_TITLE}</h1>
         <p className="work-lede">{WORK_LEDE}</p>
 
-        <ul className="work-grid" data-page="">
-          {projects.map((project, i) => (
-            <li key={project.slug} data-size={project.layout}>
-              <WorkCard
-                project={project}
-                level={2}
-                size={project.layout}
-                ratio={project.layout === "wide" ? "16x9" : "16x10"}
-                sizes={WORK_SIZES[project.layout]}
-                priority={i === 0}
-              />
-            </li>
-          ))}
-        </ul>
+        <section className="work-section" aria-labelledby="work-experience">
+          <div className="work-section-head">
+            <h2 id="work-experience">{WORK_EXPERIENCE.title}</h2>
+            <p>{WORK_EXPERIENCE.description}</p>
+          </div>
+          {/* two cards a row, all 16:9 and half width, so every row is full and equal */}
+          <ul className="work-grid" data-page="">
+            {projects.map((project, i) => (
+              <li key={project.slug} data-size="half">
+                <WorkCard
+                  project={project}
+                  level={3}
+                  size="half"
+                  ratio="16x9"
+                  sizes={WORK_SIZES.half}
+                  priority={i < 2}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* one link, `mailto:` the owner's address: the whole card is its target (the link's ::after covers it) */}
         <section className="work-closing">

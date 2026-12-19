@@ -1953,6 +1953,47 @@ footer {
     translate: 2px 0;
   }
 }
+/* the strip under a card (a project's `impact`): the card's own white face keeps its four rounded corners and the ink
+   behind it shows below and in the lower corners, so the strip is tucked under the card with the same radius. The
+   face is a ::before that stops where the strip starts; the strip is a fixed 72px, so equal cards stay equal */
+.work-card[data-impact] {
+  --work-impact-h: calc(var(--spacing) * 18);
+  background: var(--color-ink);
+}
+.work-card[data-impact]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 var(--work-impact-h);
+  z-index: -1;
+  border-radius: inherit;
+  background: #fff;
+}
+.work-card[data-impact]::after {
+  bottom: var(--work-impact-h);
+}
+.work-impact {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--work-impact-h);
+  padding: 0 calc(var(--spacing) * 5);
+  font-size: 0.8125rem;
+  letter-spacing: -0.012em;
+  line-height: calc(var(--spacing) * 5);
+  color: rgb(255 255 255 / 0.78);
+  text-wrap: pretty;
+}
+.work-impact > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.work-impact b {
+  font-weight: 600;
+  color: #fff;
+}
 .work-all {
   display: flex;
   justify-content: flex-end;

@@ -10,6 +10,12 @@ export const WORK_PAGE_TITLE = "Products and systems";
 export const WORK_LEDE =
   "A selection of projects across product design and design systems. Each starts with a real problem and ends with the result.";
 export const WORK_META_TITLE = "Products and systems | I Putu Dana Putra";
+/** The section of /work that holds the cards: the professional work, from 2023 to today. */
+export const WORK_EXPERIENCE = {
+  title: "Professional experience",
+  description:
+    "2023 to today. Products and systems designed with real teams, from a first MVP to a design system that builds.",
+};
 export const WORK_CLOSING = {
   title: "Have a project in mind?",
   sub: "I would be glad to hear about it.",
@@ -21,6 +27,9 @@ export type WorkKind = "case" | "ext";
 
 export type WorkImage = { src: string; alt: string; caption: string };
 
+/** The black strip under a card: one figure in bold and the sentence that finishes it (two lines at most on a half card). */
+export type WorkImpact = { figure: string; text: string };
+
 export type WorkProject = {
   slug: string;
   title: string;
@@ -30,6 +39,8 @@ export type WorkProject = {
   published: boolean;
   /** File stem of its baked pictures in public/assets/work/ (see docs/tools/bake-work-cards.py). */
   art: string;
+  /** The strip under the card; every figure is on the project's page. */
+  impact?: WorkImpact;
   /** Order on the home page. */
   featured?: 1 | 2 | 3;
   href?: string;
@@ -43,6 +54,10 @@ export const workProjects: WorkProject[] = [
     layout: "wide",
     published: true,
     art: "farmacare-design-system",
+    impact: {
+      figure: "Over 95% faster",
+      text: "from brief to working interface, on-brand from the start.",
+    },
     featured: 1,
     href: "/work/farmacare-design-system",
   },
@@ -53,6 +68,10 @@ export const workProjects: WorkProject[] = [
     layout: "half",
     published: true,
     art: "farmacare-ocr",
+    impact: {
+      figure: "49% less time",
+      text: "to enter an invoice at the median, up to 73% at best.",
+    },
     featured: 2,
     href: "/work/farmacare-ocr",
   },
@@ -63,6 +82,10 @@ export const workProjects: WorkProject[] = [
     layout: "half",
     published: true,
     art: "wine-adore-app",
+    impact: {
+      figure: "1,000+ customers",
+      text: "won quickly, with steady monthly revenue of SGD 8–14K.",
+    },
     featured: 3,
     href: "/work/wine-adore-app",
   },
