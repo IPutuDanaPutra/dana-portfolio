@@ -33,7 +33,7 @@ import {
   briPhotos,
 } from "@/lib/bri-case-study";
 import { stories } from "@/lib/content";
-import { PERSON_NAME, SITE_NAME } from "@/lib/site";
+import { OG_IMAGE, PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
 
 export const metadata: Metadata = {
@@ -53,13 +53,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     authors: [PERSON_NAME],
     ...(BRI_CASE_PUBLISHED ? { publishedTime: BRI_CASE_PUBLISHED_ON } : {}),
-    images: [{ url: BRI_CASE_OG_IMAGE, width: 1200, height: 630, alt: briPhotos[2]?.alt }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: c.meta.title,
     description: c.meta.description,
-    images: [BRI_CASE_OG_IMAGE],
+    images: [OG_IMAGE.url],
   },
 };
 

@@ -44,12 +44,10 @@ import {
   samsungPhotos,
   samsungVoice,
 } from "@/lib/samsung-case-study";
-import { PERSON_NAME, SITE_NAME } from "@/lib/site";
+import { OG_IMAGE, PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
 import "../teaching.css";
 import "./samsung.css";
-
-const OG_ALT = "A small robot projecting a touchscreen, with the word Why? beside it.";
 
 export const metadata: Metadata = {
   title: c.meta.title,
@@ -68,13 +66,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     authors: [PERSON_NAME],
     ...(SAMSUNG_CASE_PUBLISHED ? { publishedTime: SAMSUNG_CASE_PUBLISHED_ON } : {}),
-    images: [{ url: SAMSUNG_CASE_OG_IMAGE, width: 1200, height: 630, alt: OG_ALT }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: c.meta.title,
     description: c.meta.description,
-    images: [SAMSUNG_CASE_OG_IMAGE],
+    images: [OG_IMAGE.url],
   },
 };
 

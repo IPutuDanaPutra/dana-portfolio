@@ -8,7 +8,7 @@ import { BackButton } from "@/components/work/back-button";
 import { WorkCard } from "@/components/work/work-card";
 import { WorkJsonLd } from "@/components/work/work-json-ld";
 import { outbound } from "@/lib/analytics";
-import { EMAIL, SITE_NAME } from "@/lib/site";
+import { EMAIL, OG_IMAGE, SITE_NAME } from "@/lib/site";
 import {
   publishedWork,
   WORK_CLOSING,
@@ -19,13 +19,6 @@ import {
   WORK_SIZES,
 } from "@/lib/work";
 import "./work.css";
-
-const WORK_OG = {
-  url: "/assets/work/farmacare-design-system-og-1200x630.jpg",
-  width: 1200,
-  height: 630,
-  alt: "A grid of Farmacare design system components: buttons, chips, badges, colour, input, typography, price and table row.",
-};
 
 export const metadata: Metadata = {
   title: WORK_META_TITLE,
@@ -43,13 +36,13 @@ export const metadata: Metadata = {
     description: WORK_LEDE,
     url: WORK_PATH,
     locale: "en_US",
-    images: [WORK_OG],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: WORK_META_TITLE,
     description: WORK_LEDE,
-    images: [WORK_OG.url],
+    images: [OG_IMAGE.url],
   },
 };
 

@@ -43,12 +43,10 @@ import {
   gemastikVoices,
 } from "@/lib/gemastik-case-study";
 import { stories } from "@/lib/content";
-import { PERSON_NAME, SITE_NAME } from "@/lib/site";
+import { OG_IMAGE, PERSON_NAME, SITE_NAME } from "@/lib/site";
 import "../case-study.css";
 import "../teaching.css";
 import "./gemastik.css";
-
-const OG_ALT = "A lantern glowing at 2 a.m., with the words 02:00.";
 
 export const metadata: Metadata = {
   title: c.meta.title,
@@ -67,13 +65,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     authors: [PERSON_NAME],
     ...(GEMASTIK_CASE_PUBLISHED ? { publishedTime: GEMASTIK_CASE_PUBLISHED_ON } : {}),
-    images: [{ url: GEMASTIK_CASE_OG_IMAGE, width: 1200, height: 630, alt: OG_ALT }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: c.meta.title,
     description: c.meta.description,
-    images: [GEMASTIK_CASE_OG_IMAGE],
+    images: [OG_IMAGE.url],
   },
 };
 

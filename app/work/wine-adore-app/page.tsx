@@ -24,10 +24,6 @@ export const metadata = projectMetadata({
   title: WINE_ADORE.title,
   description: WINE_ADORE.lede,
   path: WINE_ADORE_PATH,
-  image: {
-    stem: "wine-adore-app",
-    alt: "Wine Adore App: five phones showing the shop, the label scan, the home screen, a wine and the corkage venues, on a rose background.",
-  },
 });
 
 type Props = { searchParams: Promise<{ project?: string | string[]; image?: string | string[] }> };
