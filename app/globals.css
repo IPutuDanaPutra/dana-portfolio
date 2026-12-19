@@ -1953,30 +1953,22 @@ footer {
     translate: 2px 0;
   }
 }
-/* the strip under a card (a project's `impact`): the card's own white face keeps its four rounded corners and the ink
-   behind it shows below and in the lower corners, so the strip is tucked under the card with the same radius. The
-   face is a ::before that stops where the strip starts; the strip is a fixed 72px, so equal cards stay equal */
+/* the strip under a card (a project's `impact`): the card is ink, and the copy block (title row) is the white face with
+   rounded lower corners, so the ink shows below it and in those corners: the strip is tucked under the card with the
+   card's own radius. It is as tall as its text (16px above and below: 52px for one line, 72px for two) and its text
+   starts on the title's own left edge. Keep the strips of two cards in one row to the same number of lines. */
 .work-card[data-impact] {
-  --work-impact-h: calc(var(--spacing) * 18);
   background: var(--color-ink);
 }
-.work-card[data-impact]::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 var(--work-impact-h);
-  z-index: -1;
-  border-radius: inherit;
+.work-card[data-impact] .work-copy {
+  flex: 1;
   background: #fff;
-}
-.work-card[data-impact]::after {
-  bottom: var(--work-impact-h);
+  border-radius: 0 0 calc(var(--spacing) * 7) calc(var(--spacing) * 7);
 }
 .work-impact {
-  display: flex;
+  display: block;
   flex: none;
-  align-items: center;
-  height: var(--work-impact-h);
-  padding: 0 calc(var(--spacing) * 5);
+  padding: calc(var(--spacing) * 4);
   font-size: 0.8125rem;
   letter-spacing: -0.012em;
   line-height: calc(var(--spacing) * 5);

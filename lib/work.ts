@@ -10,12 +10,36 @@ export const WORK_PAGE_TITLE = "Products and systems";
 export const WORK_LEDE =
   "A selection of projects across product design and design systems. Each starts with a real problem and ends with the result.";
 export const WORK_META_TITLE = "Products and systems | I Putu Dana Putra";
-/** The section of /work that holds the cards: the professional work, from 2023 to today. */
-export const WORK_EXPERIENCE = {
-  title: "Professional experience",
-  description:
-    "2023 to today. Products and systems designed with real teams, from a first MVP to a design system that builds.",
-};
+/** /work tells three chapters; a chapter with no published project is not shown. */
+export type WorkSection = "work" | "campus" | "lead";
+export const WORK_SECTIONS: readonly {
+  key: WorkSection;
+  eyebrow: string;
+  title: string;
+  description: string;
+}[] = [
+  {
+    key: "work",
+    eyebrow: "2023 to today",
+    title: "Designing with real teams",
+    description:
+      "Inside product teams, from a first MVP to a design system that builds. Every project here was made together with real people.",
+  },
+  {
+    key: "campus",
+    eyebrow: "University years",
+    title: "Where it began",
+    description:
+      "At university I started to build, including startups of my own. Small teams, open questions, and a great deal learned by making.",
+  },
+  {
+    key: "lead",
+    eyebrow: "University years to today",
+    title: "Leading the team",
+    description:
+      "On some projects I stepped back from the screen and led as project manager, guiding the designers and the visual direction.",
+  },
+];
 export const WORK_CLOSING = {
   title: "Have a project in mind?",
   sub: "I would be glad to hear about it.",
@@ -33,6 +57,8 @@ export type WorkImpact = { figure: string; text: string };
 export type WorkProject = {
   slug: string;
   title: string;
+  /** The chapter of /work it belongs to. */
+  section: WorkSection;
   kind: WorkKind;
   /** `wide` spans both columns of /work; keep `half` tiles in pairs between wides so every row is full. */
   layout: "wide" | "half";
@@ -49,6 +75,7 @@ export type WorkProject = {
 export const workProjects: WorkProject[] = [
   {
     slug: "farmacare-design-system",
+    section: "work",
     title: "Farmacare Autonomous Design System",
     kind: "case",
     layout: "wide",
@@ -63,6 +90,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: "farmacare-ocr",
+    section: "work",
     title: "Farmacare OCR",
     kind: "case",
     layout: "half",
@@ -77,6 +105,7 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: "wine-adore-app",
+    section: "work",
     title: "Wine Adore App",
     kind: "case",
     layout: "half",

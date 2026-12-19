@@ -30,6 +30,15 @@
 .work-section {
   margin-top: calc(var(--spacing) * 14);
 }
+.work-eyebrow {
+  margin: 0 0 calc(var(--spacing) * 2);
+  font-family: var(--font-system);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.008em;
+  color: var(--color-ink-soft);
+}
 .work-section-head h2 {
   margin: 0;
   font-family: var(--font-system);
@@ -39,7 +48,7 @@
   letter-spacing: -0.03em;
   color: var(--color-ink);
 }
-.work-section-head p {
+.work-section-head p:not(.work-eyebrow) {
   max-width: 520px;
   margin: calc(var(--spacing) * 1) 0 0;
   font-family: var(--font-system);

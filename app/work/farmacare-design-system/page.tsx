@@ -18,6 +18,7 @@ export const metadata = projectMetadata({
 const framework: WorkProject = {
   slug: "design-system-framework",
   title: DS_LOCKED.framework.title,
+  section: "work",
   kind: "case",
   layout: "wide",
   published: true,
