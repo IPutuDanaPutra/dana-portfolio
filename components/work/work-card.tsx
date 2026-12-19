@@ -74,9 +74,7 @@ export function WorkCard({
         <span className="work-text">
           <Heading>
             {project.title}
-            {project.kind === "ext" ? (
-              <span className="sr-only"> (opens Behance in a new tab)</span>
-            ) : null}
+            {project.kind === "ext" ? <span className="sr-only"> (opens in a new tab)</span> : null}
           </Heading>
           {note ? <span className="work-note">{note}</span> : null}
         </span>
@@ -101,7 +99,7 @@ export function WorkCard({
       </Link>
     );
   }
-  // Behance, in a new tab
+  // a live site or a store page, in a new tab
   return (
     <a
       className={className}
