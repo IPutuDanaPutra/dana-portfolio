@@ -120,8 +120,10 @@ export const workProjects: WorkProject[] = [
   },
   // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
   // live site or store page in a new tab (`ext`); covers by the owner, baked with bake-work-cards.py (stem = `art`).
-  // The roles are the owner's; the Karwa figure is the public Play Store listing (500K+ downloads, 4.7 from 16K
-  // reviews, read 2026-12-19); EASY7 is UK-based (its own footer).
+  // The strips describe the owner's role in words (the titles stay in llms.txt) and give a figure each, all public:
+  // Azura's own site (70% lower operating costs, a claim of the company), the Play Store listing of Karwa (500K+
+  // downloads, 4.7 from 16K reviews, read 2026-12-19), EASY7's FAQ (the May crash course covers the syllabus in 5 days;
+  // it is UK-based, its footer) and SIC's site (active since 2006).
   {
     slug: "azura-indonesia-website",
     section: "lead",
@@ -132,8 +134,8 @@ export const workProjects: WorkProject[] = [
     art: "azura-indonesia-website",
     href: "https://azuraindonesia.id/",
     impact: {
-      figure: "Visual Director and Designer",
-      text: "for electric engines built for Indonesia's fishers.",
+      figure: "Directed and designed the story",
+      text: "of an engine that cuts fishers' costs by 70%.",
     },
   },
   {
@@ -146,8 +148,8 @@ export const workProjects: WorkProject[] = [
     art: "karwa-taxi-mobile-app",
     href: "https://play.google.com/store/apps/details?id=com.karwatechnologies.karwataxi",
     impact: {
-      figure: "Assistant Project Manager",
-      text: "on Qatar's Karwa taxi app, now at 500K+ downloads.",
+      figure: "Supported the design team",
+      text: "on Qatar's taxi app: 500K+ downloads, rated 4.7.",
     },
   },
   {
@@ -160,8 +162,8 @@ export const workProjects: WorkProject[] = [
     art: "easy7-science-web-app",
     href: "https://www.easy7ibsciences.com/",
     impact: {
-      figure: "Project Manager",
-      text: "guiding the designers of a UK platform for IB students.",
+      figure: "Led the designers",
+      text: "behind a UK platform of 5‑day IB crash courses.",
     },
   },
   {
@@ -174,8 +176,8 @@ export const workProjects: WorkProject[] = [
     art: "sic-udayana-university-website",
     href: "https://sicunud.com/",
     impact: {
-      figure: "Visual Director and Design Lead",
-      text: "for Udayana's Informatics student community.",
+      figure: "Set the direction and led design",
+      text: "for a student community active since 2006.",
     },
   },
 ];
