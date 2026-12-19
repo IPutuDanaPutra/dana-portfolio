@@ -7,7 +7,7 @@ export const OG_IMAGE = {
   url: "/assets/og/i-putu-dana-putra-product-designer-design-system-architect-og-1200x630.jpg",
   width: 1200,
   height: 630,
-  alt: "I Putu Dana Putra, Product Designer and Design System Architect. danaputra.com",
+  alt: "The danaputra.com home page in a browser window: a portrait of Dana, his signature, the line Product Designer, Design System Architect, DesignOps, Design Engineer, a short introduction, and a grid of logos of the organizations that have trusted the work.",
 } as const;
 export const EMAIL = "hello@danaputra.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/iputudanaputra/";
