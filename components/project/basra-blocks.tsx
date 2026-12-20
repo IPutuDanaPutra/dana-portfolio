@@ -3,107 +3,15 @@ import type { Barrier, FlowStep, PatternCard, Swatch } from "@/lib/basra-pages";
 import { Figure } from "./figure";
 import type { Pic } from "@/lib/farmacare-pages";
 
-// The parts that only the BASRA page has (server components, no client JS): the hero panel, the barriers, the flow,
+// The parts that only the BASRA page has (server components, no client JS): the barriers, the flow,
 // the indicators card, the five chapters of a trip, the chapters of the app and the small design system. Styles:
-// components/project/basra.css. Neutral chrome: the BASRA blue and yellow live only inside the hero panel, the pictures
+// components/project/basra.css. Neutral chrome: the BASRA blue and yellow live only inside the pictures
 // and the design-system specimen, which show BASRA's own values.
 
 const base = (file: string) => `/assets/work/${file}`;
 const set = (file: string, widths: readonly number[], ext: string) =>
   widths.map((w) => `${base(file)}-${w}.${ext} ${w}w`).join(", ");
 
-/** "Is it safe to go?": live text over the owner's background, the three phones bleeding off the lower edge. One figure
- *  with a caption under it, like every picture of the page. */
-export function BasraHero({
-  kicker,
-  title,
-  text,
-  tags,
-  bg,
-  phones,
-  phonesNarrow,
-  alt,
-  caption,
-}: {
-  kicker: string;
-  title: string;
-  text: string;
-  tags: readonly string[];
-  bg: string;
-  phones: string;
-  phonesNarrow: string;
-  alt: string;
-  caption: string;
-}) {
-  const bgWidths = [640, 960, 1440] as const;
-  return (
-    <figure className="pj-figure">
-      <div className="pj-frame bs-hero-frame">
-        <div className="bs-hero">
-          <picture className="bs-hero-bg">
-            <source
-              type="image/avif"
-              srcSet={set(bg, bgWidths, "avif")}
-              sizes="(min-width: 692px) 644px, 100vw"
-            />
-            <img
-              src={`${base(bg)}-960.webp`}
-              srcSet={set(bg, bgWidths, "webp")}
-              sizes="(min-width: 692px) 644px, 100vw"
-              alt=""
-              width={1824}
-              height={1200}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div className="bs-hero-copy">
-            <p className="bs-hero-kicker">{kicker}</p>
-            <h2>{title}</h2>
-            <p className="bs-hero-text">{text}</p>
-            <ul className="bs-hero-tags">
-              {tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-          </div>
-          <picture className="bs-hero-phones">
-            <source
-              media="(max-width: 40rem)"
-              type="image/avif"
-              srcSet={set(phonesNarrow, [680, 1080], "avif")}
-              sizes="100vw"
-            />
-            <source
-              media="(max-width: 40rem)"
-              type="image/webp"
-              srcSet={set(phonesNarrow, [680, 1080], "webp")}
-              sizes="100vw"
-            />
-            <source
-              type="image/avif"
-              srcSet={set(phones, [960, 1440], "avif")}
-              sizes="(min-width: 692px) 600px, 100vw"
-            />
-            <img
-              src={`${base(phones)}-960.webp`}
-              srcSet={set(phones, [960, 1440], "webp")}
-              sizes="(min-width: 692px) 600px, 100vw"
-              alt={alt}
-              width={1808}
-              height={1195}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-        </div>
-      </div>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}
-
-/** Five barriers, each a row under the site's ink rule: the barrier, the answer, and where it lives in the app. */
 export function Barriers({ items, appLabel }: { items: readonly Barrier[]; appLabel: string }) {
   return (
     <ol className="bs-barriers">

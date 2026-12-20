@@ -1,6 +1,5 @@
 import {
   Barriers,
-  BasraHero,
   Chapter,
   Flow,
   Groups,
@@ -9,20 +8,20 @@ import {
 } from "@/components/project/basra-blocks";
 import "@/components/project/basra.css";
 import { Col, Cols, Paragraphs, Section, Stats, Wide } from "@/components/project/blocks";
-import { viewable, viewerStart } from "@/components/project/figure";
+import { Figure, viewable, viewerStart } from "@/components/project/figure";
 import { projectMetadata } from "@/components/project/metadata";
 import { ProjectJsonLd } from "@/components/project/project-json-ld";
 import { ProjectPage } from "@/components/project/project-page";
 import { ReadNext } from "@/components/project/read-next";
-import { SiteVisit } from "@/components/project/site-visit";
+import { ProjectVideo } from "@/components/project/video";
 import { ImageViewer } from "@/components/work/image-viewer";
-import { BASRA, BASRA_DESCRIPTION, BASRA_FIGMA_URL, BASRA_PATH } from "@/lib/basra-pages";
+import { BASRA, BASRA_DESCRIPTION, BASRA_PATH } from "@/lib/basra-pages";
 import { SHARED, type Pic } from "@/lib/farmacare-pages";
 import { WORK_PATH } from "@/lib/work";
 
 const SLUG = "basra-mobile-app";
-// The figures the viewer goes through: the five chapters of the app (the hero and the mockups are live parts).
-const list: Pic[] = BASRA.app.chapters.map((c) => c.pic);
+// The figures the viewer goes through, in reading order: the hero, then the five chapters of the app.
+const list: Pic[] = [BASRA.hero, ...BASRA.app.chapters.map((c) => c.pic)];
 
 export const metadata = projectMetadata({
   title: BASRA.title,
@@ -34,7 +33,7 @@ type Props = { searchParams: Promise<{ project?: string | string[]; image?: stri
 
 export default async function BasraPage({ searchParams }: Props) {
   const initial = viewerStart(await searchParams, SLUG);
-  const h = BASRA.hero;
+  const v = BASRA.video;
   return (
     <>
       <ProjectPage
@@ -45,7 +44,7 @@ export default async function BasraPage({ searchParams }: Props) {
         glance={BASRA.glance}
       >
         <Wide>
-          <BasraHero {...h} />
+          <Figure pic={BASRA.hero} slug={SLUG} list={list} priority />
         </Wide>
 
         <Col>
@@ -55,6 +54,19 @@ export default async function BasraPage({ searchParams }: Props) {
             <Paragraphs items={[BASRA.note.text]} />
           </aside>
         </Col>
+
+        <Section id="video" title={v.title}>
+          <Wide>
+            <ProjectVideo
+              src={v.video}
+              poster={v.poster}
+              w={v.w}
+              h={v.h}
+              label={v.label}
+              caption={v.caption}
+            />
+          </Wide>
+        </Section>
 
         <Section
           id="outcome"
@@ -112,15 +124,6 @@ export default async function BasraPage({ searchParams }: Props) {
             <System data={BASRA.system} />
           </Wide>
         </Section>
-
-        <Section id="figma" title={BASRA.figma.title} text={BASRA.figma.text} />
-        <SiteVisit
-          art={SLUG}
-          slug={SLUG}
-          href={BASRA_FIGMA_URL}
-          label={BASRA.figma.button}
-          cursorText="Open in Figma"
-        />
 
         <ReadNext slug="inspix-technologies-web-app" {...SHARED.readNext} />
       </ProjectPage>

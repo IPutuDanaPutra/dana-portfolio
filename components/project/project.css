@@ -360,6 +360,13 @@
   width: 100%;
   height: auto;
 }
+.pj-frame .pj-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0b0b0d;
+}
 .pj-figure figcaption {
   grid-column: 2;
   margin-top: calc(var(--spacing) * 3);

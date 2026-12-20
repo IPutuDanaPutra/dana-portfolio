@@ -87,96 +87,6 @@
   margin-top: calc(var(--spacing) * 1);
 }
 
-/* the hero panel: a card with 28px corners holding live text over the owner's background; the three phones bleed off the
-   lower edge (the frame clips them), so the panel reads as one picture with its caption under it */
-.pj-frame.bs-hero-frame {
-  border-radius: calc(var(--spacing) * 7);
-  background: #0a3f73;
-}
-.bs-hero {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 644 / 508;
-  overflow: hidden;
-  color: #fff;
-}
-.pj-frame .bs-hero-bg,
-.pj-frame .bs-hero-phones {
-  display: block;
-}
-.pj-frame .bs-hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.pj-frame .bs-hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.bs-hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: calc(var(--spacing) * 9) calc(var(--spacing) * 8) 0;
-  text-align: center;
-}
-.bs-hero-kicker {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: calc(var(--spacing) * 4);
-  letter-spacing: 0;
-  color: rgb(255 255 255 / 0.82);
-}
-.pj .bs-hero-copy h2 {
-  margin: calc(var(--spacing) * 3) 0 0;
-  font-size: 2.75rem;
-  line-height: calc(var(--spacing) * 12);
-  letter-spacing: -0.044em;
-  color: #fff;
-  text-wrap: balance;
-}
-.bs-hero-text {
-  max-width: calc(var(--spacing) * 108);
-  margin: calc(var(--spacing) * 3) 0 0;
-  font-size: 0.9375rem;
-  line-height: calc(var(--spacing) * 6);
-  letter-spacing: -0.016em;
-  color: rgb(255 255 255 / 0.92);
-  text-wrap: balance;
-}
-.bs-hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: calc(var(--spacing) * 2);
-  margin: calc(var(--spacing) * 5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.bs-hero-tags li {
-  padding: 0 calc(var(--spacing) * 3);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.12);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: calc(var(--spacing) * 7);
-  letter-spacing: -0.008em;
-}
-.pj-frame .bs-hero-phones {
-  position: absolute;
-  left: 50%;
-  bottom: -26%;
-  z-index: 1;
-  width: 92%;
-  translate: -50% 0;
-}
-.pj-frame .bs-hero-phones img {
-  width: 100%;
-  height: auto;
-}
-
 /* the three barrier rows: the site's ink rule, the barrier on the left, the answer and where it lives on the right */
 .bs-barriers {
   margin: calc(var(--spacing) * 7) 0 0;
@@ -774,20 +684,6 @@
 }
 
 @media (max-width: 40rem) {
-  .bs-hero {
-    aspect-ratio: 350 / 520;
-  }
-  .bs-hero-copy {
-    padding: calc(var(--spacing) * 8) calc(var(--spacing) * 5) 0;
-  }
-  .pj .bs-hero-copy h2 {
-    font-size: 2.25rem;
-    line-height: calc(var(--spacing) * 10);
-  }
-  .pj-frame .bs-hero-phones {
-    bottom: -9%;
-    width: 98%;
-  }
   .bs-barriers li {
     grid-template-columns: 1fr;
     row-gap: calc(var(--spacing) * 2);

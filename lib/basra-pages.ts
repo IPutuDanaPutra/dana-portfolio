@@ -6,12 +6,11 @@ import { WORK_PATH } from "./work";
 // docs/tools/bake-project-images.py into public/assets/work/; the names say what each shows. The numbers on the page
 // come from the project proposal (arrivals down by up to 99%, 1 in 3 potential tourists cancelling, a market of about
 // 16M tourists a year); the Rp 31.9 trillion figure is the proposal's projection, not a result. There are no result
-// numbers: add none. Two things of the handoff are placeholders and are NOT on the page until they exist: the
-// walkthrough video ("Video coming soon") and the prototype link ("to be added").
+// numbers: add none. The prototype link of the handoff is a
+// placeholder and is NOT on the page until it exists. The walkthrough video (the owner's file of 2026-12-20, 720p, 3.7 MB)
+// and the hero (his picture of the home screen over a watercolour) came after the handoff; the Figma section was dropped.
 
 export const BASRA_PATH = `${WORK_PATH}/basra-mobile-app`;
-export const BASRA_FIGMA_URL =
-  "https://www.figma.com/design/PqjHIwYqpjwD1SNy8L7IWx/Basra-Mobile-App-Design";
 
 const N = "basra-mobile-app";
 
@@ -35,16 +34,20 @@ export const BASRA = {
     { label: "Platform", value: "Mobile app" },
   ] satisfies Glance,
   hero: {
-    kicker: "BASRA, the Bali Nusra Robo Advisor",
-    title: "Is it safe to go?",
-    text: "The question behind every cancelled trip. BASRA answers it before a visitor books.",
-    tags: ["CHSE-certified places", "AI itinerary", "Bali, NTB, NTT"],
-    bg: `${N}-hero-background-blue-and-yellow-waves`,
-    phones: `${N}-hero-three-phones-recommendations-home-itinerary`,
-    phonesNarrow: `${N}-hero-three-phones-recommendations-home-itinerary-narrow`,
-    alt: "BASRA on three phones: accommodation list, home with the COVID-19 risk map, and an itinerary",
+    file: `${N}-hero-home-screen-over-a-watercolour-of-a-bali-temple`,
+    w: 2800,
+    h: 2200,
     caption:
-      "BASRA on three screens: the recommendations, the home with its COVID-19 risk map, and a planned itinerary.",
+      "The BASRA home screen: the latest itinerary with its safety score, the COVID-19 risk map and the call-out to the PeduliLindungi app.",
+  } satisfies Pic,
+  video: {
+    title: "See it in motion",
+    poster: `${N}-prototype-walkthrough-poster-960.webp`,
+    video: `${N}-prototype-walkthrough-720p.mp4`,
+    w: 1280,
+    h: 720,
+    label: "Prototype walkthrough of the BASRA app",
+    caption: "Prototype walkthrough, 30 seconds.",
   },
   note: {
     label: "A note on when this was made",
@@ -359,11 +362,5 @@ export const BASRA = {
         },
       ] satisfies PatternCard[],
     },
-  },
-  figma: {
-    title: "See it in Figma",
-    // The handoff adds "The interactive prototype link will go next to it." for a placeholder that is not on the page.
-    text: ["The design file holds every screen of the app."],
-    button: "Open the Figma file",
   },
 } as const;
