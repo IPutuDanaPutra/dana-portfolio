@@ -279,19 +279,27 @@
   color: var(--pj-body);
   text-wrap: pretty;
 }
-/* the home page's logo links, as a row of two equal cells (the cell is a size container for the tooltip, so its width is
-   set, not taken from the logo) */
+/* the home page's logo links, as a row (the cell is a size container for the tooltip, so its width is set, not taken from
+   the logo): both marks are cropped tight and transparent, 44px high, so they weigh the same; at rest they are a little
+   darker than on the home page (80% against 55%) because they sit on the card's grain; the row is pulled back by the
+   cell's padding so the first mark starts on the text's left edge */
 .trusted-logos.pj-recognition-logos {
   display: flex;
-  margin-top: calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * 5) 0 0 calc(var(--spacing) * -2);
 }
 .trusted-logos.pj-recognition-logos li {
   flex: none;
-  width: calc(var(--spacing) * 32);
-  height: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 14);
+}
+.trusted-logos.pj-recognition-logos li:nth-child(1) {
+  width: calc(var(--spacing) * 42);
+}
+.trusted-logos.pj-recognition-logos li:nth-child(2) {
+  width: calc(var(--spacing) * 20);
 }
 .trusted-logos.pj-recognition-logos .org-logo {
   zoom: 1;
+  opacity: 0.8;
 }
 .pj-recognition-foot {
   padding: calc(var(--spacing) * 5) calc(var(--spacing) * 8) calc(var(--spacing) * 6);
