@@ -11,6 +11,7 @@ export function SiteVisit({
   slug,
   href,
   label,
+  cursorText = "Visit website",
 }: {
   /** File stem of the cover's baked pictures (see `workCover`). */
   art: string;
@@ -18,6 +19,8 @@ export function SiteVisit({
   slug: string;
   href: string;
   label: string;
+  /** The cursor's label over the pill. */
+  cursorText?: string;
 }) {
   return (
     <section className="pj-col pj-section" aria-label={label}>
@@ -56,7 +59,7 @@ export function SiteVisit({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor-text="Visit website"
+            data-cursor-text={cursorText}
             {...outbound(slug, href, "website")}
           >
             <span className="pj-site-label">{label}</span>

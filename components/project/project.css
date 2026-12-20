@@ -218,6 +218,103 @@
   margin-top: calc(var(--spacing) * 3);
 }
 
+/* the recognition card, built like the work cards: a white face with 28px corners (the Mentoring noise rising from its
+   lower edge, the "Winner" pill, the award in big type, the organisers' logo links) and, tucked under it into the same
+   radius, a soft gray extension with the line of support. The card carries the cards' gentle shadow; it is not a link
+   (its logos are). Nothing clips it, so the logo tooltips can rise over the card's edge. */
+.pj-recognition {
+  margin-top: calc(var(--spacing) * 8);
+  border-radius: calc(var(--spacing) * 7);
+  background: #f5f5f7;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.1),
+    0 22px 38px -24px rgb(0 0 0 / 0.28);
+}
+.pj-recognition-face {
+  position: relative;
+  isolation: isolate;
+  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 8) calc(var(--spacing) * 6);
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
+}
+.pj-recognition-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url(/assets/noise.webp);
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 72%);
+  mask-image: linear-gradient(to top, #000, transparent 72%);
+  pointer-events: none;
+}
+.pj-recognition-pill {
+  display: inline-block;
+  margin: 0;
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+  border-radius: 999px;
+  background: #f5f5f7;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: calc(var(--spacing) * 4);
+  letter-spacing: -0.008em;
+}
+.pj .pj-recognition h3 {
+  margin: calc(var(--spacing) * 4) 0 0;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 9);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.pj-recognition-text {
+  margin: calc(var(--spacing) * 3) 0 0;
+  max-width: calc(var(--spacing) * 120);
+  font-size: 0.9375rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.018em;
+  color: var(--pj-body);
+  text-wrap: pretty;
+}
+/* the home page's logo links, as a row (the cell is a size container for the tooltip, so its width is set, not taken from
+   the logo): both marks are cropped tight and transparent, 44px high, so they weigh the same; at rest they are a little
+   darker than on the home page (80% against 55%) because they sit on the card's grain; the row is pulled back by the
+   cell's padding so the first mark starts on the text's left edge */
+.trusted-logos.pj-recognition-logos {
+  display: flex;
+  margin: calc(var(--spacing) * 5) 0 0 calc(var(--spacing) * -2);
+}
+.trusted-logos.pj-recognition-logos li {
+  flex: none;
+  height: calc(var(--spacing) * 14);
+}
+.trusted-logos.pj-recognition-logos li:nth-child(1) {
+  width: calc(var(--spacing) * 42);
+}
+.trusted-logos.pj-recognition-logos li:nth-child(2) {
+  width: calc(var(--spacing) * 20);
+}
+.trusted-logos.pj-recognition-logos .org-logo {
+  zoom: 1;
+  opacity: 0.8;
+}
+.pj-recognition-foot {
+  padding: calc(var(--spacing) * 5) calc(var(--spacing) * 8) calc(var(--spacing) * 6);
+}
+.pj-recognition-label {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: calc(var(--spacing) * 4);
+  letter-spacing: -0.008em;
+  color: var(--color-ink-soft);
+}
+.pj-recognition-foot .pj-recognition-text {
+  margin-top: calc(var(--spacing) * 1);
+}
+
 /* figures: a 20px frame, the gentle site shadow, then one row: the small gray caption centered between two equal
    32px columns, the round expand button in the right one (nothing sits over the picture) */
 .pj-figure {
@@ -928,6 +1025,16 @@
   .pj-cols {
     grid-template-columns: 1fr;
     gap: calc(var(--spacing) * 6);
+  }
+  .pj-recognition-face {
+    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 5) calc(var(--spacing) * 5);
+  }
+  .pj .pj-recognition h3 {
+    font-size: 1.75rem;
+    line-height: calc(var(--spacing) * 8);
+  }
+  .pj-recognition-foot {
+    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5) calc(var(--spacing) * 5);
   }
   .pj-stats[data-tone="tiles"] {
     grid-template-columns: 1fr;

@@ -44,7 +44,11 @@ export function Figure({
     wide: "(min-width: 692px) 644px, calc(100vw - 48px)",
     column: "(min-width: 692px) 644px, calc(100vw - 48px)",
   }[size];
-  const set = (ext: string) => `${base}-960.${ext} 960w, ${base}-1920.${ext} 1920w`;
+  // the baker never upscales: an export narrower than 1920 (a 1440px screenshot) has no -1920 file
+  const set = (ext: string) =>
+    pic.w >= 1920
+      ? `${base}-960.${ext} 960w, ${base}-1920.${ext} 1920w`
+      : `${base}-960.${ext} 960w`;
   return (
     <figure className="pj-figure" data-size={size}>
       <div className="pj-frame">
@@ -55,8 +59,8 @@ export function Figure({
             srcSet={set("webp")}
             sizes={sizes}
             alt={alt(pic)}
-            width={1920}
-            height={Math.round((1920 * pic.h) / pic.w)}
+            width={Math.min(1920, pic.w)}
+            height={Math.round((Math.min(1920, pic.w) * pic.h) / pic.w)}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}
             decoding="async"
