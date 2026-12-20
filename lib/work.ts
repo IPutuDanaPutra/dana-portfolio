@@ -70,7 +70,7 @@ export type WorkProject = {
   /** The strip under the card; every figure is on the project's page. */
   impact?: WorkImpact;
   /** Order on the home page. */
-  featured?: 1 | 2 | 3 | 4;
+  featured?: 1 | 2 | 3 | 4 | 5;
   href?: string;
 };
 
@@ -134,6 +134,23 @@ export const workProjects: WorkProject[] = [
     },
     featured: 4,
     href: "/work/alterstay-web-app",
+  },
+  // Chapter 2: the university years. INSPIX is the owner's own startup (2021); its strip says what it won, from the
+  // owner's handoff of 2026-12-21 (Rookie Innovator Challenge, the Ministry of Industry's support).
+  {
+    slug: "inspix-technologies-web-app",
+    section: "campus",
+    title: "INSPIX Technologies Web App",
+    kind: "case",
+    layout: "half",
+    published: true,
+    art: "inspix-technologies-web-app",
+    impact: {
+      figure: "Rookie Innovator Challenge winner,",
+      text: "backed by the Ministry of Industry.",
+    },
+    featured: 5,
+    href: "/work/inspix-technologies-web-app",
   },
   // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
   // live site or store page in a new tab (`ext`); covers by the owner, baked with bake-work-cards.py (stem = `art`).

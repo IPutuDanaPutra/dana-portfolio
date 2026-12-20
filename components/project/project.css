@@ -218,6 +218,85 @@
   margin-top: calc(var(--spacing) * 3);
 }
 
+/* the recognition card: white, the cards' gray hairline and the Mentoring cards' noise rising from the lower edge, 20px
+   corners like the figures; the logos sit in white 64px tiles with a warm hairline, the rule is the site's */
+.pj-recognition {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(var(--spacing) * 7);
+  padding: calc(var(--spacing) * 6);
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: calc(var(--spacing) * 5);
+  background: #fff;
+}
+.pj-recognition::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
+.pj-recognition-label {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: calc(var(--spacing) * 4);
+  letter-spacing: -0.008em;
+  color: var(--color-ink-soft);
+}
+.pj .pj-recognition h3 {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.022em;
+}
+.pj-recognition-text {
+  margin: calc(var(--spacing) * 2) 0 0;
+  font-size: 0.9375rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.018em;
+  color: var(--pj-body);
+  text-wrap: pretty;
+}
+.pj-recognition-logos {
+  display: flex;
+  gap: calc(var(--spacing) * 3);
+  margin: calc(var(--spacing) * 5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pj-recognition-logos li {
+  display: grid;
+  place-items: center;
+  height: calc(var(--spacing) * 16);
+  padding: 0 calc(var(--spacing) * 5);
+  border: 1px solid #ebe9e4;
+  border-radius: calc(var(--spacing) * 3);
+  background: #fff;
+}
+.pj-recognition-logos img {
+  display: block;
+  width: auto;
+  height: calc(var(--spacing) * 8);
+}
+/* the squarer mark is a little taller so both read at the same weight (32px and 40px) */
+.pj-recognition-logos img[data-tall] {
+  height: calc(var(--spacing) * 10);
+}
+.pj-recognition hr {
+  margin: calc(var(--spacing) * 5) 0;
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+}
+.pj-recognition hr + .pj-recognition-label + .pj-recognition-text {
+  margin-top: calc(var(--spacing) * 1);
+}
+
 /* figures: a 20px frame, the gentle site shadow, then one row: the small gray caption centered between two equal
    32px columns, the round expand button in the right one (nothing sits over the picture) */
 .pj-figure {
@@ -928,6 +1007,9 @@
   .pj-cols {
     grid-template-columns: 1fr;
     gap: calc(var(--spacing) * 6);
+  }
+  .pj-recognition {
+    padding: calc(var(--spacing) * 5);
   }
   .pj-stats[data-tone="tiles"] {
     grid-template-columns: 1fr;
