@@ -1,3 +1,4 @@
+import type { OrgLogo } from "./content";
 import type { Col, Glance, Pic } from "./farmacare-pages";
 import { WORK_PATH } from "./work";
 
@@ -30,11 +31,12 @@ export const INSPIX = {
     { label: "Focus", value: "AI and computer vision" },
   ] satisfies Glance,
   hero: {
-    file: `${N}-hero-inspaire-dashboard-on-an-imac`,
-    w: 2400,
-    h: 1886,
+    file: `${N}-hero-inspaire-dashboard-mask-detection-and-traffic-detection-screens`,
+    w: 1920,
+    h: 1080,
+    // the owner's illustration of 2026-12-21; the caption only says what it shows
     caption:
-      "INSPAIRE, the first product: its dashboard on an iMac, with more of its screens behind.",
+      "INSPAIRE, the first product: the dashboard, mask detection and traffic detection screens.",
   } satisfies Pic,
   recognition: {
     title: "Recognition",
@@ -43,22 +45,26 @@ export const INSPIX = {
     award: "Rookie Innovator Challenge",
     organisers:
       "Organised by the Indonesia Ministry of Industry (Kemenperin RI), BDI Denpasar and INBIS Tohpati.",
+    // each logo links to the organisation and shows the home page's logo tooltip (`OrgLogos`); the favicons are the
+    // sites' own, baked to 20px in public/assets/favicons/
     logos: [
       {
+        name: "Kemenperin RI",
+        href: "https://www.kemenperin.go.id/",
+        icon: "/assets/favicons/kemenperin-ri.webp",
         src: "/assets/work/kemenperin-ri-logo.png",
-        alt: "Kemenperin RI",
-        w: 317,
-        h: 122,
-        height: 32,
-      },
-      {
-        src: "/assets/work/bdi-denpasar-logo.png",
-        alt: "BDI Denpasar",
-        w: 120,
-        h: 122,
+        width: 104,
         height: 40,
       },
-    ],
+      {
+        name: "BDI Denpasar",
+        href: "https://bdidenpasar.kemenperin.go.id/",
+        icon: "/assets/favicons/bdi-denpasar.webp",
+        src: "/assets/work/bdi-denpasar-logo.png",
+        width: 40,
+        height: 40,
+      },
+    ] satisfies OrgLogo[],
     supportTitle: "Recognition and support",
     support:
       "The Indonesia Ministry of Industry (Kemenperin RI), Bank Indonesia and the Bali Creative Industry Centre, and many more.",

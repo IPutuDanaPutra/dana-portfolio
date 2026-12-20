@@ -70,7 +70,7 @@ export type WorkProject = {
   /** The strip under the card; every figure is on the project's page. */
   impact?: WorkImpact;
   /** Order on the home page. */
-  featured?: 1 | 2 | 3 | 4 | 5;
+  featured?: 1 | 2 | 3 | 4;
   href?: string;
 };
 
@@ -146,10 +146,9 @@ export const workProjects: WorkProject[] = [
     published: true,
     art: "inspix-technologies-web-app",
     impact: {
-      figure: "Rookie Innovator Challenge winner,",
-      text: "backed by the Ministry of Industry.",
+      figure: "Indonesia Ministry of Industry backing,",
+      text: "and Rookie Innovator Challenge winner.",
     },
-    featured: 5,
     href: "/work/inspix-technologies-web-app",
   },
   // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
