@@ -151,6 +151,20 @@ export const workProjects: WorkProject[] = [
     },
     href: "/work/inspix-technologies-web-app",
   },
+  {
+    slug: "basra-mobile-app",
+    section: "campus",
+    title: "BASRA Mobile App",
+    kind: "case",
+    layout: "half",
+    published: true,
+    art: "basra-mobile-app",
+    impact: {
+      figure: "Central Bank of Indonesia collaboration,",
+      text: "backed by Bali’s governments.",
+    },
+    href: "/work/basra-mobile-app",
+  },
   // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
   // live site or store page in a new tab (`ext`); covers by the owner, baked with bake-work-cards.py (stem = `art`).
   // The strips describe the owner's role in words (the titles stay in llms.txt) and give a figure each, all public:

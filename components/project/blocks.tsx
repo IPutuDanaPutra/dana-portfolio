@@ -65,8 +65,9 @@ export const GlanceRow = ({ items }: { items: Glance }) => (
 );
 
 /** Big numbers, a thin ink rule above each and one grey line under it. `tiles`: each in a soft tile with the frosted
- *  grain rising from its lower edge, two by two (a page with four figures). */
-export const Stats = ({ items, tone }: { items: readonly Stat[]; tone?: "tiles" }) => (
+ *  grain rising from its lower edge, two by two (a page with four figures). `rows`: the same tiles, one per row, the
+ *  number on the left and its line on the right (a page with three figures that are phrases). */
+export const Stats = ({ items, tone }: { items: readonly Stat[]; tone?: "tiles" | "rows" }) => (
   <ul className="pj-stats" data-tone={tone}>
     {items.map((stat) => (
       <li key={stat.n + stat.text}>
