@@ -64,9 +64,10 @@ export const GlanceRow = ({ items }: { items: Glance }) => (
   </dl>
 );
 
-/** Big numbers, a thin ink rule above each and one grey line under it. */
-export const Stats = ({ items }: { items: readonly Stat[] }) => (
-  <ul className="pj-stats">
+/** Big numbers, a thin ink rule above each and one grey line under it. `tiles`: each in a soft tile with the frosted
+ *  grain rising from its lower edge, two by two (a page with four figures). */
+export const Stats = ({ items, tone }: { items: readonly Stat[]; tone?: "tiles" }) => (
+  <ul className="pj-stats" data-tone={tone}>
     {items.map((stat) => (
       <li key={stat.n + stat.text}>
         <span className="pj-stat-n">{stat.n}</span>

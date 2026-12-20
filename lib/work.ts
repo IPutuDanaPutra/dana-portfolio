@@ -70,7 +70,7 @@ export type WorkProject = {
   /** The strip under the card; every figure is on the project's page. */
   impact?: WorkImpact;
   /** Order on the home page. */
-  featured?: 1 | 2 | 3;
+  featured?: 1 | 2 | 3 | 4;
   href?: string;
 };
 
@@ -80,7 +80,7 @@ export const workProjects: WorkProject[] = [
     section: "work",
     title: "Farmacare Autonomous Design System",
     kind: "case",
-    layout: "wide",
+    layout: "half",
     published: true,
     art: "farmacare-design-system",
     impact: {
@@ -119,6 +119,21 @@ export const workProjects: WorkProject[] = [
     },
     featured: 3,
     href: "/work/wine-adore-app",
+  },
+  {
+    slug: "alterstay-web-app",
+    section: "work",
+    title: "Alterstay Web App",
+    kind: "case",
+    layout: "half",
+    published: true,
+    art: "alterstay-web-app",
+    impact: {
+      figure: "Under 7 months",
+      text: "to market, with $1.5M\u00A0USD in gross income.",
+    },
+    featured: 4,
+    href: "/work/alterstay-web-app",
   },
   // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
   // live site or store page in a new tab (`ext`); covers by the owner, baked with bake-work-cards.py (stem = `art`).
@@ -191,7 +206,7 @@ export const workProjects: WorkProject[] = [
 /** The projects a visitor may see, in gallery order. */
 export const publishedWork = (): WorkProject[] => workProjects.filter((p) => p.published);
 
-/** The home cards (a wide one, then half cards in pairs), or none: fewer than three featured projects hides the section. */
+/** The home cards (four half cards, two by two), or none: fewer than three featured projects hides the section. */
 export function featuredWork(): WorkProject[] {
   const cards = publishedWork()
     .filter((p) => p.featured)
