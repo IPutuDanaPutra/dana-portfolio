@@ -183,6 +183,41 @@
   color: var(--color-ink-soft);
 }
 
+/* the tiles variant (four figures, two by two): a white tile with the cards' gray hairline and the Mentoring cards' noise
+   rising from its lower edge (the grain of `.work-closing`, no color, no shadow at rest: the tile is not a link) */
+.pj-stats[data-tone="tiles"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 4);
+}
+.pj-stats[data-tone="tiles"] li {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 6) calc(var(--spacing) * 7);
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: calc(var(--spacing) * 5);
+  background: #fff;
+}
+.pj-stats[data-tone="tiles"] li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
+.pj-stats[data-tone="tiles"] .pj-stat-n {
+  font-size: 2.5rem;
+  line-height: calc(var(--spacing) * 11);
+  letter-spacing: -0.042em;
+}
+.pj-stats[data-tone="tiles"] .pj-stat-t {
+  margin-top: calc(var(--spacing) * 3);
+}
+
 /* figures: a 20px frame, the gentle site shadow, then one row: the small gray caption centered between two equal
    32px columns, the round expand button in the right one (nothing sits over the picture) */
 .pj-figure {
@@ -538,6 +573,14 @@
   text-align: center;
   text-wrap: balance;
 }
+/* a card with only the pill (`SiteVisit`): the pill is centered between the melt's fade and the card's lower edge */
+.pj-live-body[data-solo] {
+  margin-top: 0;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 8) calc(var(--spacing) * 9);
+}
+.pj-live-body[data-solo] .pj-site {
+  margin-top: 0;
+}
 .pj-stores {
   display: flex;
   justify-content: center;
@@ -885,6 +928,16 @@
   .pj-cols {
     grid-template-columns: 1fr;
     gap: calc(var(--spacing) * 6);
+  }
+  .pj-stats[data-tone="tiles"] {
+    grid-template-columns: 1fr;
+    gap: calc(var(--spacing) * 4);
+  }
+  .pj-stats[data-tone="tiles"] li {
+    padding: calc(var(--spacing) * 5) calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+  }
+  .pj-live-body[data-solo] {
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5) calc(var(--spacing) * 7);
   }
   .pj-rows li {
     grid-template-columns: 1fr;
