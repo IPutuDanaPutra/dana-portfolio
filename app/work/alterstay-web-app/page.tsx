@@ -6,7 +6,12 @@ import { ProjectPage } from "@/components/project/project-page";
 import { ReadNext } from "@/components/project/read-next";
 import { SiteVisit } from "@/components/project/site-visit";
 import { ImageViewer } from "@/components/work/image-viewer";
-import { ALTERSTAY, ALTERSTAY_PATH, ALTERSTAY_URL } from "@/lib/alterstay-pages";
+import {
+  ALTERSTAY,
+  ALTERSTAY_DESCRIPTION,
+  ALTERSTAY_PATH,
+  ALTERSTAY_URL,
+} from "@/lib/alterstay-pages";
 import { SHARED, type Pic } from "@/lib/farmacare-pages";
 import { WORK_PATH } from "@/lib/work";
 
@@ -24,7 +29,7 @@ const list: Pic[] = [
 
 export const metadata = projectMetadata({
   title: ALTERSTAY.title,
-  description: ALTERSTAY.lede,
+  description: ALTERSTAY_DESCRIPTION,
   path: ALTERSTAY_PATH,
 });
 
