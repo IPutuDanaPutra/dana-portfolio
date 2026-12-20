@@ -13,6 +13,10 @@ export const ALTERSTAY_URL = "https://alter-stay.com/";
 
 const CREDIT = "Andri Nur (anuroe) Oesman";
 
+/** The meta description (the lede is 193 characters; search results cut near 160). */
+export const ALTERSTAY_DESCRIPTION =
+  "As founding product designer, I built the team, set up DesignOps and the design system, and took a holiday-home platform to market in under seven months.";
+
 export const ALTERSTAY = {
   eyebrow: "Alterstay Web App · Holiday homes",
   title: "Alterstay Web App",

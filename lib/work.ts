@@ -140,7 +140,7 @@ export const workProjects: WorkProject[] = [
   // The strips describe the owner's role in words (the titles stay in llms.txt) and give a figure each, all public:
   // Azura's own site (70% lower operating costs, a claim of the company), the Play Store listing of Karwa (500K+
   // downloads, 4.7 from 16K reviews, read 2026-12-19), EASY7's FAQ (the May crash course covers the syllabus in 5 days;
-  // it is UK-based, its footer) and SIC's site (active since 2006).
+  // it is UK-based, its footer) and SIC's site (five technical units).
   {
     slug: "azura-indonesia-website",
     section: "lead",
@@ -198,7 +198,7 @@ export const workProjects: WorkProject[] = [
     href: "https://sicunud.com/",
     impact: {
       figure: "Set the direction and led design",
-      text: "for a student community active since 2006.",
+      text: "for a student community of five technical units.",
     },
   },
 ];
