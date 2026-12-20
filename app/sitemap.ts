@@ -7,6 +7,7 @@ import {
 } from "@/lib/gemastik-case-study";
 import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED, samsungPhotos } from "@/lib/samsung-case-study";
 import { speaking } from "@/lib/content";
+import { DS_FRAMEWORK_PATH } from "@/lib/farmacare-pages";
 import { SITE_URL } from "@/lib/site";
 import { deckCover, deckUrl, slideDecks, slideImage } from "@/lib/slide-decks";
 import { publishedWork, WORK_PATH, workCover, workUrl } from "@/lib/work";
@@ -30,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           },
         ]
       : []),
-    // The project pages. Not listed: the password-protected page and the unlisted framework page.
+    // The project pages. Not listed: the password-protected page. The framework page behind it is open and listed.
     ...publishedWork()
       .filter((p) => p.kind === "case")
       .map((p) => ({
@@ -38,6 +39,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: new Date(),
         images: [`${SITE_URL}${workCover(p.art, "16x9")}`],
       })),
+    {
+      url: `${SITE_URL}${DS_FRAMEWORK_PATH}`,
+      lastModified: new Date(),
+      images: [`${SITE_URL}/assets/work/design-system-framework-cover-16x9-1920.webp`],
+    },
     // The case study stays out until it is published (see BRI_CASE_PUBLISHED).
     ...(BRI_CASE_PUBLISHED
       ? [
