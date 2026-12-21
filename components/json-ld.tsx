@@ -26,6 +26,7 @@ import {
   GITHUB_URL,
   LINKEDIN_URL,
   MEDIUM_URL,
+  OG_IMAGE,
   PERSON_NAME,
   ROLES,
   SITE_NAME,
@@ -62,6 +63,10 @@ const graph = {
       inLanguage: "en",
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
+      // Google picks the picture beside a result itself; this names the page's own (the poster ImageObjects below are
+      // content of the speaking strip, not the page's picture).
+      primaryImageOfPage: { "@id": `${home}#primary-image` },
+      thumbnailUrl: `${SITE_URL}${OG_IMAGE.url}`,
       hasPart: [
         { "@id": speakingId },
         { "@id": storiesId },
@@ -72,6 +77,16 @@ const graph = {
         ...(GEMASTIK_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${GEMASTIK_CASE_PATH}#article` }] : []),
         ...(SAMSUNG_CASE_PUBLISHED ? [{ "@id": `${SITE_URL}${SAMSUNG_CASE_PATH}#article` }] : []),
       ],
+    },
+    {
+      "@type": "ImageObject",
+      "@id": `${home}#primary-image`,
+      url: `${SITE_URL}${OG_IMAGE.url}`,
+      contentUrl: `${SITE_URL}${OG_IMAGE.url}`,
+      encodingFormat: "image/jpeg",
+      width: OG_IMAGE.width,
+      height: OG_IMAGE.height,
+      caption: OG_IMAGE.alt,
     },
     {
       "@type": "Person",
