@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Makassar
+    open-pull-requests-limit: 2
+    labels: [skip-status]
+    commit-message:
+      prefix: "chore"
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Beta library, pinned exactly on purpose (see CLAUDE.md).
+      - dependency-name: "@ui-sdk/*"
+      # Stays at ~6.0 until typescript-eslint supports 7 (see CLAUDE.md); patch updates are fine.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [skip-status]
+    commit-message:
+      prefix: "chore"

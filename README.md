@@ -44,3 +44,7 @@ Built with Next.js, React, TypeScript and Tailwind CSS, and hosted on Vercel.
 ## For people working on the site
 
 Setup, scripts, conventions and the release flow are in the [development guide](docs/DEVELOPMENT.md). The working agreement is in [`CLAUDE.md`](CLAUDE.md), and the current state of the project is in [`docs/STATUS.md`](docs/STATUS.md).
+
+## Rights and security
+
+All rights reserved: see [`LICENSE`](LICENSE). To report a security problem, see [`SECURITY.md`](SECURITY.md).
