@@ -1,105 +1,46 @@
-# dana-portfolio
+# I Putu Dana Putra, portfolio
 
-The source of I Putu Dana Putra's portfolio: selected work (case studies), mentoring stories, slide decks and a few notes on engineering, AI and design.
+I Putu Dana Putra (Dana) is a Bali-based Product Designer and Design System Architect, also working in DesignOps and design engineering. His work centres on clarity in complex, regulated environments: banking, government and health. He has mentored 750+ rising designers.
 
-Next.js (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 4 · deployed on Vercel.
+This repository is the source of his portfolio. The live site is linked in the About panel on the right.
 
-## Quick start
+## What is on the site
 
-Needs Node 20.9 or newer.
+**Selected work.** Case studies in three chapters, each told as a story: the problem, what was designed, and what came of it.
 
-```bash
-npm ci
-npm run dev          # http://localhost:3000
-```
+| Chapter                                         | Project                                                                                                                                                          |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Designing products, and the systems behind them | **Farmacare Autonomous Design System**: a design system that builds, from a customer conversation to an on-brand prototype                                       |
+|                                                 | **Farmacare OCR**: a photo of a supplier invoice becomes a draft the owner can check line by line                                                                |
+|                                                 | **Wine Adore App**: a wine marketplace for iOS, Android and web                                                                                                  |
+|                                                 | **Alterstay Web App**: a holiday-home booking platform, built as its founding product designer                                                                   |
+| Where it all began (university years)           | **INSPIX Technologies Web App**: the B2B computer-vision startup he co-founded in college, winner of the Rookie Innovator Challenge                              |
+|                                                 | **BASRA Mobile App**: a tourism app made with the Bali office of the Central Bank of Indonesia                                                                   |
+|                                                 | **FinStar Mobile App**: an e-wallet for paying, saving and investing, which scored highest in Binar Academy's assessment                                         |
+|                                                 | **SIPETA**: an offline app that helps farmers detect plant diseases, winner of INVASI, a national science project competition                                    |
+| Leading beyond the screen                       | Azura Indonesia, Karwa Taxi, EASY7 Science and SIC Udayana University: websites and apps he directed, managed or led design for, with links to the live products |
 
-The site runs without any environment variable. Optional, set in the host (never committed):
+**Mentoring stories.** Three case studies of mentoring: Bank BRI, GEMASTIK and Samsung Solve for Tomorrow, with the mentees' own words.
 
-| Variable                                                    | What it does                                      |
-| ----------------------------------------------------------- | ------------------------------------------------- |
-| `DS_PASSWORD_HASH`                                          | Unlocks the password-protected Design System page |
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `NEXT_PUBLIC_UMAMI_DOMAINS` | Privacy-friendly analytics; off when unset        |
+**Slide decks.** Two talks to read in the browser or download: _Orchestrating AI to Build Products Faster_ and _Genius Needs a Brief_.
 
-Liquid Glass only draws in a production build: use `npm run build && npm run start` when you work on it.
+**Talks, communities and kind words.** Posters from the stages and classrooms where he has spoken, the design communities he started in Bali, and a wall of kind words: messages and LinkedIn recommendations, shown as they were written.
 
-## Scripts
+## How it is made
 
-| Command                | Purpose                        |
-| ---------------------- | ------------------------------ |
-| `npm run dev`          | Dev server                     |
-| `npm run build`        | Production build               |
-| `npm run start`        | Serve the production build     |
-| `npm run typecheck`    | `tsc --noEmit`                 |
-| `npm run lint`         | ESLint, zero warnings allowed  |
-| `npm run format`       | Prettier, write                |
-| `npm run format:check` | Prettier, check (what CI runs) |
+The site is meant to be quick to open, easy to read on any screen, and easy to find, for people and for search and AI assistants alike.
 
-Before every push: `npm run typecheck && npm run lint && npm run format:check && npm run build`.
+- **Designed as one piece.** One visual language across every page: calm neutral surfaces, a single frosted-glass look, SF Pro type, and a 4px spacing grid.
+- **Fast and accessible.** Pictures are prepared in modern formats, nothing loads from outside the site, and every change is checked with Lighthouse before it goes live.
+- **Easy to find.** Every page has proper titles, descriptions and structured data, and `public/llms.txt` summarises the site for AI assistants.
+- **Private where it matters.** One page, the Farmacare design system in full, is behind a password.
 
-## Project map
+Built with Next.js, React, TypeScript and Tailwind CSS, and hosted on Vercel.
 
-```
-app/                 routes, layout and metadata, globals.css (theme tokens), robots.ts, sitemap.ts
-  work/              /work and one folder per case study (page.tsx each)
-  mentoring/         BRI, GEMASTIK and Samsung Solve for Tomorrow stories
-  slides/[slug]/     slide decks
-components/          UI. Server Components by default; "use client" only where interaction needs it
-  project/           the case-study page kit (ProjectPage, Figure, Stats, ReadNext, video, atlas, ...)
-  glass/             the Liquid Glass system
-lib/                 typed content (one *-pages.ts per case study), site.ts, work.ts (the cards)
-proxy.ts             per-request CSP nonce
-public/              static files: assets/ (images, fonts, video), llms.txt, the Search Console file (keep it)
-private/             pictures of the password-protected page, served only through a gated route
-docs/                STATUS.md, COMPONENTS.md and tools/
-```
+## Find Dana
 
-| Route                                | What it is                                         |
-| ------------------------------------ | -------------------------------------------------- |
-| `/`                                  | Home: about, selected work, mentoring, decks, wall |
-| `/work`                              | All projects, in chapters                          |
-| `/work/<slug>`                       | One case study                                     |
-| `/work/farmacare-design-system/open` | Password-protected page                            |
-| `/mentoring/<story>`                 | Mentoring case studies                             |
-| `/slides/<slug>`                     | A slide deck                                       |
+[LinkedIn](https://www.linkedin.com/in/iputudanaputra/) · [GitHub](https://github.com/IPutuDanaPutra) · [Medium](https://medium.com/@iputudanaputra)
 
-## Documentation
+## For people working on the site
 
-| File                   | Read it for                                                                |
-| ---------------------- | -------------------------------------------------------------------------- |
-| `CLAUDE.md`            | The working agreement and hard rules (branching, CSP, spacing, secrets)    |
-| `docs/STATUS.md`       | Where the project stands: decisions, open items, gotchas, audit history    |
-| `docs/COMPONENTS.md`   | Every component, the design language, Liquid Glass, sounds, how to measure |
-| `docs/tools/README.md` | The image bakers and measuring scripts                                     |
-| `AGENTS.md`            | Written by `next dev`; points agents at the bundled Next.js docs           |
-
-## Conventions
-
-- **Spacing** is a 4px scale: margin, padding, gap, radius and box sizes are multiples of 4. Hairlines and em-based optical tweaks are exempt.
-- **CSP is strict** (nonce, no `unsafe-inline`). No inline `style=""`, no inline scripts, no external hosts: colours and widths go through `data-*` attributes and CSS, assets are self-hosted under `public/assets/`.
-- **Pictures** are baked, not dropped in: see `docs/tools/README.md`. File names say what the picture shows. A changed file needs a new name (the cache lasts a week).
-- **TypeScript stays strict**: no `any`, no `@ts-ignore`. Pin beta libraries exactly.
-- **Content** is copied verbatim from the owner's handoffs; anything new is flagged in `docs/STATUS.md` for approval.
-
-## Adding a case study
-
-1. Put the copy and picture list in `lib/<name>-pages.ts`.
-2. Build `app/work/<slug>/page.tsx` from the parts in `components/project/`.
-3. Add the card to `lib/work.ts`. The sitemap and `/work` read it; no other list to edit.
-4. Bake the pictures and the card cover (`docs/tools/`), then add the page to `public/llms.txt`.
-5. Record it in `docs/STATUS.md` and `docs/COMPONENTS.md` in the same PR.
-
-## Workflow and quality gates
-
-`main` is production. The `protect-main` ruleset requires a PR, linear history and passing checks, and forbids force-push and deletion. Flow:
-
-1. Branch off `main`, commit, push.
-2. Open the Preview URL Vercel makes for the branch and check it.
-3. Open a PR (template in `.github/`) and merge. The merge ships to production.
-
-PR checks: `CI` (typecheck, lint, format, build), `Lighthouse` (built app, desktop preset: Performance ≥ 90; Accessibility, Best Practices and SEO ≥ 95) and `Status` (a change outside `docs/` and `*.md` must update `docs/STATUS.md`, or carry the `skip-status` label). Run Lighthouse locally with `npm run build && npx -y @lhci/cli@0.15.x autorun`.
-
-Rollback: Vercel dashboard, Deployments, Instant Rollback.
-
-## Changing the domain
-
-Change `SITE_URL` in `lib/site.ts`: canonical, Open Graph, JSON-LD, `robots` and `sitemap` all derive from it. Then follow the checklist in `docs/STATUS.md`.
+Setup, scripts, conventions and the release flow are in the [development guide](docs/DEVELOPMENT.md). The working agreement is in [`CLAUDE.md`](CLAUDE.md), and the current state of the project is in [`docs/STATUS.md`](docs/STATUS.md).
