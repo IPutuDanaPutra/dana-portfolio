@@ -1,8 +1,8 @@
 import { Col, Cols, Paragraphs, Section, Stats, Wide } from "@/components/project/blocks";
 import { Figure, viewable, viewerStart } from "@/components/project/figure";
+import { Chapter } from "@/components/project/atlas";
 import {
   Board,
-  Chapter,
   Compare,
   Panels,
   Persona,

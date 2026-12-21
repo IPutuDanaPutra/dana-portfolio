@@ -32,6 +32,10 @@ export type Stat = { n: string; text: string; long?: boolean };
 /** `href`: the line is a link to an article elsewhere. */
 export type Row = { when: string; text: string; href?: string };
 export type Col = { title: string; text: string };
+/** A gallery stage: the baked picture, a title and one sentence (`alt` is the picture's description). */
+export type Tile = { title: string; text: string; file: string; alt: string };
+/** A band of the design-system card: its title and one line, then its tiles. */
+export type TileBand = { title: string; text: string; items: readonly Tile[] };
 /** `span`: the value is long, so it takes two columns of the at-a-glance row. */
 export type Glance = { label: string; value: string; span?: boolean }[];
 

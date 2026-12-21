@@ -1,0 +1,157 @@
+/* The parts the case-study pages share when they show an app: a chapter of the app (label, title, paragraph, then its
+   figure) and the design-system card (white, hairline, the gentle shadow, the Mentoring noise from the lower edge) with
+   its bands of image stages. Loaded by the pages that use them (FinStar, SIPETA). Every size is a multiple of 4. */
+
+.at-label {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: calc(var(--spacing) * 4);
+  letter-spacing: -0.008em;
+  color: var(--color-ink-soft);
+}
+
+/* a chapter of the app: label, title and a paragraph in the text column, then its figure */
+.at-chapter {
+  margin-top: calc(var(--spacing) * 14);
+}
+.pj .at-chapter h3 {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 8);
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+.at-chapter .pj-p {
+  margin-top: calc(var(--spacing) * 3);
+}
+.at-chapter + .at-chapter {
+  margin-top: calc(var(--spacing) * 16);
+}
+
+/* the design-system card: white, hairline, the gentle shadow, the Mentoring noise from the lower edge */
+.at-card {
+  --at-g: calc(var(--spacing) * 7);
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(var(--spacing) * 7);
+  padding: var(--at-g);
+  border-radius: calc(var(--spacing) * 7);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.1),
+    0 22px 38px -24px rgb(0 0 0 / 0.28);
+}
+.at-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url(/assets/noise.webp);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 40%);
+  mask-image: linear-gradient(to top, #000, transparent 40%);
+  pointer-events: none;
+}
+.at-band + .at-band {
+  margin-top: calc(var(--spacing) * 9);
+  padding-top: calc(var(--spacing) * 8);
+  border-top: 1px solid var(--color-rule);
+}
+.pj .at-band h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.022em;
+}
+.at-band > p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.875rem;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.014em;
+  color: var(--pj-body);
+}
+
+/* the image stages: gray tiles with a white stage, a title and one sentence; three across, sideways on phones */
+.at-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 3);
+  margin: calc(var(--spacing) * 5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.at-tiles li {
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  border-radius: calc(var(--spacing) * 4);
+  background: #f5f5f7;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.at-stage {
+  overflow: hidden;
+  border-radius: calc(var(--spacing) * 3);
+  background: #fff;
+}
+.at-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pj .at-tiles h4 {
+  margin: calc(var(--spacing) * 3) 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.018em;
+}
+.at-tiles p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.8125rem;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.01em;
+  color: var(--pj-body);
+  text-wrap: pretty;
+}
+
+.at-scroll:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+  border-radius: calc(var(--spacing) * 5);
+}
+
+@media (max-width: 40rem) {
+  .at-card {
+    --at-g: calc(var(--spacing) * 4);
+  }
+  .at-scroll {
+    margin-inline: calc(var(--at-g) * -1);
+    padding: calc(var(--spacing) * 1) var(--at-g) calc(var(--spacing) * 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--at-g);
+    scrollbar-width: none;
+  }
+  .at-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .at-tiles {
+    display: flex;
+    width: max-content;
+    gap: calc(var(--spacing) * 3);
+  }
+  .at-tiles li {
+    flex: 0 0 calc(var(--spacing) * 67);
+    scroll-snap-align: start;
+  }
+  .at-chapter h3 {
+    font-size: 1.3125rem;
+    line-height: calc(var(--spacing) * 7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-scroll {
+    scroll-behavior: auto;
+  }
+}
