@@ -1,46 +1,58 @@
-# I Putu Dana Putra, portfolio
+# I Putu Dana Putra
 
-I Putu Dana Putra (Dana) is a Bali-based Product Designer and Design System Architect, also working in DesignOps and design engineering. His work centres on clarity in complex, regulated environments: banking, government and health. He has mentored 750+ rising designers.
+Product Designer and Design System Architect, based in Bali. His work is about clarity in complex, regulated settings: banking, government and health. He has mentored more than 750 rising designers.
 
-This repository is the source of his portfolio. The live site is linked in the About panel on the right.
+This repository is the source of his portfolio. The live site is linked in the About panel.
 
-## What is on the site
+## The portfolio
 
-**Selected work.** Case studies in three chapters, each told as a story: the problem, what was designed, and what came of it.
+### Selected work
 
-| Chapter                                         | Project                                                                                                                                                          |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Designing products, and the systems behind them | **Farmacare Autonomous Design System**: a design system that builds, from a customer conversation to an on-brand prototype                                       |
-|                                                 | **Farmacare OCR**: a photo of a supplier invoice becomes a draft the owner can check line by line                                                                |
-|                                                 | **Wine Adore App**: a wine marketplace for iOS, Android and web                                                                                                  |
-|                                                 | **Alterstay Web App**: a holiday-home booking platform, built as its founding product designer                                                                   |
-| Where it all began (university years)           | **INSPIX Technologies Web App**: the B2B computer-vision startup he co-founded in college, winner of the Rookie Innovator Challenge                              |
-|                                                 | **BASRA Mobile App**: a tourism app made with the Bali office of the Central Bank of Indonesia                                                                   |
-|                                                 | **FinStar Mobile App**: an e-wallet for paying, saving and investing, which scored highest in Binar Academy's assessment                                         |
-|                                                 | **SIPETA**: an offline app that helps farmers detect plant diseases, winner of INVASI, a national science project competition                                    |
-| Leading beyond the screen                       | Azura Indonesia, Karwa Taxi, EASY7 Science and SIC Udayana University: websites and apps he directed, managed or led design for, with links to the live products |
+Case studies in three chapters. Each one follows the same path: the problem, the design, and what came of it.
 
-**Mentoring stories.** Three case studies of mentoring: Bank BRI, GEMASTIK and Samsung Solve for Tomorrow, with the mentees' own words.
+| Chapter                                         | Project                                                                                                                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Designing products, and the systems behind them | **Farmacare Autonomous Design System**. A design system that builds, from a customer conversation to an on-brand prototype                                   |
+|                                                 | **Farmacare OCR**. A photo of a supplier invoice becomes a draft the owner can check line by line                                                            |
+|                                                 | **Wine Adore App**. A wine marketplace for iOS, Android and web                                                                                              |
+|                                                 | **Alterstay Web App**. A holiday-home booking platform, built with Dana as founding product designer                                                         |
+| Where it all began                              | **INSPIX Technologies Web App**. The B2B computer-vision startup he co-founded in college, winner of the Rookie Innovator Challenge                          |
+|                                                 | **BASRA Mobile App**. A tourism app created with the Bali office of the Central Bank of Indonesia                                                            |
+|                                                 | **FinStar Mobile App**. An e-wallet for paying, saving and investing, with the highest score in Binar Academy's assessment                                   |
+|                                                 | **SIPETA**. An offline app that helps farmers recognise plant diseases, winner of INVASI, a national science project competition                             |
+| Leading beyond the screen                       | **Azura Indonesia, Karwa Taxi, EASY7 Science and SIC Udayana University**. Websites and apps he directed, managed or led design for, linked to the live work |
 
-**Slide decks.** Two talks to read in the browser or download: _Orchestrating AI to Build Products Faster_ and _Genius Needs a Brief_.
+### Mentoring
 
-**Talks, communities and kind words.** Posters from the stages and classrooms where he has spoken, the design communities he started in Bali, and a wall of kind words: messages and LinkedIn recommendations, shown as they were written.
+Three stories of mentoring with Bank BRI, GEMASTIK and Samsung Solve for Tomorrow, told partly in the mentees' own words.
 
-## How it is made
+### Slide decks
 
-The site is meant to be quick to open, easy to read on any screen, and easy to find, for people and for search and AI assistants alike.
+Two talks to read in the browser or download: _Orchestrating AI to Build Products Faster_ and _Genius Needs a Brief_.
 
-- **Designed as one piece.** One visual language across every page: calm neutral surfaces, a single frosted-glass look, SF Pro type, and a 4px spacing grid.
-- **Fast and accessible.** Pictures are prepared in modern formats, nothing loads from outside the site, and every change is checked with Lighthouse before it goes live.
-- **Easy to find.** Every page has proper titles, descriptions and structured data, and `public/llms.txt` summarises the site for AI assistants.
-- **Private where it matters.** One page, the Farmacare design system in full, is behind a password.
+### Talks, communities and kind words
 
-Built with Next.js, React, TypeScript and Tailwind CSS, and hosted on Vercel.
+Posters from the stages and classrooms where he has spoken, the design communities he began in Bali, and a wall of messages and LinkedIn recommendations, shown as they were written.
 
-## Find Dana
+## The approach
+
+A portfolio should be quick to open, pleasant to read and easy to find, for people as much as for search engines and AI assistants.
+
+- **One visual language.** Calm neutral surfaces, a single frosted-glass finish, SF Pro, and a 4px grid throughout.
+- **Fast and accessible.** Modern image formats, nothing loaded from outside the site, and a Lighthouse check on every change.
+- **Easy to find.** Clear titles, descriptions and structured data on every page, plus an `llms.txt` that summarises the site for AI assistants.
+- **Private where it matters.** The full Farmacare design system sits behind a password.
+
+Built with Next.js, React, TypeScript and Tailwind CSS. Hosted on Vercel.
+
+## Connect
 
 [LinkedIn](https://www.linkedin.com/in/iputudanaputra/) · [GitHub](https://github.com/IPutuDanaPutra) · [Medium](https://medium.com/@iputudanaputra)
 
-## For people working on the site
+## Contributing to the site
 
-Setup, scripts, conventions and the release flow are in the [development guide](docs/DEVELOPMENT.md). The working agreement is in [`CLAUDE.md`](CLAUDE.md), and the current state of the project is in [`docs/STATUS.md`](docs/STATUS.md).
+The [development guide](docs/DEVELOPMENT.md) covers setup, conventions and the release flow. The working agreement is in [`CLAUDE.md`](CLAUDE.md) and the current state of the project in [`docs/STATUS.md`](docs/STATUS.md).
+
+## Rights and security
+
+All rights reserved. See [`LICENSE`](LICENSE). To report a security concern, see [`SECURITY.md`](SECURITY.md).
