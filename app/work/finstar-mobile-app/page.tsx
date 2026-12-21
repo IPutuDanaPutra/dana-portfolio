@@ -14,6 +14,7 @@ import "@/components/project/finstar.css";
 import { projectMetadata } from "@/components/project/metadata";
 import { ProjectJsonLd } from "@/components/project/project-json-ld";
 import { ProjectPage } from "@/components/project/project-page";
+import { ProjectVideo } from "@/components/project/video";
 import { ReadNext } from "@/components/project/read-next";
 import { ImageViewer } from "@/components/work/image-viewer";
 import { SHARED, type Pic } from "@/lib/farmacare-pages";
@@ -35,6 +36,7 @@ type Props = { searchParams: Promise<{ project?: string | string[]; image?: stri
 export default async function FinstarPage({ searchParams }: Props) {
   const initial = viewerStart(await searchParams, SLUG);
   const r = FINSTAR.research;
+  const v = FINSTAR.video;
   return (
     <>
       <ProjectPage
@@ -47,6 +49,19 @@ export default async function FinstarPage({ searchParams }: Props) {
         <Wide>
           <Figure pic={FINSTAR.hero} slug={SLUG} list={list} priority />
         </Wide>
+
+        <Section id="video" title={v.title}>
+          <Wide>
+            <ProjectVideo
+              src={v.video}
+              poster={v.poster}
+              w={v.w}
+              h={v.h}
+              label={v.label}
+              caption={v.caption}
+            />
+          </Wide>
+        </Section>
 
         <Section
           id="outcome"

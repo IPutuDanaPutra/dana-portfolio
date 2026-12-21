@@ -6,7 +6,7 @@ import { WORK_PATH } from "./work";
 // docs/tools/bake-project-images.py into public/assets/work/; the names say what each shows. The only numbers are the
 // owner's (4.9 / 5, the highest score, Epic Comeback) and the team's secondary research (46%, 64% World Bank Findex 2014,
 // 73% Aftech): add none, and do not state the team size or what stands behind "Epic Comeback". The Figma and FigJam links
-// of the handoff are not on the page. The research block is live HTML (the team's stickies, translated from Indonesian).
+// of the handoff are not on the page. The presentation video (the owner's file, 720p, 1.7 MB) came after the handoff. The research block is live HTML (the team's stickies, translated from Indonesian).
 
 export const FINSTAR_PATH = `${WORK_PATH}/finstar-mobile-app`;
 
@@ -246,6 +246,15 @@ export const FINSTAR = {
     h: 1357,
     caption: "FinStar, from the splash screen to the wallet behind it.",
   } satisfies Pic,
+  video: {
+    title: "See it in motion",
+    video: `${N}-presentation-video-720p.mp4`,
+    poster: `${N}-presentation-video-poster-960.webp`,
+    w: 1280,
+    h: 720,
+    label: "Presentation video of the FinStar app",
+    caption: "The FinStar presentation video, 23 seconds.",
+  },
   outcome: {
     title: "Outcome",
     lead: "The highest score in the assessment, and the title Epic Comeback.",
