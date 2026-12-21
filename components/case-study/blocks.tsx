@@ -64,7 +64,7 @@ export type StepItem = {
   meta?: ReactNode;
   title: string;
   sub: string;
-  tone?: "emphasis" | "strong";
+  tone?: "emphasis" | "strong" | "frost";
   /** Class of a small animation on the tile (loops are off for reduced motion). */
   motion?: string;
 };
@@ -126,7 +126,7 @@ const ShiftHead = ({ side }: { side: ShiftSide }) =>
   );
 
 /** Two cards and an arrow: where things stand, and where the work moves them. The second is the highlighted
- *  one (the aurora card, or with `tone="tint"` a card washed in `hue`); stacked, arrow turned down, on phones.
+ *  one (the aurora card, with `tone="frost"` the calm frosted card, or with `tone="tint"` a card washed in `hue`); stacked, arrow turned down, on phones.
  *  A side's `art` (a small picture) replaces its icon tile. */
 export const Shift = ({
   from,
@@ -136,7 +136,7 @@ export const Shift = ({
 }: {
   from: ShiftSide;
   to: ShiftSide;
-  tone?: "strong" | "tint";
+  tone?: "strong" | "tint" | "frost";
   hue?: Hue;
 }) => (
   <div className="cs-shift">

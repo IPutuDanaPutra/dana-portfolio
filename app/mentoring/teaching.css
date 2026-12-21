@@ -97,6 +97,12 @@
   color: #fff;
   text-align: right;
 }
+.cs-card.cs-lane-final[data-tone="frost"] p.cs-lane-final-label {
+  color: var(--color-ink-soft);
+}
+.cs-card.cs-lane-final[data-tone="frost"] p.cs-lane-final-text {
+  color: var(--color-ink);
+}
 
 /* column labels above the question rows and the pair rows */
 .cs-qheads {

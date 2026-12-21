@@ -191,64 +191,11 @@
   color: var(--color-ink-soft);
 }
 
-.il-orange {
-  fill: #ff9500;
-}
-.il-area {
-  fill: var(--apple-indigo);
-  opacity: 0.14;
-}
-.il-curve {
-  fill: none;
-  stroke: var(--apple-indigo);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.il-axis {
-  stroke: #d6d6dc;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-}
-.il-guide {
-  fill: none;
-  stroke: #a1a1a8;
-  stroke-width: 1.2;
-  stroke-dasharray: 3 3;
-}
-.il-halo {
-  fill: #ff9500;
-  opacity: 0.22;
-  transform-box: fill-box;
-  transform-origin: center;
-}
 .il-c-soft {
   color: #8e8e93;
 }
-.il-c-orange {
-  color: #c93400;
-}
 .il-c-green {
   color: #248a3d;
-}
-.il-scene {
-  stroke: none;
-}
-.il-scene-green {
-  fill: rgb(52 199 89 / 0.12);
-}
-.il-scene-blue {
-  fill: rgb(0 122 255 / 0.1);
-}
-.il-ring {
-  fill: none;
-  stroke-width: 1.2;
-}
-.il-ring-green {
-  stroke: rgb(52 199 89 / 0.4);
-}
-.il-ring-blue {
-  stroke: rgb(0 122 255 / 0.35);
 }
 .cs-two-art {
   overflow: hidden;
@@ -327,22 +274,6 @@
 }
 
 /* phones */
-@media (prefers-reduced-motion: no-preference) {
-  .il-peak {
-    animation: il-peak 3.2s ease-in-out infinite;
-  }
-}
-@keyframes il-peak {
-  0%,
-  100% {
-    scale: 1;
-    opacity: 0.22;
-  }
-  50% {
-    scale: 1.7;
-    opacity: 0.06;
-  }
-}
 
 @media (max-width: 600px) {
   .cs-jury {
