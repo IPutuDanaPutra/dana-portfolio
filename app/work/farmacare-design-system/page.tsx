@@ -45,11 +45,7 @@ export default function DesignSystemPage() {
             <Stats items={DS_LOCKED.result.stats} />
           </Col>
         </Section>
-        <Section id="why" title={DS_LOCKED.why.title} text={DS_LOCKED.why.text}>
-          <Wide>
-            <Figure pic={DS_LOCKED.why.pic} slug="" list={[]} expand={false} />
-          </Wide>
-        </Section>
+        <Section id="why" title={DS_LOCKED.why.title} text={DS_LOCKED.why.text} />
 
         <section className="pj-col pj-next" aria-labelledby="deeper-title">
           <h2 id="deeper-title">{DS_LOCKED.deeper.title}</h2>

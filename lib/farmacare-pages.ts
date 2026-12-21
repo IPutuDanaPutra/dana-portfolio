@@ -189,12 +189,6 @@ export const DS_LOCKED = {
       "A designer used to be the ceiling for every idea. Now a teammate in Business Development can describe a customer request in plain words and get an on-brand prototype. They test it with the customer. Product development receives a backlog item with proof attached.",
       "From a text brief alone, the skill lifts the match to a real screen from 39% to 73%. Words are how most ideas start.",
     ],
-    pic: {
-      file: "farmacare-design-system-at-a-glance",
-      w: 2880,
-      h: 1620,
-      alt: "What is inside the system: seven colour palettes, 244 components, 177 icons, 63 components linked to code, 72 documented pages, three token layers, 4.5:1 text contrast and seven agent modes.",
-    } satisfies Pic,
   },
   deeper: {
     title: "Go deeper",
@@ -586,14 +580,13 @@ export const FRAMEWORK = {
   },
 } as const;
 
-/** The three screenshots (shown while SHOW_TESTIMONIALS is true). Bake each with
+/** The two screenshots (shown while SHOW_TESTIMONIALS is true). Bake each with
  *  `python3 docs/tools/bake-project-images.py <folder> public/assets/work <stem>=<file>` (the page shows `<file>-full.webp`). */
 export const TESTIMONIALS = [
   {
     file: "testimonial-the-autonomous-blueprint-instagram-story",
     w: 728,
     h: 1072,
-    ratio: "4 / 5",
     who: "The Autonomous Blueprint",
     meta: "27 Jun 2026 · Figma Config Watch Party, Friends of Figma Bali · 120+ registrants · Instagram story",
     alt: "An attendee's Instagram story about the talk: “Workshopnya kurang lama tp insightful bgttt”, with a photo of the talk.",
@@ -602,18 +595,8 @@ export const TESTIMONIALS = [
     file: "testimonial-underdogs-indonesia-live-chat",
     w: 916,
     h: 1158,
-    ratio: "4 / 5",
     who: "Underdogs Indonesia",
     meta: "Jun–Jul 2026 · Live chat during the session · 400+ and 200+ registrants across two sessions",
     alt: "Messages from attendees in the live chat of the session, praising the material and asking for the next session.",
-  },
-  {
-    file: "testimonial-underdogs-indonesia-linkedin-message",
-    w: 804,
-    h: 206,
-    ratio: "3 / 1",
-    who: "Underdogs Indonesia",
-    meta: "Jun–Jul 2026 · Message on LinkedIn after the session",
-    alt: "A LinkedIn message from an attendee, thanking me for the insights of the session on automating a design system with Claude.",
   },
 ] as const;
