@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import type { Band, Family, Panel, Question, Sticky } from "@/lib/finstar-pages";
-import { Figure } from "./figure";
-import type { Pic } from "@/lib/farmacare-pages";
+import type { Family, Panel, Question, Sticky } from "@/lib/finstar-pages";
+import type { TileBand } from "@/lib/farmacare-pages";
+import { Atlas, Band, Tiles } from "./atlas";
 
 // The parts that only the FinStar page has (server components, no client JS): the research thread, the team's FigJam
 // boards rebuilt as live HTML (empathy map, persona, competitive analysis, SWOT), the six question cards, the chapters of
@@ -232,36 +232,6 @@ export function Questions({
   );
 }
 
-/** A chapter of the app: its label, title and one paragraph in the text column, then its figure. */
-export function Chapter({
-  label,
-  title,
-  text,
-  pic,
-  slug,
-  list,
-}: {
-  label: string;
-  title: string;
-  text: string;
-  pic: Pic;
-  slug: string;
-  list: readonly Pic[];
-}) {
-  return (
-    <div className="fs-chapter">
-      <div className="pj-col">
-        <p className="fs-label">{label}</p>
-        <h3>{title}</h3>
-        <p className="pj-p">{text}</p>
-      </div>
-      <div className="pj-wide">
-        <Figure pic={pic} slug={slug} list={list} />
-      </div>
-    </div>
-  );
-}
-
 /** A ladder of ten (or thirteen) steps drawn as one SVG: the fills are presentation attributes, which the CSP allows. */
 function Ladder({ name, steps }: { name: string; steps: readonly string[] }) {
   const w = 100 / steps.length;
@@ -308,8 +278,7 @@ export function Foundations({
   );
 }
 
-/** The design-system card: Foundations (live), then Atoms, Molecules, Organisms and Pages as image stages with a title
- *  and one sentence each. Three across; on phones each band is a sideways scroller. */
+/** The design-system card: Foundations (live), then Atoms, Molecules, Organisms and Pages as image stages. */
 export function System({
   foundations,
   bands,
@@ -320,50 +289,18 @@ export function System({
     families: readonly Family[];
     neutral: { name: string; steps: readonly string[] };
   };
-  bands: readonly Band[];
+  bands: readonly TileBand[];
 }) {
   return (
-    <div className="fs-ds">
-      <section className="fs-band">
-        <h3>{foundations.title}</h3>
-        <p>{foundations.text}</p>
+    <Atlas>
+      <Band title={foundations.title} text={foundations.text}>
         <Foundations families={foundations.families} neutral={foundations.neutral} />
-      </section>
+      </Band>
       {bands.map((band) => (
-        <section className="fs-band" key={band.title}>
-          <h3>{band.title}</h3>
-          <p>{band.text}</p>
-          <div className="fs-scroll" role="region" aria-label={band.title} tabIndex={0}>
-            <ul className="fs-tiles">
-              {band.items.map((item) => (
-                <li key={item.title}>
-                  <div className="fs-stage">
-                    <picture>
-                      <source
-                        type="image/avif"
-                        srcSet={`${base(item.file)}-414.avif 414w`}
-                        sizes="188px"
-                      />
-                      <img
-                        src={`${base(item.file)}-414.webp`}
-                        srcSet={`${base(item.file)}-414.webp 414w`}
-                        sizes="188px"
-                        alt={item.alt}
-                        width={414}
-                        height={460}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </picture>
-                  </div>
-                  <h4>{item.title}</h4>
-                  <p>{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Band key={band.title} title={band.title} text={band.text}>
+          <Tiles label={band.title} items={band.items} />
+        </Band>
       ))}
-    </div>
+    </Atlas>
   );
 }

@@ -1,4 +1,4 @@
-import type { Col, Glance, Pic, Stat } from "./farmacare-pages";
+import type { Col, Glance, Pic, Stat, Tile, TileBand } from "./farmacare-pages";
 import { WORK_PATH } from "./work";
 
 // The copy and pictures of the FinStar Mobile App page, from the owner's handoff (`FinStar-Mobile-App.zip`). The copy is
@@ -20,8 +20,6 @@ export type Tone = "yellow" | "blue" | "pink" | "green" | "red" | "orange";
 export type Sticky = { text: string; tone: Tone };
 export type Panel = { title: string; aside?: string; items: readonly Sticky[] };
 export type Question = { title: string; feature: string; text: string; file: string; alt: string };
-export type Tile = { title: string; text: string; file: string; alt: string };
-export type Band = { title: string; text: string; items: readonly Tile[] };
 export type Family = { name: string; steps: readonly string[] };
 
 const COLOURS = {
@@ -677,7 +675,7 @@ export const FINSTAR = {
           tile("page-sub-wallet", "Sub-Wallet", "Step one of four. One question to a step."),
         ],
       },
-    ] satisfies Band[],
+    ] satisfies TileBand[],
   },
   behind: {
     title: "Behind the screens",
