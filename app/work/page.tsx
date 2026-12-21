@@ -76,24 +76,20 @@ export default function WorkPage() {
                 <h2 id={`work-${section.key}`}>{section.title}</h2>
                 <p>{section.description}</p>
               </div>
-              {/* two cards a row, all 16:9 and half width, so every row is full and equal; a chapter with an odd
-                  number of cards ends in one that spans both columns, so no cell is left empty */}
+              {/* two cards a row, all 16:9 and half width, so every row is full and equal */}
               <ul className="work-grid" data-page="">
-                {items.map((project, i) => {
-                  const size = items.length % 2 === 1 && i === items.length - 1 ? "wide" : "half";
-                  return (
-                    <li key={project.slug} data-size={size}>
-                      <WorkCard
-                        project={project}
-                        level={3}
-                        size={size}
-                        ratio="16x9"
-                        sizes={WORK_SIZES[size]}
-                        priority={project === projects[0] || project === projects[1]}
-                      />
-                    </li>
-                  );
-                })}
+                {items.map((project) => (
+                  <li key={project.slug} data-size="half">
+                    <WorkCard
+                      project={project}
+                      level={3}
+                      size="half"
+                      ratio="16x9"
+                      sizes={WORK_SIZES.half}
+                      priority={project === projects[0] || project === projects[1]}
+                    />
+                  </li>
+                ))}
               </ul>
             </section>
           );

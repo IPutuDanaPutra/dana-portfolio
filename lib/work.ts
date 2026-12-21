@@ -202,8 +202,8 @@ export const workProjects: WorkProject[] = [
     published: true,
     art: "vidio-live-events-and-podcasts",
     impact: {
-      figure: "86 screens, in Light and Night,",
-      text: "for live events and podcasts on Vidio.",
+      figure: "A new home on Vidio.com",
+      text: "for live events and podcasts.",
     },
     href: "/work/vidio-live-events-and-podcasts",
   },

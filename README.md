@@ -10,18 +10,18 @@ This repository is the source of his portfolio. The live site is linked in the A
 
 Case studies in three chapters. Each one follows the same path: the problem, the design, and what came of it.
 
-| Chapter                                         | Project                                                                                                                                                                            |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Designing products, and the systems behind them | **Farmacare Autonomous Design System**. A design system that builds, from a customer conversation to an on-brand prototype                                                         |
-|                                                 | **Farmacare OCR**. A photo of a supplier invoice becomes a draft the owner can check line by line                                                                                  |
-|                                                 | **Wine Adore App**. A wine marketplace for iOS, Android and web                                                                                                                    |
-|                                                 | **Alterstay Web App**. A holiday-home booking platform, built with Dana as founding product designer                                                                               |
-| Where it all began                              | **INSPIX Technologies Web App**. The B2B computer-vision startup he co-founded in college, winner of the Rookie Innovator Challenge                                                |
-|                                                 | **BASRA Mobile App**. A tourism app created with the Bali office of the Central Bank of Indonesia                                                                                  |
-|                                                 | **FinStar Mobile App**. An e-wallet for paying, saving and investing, with the highest score in Binar Academy's assessment                                                         |
-|                                                 | **SIPETA**. An offline app that helps farmers recognise plant diseases, winner of INVASI, a national science project competition                                                   |
-|                                                 | **Beyond the Match: Live Events and Podcasts on Vidio**. A new home on Vidio.com for live events and podcasts, designed for the Vidio UX Challenge: 86 screens, in Light and Night |
-| Leading beyond the screen                       | **Azura Indonesia, Karwa Taxi, EASY7 Science and SIC Udayana University**. Websites and apps he directed, managed or led design for, linked to the live work                       |
+| Chapter                                         | Project                                                                                                                                                                |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Designing products, and the systems behind them | **Farmacare Autonomous Design System**. A design system that builds, from a customer conversation to an on-brand prototype                                             |
+|                                                 | **Farmacare OCR**. A photo of a supplier invoice becomes a draft the owner can check line by line                                                                      |
+|                                                 | **Wine Adore App**. A wine marketplace for iOS, Android and web                                                                                                        |
+|                                                 | **Alterstay Web App**. A holiday-home booking platform, built with Dana as founding product designer                                                                   |
+| Where it all began                              | **INSPIX Technologies Web App**. The B2B computer-vision startup he co-founded in college, winner of the Rookie Innovator Challenge                                    |
+|                                                 | **BASRA Mobile App**. A tourism app created with the Bali office of the Central Bank of Indonesia                                                                      |
+|                                                 | **FinStar Mobile App**. An e-wallet for paying, saving and investing, with the highest score in Binar Academy's assessment                                             |
+|                                                 | **SIPETA**. An offline app that helps farmers recognise plant diseases, winner of INVASI, a national science project competition                                       |
+|                                                 | **Beyond the Match: Live Events and Podcasts on Vidio**. A new home on Vidio.com for live events and podcasts, designed for the Vidio UX Challenge, in Light and Night |
+| Leading beyond the screen                       | **Azura Indonesia, Karwa Taxi, EASY7 Science and SIC Udayana University**. Websites and apps he directed, managed or led design for, linked to the live work           |
 
 ### Mentoring
 
