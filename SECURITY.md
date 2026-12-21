@@ -1,17 +1,17 @@
 # Security policy
 
-## Reporting a vulnerability
+## Reporting a concern
 
-If you find a security problem in this site or its source, please email **hello@danaputra.com** with the subject "Security". Do not open a public issue.
+If you believe you have found a security issue in this site or its source, please write to **hello@danaputra.com** with the subject "Security". Kindly avoid opening a public issue.
 
-Please include:
+A useful report includes:
 
-- what you found and the page or file it affects,
-- the steps to reproduce it,
-- anything you think it could lead to.
+- what you found, and the page or file it affects
+- the steps to reproduce it
+- the impact you foresee
 
-You can expect a reply within a few days. Please give a reasonable time to fix the problem before sharing it publicly.
+You will receive a reply within a few days. We ask for a reasonable window to resolve the matter before it is shared publicly.
 
 ## Scope
 
-Only the portfolio site and this repository. The sites of the organisations and products shown in the case studies are theirs, so please report problems with them to those organisations.
+This policy covers the portfolio site and this repository. The organisations and products featured in the case studies are independent, so please direct any concerns about them to the organisations themselves.
