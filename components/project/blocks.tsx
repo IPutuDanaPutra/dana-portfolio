@@ -71,7 +71,9 @@ export const Stats = ({ items, tone }: { items: readonly Stat[]; tone?: "tiles" 
   <ul className="pj-stats" data-tone={tone}>
     {items.map((stat) => (
       <li key={stat.n + stat.text}>
-        <span className="pj-stat-n">{stat.n}</span>
+        <span className="pj-stat-n" data-long={stat.long ? "" : undefined}>
+          {stat.n}
+        </span>
         <span className="pj-stat-t">{stat.text}</span>
       </li>
     ))}

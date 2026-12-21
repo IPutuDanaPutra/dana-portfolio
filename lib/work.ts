@@ -165,6 +165,20 @@ export const workProjects: WorkProject[] = [
     },
     href: "/work/basra-mobile-app",
   },
+  {
+    slug: "finstar-mobile-app",
+    section: "campus",
+    title: "FinStar Mobile App",
+    kind: "case",
+    layout: "half",
+    published: true,
+    art: "finstar-mobile-app",
+    impact: {
+      figure: "Highest score in the assessment,",
+      text: "and the title Epic Comeback.",
+    },
+    href: "/work/finstar-mobile-app",
+  },
   // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
   // live site or store page in a new tab (`ext`); covers by the owner, baked with bake-work-cards.py (stem = `art`).
   // The strips describe the owner's role in words (the titles stay in llms.txt) and give a figure each, all public:

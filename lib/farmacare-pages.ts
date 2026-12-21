@@ -27,7 +27,8 @@ export type Pic = {
   /** In private/work/ instead of public/assets/work/. */
   locked?: boolean;
 };
-export type Stat = { n: string; text: string };
+/** `long`: the figure is a phrase, set smaller so it fits its column. */
+export type Stat = { n: string; text: string; long?: boolean };
 /** `href`: the line is a link to an article elsewhere. */
 export type Row = { when: string; text: string; href?: string };
 export type Col = { title: string; text: string };
