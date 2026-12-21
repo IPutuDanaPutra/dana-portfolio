@@ -228,6 +228,11 @@
   line-height: calc(var(--spacing) * 10);
   letter-spacing: -0.042em;
 }
+.pj-stats[data-tone="rows"] .pj-stat-n[data-long] {
+  font-size: 1.75rem;
+  line-height: calc(var(--spacing) * 10);
+  letter-spacing: -0.036em;
+}
 .pj-stats[data-tone="rows"] .pj-stat-t {
   margin-top: 0;
   font-size: 0.9375rem;
