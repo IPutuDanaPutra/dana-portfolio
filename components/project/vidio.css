@@ -1,0 +1,405 @@
+/* The Vidio page: the parts only it has. Loaded with this route only. The chrome stays neutral; the Vidio red lives in the
+   pictures, in the colour specimen, in the three dots of "3 of 3" and in the small arrows of the flow. Every size is a
+   multiple of 4 (1px hairlines excepted). */
+
+/* the research findings: a "3 of 3" tag on the left, the finding and its answer on the right, hairlines between */
+.vd-findings {
+  margin: calc(var(--spacing) * 7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vd-findings li {
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 32) minmax(0, 1fr);
+  column-gap: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 5) 0 calc(var(--spacing) * 6);
+  border-top: 1px solid var(--color-rule);
+}
+.vd-findings li:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+.vd-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  justify-self: start;
+  gap: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 6);
+  margin: 0;
+  padding: 0 calc(var(--spacing) * 3);
+  border-radius: calc(var(--spacing) * 3);
+  background: #f5f5f7;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 4);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.004em;
+  white-space: nowrap;
+}
+.vd-dots {
+  display: inline-flex;
+  gap: calc(var(--spacing) * 1);
+}
+.vd-dots i {
+  width: calc(var(--spacing) * 2);
+  height: calc(var(--spacing) * 2);
+  border-radius: 50%;
+  background: #e60e35;
+}
+.pj .vd-findings h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.vd-answer {
+  margin: calc(var(--spacing) * 2) 0 0;
+  font-size: 0.9375rem;
+  line-height: calc(var(--spacing) * 6);
+  letter-spacing: -0.018em;
+  color: var(--pj-body);
+  text-wrap: pretty;
+}
+.vd-where {
+  margin: calc(var(--spacing) * 2) 0 0;
+  font-size: 0.8125rem;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.01em;
+  color: var(--color-ink-soft);
+}
+
+/* the flow: four screens in a row, a small red arrow in each gap, a number and a label under each */
+.vd-flow-scroll {
+  margin-top: calc(var(--spacing) * 7);
+}
+.vd-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: calc(var(--spacing) * 6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vd-flow li {
+  position: relative;
+}
+.vd-flow picture {
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--spacing) * 3);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.1),
+    0 18px 28px -16px rgb(0 0 0 / 0.28);
+}
+.vd-flow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vd-n {
+  margin: calc(var(--spacing) * 4) 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 4);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: #c40b2c; /* 6.1:1 on white; the brand red #e60e35 is 4.7:1 */
+}
+.vd-step {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.018em;
+}
+.vd-arrow {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  /* level with the middle of the screen: the picture's height is 364/560 of its width */
+  margin-top: calc(100% * 364 / 560 / 2 - var(--spacing) * 3);
+  padding: calc(var(--spacing) * 1);
+  fill: none;
+  stroke: #e60e35;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the colour treemap: three rows of rounded tiles, widths are shares, the hex and its job written in each */
+.vd-swatches {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  margin-top: calc(var(--spacing) * 5);
+}
+.vd-swatches ul {
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vd-swatches ul[data-row="1"] {
+  height: calc(var(--spacing) * 20);
+}
+.vd-swatches ul[data-row="2"] {
+  height: calc(var(--spacing) * 16);
+}
+.vd-swatches ul[data-row="3"] {
+  height: calc(var(--spacing) * 12);
+}
+.vd-swatches li {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border-radius: calc(var(--spacing) * 3);
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  font-size: 0.75rem;
+  line-height: calc(var(--spacing) * 4);
+  font-variant-numeric: tabular-nums;
+  color: var(--t, #161616);
+}
+.vd-hex {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.vd-role {
+  font-weight: 500;
+  letter-spacing: -0.004em;
+}
+.vd-swatches li[data-g="30"] {
+  flex-grow: 30;
+}
+.vd-swatches li[data-g="22"] {
+  flex-grow: 22;
+}
+.vd-swatches li[data-g="18"] {
+  flex-grow: 18;
+}
+.vd-swatches li[data-g="25"] {
+  flex-grow: 25;
+}
+.vd-swatches li[data-g="20"] {
+  flex-grow: 20;
+}
+/* text colours chosen for contrast: white where it reaches 4.5:1, ink elsewhere */
+.vd-swatches li[data-hex="#FC0F3A"] {
+  --c: #fc0f3a;
+}
+.vd-swatches li[data-hex="#E60E35"] {
+  --c: #e60e35;
+  --t: #fff;
+}
+.vd-swatches li[data-hex="#1A4FFD"] {
+  --c: #1a4ffd;
+  --t: #fff;
+}
+.vd-swatches li[data-hex="#E9D731"] {
+  --c: #e9d731;
+}
+.vd-swatches li[data-hex="#0D0D0A"] {
+  --c: #0d0d0a;
+  --t: #fff;
+}
+.vd-swatches li[data-hex="#181818"] {
+  --c: #181818;
+  --t: #fff;
+}
+.vd-swatches li[data-hex="#1E1E1E"] {
+  --c: #1e1e1e;
+  --t: #fff;
+}
+.vd-swatches li[data-hex="#757575"] {
+  --c: #757575;
+  --t: #fff;
+}
+.vd-swatches li[data-hex="#FFFFFF"] {
+  --c: #fff;
+}
+.vd-swatches li[data-hex="#FAFAFA"] {
+  --c: #fafafa;
+}
+.vd-swatches li[data-hex="#F0F0F0"] {
+  --c: #f0f0f0;
+}
+.vd-swatches li[data-hex="#E8EAF4"] {
+  --c: #e8eaf4;
+}
+.vd-swatches li[data-hex="#CACEDE"] {
+  --c: #cacede;
+}
+
+/* the stages of the design-system card: gray tiles with a white stage, a title and one sentence. The roughly square
+   crops sit two across; a wide crop takes a whole row */
+.vd-stages {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin-top: calc(var(--spacing) * 5);
+}
+.vd-grid,
+.vd-strips {
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vd-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vd-grid li,
+.vd-strips li {
+  min-width: 0;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  border-radius: calc(var(--spacing) * 4);
+  background: #f5f5f7;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.vd-stage {
+  overflow: hidden;
+  border-radius: calc(var(--spacing) * 3);
+  background: #fff;
+}
+.vd-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pj .vd-stages h4 {
+  margin: calc(var(--spacing) * 3) 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.018em;
+}
+.vd-stages li > p {
+  margin: calc(var(--spacing) * 1) 0 0;
+  font-size: 0.8125rem;
+  line-height: calc(var(--spacing) * 5);
+  letter-spacing: -0.01em;
+  color: var(--pj-body);
+  text-wrap: pretty;
+}
+
+.vd-flow-scroll:focus-visible,
+.vd-scroll:focus-visible,
+.vd-stage:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+  border-radius: calc(var(--spacing) * 5);
+}
+
+@media (max-width: 40rem) {
+  .vd-flow-scroll {
+    margin-inline: calc(var(--spacing) * -5);
+    padding: calc(var(--spacing) * 1) calc(var(--spacing) * 5) calc(var(--spacing) * 3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: calc(var(--spacing) * 5);
+    scrollbar-width: none;
+  }
+  .vd-flow-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .vd-flow {
+    display: flex;
+    width: max-content;
+    column-gap: calc(var(--spacing) * 5);
+  }
+  .vd-flow li {
+    flex: 0 0 calc(var(--spacing) * 38);
+    scroll-snap-align: start;
+  }
+  .vd-arrow {
+    width: calc(var(--spacing) * 5);
+    margin-top: calc(100% * 364 / 560 / 2 - var(--spacing) * 2.5);
+  }
+
+  /* the treemap wraps on a narrow card so every hex and role stays whole: 2 + 2, then 2 + 2, then 3 + 2 */
+  .vd-swatches ul {
+    display: grid;
+    gap: calc(var(--spacing) * 2);
+  }
+  .vd-swatches ul[data-row="1"] {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: calc(var(--spacing) * 14);
+  }
+  .vd-swatches ul[data-row="2"] {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: calc(var(--spacing) * 14);
+  }
+  .vd-swatches ul[data-row="3"] {
+    height: auto;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: calc(var(--spacing) * 12);
+  }
+  .vd-swatches ul[data-row="3"] li {
+    grid-column: span 2;
+  }
+  .vd-swatches ul[data-row="3"] li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .vd-swatches li {
+    padding-inline: calc(var(--spacing) * 2);
+    font-size: 0.6875rem;
+  }
+
+  .vd-scroll {
+    margin-inline: calc(var(--at-g) * -1);
+    padding: calc(var(--spacing) * 1) var(--at-g) calc(var(--spacing) * 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--at-g);
+    scrollbar-width: none;
+  }
+  .vd-scroll::-webkit-scrollbar,
+  .vd-stage[data-scroll]::-webkit-scrollbar {
+    display: none;
+  }
+  .vd-grid {
+    display: flex;
+    width: max-content;
+  }
+  .vd-grid li {
+    flex: 0 0 calc(var(--spacing) * 67);
+    scroll-snap-align: start;
+  }
+  /* a wide crop would be unreadable squeezed into a phone: it keeps half of its export's width and scrolls sideways
+     inside its own tile */
+  .vd-stage[data-scroll] {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .vd-stage[data-scroll] img {
+    width: calc(var(--spacing) * 214);
+    max-width: none;
+  }
+  .vd-stage[data-scroll="600"] img {
+    width: calc(var(--spacing) * 150);
+  }
+  .vd-findings li {
+    grid-template-columns: 1fr;
+    row-gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 5) 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vd-flow-scroll,
+  .vd-scroll,
+  .vd-stage[data-scroll] {
+    scroll-behavior: auto;
+  }
+}

@@ -193,6 +193,20 @@ export const workProjects: WorkProject[] = [
     },
     href: "/work/sipeta",
   },
+  {
+    slug: "vidio-live-events-and-podcasts",
+    section: "campus",
+    title: "Beyond the Match: Live Events and Podcasts on Vidio",
+    kind: "case",
+    layout: "half",
+    published: true,
+    art: "vidio-live-events-and-podcasts",
+    impact: {
+      figure: "86 screens, in Light and Night,",
+      text: "for live events and podcasts on Vidio.",
+    },
+    href: "/work/vidio-live-events-and-podcasts",
+  },
   // Chapter 3: live sites and released apps the owner led as visual director or project manager. Each card opens the
   // live site or store page in a new tab (`ext`); covers by the owner, baked with bake-work-cards.py (stem = `art`).
   // The strips describe the owner's role in words (the titles stay in llms.txt) and give a figure each, all public:
