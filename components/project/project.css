@@ -575,7 +575,7 @@
 
 /* what people said (hidden until the owner agrees; see SHOW_TESTIMONIALS). Each picture shows whole, at its own
    ratio, never cropped or letterboxed: the two portrait ones share a row in columns sized by their ratios (0.68 and
-   0.79 of 1072 and 1158 high, 728 and 916 wide), which makes both exactly as tall; the wide one runs under them. */
+   0.79 of 1072 and 1158 high, 728 and 916 wide), which makes both exactly as tall. */
 /* the section is a panel: a hairline, 28px corners and the site's grain rising from its foot (as in the closing card),
    the cards float on it with the gentle shadow, and a big ink quotation mark opens it. Drawn by CSS, so it is no text. */
 .pj-said-section {
@@ -619,9 +619,6 @@
 }
 .pj-said li {
   min-width: 0;
-}
-.pj-said li[data-ratio="wide"] {
-  grid-column: 1 / -1;
 }
 .pj-said figure {
   display: flex;

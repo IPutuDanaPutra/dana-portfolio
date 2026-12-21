@@ -21,7 +21,6 @@ W = root / "public/assets/work"
 SHOTS = [  # (the screenshot as served, its folder, the stem of the melt)
     (W / "testimonial-the-autonomous-blueprint-instagram-story-full.webp", W, "testimonial-the-autonomous-blueprint-instagram-story"),
     (W / "testimonial-underdogs-indonesia-live-chat-full.webp", W, "testimonial-underdogs-indonesia-live-chat"),
-    (W / "testimonial-underdogs-indonesia-linkedin-message-full.webp", W, "testimonial-underdogs-indonesia-linkedin-message"),
 ]
 for src, out, stem in SHOTS:
     work.save(work.frost(Image.open(src).convert("RGB"), over=0), f"{stem}-frost-fluid", (92, 88), out)

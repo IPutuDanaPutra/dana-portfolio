@@ -1,6 +1,6 @@
 import { SHOW_TESTIMONIALS, SHARED, TESTIMONIALS } from "@/lib/farmacare-pages";
 
-/** "What people said": three screenshots of real messages. Hidden by one flag (SHOW_TESTIMONIALS in
+/** "What people said": two screenshots of real messages. Hidden by one flag (SHOW_TESTIMONIALS in
  *  lib/farmacare-pages.ts) until the owner confirms each person agreed, or blurs names and faces. */
 export function Testimonials() {
   if (!SHOW_TESTIMONIALS) return null;
@@ -10,7 +10,7 @@ export function Testimonials() {
       <p className="pj-sub">{SHARED.testimonialsSub}</p>
       <ul className="pj-said">
         {TESTIMONIALS.map((item) => (
-          <li key={item.file} data-ratio={item.ratio === "3 / 1" ? "wide" : undefined}>
+          <li key={item.file}>
             <figure>
               <div className="pj-said-pic">
                 <picture>
