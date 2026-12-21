@@ -174,8 +174,8 @@ export const workProjects: WorkProject[] = [
     published: true,
     art: "finstar-mobile-app",
     impact: {
-      figure: "Highest score in the assessment,",
-      text: "and the title Epic Comeback.",
+      figure: "Highest score in Binar Academy’s assessment,",
+      text: "4.9\u00a0out\u00a0of\u00a05.",
     },
     href: "/work/finstar-mobile-app",
   },
