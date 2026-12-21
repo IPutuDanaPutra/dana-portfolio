@@ -10,11 +10,6 @@ import {
   type Hue,
   type StepItem,
 } from "@/components/case-study/blocks";
-import {
-  FreeScene,
-  PaidScene,
-  TheNightCurve,
-} from "@/components/case-study/gemastik-illustrations";
 import { GlassBar } from "@/components/case-study/glass-bar";
 import { type GlyphName } from "@/components/case-study/glyph";
 import { PolaroidBoard } from "@/components/case-study/polaroid-board";
@@ -155,10 +150,8 @@ export default function GemastikCaseStudy() {
             <Shift
               from={{ glyph: glyphOf(c.bet.shift.from.icon), ...c.bet.shift.from }}
               to={{ glyph: glyphOf(c.bet.shift.to.icon), ...c.bet.shift.to }}
+              tone="frost"
             />
-            <div className="cs-art cs-art-wide">
-              <TheNightCurve />
-            </div>
             <Paragraphs items={c.bet.paragraphs} />
           </Section>
 
@@ -171,7 +164,7 @@ export default function GemastikCaseStudy() {
           </Section>
 
           <Section id="lane" title={c.lane.title} lead={c.lane.lead}>
-            <Lane rows={c.lane.rows} final={c.lane.final} />
+            <Lane rows={c.lane.rows} final={c.lane.final} finalTone="frost" />
             <Paragraphs items={c.lane.paragraphs} />
           </Section>
 
@@ -201,6 +194,7 @@ export default function GemastikCaseStudy() {
             <Shift
               from={{ glyph: glyphOf(c.questions.shift.from.icon), ...c.questions.shift.from }}
               to={{ glyph: glyphOf(c.questions.shift.to.icon), ...c.questions.shift.to }}
+              tone="frost"
             />
             <Paragraphs items={c.questions.paragraphs} />
           </Section>
@@ -224,11 +218,10 @@ export default function GemastikCaseStudy() {
             <Paragraphs items={c.research.paragraphsBeforeQuote} />
             <PullQuote text={c.research.quote.text} caption={c.research.quote.caption} />
             <TwoCards
-              items={c.research.freePaid.map((item, i) => ({
+              items={c.research.freePaid.map((item) => ({
                 glyph: glyphOf(item.icon),
                 title: item.title,
                 sub: item.sub,
-                art: i ? <PaidScene /> : <FreeScene />,
               }))}
             />
             <Paragraphs items={c.research.paragraphs} />

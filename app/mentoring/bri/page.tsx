@@ -142,7 +142,7 @@ const journeySteps: StepItem[] = c.journey.steps.map((s, i) => ({
   meta: <span className="cs-kicker">{s.label}</span>,
   title: s.title,
   sub: s.sub,
-  tone: s.style === "dark" ? "strong" : undefined,
+  tone: s.style === "dark" ? "frost" : undefined,
 }));
 
 const decisions = [

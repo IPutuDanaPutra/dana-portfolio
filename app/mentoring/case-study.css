@@ -537,6 +537,29 @@
 .cs-step[data-tone="strong"] .cs-kicker {
   color: #fff;
 }
+/* The calm highlight: the site's own frosted card (an ink hairline, the gentle shadow, the grain rising from the lower
+   edge) for the cards that matter but are not the one idea of the page, which keeps the aurora. */
+.cs-card[data-tone="frost"],
+.cs-step[data-tone="frost"] {
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgb(0 0 0 / 0.16);
+  background: #fff;
+  box-shadow: 0 18px 30px -22px rgb(0 0 0 / 0.28);
+}
+.cs-card[data-tone="frost"]::after,
+.cs-step[data-tone="frost"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url(/assets/noise.webp);
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
+  pointer-events: none;
+}
 .cs-shift {
   display: grid;
   grid-template-columns: 1fr calc(var(--spacing) * 9) 1fr;
@@ -736,6 +759,27 @@
   padding: calc(var(--spacing) * 1);
   border-radius: calc(var(--spacing) * 4);
   background: #f7f7fa;
+}
+/* BRI's decision pictures sit on a softer panel: a fine light-to-gray fall, a hairline, and the site's grain rising
+   from the foot, instead of a flat gray slab */
+.cs-decisions .cs-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--spacing) * 2);
+  background: linear-gradient(#fdfdfe, #f2f2f6);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+.cs-decisions .cs-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/assets/noise.webp);
+  opacity: 0.3;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 60%);
+  mask-image: linear-gradient(to top, #000, transparent 60%);
+  pointer-events: none;
 }
 .cs-decisions h3 {
   margin: calc(var(--spacing) * 4) calc(var(--spacing) * 2) 0;

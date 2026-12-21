@@ -21,8 +21,8 @@ export function Lane({
 }: {
   rows: readonly { label: string; date: string; team: string; me: string }[];
   final: { label: string; text: string };
-  /** The result bar: the aurora card, or a card washed in green. */
-  finalTone?: "strong" | "tint";
+  /** The result bar: the aurora card, the calm frosted card, or a card washed in green. */
+  finalTone?: "strong" | "tint" | "frost";
 }) {
   return (
     <ol className="cs-lane">
