@@ -6,6 +6,7 @@ import { Icon } from "@/components/icon";
 import { JsonLd } from "@/components/json-ld";
 import { OrgLogos } from "@/components/org-logos";
 import { PosterCaption } from "@/components/poster-caption";
+import { Reveal } from "@/components/reveal";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { DeckCard } from "@/components/slide-decks/deck-card";
@@ -13,6 +14,7 @@ import { TestimonialWall } from "@/components/testimonial-wall";
 import { SiteFooter } from "@/components/site-footer";
 import { SpeakingStrip } from "@/components/speaking-strip";
 import { StoryCarousel } from "@/components/story-carousel";
+import { WarmImages } from "@/components/warm-images";
 import { WorkCard } from "@/components/work/work-card";
 import { WorkItem } from "@/components/work-item";
 import {
@@ -31,6 +33,10 @@ import {
 import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
 import { SLIDES_DESCRIPTION, SLIDES_TITLE, slideDecks } from "@/lib/slide-decks";
 import { featuredWork, WORK_DESCRIPTION, WORK_PATH, WORK_SIZES, WORK_TITLE } from "@/lib/work";
+
+/** What rises into place on the first scroll to it, in page order (components/reveal.tsx). */
+const REVEAL =
+  ".section-head, .trusted-logos, .marquee, .stories, .item, .section-note, .work-grid > li, .work-all";
 
 export default function Home() {
   const selectedWork = featuredWork(); // empty (no section) until three projects are published
@@ -116,14 +122,14 @@ export default function Home() {
           </section>
         ) : null}
 
-        <section data-hover-sound>
+        <section>
           <SectionHeader title="Experiments" description="Where ideas become working things." />
           {experiments.map((e) => (
             <WorkItem key={e.href} work={e} />
           ))}
         </section>
 
-        <section data-hover-sound>
+        <section>
           <SectionHeader
             title="Writings"
             description="Notes on how design works in practice, and how it can work better."
@@ -150,6 +156,8 @@ export default function Home() {
 
         <CursorLabel />
         <PosterCaption />
+        <Reveal targets={REVEAL} />
+        <WarmImages />
       </main>
       <JsonLd />
     </>

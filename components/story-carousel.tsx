@@ -5,8 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from
 import { type Story } from "@/lib/content";
 import { Icon } from "./icon";
 import { Plate } from "./glass-plate";
-import { refreshGlass } from "./glass/redraw";
-import { useGlassArmed } from "./use-glass-armed";
+import { StoryFrames } from "./story-frames";
 
 /** Cards that snap to the center of a native scroller (touch, trackpad, wheel and keys all work with no
  *  script); the card at the center is the current one and the neighbors are smaller. The dots go to a card. */
@@ -14,7 +13,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
   const track = useRef<HTMLDivElement>(null);
   const start = Math.floor(stories.length / 2); // all three cards show at first, the middle one current
   const [current, setCurrent] = useState(start);
-  const [armed] = useGlassArmed();
+  const [playing, setPlaying] = useState<string | null>(null); // the story under the mouse or the keyboard focus
 
   // Distance between two card centers, so the current card follows the scroll position.
   const step = () => {
@@ -54,19 +53,6 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
     };
   }, [stories.length]);
 
-  // The glass reads a picture of the page, so once a card has settled (scrolled, scaled) the picture is
-  // painted again and the glass over the logos shows what is now behind it. Not on mount: nothing has moved
-  // yet, and the repaint (about 60 ms) would land in the visitor's first scroll.
-  const mounted = useRef(false);
-  useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
-    const timer = setTimeout(() => refreshGlass(track.current), 650);
-    return () => clearTimeout(timer);
-  }, [current]);
-
   const go = (index: number) => {
     const i = Math.min(stories.length - 1, Math.max(0, index));
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -93,7 +79,14 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
         <ul>
           {stories.map((story, i) => (
             <li key={story.image} id={`story-${story.image}`}>
-              <article className="story" data-current={i === current}>
+              <article
+                className="story"
+                data-current={i === current}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setPlaying(story.image)}
+                onPointerLeave={() => setPlaying(null)}
+                onFocus={(e) => e.target.matches(":focus-visible") && setPlaying(story.image)}
+                onBlur={() => setPlaying(null)}
+              >
                 <picture>
                   <source
                     type="image/avif"
@@ -110,8 +103,9 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
                     decoding="async"
                   />
                 </picture>
+                <StoryFrames frames={story.frames} playing={playing === story.image} />
                 <div className="story-logos">
-                  <Plate armed={armed} />
+                  <Plate />
                   <ul aria-label="Organizations">
                     {story.logos.map((logo) => (
                       <li key={logo.name}>
@@ -153,7 +147,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
       </div>
 
       <div className="story-dots">
-        <Plate armed={armed} />
+        <Plate />
         {stories.map((story, i) => (
           <button
             key={story.image}

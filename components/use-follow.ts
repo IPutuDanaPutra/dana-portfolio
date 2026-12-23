@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { redrawGlass } from "./glass/redraw";
 
 const EDGE = 8; // px kept clear of the viewport edge
 const FOLLOW_MS = 60; // time constant of the smoothing: larger trails the pointer more
 
 /** Makes a fixed-position element trail the pointer: beside it, flipped when it would leave the
  *  viewport, smoothed per frame through the `translate` property (which composes with the
- *  element's own `transform` animation). The glass inside it is redrawn for each new position. */
+ *  element's own `transform` animation). */
 export function useFollow(
   ref: RefObject<HTMLElement | null>,
   offsetX: number, // px right of the pointer
@@ -42,7 +41,6 @@ export function useFollow(
     if (Math.abs(t.x - c.x) > 0.1 || Math.abs(t.y - c.y) > 0.1) {
       frame.current = requestAnimationFrame((n) => draw(n, now));
     }
-    redrawGlass(el);
   };
 
   return {
@@ -52,7 +50,6 @@ export function useFollow(
       current.current = { ...target.current };
       if (ref.current)
         ref.current.style.translate = `${current.current.x}px ${current.current.y}px`;
-      redrawGlass(ref.current);
     },
     /** Glide toward the pointer. */
     move(x: number, y: number) {

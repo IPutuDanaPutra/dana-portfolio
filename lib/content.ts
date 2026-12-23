@@ -298,6 +298,9 @@ export type Story = {
    *  the 240x360 card, the frosted foot already baked in by docs/tools/bake-story-cards.py); `<image>-480.webp` is the clean picture
    *  (no foot) that the JSON-LD points at and the script reads. */
   image: string;
+  /** More pictures of the story, shown in turn while the card is hovered (components/story-frames.tsx). Same files and
+   *  recipe as the cover: `<name>-cover-240|480.avif|webp`, baked with the script's `[top]` argument. */
+  frames: readonly string[];
   /** What the picture shows; empty while the picture is a placeholder. */
   alt: string;
   title: string;
@@ -310,6 +313,11 @@ export type Story = {
 export const stories: Story[] = [
   {
     image: "bri-mentoring-workshop-mobile-banking-teams",
+    frames: [
+      "bri-day-2-facilitator-at-group-table",
+      "bri-workshop-facilitator-leaning-over-group-laptop",
+      "bri-workshop-facilitator-guiding-group-at-table",
+    ],
     alt: "A mentor with a microphone walks between tables in a hotel meeting room as a participant at a BRI mentoring workshop smiles at his laptop; the table sign reads Mobile Banking Platform Development.",
     title: "Mentoring BRI teams, real idea to build",
     text: "Mentored through CBL, AI Design Prototyping, and Swift.",
@@ -326,6 +334,11 @@ export const stories: Story[] = [
   },
   {
     image: "gemastik-xix-unair-baru-bangun-team",
+    frames: [
+      "gemastik-lentera-prototype-flow-and-storyboard-collage",
+      "gemastik-lentera-proposal-app-and-team-collage",
+      "gemastik-xix-ux-division-award-slides-collage",
+    ],
     alt: "Documentation of the Baru Bangun team from Universitas Airlangga working on GEMASTIK XIX: a grid of photos of the members at laptops in cafés and meeting rooms, and posing together in blue jackets.",
     title: "From jury critique to the podium",
     text: "Mentored a team to 3rd place and Best Paper, GEMASTIK XIX 2026.",
@@ -342,6 +355,11 @@ export const stories: Story[] = [
   },
   {
     image: "samsung-solve-for-tomorrow-cubots-team-poster",
+    frames: [
+      "samsung-solve-for-tomorrow-cubots-initial-sketch-and-3d-render",
+      "samsung-solve-for-tomorrow-cubots-testing-2-children-at-projected-desk",
+      "samsung-solve-for-tomorrow-cubots-testing-3-classroom-lesson",
+    ],
     alt: "Poster introducing CUbots, a green frog-shaped robot mascot on lined notebook paper, with the Samsung Solve for Tomorrow and MSCS logos and the sign-off 'XoXo, Team UTMN'.",
     title: "From weeks of struggle to national 3rd",
     text: "Mentored a high school team online to 3rd place nationally.",

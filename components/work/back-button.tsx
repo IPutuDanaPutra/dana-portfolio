@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 import { Glyph } from "../case-study/glyph";
 import { Plate } from "../glass-plate";
-import { useGlassArmed } from "../use-glass-armed";
 import "./back-button.css";
 
 /** The round Liquid Glass back button above the H1 of /work and of the project pages, icon only; it says
@@ -21,7 +20,6 @@ export function BackButton({
   label?: string;
   history?: boolean;
 }) {
-  const [armed, arm] = useGlassArmed();
   const onClick = (e: MouseEvent) => {
     if (!history || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || window.history.length < 2)
       return;
@@ -34,14 +32,12 @@ export function BackButton({
     window.history.back();
   };
   return (
-    // data-glass keeps the button out of the picture the glass reads (its own arrow would smear in the rim)
-    <div className="work-back" data-glass="">
-      <Plate armed={armed} />
+    <div className="work-back">
+      <Plate />
       <Link
         href={href}
         aria-label={`Back to ${label}`}
         data-cursor-text={`Back to ${label}`}
-        onFocus={arm}
         onClick={onClick}
       >
         <Glyph name="arrow-left" />

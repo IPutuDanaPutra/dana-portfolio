@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { redrawGlass } from "./glass/redraw";
 import { GlassSurface } from "./glass-surface";
 import { Icon } from "./icon";
 import { useFollow } from "./use-follow";
-import { useGlassArmed } from "./use-glass-armed";
 
 const OFFSET_X = 16; // px right of the pointer
 const OFFSET_Y = 24; // px below the pointer
@@ -25,7 +23,6 @@ export function RolesTooltip({
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [armed, arm] = useGlassArmed();
   const [follow, setFollow] = useState(false); // sticky, so the card does not jump while fading out
   const tip = useRef<HTMLDivElement>(null);
   const pointer = useFollow(tip, OFFSET_X, OFFSET_Y);
@@ -57,7 +54,6 @@ export function RolesTooltip({
         pointer.snap(e.clientX, e.clientY); // appear at the pointer, do not fly in
         setFollow(true);
         setHover(true);
-        arm();
       }}
       onPointerMove={(e) => e.pointerType !== "touch" && pointer.move(e.clientX, e.clientY)}
       onPointerLeave={() => {
@@ -74,8 +70,6 @@ export function RolesTooltip({
             pointer.clear(); // inline would beat the stylesheet
           }
           setFocus(true);
-          arm();
-          redrawGlass(tip.current);
         }}
         onBlur={() => {
           setFocus(false);
@@ -92,11 +86,7 @@ export function RolesTooltip({
         data-open={open}
         data-follow={follow}
       >
-        <GlassSurface
-          armed={armed}
-          className="rounded-[calc(var(--spacing)*5)]"
-          contentClassName="roles-glass"
-        >
+        <GlassSurface className="rounded-[calc(var(--spacing)*5)]" contentClassName="roles-glass">
           {content}
         </GlassSurface>
       </div>

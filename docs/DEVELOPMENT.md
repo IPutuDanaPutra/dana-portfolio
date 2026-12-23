@@ -20,7 +20,7 @@ The site runs without any environment variable. Optional, set in the host (never
 | `DS_PASSWORD_HASH`                                          | Unlocks the password-protected Design System page |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `NEXT_PUBLIC_UMAMI_DOMAINS` | Privacy-friendly analytics; off when unset        |
 
-Liquid Glass only draws in a production build: use `npm run build && npm run start` when you work on it.
+Measure motion and performance on a production build: `npm run build && npm run start`.
 
 ## Scripts
 
@@ -45,7 +45,6 @@ app/                 routes, layout and metadata, globals.css (theme tokens), ro
   slides/[slug]/     slide decks
 components/          UI. Server Components by default; "use client" only where interaction needs it
   project/           the case-study page kit (ProjectPage, Figure, Stats, ReadNext, video, atlas, ...)
-  glass/             the Liquid Glass system
 lib/                 typed content (one *-pages.ts per case study), site.ts, work.ts (the cards)
 proxy.ts             per-request CSP nonce
 public/              static files: assets/ (images, fonts, video), llms.txt, the Search Console file (keep it)
@@ -68,7 +67,7 @@ docs/                STATUS.md, COMPONENTS.md and tools/
 | ---------------------- | -------------------------------------------------------------------------- |
 | `CLAUDE.md`            | The working agreement and hard rules (branching, CSP, spacing, secrets)    |
 | `docs/STATUS.md`       | Where the project stands: decisions, open items, gotchas, audit history    |
-| `docs/COMPONENTS.md`   | Every component, the design language, Liquid Glass, sounds, how to measure |
+| `docs/COMPONENTS.md`   | Every component, the design language, Liquid Glass, motion, how to measure |
 | `docs/tools/README.md` | The image bakers and measuring scripts                                     |
 | `AGENTS.md`            | Written by `next dev`; points agents at the bundled Next.js docs           |
 

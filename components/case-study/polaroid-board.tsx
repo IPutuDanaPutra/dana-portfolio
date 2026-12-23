@@ -2,8 +2,6 @@
 
 import { useEffect, useId, useRef, type KeyboardEvent, type PointerEvent } from "react";
 import type { CasePhoto } from "@/lib/case-photo";
-import { refreshGlass } from "../glass/redraw";
-import { paperScrub, paperTap, unlockAudio } from "../hover-sound";
 
 const DIR = "/assets/mentoring";
 const SIZES = "(max-width: 600px) 116px, 148px"; // the square polaroids
@@ -40,11 +38,6 @@ export function PolaroidBoard({
     from: Offset;
     next: Offset;
     frame: number;
-    scrub: ReturnType<typeof paperScrub>;
-    at: { x: number; y: number; t: number };
-    speed: number;
-    moved: number;
-    quiet: number;
   } | null>(null);
 
   const get = (card: HTMLElement) => offsets.current.get(card) ?? { x: 0, y: 0 };
@@ -85,17 +78,10 @@ export function PolaroidBoard({
     return () => observer.disconnect();
   }, []);
 
-  // A glass bar floating over the page reads a picture of it; a moved photo changes that picture.
-  const settle = () => {
-    const room = board.current;
-    setTimeout(() => refreshGlass(room), 250);
-  };
-
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
     const card = (e.target as Element).closest<HTMLElement>(".polaroid");
     if (!card) return;
-    unlockAudio(); // a drag starts on a click, so the sound may start with it
     drag.current = {
       card,
       x: e.clientX,
@@ -103,11 +89,6 @@ export function PolaroidBoard({
       from: get(card),
       next: get(card),
       frame: 0,
-      scrub: paperScrub(),
-      at: { x: e.clientX, y: e.clientY, t: e.timeStamp },
-      speed: 0,
-      moved: 0,
-      quiet: 0,
     };
     card.dataset.dragging = "";
     raise(card);
@@ -118,21 +99,6 @@ export function PolaroidBoard({
     const g = drag.current;
     if (!g) return;
     g.next = clamp(g.card, { x: g.from.x + e.clientX - g.x, y: g.from.y + e.clientY - g.y });
-    // The paper's sound follows how fast the hand moves: the speed is smoothed, and falls to silence when the
-    // hand rests while still holding the photo.
-    const dt = Math.max(1, e.timeStamp - g.at.t);
-    const step = Math.hypot(e.clientX - g.at.x, e.clientY - g.at.y);
-    g.moved += step;
-    if (dt >= 24) {
-      g.speed += (step / dt - g.speed) * 0.5;
-      g.at = { x: e.clientX, y: e.clientY, t: e.timeStamp };
-      g.scrub.move(g.speed);
-    }
-    clearTimeout(g.quiet);
-    g.quiet = window.setTimeout(() => {
-      g.speed = 0;
-      g.scrub.move(0);
-    }, 90);
     if (!g.frame)
       g.frame = requestAnimationFrame(() => {
         g.frame = 0;
@@ -145,12 +111,8 @@ export function PolaroidBoard({
     if (!g) return;
     drag.current = null;
     cancelAnimationFrame(g.frame);
-    clearTimeout(g.quiet);
-    g.scrub.end();
-    if (g.moved > 6) paperTap();
     place(g.card, g.next);
     delete g.card.dataset.dragging;
-    settle();
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
@@ -165,13 +127,8 @@ export function PolaroidBoard({
     const by = move[e.key];
     if (!by) return;
     e.preventDefault();
-    unlockAudio();
-    const rustle = paperScrub(); // a short whisper for each step
-    rustle.move(0.7);
-    setTimeout(() => rustle.end(), 90);
     const at = get(card);
     place(card, clamp(card, { x: at.x + by.x, y: at.y + by.y }));
-    settle();
   };
 
   return (
