@@ -276,6 +276,12 @@
 /* phones */
 
 @media (max-width: 600px) {
+  /* the icon over the number: side by side they stick out of the five-minute blocks, which are 25 to 31px wide */
+  .cs-hour span {
+    flex-direction: column;
+    gap: calc(var(--spacing) * 1);
+    height: calc(var(--spacing) * 14);
+  }
   .cs-jury {
     grid-template-columns: 1fr;
   }

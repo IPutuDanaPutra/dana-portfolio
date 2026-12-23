@@ -51,7 +51,7 @@ export const INSPIX = {
       {
         name: "Kemenperin RI",
         href: "https://www.kemenperin.go.id/",
-        icon: "/assets/favicons/kemenperin-ri.webp",
+        icon: "/assets/favicons/kemenperin-mark.webp",
         src: "/assets/work/kemenperin-ri-logo.webp",
         width: 142,
         height: 44,
@@ -59,7 +59,7 @@ export const INSPIX = {
       {
         name: "BDI Denpasar",
         href: "https://bdidenpasar.kemenperin.go.id/",
-        icon: "/assets/favicons/bdi-denpasar.webp",
+        icon: "/assets/favicons/kemenperin-mark.webp",
         src: "/assets/work/bdi-denpasar-logo.webp",
         width: 45,
         height: 44,

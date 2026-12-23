@@ -89,7 +89,7 @@ export const trusted: OrgLogo[] = [
   {
     name: "Bank Indonesia",
     href: "https://www.bi.go.id/",
-    icon: fav("bank-indonesia"),
+    icon: fav("bank-indonesia-mark"),
     src: "/assets/logos/bank-indonesia.svg",
     width: 113,
     height: 20,
@@ -105,7 +105,7 @@ export const trusted: OrgLogo[] = [
   {
     name: "BINUS Creates",
     href: "https://binus.edu/createsgroup/",
-    icon: fav("binus-creates"),
+    icon: fav("binus-creates-mark"),
     src: "/assets/logos/binus-creates.svg",
     width: 59,
     height: 40,
@@ -179,7 +179,7 @@ export const trusted: OrgLogo[] = [
     name: "Kementerian Perindustrian Republik Indonesia",
     tipName: "Kementerian Perindustrian\nRepublik Indonesia",
     href: "https://www.kemenperin.go.id/",
-    icon: fav("kemenperin"),
+    icon: fav("kemenperin-mark"),
     src: "/assets/logos/kemenperin.svg",
     width: 107,
     height: 32,
