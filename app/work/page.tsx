@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
+import { WarmImages } from "@/components/warm-images";
 import { Icon } from "@/components/icon";
 import { SiteFooter } from "@/components/site-footer";
 import { BackButton } from "@/components/work/back-button";
@@ -116,6 +117,7 @@ export default function WorkPage() {
 
         <SiteFooter />
         <CursorLabel />
+        <WarmImages />
       </main>
       <WorkJsonLd projects={projects} />
     </>

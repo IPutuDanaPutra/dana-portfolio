@@ -56,21 +56,22 @@ export function CaseJsonLd({
         publisher: { "@id": personId },
         image: [`${SITE_URL}${image}`],
         articleSection: "Teaching and facilitation",
-        about: {
-          "@type": "Event",
-          name: about.name,
-          ...(about.startDate ? { startDate: about.startDate } : {}),
-          ...(about.endDate ? { endDate: about.endDate } : {}),
-          ...(about.place ? { location: { "@type": "Place", name: about.place } } : {}),
-        },
+        // A Thing with the dates and place on the article: `Event` is for events people can still attend, and Search
+        // Console reported these past ones as incomplete.
+        about: { "@type": "Thing", name: about.name },
+        ...(about.startDate
+          ? { temporalCoverage: [about.startDate, about.endDate].filter(Boolean).join("/") }
+          : {}),
+        ...(about.place ? { spatialCoverage: { "@type": "Place", name: about.place } } : {}),
         ...(mentions?.length
           ? { mentions: mentions.map((name) => ({ "@type": "Organization", name })) }
           : {}),
         ...(reviews?.length
           ? {
-              review: reviews.map((r) => ({
-                "@type": "Review",
-                reviewBody: r.text,
+              // `Comment`, not `Review`: a review needs a rating, and these are thank-you messages
+              comment: reviews.map((r) => ({
+                "@type": "Comment",
+                text: r.text,
                 author: { "@type": r.team ? "Organization" : "Person", name: r.author },
               })),
             }

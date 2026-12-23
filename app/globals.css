@@ -154,12 +154,10 @@ p.lede {
   left: 0;
   z-index: 20;
   width: min(calc(var(--spacing) * 80), calc(100vw - var(--spacing) * 10));
-  opacity: 0;
   visibility: hidden;
   transform: translateY(calc(var(--spacing) * -1)) scale(0.98);
   transform-origin: top left;
   transition:
-    opacity 0.18s ease,
     transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.18s;
 }
@@ -171,7 +169,6 @@ p.lede {
   left: 0;
   pointer-events: none;
 }
-/* the card: Glass (WebGL) once loaded, this CSS glass before that and without WebGL2 */
 .roles-glass {
   display: flex;
   flex-direction: column;
@@ -195,10 +192,9 @@ p.lede {
      margin gives that back, so the posters sit 32px under the header and 52px above the next section */
   margin-block: calc(var(--spacing) * -6);
 }
-/* The same progressive blur as .edge-fade (six layers of growing blur, each masked to a shorter band), here
+/* The same progressive blur as .edge-fade (three layers of growing blur, each masked to a shorter band), here
    from each end inward, under a white shade that eases out over the same width. */
 .strip-fade {
-  --band: calc(100% / 6);
   position: absolute;
   top: 0;
   bottom: 0;
@@ -244,28 +240,19 @@ p.lede {
   );
 }
 .strip-fade i:nth-child(1) {
-  --blur: 0.5px;
+  --blur: 1.25px;
   --end: 100%;
+  --band: 42%;
 }
 .strip-fade i:nth-child(2) {
-  --blur: 1px;
-  --end: calc(100% * 5 / 6);
+  --blur: 3.5px;
+  --end: 68%;
+  --band: 34%;
 }
 .strip-fade i:nth-child(3) {
-  --blur: 2px;
-  --end: calc(100% * 4 / 6);
-}
-.strip-fade i:nth-child(4) {
-  --blur: 3px;
-  --end: calc(100% * 3 / 6);
-}
-.strip-fade i:nth-child(5) {
-  --blur: 5px;
-  --end: calc(100% * 2 / 6);
-}
-.strip-fade i:nth-child(6) {
-  --blur: 8px;
-  --end: calc(100% / 6);
+  --blur: 9px;
+  --end: 36%;
+  --band: 30%;
 }
 @media (prefers-reduced-transparency: reduce) {
   .strip-fade i {
@@ -433,45 +420,6 @@ p.lede {
   }
 }
 
-/* Liquid Glass (components/glass): the WebGL canvas sits under the content; plain CSS glass until the
-   first draw and without WebGL2. */
-.glass {
-  position: relative;
-  isolation: isolate;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
-}
-.glass-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.glass:not([data-gl]) {
-  background: rgb(255 255 255 / 0.6);
-  backdrop-filter: blur(3px) saturate(1.5);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass {
-    background: #fff;
-    backdrop-filter: none;
-  }
-  .glass-canvas {
-    display: none;
-  }
-}
-.glass-css {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.5));
-  backdrop-filter: blur(24px) saturate(1.8);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.12),
-    0 2px 6px rgba(0, 0, 0, 0.06),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.05);
-}
 /* bridges the gap to the roles line so moving the pointer onto the card keeps it open */
 .roles-tip::before {
   content: "";
@@ -480,7 +428,6 @@ p.lede {
   height: calc(var(--spacing) * 2);
 }
 .roles-tip[data-open="true"] {
-  opacity: 1;
   visibility: visible;
   transform: none;
   transition-delay: 0.12s;
@@ -511,13 +458,7 @@ p.lede {
 @media (prefers-reduced-motion: reduce) {
   .roles-tip {
     transform: none;
-    transition: opacity 0.01s;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass-css {
-    background: #fff;
-    backdrop-filter: none;
+    transition: none;
   }
 }
 
@@ -631,9 +572,69 @@ section {
   height: 100%;
   object-fit: cover;
 }
+/* The other pictures of a story, in turn while the card is hovered (components/story-frames.tsx): each one fades in
+   over the one before it, settling from a touch larger. */
+.story-frames,
+.story-frame,
+.story-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.story-frame {
+  opacity: 0;
+  scale: 1.03;
+  transition:
+    opacity 0.7s ease,
+    scale 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.story-frame[data-state] {
+  opacity: 1;
+  scale: 1;
+}
+.story-frame[data-state="on"] {
+  z-index: 1;
+}
+/* Reveal: pieces of the home page and /work rise into place as they come up from the lower edge. It is tied to the scroll
+   position (a view timeline) and run by the compositor, so it cannot fall behind the scroll, however busy the machine is.
+   Text also fades in; a piece with pictures only moves, because a picture that fades in looks like one that loads late.
+   Where the browser has no view timelines (Firefox) and with reduced motion, everything is simply there. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home > section > :is(.section-head, .trusted-logos, .item, .section-note, .work-all),
+    .work-section-head {
+      animation: reveal-text ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+    .home > section > :is(.marquee, .stories),
+    :is(.home, .work-page) .work-grid > li,
+    .work-closing {
+      animation: reveal-picture ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 320px;
+    }
+    /* the second card of a row follows the first */
+    :is(.home, .work-page) .work-grid > li:nth-child(even) {
+      animation-range: entry 0px entry 440px;
+    }
+  }
+}
+@keyframes reveal-text {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--spacing) * 10);
+  }
+}
+@keyframes reveal-picture {
+  from {
+    translate: 0 calc(var(--spacing) * 20);
+  }
+}
 /* Liquid Glass, one recipe for every piece of it: the story chips and dots, the case study's top bar, the
-   cursor pill, the tooltip and the poster caption. The same look in the renderer (components/glass/manager.ts
-   always draws the clear look), the same plate, the same shadow. A piece is a host that sets the shape
+   cursor pill, the tooltip and the poster caption. The same plate (one small backdrop blur, a veil, a sheen), the
+   same shadow. A piece is a host that sets the shape
    (border radius) and size, holding a `.lg-plate` (the glass) and, where it has content, `.lg-content`;
    `GlassSurface` (components/glass-surface.tsx) is that host for the floating ones. */
 .lg-surface {
@@ -645,9 +646,11 @@ section {
 }
 .lg-plate {
   position: absolute;
+  isolation: isolate;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
+  background: rgb(255 255 255 / 0.58);
   box-shadow:
     0 10px 22px -8px rgb(0 0 0 / 0.26),
     0 2px 6px rgb(0 0 0 / 0.08),
@@ -683,18 +686,68 @@ section {
     inset -1px 0 1px rgb(0 0 0 / 0.07),
     inset 0 0 12px rgb(0 0 0 / 0.05);
 }
-/* before the WebGL glass loads (and without WebGL2) the plate is the veil and the sheen alone */
-.lg-plate.glass-css {
+/* Only the pieces that float over the page as it moves blur what is behind them. The ones that lie still (the story
+   chips and dots, the back button, the deck arrows) do not: the chips' blur alone cost a fifth of the frames of a
+   scroll on an Intel MacBook Pro. */
+.lg-surface > .lg-plate,
+.cs-bar .lg-plate {
   background: none;
-  backdrop-filter: none;
-  border: 0;
+  backdrop-filter: var(--lens, blur(5px) saturate(1.6));
 }
 @media (prefers-reduced-transparency: reduce) {
+  .lg-surface > .lg-plate,
+  .cs-bar .lg-plate {
+    backdrop-filter: none;
+  }
   .lg-plate::before {
     inset: 0;
     filter: none;
     background: #fff;
   }
+}
+/* The story chips lie still on a picture: the lens bends a copy of it (drawn once), placed exactly over the original. While
+   the card turns through its pictures the lens reads the live card instead. */
+.lg-behind {
+  display: none;
+  position: absolute;
+  z-index: -1; /* under the veil and the sheen */
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.lg-plate[data-lens] .lg-behind {
+  display: block;
+  filter: var(--lens);
+  transition: visibility 0s 0.7s;
+}
+.lg-behind .story-img {
+  max-width: none;
+  inset: calc(var(--spacing) * -3) auto auto calc(var(--spacing) * -3);
+  width: calc(var(--spacing) * 60);
+  height: calc(var(--spacing) * 90);
+}
+.story-logos > .lg-plate {
+  transition: backdrop-filter 0s 0.7s;
+}
+.story[data-playing] .story-logos > .lg-plate[data-lens] {
+  backdrop-filter: var(--lens);
+  transition-delay: 0s;
+}
+.story[data-playing] .lg-behind {
+  visibility: hidden;
+  transition-delay: 0s;
+}
+.lg-plate[data-lens] {
+  background: none;
+}
+/* The floating pieces fade through their plate and content, never through the host: an ancestor with an opacity (or
+   `will-change: opacity`) cuts `backdrop-filter` off from the page, and what is behind would stay sharp. */
+:is(.roles-tip, .cursor-label, .poster-caption) :is(.lg-plate, .lg-content) {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+:is(.roles-tip, .cursor-label, .poster-caption)[data-open="true"] :is(.lg-plate, .lg-content) {
+  opacity: 1;
 }
 /* logos: one frosted white chip, top left, so their colors keep their contrast on any picture */
 .story-logos {
@@ -723,7 +776,7 @@ section {
   position: relative;
   padding-left: calc(var(--spacing) * 3);
 }
-/* the divider is a pseudo-element of one height on every card (the glass's picture of the page leaves those out) */
+/* the divider is a pseudo-element of one height on every card */
 .story-logos li + li::before {
   content: "";
   position: absolute;
@@ -1289,12 +1342,10 @@ section {
   left: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0;
   visibility: hidden;
   transform: scale(0.96);
   transform-origin: top left;
   transition:
-    opacity 0.16s ease,
     transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.16s;
 }
@@ -1302,10 +1353,9 @@ section {
 .cursor-label,
 .poster-caption,
 .roles-tip[data-follow="true"] {
-  will-change: translate, opacity;
+  will-change: translate;
 }
 .cursor-label[data-open="true"] {
-  opacity: 1;
   visibility: visible;
   transform: none;
   transition-delay: 0s;
@@ -1337,20 +1387,14 @@ section {
   left: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0;
   visibility: hidden;
   transform: scale(0.96);
   transform-origin: top left;
   transition:
-    opacity 0.16s ease,
     transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
     visibility 0s linear 0.16s;
 }
-.poster-caption[data-near="true"] {
-  visibility: visible; /* at opacity 0: see components/poster-caption.tsx */
-}
 .poster-caption[data-open="true"] {
-  opacity: 1;
   visibility: visible;
   transform: none;
   transition-delay: 0s;
@@ -1396,7 +1440,7 @@ section {
 @media (prefers-reduced-motion: reduce) {
   .cursor-label {
     transform: none;
-    transition: opacity 0.01s;
+    transition: none;
   }
 }
 
@@ -1443,13 +1487,12 @@ footer {
   }
 }
 
-/* Progressive (variable) blur, like the iOS "scroll edge effect": six layers of
+/* Progressive (variable) blur, like the iOS "scroll edge effect": three layers of
    growing blur, each masked to a shorter band toward the edge. Layers compound,
    so the blur ramps smoothly from nothing to its strongest at the very edge
    with no visible steps and no tint. */
 .edge-fade {
   --height: 64px;
-  --band: calc(100% / 6);
   position: fixed;
   left: 0;
   right: 0;
@@ -1492,28 +1535,19 @@ footer {
   }
 }
 .edge-fade i:nth-child(1) {
-  --blur: 0.5px;
+  --blur: 1.25px;
   --end: 100%;
+  --band: 42%;
 }
 .edge-fade i:nth-child(2) {
-  --blur: 1px;
-  --end: calc(100% * 5 / 6);
+  --blur: 3.5px;
+  --end: 68%;
+  --band: 34%;
 }
 .edge-fade i:nth-child(3) {
-  --blur: 2px;
-  --end: calc(100% * 4 / 6);
-}
-.edge-fade i:nth-child(4) {
-  --blur: 3px;
-  --end: calc(100% * 3 / 6);
-}
-.edge-fade i:nth-child(5) {
-  --blur: 5px;
-  --end: calc(100% * 2 / 6);
-}
-.edge-fade i:nth-child(6) {
-  --blur: 8px;
-  --end: calc(100% / 6);
+  --blur: 9px;
+  --end: 36%;
+  --band: 30%;
 }
 @media (prefers-reduced-transparency: reduce) {
   .edge-fade {

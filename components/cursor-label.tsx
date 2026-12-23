@@ -2,10 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { GlassSurface } from "./glass-surface";
-import { hoverSound } from "./hover-sound";
 import { Icon } from "./icon";
 import { useFollow } from "./use-follow";
-import { useGlassArmed } from "./use-glass-armed";
 
 const OFFSET_X = 16; // px right of the pointer
 const OFFSET_Y = 20; // px below the pointer
@@ -16,9 +14,7 @@ export function CursorLabel() {
   const pointer = useFollow(pill, OFFSET_X, OFFSET_Y);
   const [text, setText] = useState(""); // kept after leaving, so the label does not blank while fading
   const [open, setOpen] = useState(false);
-  const [armed] = useGlassArmed();
   const isOpen = useRef(false);
-  const current = useRef<Element | null>(null);
 
   useEffect(() => {
     const link = (t: EventTarget | null) =>
@@ -30,9 +26,6 @@ export function CursorLabel() {
     const over = (e: PointerEvent) => {
       const el = e.pointerType === "mouse" ? link(e.target) : null;
       if (!el) return;
-      // the glass tick is only for the home page's Experiments and Writings (`data-hover-sound`)
-      if (el !== current.current && el.closest("[data-hover-sound]")) hoverSound();
-      current.current = el;
       setText(el.dataset.cursorText ?? "");
       // Appear at the pointer; moving between links keeps gliding instead of re-appearing.
       if (!isOpen.current) pointer.snap(e.clientX, e.clientY);
@@ -43,7 +36,6 @@ export function CursorLabel() {
     };
     const out = (e: PointerEvent) => {
       if (link(e.target) && !link(e.relatedTarget)) {
-        current.current = null;
         show(false);
       }
     };
@@ -67,7 +59,7 @@ export function CursorLabel() {
 
   return (
     <div className="cursor-label" data-open={open} ref={pill} aria-hidden="true">
-      <GlassSurface armed={armed} className="rounded-full" contentClassName="cursor-glass">
+      <GlassSurface className="rounded-full" contentClassName="cursor-glass">
         {content}
       </GlassSurface>
     </div>

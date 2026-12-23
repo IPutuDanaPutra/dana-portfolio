@@ -10,8 +10,7 @@ import {
   type TouchEvent,
 } from "react";
 import { Glyph } from "../case-study/glyph";
-import { Plate } from "../glass-plate";
-import { useGlassArmed } from "../use-glass-armed";
+import { StillPlate } from "../glass-plate";
 import { slideImage, slideThumb, type SlideDeck } from "@/lib/slide-decks";
 
 const SWIPE = 40; // px of horizontal travel that counts as a swipe
@@ -32,7 +31,6 @@ export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: numbe
     () => Boolean(document.fullscreenEnabled),
     () => true,
   );
-  const [armed, arm] = useGlassArmed();
   const stage = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLUListElement>(null);
   const swipeFrom = useRef<number | null>(null);
@@ -150,15 +148,13 @@ export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: numbe
       <div className="deck-bar">
         <div className="deck-arrows">
           {(["prev", "next"] as const).map((dir) => (
-            // data-glass keeps the arrow out of the picture the glass reads (its own icon would smear in the rim)
-            <div className="deck-nav" data-glass="" key={dir}>
-              <Plate armed={armed} />
+            <div className="deck-nav" key={dir}>
+              <StillPlate />
               <button
                 type="button"
                 aria-label={dir === "prev" ? "Previous slide" : "Next slide"}
                 aria-disabled={dir === "prev" ? n === 1 : n === total}
                 onClick={() => go(dir === "prev" ? n - 1 : n + 1)}
-                onFocus={arm}
               >
                 <Glyph name={dir === "prev" ? "arrow-left" : "arrow-right"} />
               </button>
@@ -187,7 +183,6 @@ export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: numbe
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i + 1 === n ? "true" : undefined}
               onClick={() => go(i + 1)}
-              onFocus={arm}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- 320px WebP thumbnail */}
               <img

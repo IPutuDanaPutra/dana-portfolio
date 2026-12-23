@@ -1,31 +1,53 @@
-// Scroll frame times and main-thread CPU per frame of a page, with the glass armed first (a mouse move).
-//   node docs/tools/scroll-fps.mjs /mentoring/bri 1280        desktop
-//   node docs/tools/scroll-fps.mjs / 390 4                     phone width, 4x CPU throttle
-//   node docs/tools/scroll-fps.mjs / 1280 1 warm               warm first (images decoded, glass painted)
-// Read p50/p95 (16.7 ms = 60 fps) and "over20" (frames longer than 20 ms). When the laptop is busy the rAF
-// numbers inflate for everyone: compare against the same page with the piece hidden, and trust CPU per frame.
+// What a visitor sees while scrolling a page down and back up at a fast, steady pace on the real GPU: frames the
+// compositor dropped, frames it had to show with parts still missing ("partial": late rendering), and gaps between
+// animation frames. Prints one line per direction, and the longest main-thread tasks if any is over 50 ms.
+//   node docs/tools/scroll-fps.mjs /                  a cold visit
+//   node docs/tools/scroll-fps.mjs / warm             a second visit (shaders and pictures cached)
+//   node docs/tools/scroll-fps.mjs / warm ".marquee{display:none!important}"     without a suspect (CSS), to find the cost
+// Run it two or three times and compare variants at the same machine load (`uptime`): single runs swing.
 import { BASE, launch, sleep } from "./cdp.mjs";
 
-const [path = "/", width = "1280", throttle = "1", warm] = process.argv.slice(2);
-const c = await launch({ width: Number(width), dpr: 2, mobile: Number(width) < 600 });
-await c.send("Performance.enable");
-if (Number(throttle) > 1) await c.send("Emulation.setCPUThrottlingRate", { rate: Number(throttle) });
-await c.send("Page.navigate", { url: BASE + path });
-await sleep(3000);
-await c.mouse("mouseMoved", 300, 300); // arms the glass (first sign of a visitor)
-await sleep(3500);
-if (warm)
-  await c.ev(`(async()=>{for(let y=0;y<4000;y+=200){scrollTo(0,y);await new Promise(r=>setTimeout(r,40))}scrollTo(0,0);await new Promise(r=>setTimeout(r,800))})()`);
-const before = await c.metrics();
-const r = JSON.parse(
-  await c.ev(`(async()=>{
-    const d=[];let last=performance.now(),y=0;const max=document.documentElement.scrollHeight-innerHeight;
-    await new Promise(res=>{const tick=t=>{d.push(t-last);last=t;y+=14;scrollTo(0,Math.min(y,max));if(y<Math.min(max,3600))requestAnimationFrame(tick);else res()};requestAnimationFrame(tick)});
-    d.shift();d.sort((a,b)=>a-b);const q=p=>d[Math.min(d.length-1,Math.floor(d.length*p))];
-    return JSON.stringify({frames:d.length,p50:q(.5),p95:q(.95),max:d[d.length-1],over20:d.filter(x=>x>20).length});
-  })()`),
-);
-const after = await c.metrics();
-const per = (k) => (((after[k] - before[k]) * 1000) / r.frames).toFixed(2);
-console.log(path, `${width}px`, `p50 ${r.p50.toFixed(1)} p95 ${r.p95.toFixed(1)} max ${r.max.toFixed(0)} over20 ${r.over20}/${r.frames}`, `| per frame: task ${per("TaskDuration")} ms, script ${per("ScriptDuration")} ms`);
+const [path = "/", mode = "cold", css] = process.argv.slice(2);
+const c = await launch({ width: 1440, height: 800, dpr: 2 });
+let events = [];
+let ended = () => {};
+c.listeners.push((m) => {
+  if (m.method === "Tracing.dataCollected") events.push(...m.params.value);
+  if (m.method === "Tracing.tracingComplete") ended();
+});
+await c.send("Page.setBypassCSP", { enabled: true });
+if (css)
+  await c.send("Page.addScriptToEvaluateOnNewDocument", {
+    source: `addEventListener("DOMContentLoaded",()=>{const s=document.createElement("style");s.textContent=${JSON.stringify(css)};document.head.append(s)})`,
+  });
+const visit = async () => {
+  await c.send("Page.navigate", { url: BASE + path });
+  await sleep(3500);
+};
+await visit();
+if (mode === "warm") {
+  await c.ev(`(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,90))}})()`);
+  await visit();
+}
+await c.mouse("mouseMoved", 720, 400);
+const distance = await c.ev("document.documentElement.scrollHeight - innerHeight");
+for (const [name, yDistance] of [["down", -distance], ["up", distance]]) {
+  events = [];
+  await c.send("Tracing.start", { transferMode: "ReportEvents", traceConfig: { includedCategories: ["devtools.timeline", "benchmark", "cc"] } });
+  await c.ev("window.__f=[];window.__on=true;(function t(p){requestAnimationFrame(n=>{if(p)__f.push(n-p);if(__on)t(n)})})()");
+  await c.send("Input.synthesizeScrollGesture", { x: 720, y: 400, yDistance, speed: 2400, gestureSourceType: "mouse" });
+  await sleep(300);
+  const gaps = await c.ev("(__on=false,__f)");
+  const done = new Promise((r) => (ended = r));
+  await c.send("Tracing.end");
+  await done;
+  const states = {};
+  for (const e of events) {
+    const s = e.name === "PipelineReporter" && e.ph === "b" && (e.args?.chrome_frame_reporter ?? e.args?.frame_reporter)?.state;
+    if (s) states[s] = (states[s] ?? 0) + 1;
+  }
+  const n = (k) => states[`STATE_${k}`] ?? 0;
+  console.log(path, name.padEnd(4), `shown ${n("PRESENTED_ALL")} partial ${n("PRESENTED_PARTIAL")} dropped ${n("DROPPED")} | rAF ${gaps.length}, gaps over 50 ms: ${gaps.filter((g) => g > 50).length}, longest ${Math.round(Math.max(...gaps))} ms`);
+  await sleep(1200);
+}
 c.close();

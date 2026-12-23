@@ -13,6 +13,7 @@ import { TestimonialWall } from "@/components/testimonial-wall";
 import { SiteFooter } from "@/components/site-footer";
 import { SpeakingStrip } from "@/components/speaking-strip";
 import { StoryCarousel } from "@/components/story-carousel";
+import { WarmImages } from "@/components/warm-images";
 import { WorkCard } from "@/components/work/work-card";
 import { WorkItem } from "@/components/work-item";
 import {
@@ -38,7 +39,7 @@ export default function Home() {
     <>
       <EdgeFade edge="top" />
       <EdgeFade edge="bottom" />
-      <main>
+      <main className="home">
         <header className="intro">
           <Avatar />
           <div>
@@ -116,14 +117,14 @@ export default function Home() {
           </section>
         ) : null}
 
-        <section data-hover-sound>
+        <section>
           <SectionHeader title="Experiments" description="Where ideas become working things." />
           {experiments.map((e) => (
             <WorkItem key={e.href} work={e} />
           ))}
         </section>
 
-        <section data-hover-sound>
+        <section>
           <SectionHeader
             title="Writings"
             description="Notes on how design works in practice, and how it can work better."
@@ -150,6 +151,7 @@ export default function Home() {
 
         <CursorLabel />
         <PosterCaption />
+        <WarmImages />
       </main>
       <JsonLd />
     </>

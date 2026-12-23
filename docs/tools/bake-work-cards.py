@@ -35,7 +35,7 @@ stories = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(stories)
 
 OUT = root / "public/assets/work"
-WIDTHS = {"16x9": (480, 960, 1920), "16x10": (480, 960, 1200)}  # keep in step with COVER_WIDTHS in lib/work.ts
+WIDTHS = {"16x9": (480, 640, 960, 1920), "16x10": (480, 960, 1200)}  # keep in step with COVER_WIDTHS in lib/work.ts
 FROST = (960, 160)  # 6:1; its first OVER rows lie over the cover, the rest below it (keep in step with .work-frost)
 OVER = 88
 GRAIN = 22  # levels of 255 where the glass is half white

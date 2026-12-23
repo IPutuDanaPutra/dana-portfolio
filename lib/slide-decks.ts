@@ -141,10 +141,10 @@ const nn = (n: number) => String(n).padStart(2, "0");
 export const deckPath = (deck: Slug) => `${SLIDES_PATH}/${deck.slug}`;
 export const deckUrl = (deck: Slug) => `${SITE_URL}${deckPath(deck)}`;
 export const deckCover = (deck: Slug) => file(deck, "cover-960.webp");
-/** The card's cover (the first slide, 16:9, 480 and 960 wide) and the melt under it, both baked by
+/** The card's cover (the first slide, 16:9, 480, 640 and 960 wide) and the melt under it, both baked by
  *  docs/tools/bake-work-cards.py (`--over 0 --no-upscale --out public/assets/slides/<slug>`): the same card as the
  *  work cards, so the slide stays readable to its last row. */
-export const deckCardCover = (deck: Slug, width: 480 | 960, ext: "avif" | "webp") =>
+export const deckCardCover = (deck: Slug, width: 480 | 640 | 960, ext: "avif" | "webp") =>
   file(deck, `cover-16x9-${width}.${ext}`);
 export const deckCardFrost = (deck: Slug, ext: "avif" | "webp") =>
   file(deck, `frost-fluid-16x9.${ext}`);

@@ -5,9 +5,11 @@ Why: the foot used to be six masked backdrop-filter layers (blur 2, 4, 8, 12, 18
 noise layer per card; 18 of them on the page made the first scroll through the stories drop frames. This script
 reproduces that recipe (same order: noise, six blurs each masked to a band, then the white tint) once, in the file.
 
-  python3 docs/tools/bake-story-cards.py <clean-picture-480.webp> <name>
+  python3 docs/tools/bake-story-cards.py <clean-picture-480.webp> <name> [top]
 
   <clean-picture-480.webp>  the card's picture (480x664 is what we keep), no foot; it is cropped to the 480x720 of the card
+  [top]                     for the hover pictures: the photo keeps its full width and starts [top] px down its own height
+                            (0 to show it from the top); what the foot hides anyway is filled with its reflection
   <name>                    writes public/assets/stories/<name>-cover-{240,480}.{webp,avif}
 
 Needs Pillow (pip install pillow, with AVIF support). Keep the clean `-480.webp` of every story: the JSON-LD
@@ -56,8 +58,19 @@ def soft_light(cb, cs):
     return round(255 * out)
 
 
-def bake(src: Path, noise: Path, name: str, out: Path):
-    img = ImageOps.fit(Image.open(src).convert("RGB"), CARD, Image.LANCZOS)
+def whole(img, top):
+    """The photo at its full width from `top` down, continued by its reflection to the height of the card."""
+    height = round(img.height * CARD[0] / img.width)
+    img = img.resize((CARD[0], height), Image.LANCZOS).crop((0, top, CARD[0], height))
+    card = Image.new("RGB", CARD)
+    card.paste(img, (0, 0))
+    card.paste(ImageOps.flip(img), (0, img.height))
+    return card
+
+
+def bake(src: Path, noise: Path, name: str, out: Path, top=None):
+    img = Image.open(src).convert("RGB")
+    img = ImageOps.fit(img, CARD, Image.LANCZOS) if top is None else whole(img, top)
     w, h = img.size
     # 1. noise, soft-light, under a mask that is full for the bottom 40% of the foot and fades out upward
     tile = Image.open(noise).convert("RGBA").resize((64 * K, 64 * K))
@@ -91,4 +104,5 @@ def bake(src: Path, noise: Path, name: str, out: Path):
 if __name__ == "__main__":
     src, name = Path(sys.argv[1]), sys.argv[2]
     root = Path(__file__).resolve().parents[2]
-    bake(src, root / "public/assets/noise.webp", name, root / "public/assets/stories")
+    bake(src, root / "public/assets/noise.webp", name, root / "public/assets/stories",
+         int(sys.argv[3]) if len(sys.argv) > 3 else None)

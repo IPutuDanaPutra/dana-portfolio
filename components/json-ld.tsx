@@ -5,7 +5,6 @@ import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED } from "@/lib/samsung-case-st
 import {
   captionText,
   communities,
-  POSTER_HEIGHT,
   speaking,
   SPEAKING_DESCRIPTION,
   SPEAKING_TITLE,
@@ -63,8 +62,8 @@ const graph = {
       inLanguage: "en",
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
-      // Google picks the picture beside a result itself; this names the page's own (the poster ImageObjects below are
-      // content of the speaking strip, not the page's picture).
+      // Google picks the picture beside a result itself; this names the page's own (the posters below are described
+      // without their files for the same reason).
       primaryImageOfPage: { "@id": `${home}#primary-image` },
       thumbnailUrl: `${SITE_URL}${OG_IMAGE.url}`,
       hasPart: [
@@ -94,7 +93,8 @@ const graph = {
       name: PERSON_NAME,
       alternateName: ["Dana Putra", SITE_NAME], // the nickname and the domain's name: one person, so search and AI do not split it
       url: home,
-      image: `${SITE_URL}/assets/avatar/Center.webp`,
+      // the page's picture first: Google also reads the preview from the main entity's `image`
+      image: [{ "@id": `${home}#primary-image` }, `${SITE_URL}/assets/avatar/Center.webp`],
       jobTitle: [...ROLES],
       address: { "@type": "PostalAddress", addressRegion: "Bali", addressCountry: "ID" },
       description: ABOUT,
@@ -110,7 +110,7 @@ const graph = {
       sameAs: [LINKEDIN_URL, GITHUB_URL, MEDIUM_URL, FIGMA_URL],
     },
     // The posters of the talks and classes in the visible "Where I've spoken and taught" strip: one
-    // ImageObject each, named by what the poster prints (nothing is claimed beyond that).
+    // CreativeWork each, named by what the poster prints (nothing is claimed beyond that).
     {
       "@type": "ItemList",
       "@id": speakingId,
@@ -121,15 +121,11 @@ const graph = {
         "@type": "ListItem",
         position: index + 1,
         item: {
-          "@type": "ImageObject",
+          "@type": "CreativeWork",
           "@id": `${home}#speaking-${poster.slug}`,
-          contentUrl: `${SITE_URL}/assets/speaking/${poster.slug}-512.webp`,
-          encodingFormat: "image/webp",
-          width: poster.width * 2,
-          height: POSTER_HEIGHT * 2,
           name: poster.title,
           description: poster.alt,
-          caption: `${captionText(poster)} (${poster.meta})`,
+          abstract: `${captionText(poster)} (${poster.meta})`,
         },
       })),
     },

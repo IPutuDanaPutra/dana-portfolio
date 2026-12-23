@@ -2,7 +2,7 @@
 export function StripFade({ side }: { side: "left" | "right" }) {
   return (
     <span className={`strip-fade ${side}`} aria-hidden="true">
-      {Array.from({ length: 6 }, (_, n) => (
+      {Array.from({ length: 3 }, (_, n) => (
         <i key={n} />
       ))}
     </span>
