@@ -9,7 +9,7 @@ export function proxy(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
     "style-src 'self'",
     "font-src 'self'",
-    "img-src 'self'",
+    "img-src 'self' data:", // the lens of the glass is a displacement map drawn in the page (components/glass/lens.ts)
     "object-src 'none'",
     "base-uri 'none'",
     "frame-ancestors 'none'",

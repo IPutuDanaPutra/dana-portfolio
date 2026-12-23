@@ -616,6 +616,7 @@ section {
 }
 .lg-plate {
   position: absolute;
+  isolation: isolate;
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
@@ -661,7 +662,7 @@ section {
 .lg-surface > .lg-plate,
 .cs-bar .lg-plate {
   background: none;
-  backdrop-filter: blur(5px) saturate(1.6);
+  backdrop-filter: var(--lens, blur(5px) saturate(1.6));
 }
 @media (prefers-reduced-transparency: reduce) {
   .lg-surface > .lg-plate,
@@ -673,6 +674,41 @@ section {
     filter: none;
     background: #fff;
   }
+}
+/* The story chips lie still on a picture: the lens bends a copy of it (drawn once), placed exactly over the original. While
+   the card turns through its pictures the lens reads the live card instead. */
+.lg-behind {
+  display: none;
+  position: absolute;
+  z-index: -1; /* under the veil and the sheen */
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.lg-plate[data-lens] .lg-behind {
+  display: block;
+  filter: var(--lens);
+  transition: visibility 0s 0.7s;
+}
+.lg-behind .story-img {
+  max-width: none;
+  inset: calc(var(--spacing) * -3) auto auto calc(var(--spacing) * -3);
+  width: calc(var(--spacing) * 60);
+  height: calc(var(--spacing) * 90);
+}
+.story-logos > .lg-plate {
+  transition: backdrop-filter 0s 0.7s;
+}
+.story[data-playing] .story-logos > .lg-plate[data-lens] {
+  backdrop-filter: var(--lens);
+  transition-delay: 0s;
+}
+.story[data-playing] .lg-behind {
+  visibility: hidden;
+  transition-delay: 0s;
+}
+.lg-plate[data-lens] {
+  background: none;
 }
 /* The floating pieces fade through their plate and content, never through the host: an ancestor with an opacity (or
    `will-change: opacity`) cuts `backdrop-filter` off from the page, and what is behind would stay sharp. */

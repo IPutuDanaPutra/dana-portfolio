@@ -9,7 +9,7 @@ import { Icon } from "../icon";
  *  the sentence right under it. The whole card is one link. */
 export function DeckCard({ deck }: { deck: SlideDeck }) {
   const set = (ext: "avif" | "webp") =>
-    `${deckCardCover(deck, 480, ext)} 480w, ${deckCardCover(deck, 960, ext)} 960w`;
+    ([480, 640, 960] as const).map((w) => `${deckCardCover(deck, w, ext)} ${w}w`).join(", ");
   return (
     <Link
       className="work-card"

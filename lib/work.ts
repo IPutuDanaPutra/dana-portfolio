@@ -296,7 +296,7 @@ export const workUrl = (p: WorkProject) =>
 // frosted melt under each (the cover's last rows blurred into white; shown at the card's width, 6:1).
 export type Ratio = "16x9" | "16x10";
 export const COVER_WIDTHS: Record<Ratio, readonly number[]> = {
-  "16x9": [480, 960, 1920],
+  "16x9": [480, 640, 960, 1920], // 640: a half card (314px) on a 2x screen, so the GPU gets no more pixels than it shows
   "16x10": [480, 960, 1200],
 };
 /** The `sizes` of a card's cover: the 644px column, or half of it (the grid is one column below 641px). */
@@ -307,7 +307,6 @@ export const WORK_SIZES = {
 const file = (art: string, name: string) => `/assets/work/${art}-${name}`;
 export const workCoverSet = (art: string, ratio: Ratio, ext: "avif" | "webp") =>
   COVER_WIDTHS[ratio].map((w) => `${file(art, `cover-${ratio}-${w}`)}.${ext} ${w}w`).join(", ");
-export const workCover = (art: string, ratio: Ratio) =>
-  `${file(art, `cover-${ratio}-${COVER_WIDTHS[ratio][1]}`)}.webp`;
+export const workCover = (art: string, ratio: Ratio) => `${file(art, `cover-${ratio}-960`)}.webp`;
 export const workFrost = (art: string, ratio: Ratio, ext: "avif" | "webp") =>
   `${file(art, `frost-fluid-${ratio}`)}.${ext}`;

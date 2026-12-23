@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { Glyph } from "../case-study/glyph";
-import { Plate } from "../glass-plate";
+import { StillPlate } from "../glass-plate";
 import "./back-button.css";
 
 /** The round Liquid Glass back button above the H1 of /work and of the project pages, icon only; it says
@@ -33,7 +33,7 @@ export function BackButton({
   };
   return (
     <div className="work-back">
-      <Plate />
+      <StillPlate />
       <Link
         href={href}
         aria-label={`Back to ${label}`}

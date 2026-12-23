@@ -4,8 +4,30 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { type Story } from "@/lib/content";
 import { Icon } from "./icon";
-import { Plate } from "./glass-plate";
+import { Plate, StillPlate } from "./glass-plate";
 import { StoryFrames } from "./story-frames";
+
+/** The picture of a card; the `copy` is what the glass over its logos bends. */
+function Cover({ story, copy }: { story: Story; copy?: boolean }) {
+  return (
+    <picture>
+      <source
+        type="image/avif"
+        srcSet={`/assets/stories/${story.image}-cover-240.avif 1x, /assets/stories/${story.image}-cover-480.avif 2x`}
+      />
+      <img
+        className="story-img"
+        src={`/assets/stories/${story.image}-cover-240.webp`}
+        srcSet={`/assets/stories/${story.image}-cover-240.webp 1x, /assets/stories/${story.image}-cover-480.webp 2x`}
+        alt={copy ? "" : story.alt}
+        width={240}
+        height={360}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  );
+}
 
 /** Cards that snap to the center of a native scroller (touch, trackpad, wheel and keys all work with no
  *  script); the card at the center is the current one and the neighbors are smaller. The dots go to a card. */
@@ -82,30 +104,16 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
               <article
                 className="story"
                 data-current={i === current}
+                data-playing={playing === story.image || undefined}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setPlaying(story.image)}
                 onPointerLeave={() => setPlaying(null)}
                 onFocus={(e) => e.target.matches(":focus-visible") && setPlaying(story.image)}
                 onBlur={() => setPlaying(null)}
               >
-                <picture>
-                  <source
-                    type="image/avif"
-                    srcSet={`/assets/stories/${story.image}-cover-240.avif 1x, /assets/stories/${story.image}-cover-480.avif 2x`}
-                  />
-                  <img
-                    className="story-img"
-                    src={`/assets/stories/${story.image}-cover-240.webp`}
-                    srcSet={`/assets/stories/${story.image}-cover-240.webp 1x, /assets/stories/${story.image}-cover-480.webp 2x`}
-                    alt={story.alt}
-                    width={240}
-                    height={360}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <Cover story={story} />
                 <StoryFrames frames={story.frames} playing={playing === story.image} />
                 <div className="story-logos">
-                  <Plate />
+                  <Plate behind={<Cover story={story} copy />} />
                   <ul aria-label="Organizations">
                     {story.logos.map((logo) => (
                       <li key={logo.name}>
@@ -147,7 +155,7 @@ export function StoryCarousel({ stories, label }: { stories: Story[]; label: str
       </div>
 
       <div className="story-dots">
-        <Plate />
+        <StillPlate />
         {stories.map((story, i) => (
           <button
             key={story.image}

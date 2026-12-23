@@ -2,28 +2,39 @@
 
 import { useEffect } from "react";
 
-const SIGNS = ["pointermove", "wheel", "scroll", "keydown", "touchstart"] as const;
+const later = (run: () => void) =>
+  "requestIdleCallback" in window
+    ? requestIdleCallback(run, { timeout: 1500 })
+    : setTimeout(run, 200);
 
-/** Fetches the page's remaining lazy pictures in an idle moment after the first sign of a visitor, so a fast scroll,
- *  or scrolling up after a reload in the middle of the page, never meets an empty card. The first load is
- *  unchanged, and a visitor who asked to save data keeps the plain lazy loading. */
+/** Once the page has loaded, fetches and decodes its remaining lazy pictures in idle time, nearest first and one at a
+ *  time, so no scroll in either direction meets a picture that is still loading. On a touch screen it waits for the
+ *  first scroll (the data may be paid for), and with data saver on it does nothing. */
 export function WarmImages() {
   useEffect(() => {
     const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
     if (connection?.saveData) return;
-    const off = () => SIGNS.forEach((type) => removeEventListener(type, warm));
-    const load = () =>
-      document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"]').forEach((img) => {
+    let live = true;
+    const warm = async () => {
+      const images = [...document.querySelectorAll<HTMLImageElement>("main img")];
+      for (const img of images) {
         img.fetchPriority = "low";
         img.loading = "eager";
-      });
-    const warm = () => {
-      off();
-      if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 2000 });
-      else setTimeout(load, 300);
+      }
+      for (const img of images) {
+        if (!live) return;
+        await img.decode().catch(() => {});
+        await new Promise<void>((next) => later(next));
+      }
     };
-    SIGNS.forEach((type) => addEventListener(type, warm, { passive: true }));
-    return off;
+    const start = () => later(() => void warm());
+    const sign = matchMedia("(pointer: coarse)").matches ? "scroll" : "load";
+    if (sign === "load" && document.readyState === "complete") start();
+    else addEventListener(sign, start, { once: true, passive: true });
+    return () => {
+      live = false;
+      removeEventListener(sign, start);
+    };
   }, []);
   return null;
 }

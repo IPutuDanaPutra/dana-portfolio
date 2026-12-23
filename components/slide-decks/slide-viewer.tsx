@@ -10,7 +10,7 @@ import {
   type TouchEvent,
 } from "react";
 import { Glyph } from "../case-study/glyph";
-import { Plate } from "../glass-plate";
+import { StillPlate } from "../glass-plate";
 import { slideImage, slideThumb, type SlideDeck } from "@/lib/slide-decks";
 
 const SWIPE = 40; // px of horizontal travel that counts as a swipe
@@ -149,7 +149,7 @@ export function SlideViewer({ deck, initial }: { deck: SlideDeck; initial: numbe
         <div className="deck-arrows">
           {(["prev", "next"] as const).map((dir) => (
             <div className="deck-nav" key={dir}>
-              <Plate />
+              <StillPlate />
               <button
                 type="button"
                 aria-label={dir === "prev" ? "Previous slide" : "Next slide"}

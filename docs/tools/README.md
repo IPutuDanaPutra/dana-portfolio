@@ -15,7 +15,7 @@ Each script's header documents its arguments; this is the index.
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | `bake-project-images.py`| The figures of a case-study page: `-960` and `-1920` in AVIF and WebP, plus `-full.webp`        |
 | `bake-work-cards.py`    | The work cards and /work tiles: the cover at several widths plus the baked frost                |
-| `bake-story-cards.py`   | The frosted foot of a home-page story card                                                     |
+| `bake-story-cards.py`   | The frosted foot of a home-page story card (the hover pictures' crops are in `story-frames/`)     |
 | `bake-said-frost.py`    | The frosted melt under each testimonial screenshot on the framework page                       |
 
 Public pictures go to `public/assets/work/`. Name each one for what it shows, and give a changed picture a new name.

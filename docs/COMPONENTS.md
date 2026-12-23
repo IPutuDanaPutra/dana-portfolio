@@ -11,7 +11,7 @@ to use it again, and what already cost us time. Keep it in step with the code (s
   (`app/mentoring/gemastik/gemastik.css`).
 - Strict CSP (nonce, `style-src 'self'`): never write `style=""` in markup, never inline scripts, no external hosts.
   Scripts may set styles through the DOM (`el.style.translate = …` is allowed); state is shown with `data-*`
-  attributes and classes. `img-src 'self'`.
+  attributes and classes. `img-src 'self' data:` (the lens of the glass).
 - 4px spacing scale: margin, padding, gap, radius and box sizes are `calc(var(--spacing) * n)`. Hairlines (1px) and
   em-based optical tweaks are exempt. Fonts: one family, `--font-system`
   (SF Pro on Apple devices; the self-hosted Inter is only its fallback elsewhere), set on `body`, so no text can fall
@@ -35,41 +35,46 @@ glass or stacked shadows in illustrations. Real Liquid Glass for floating contro
 
 ## Liquid Glass (the system)
 
-One recipe for every piece of glass on the site. Do not add a second look. It is plain CSS (`.lg-plate` in
-`globals.css`: a white veil with a clear rim, a sheen, one shadow). Until 2026-12-23 it was WebGL (`components/glass/`, in git
-history): it painted a picture of the page on the main thread, which froze the first scroll for 1.1 s and made scrolling up
-render late on the owner's 13-inch Intel MacBook Pro. Side by side at 2x the CSS plate looks the same.
+One recipe for every piece of glass on the site. Do not add a second look. The lens is real: an SVG displacement map
+(`components/glass/lens.ts`, the bezel optics of Glisse, MIT, see `LICENSE` there) bends, frosts and splits the colours of the live page
+at the rim, as a `backdrop-filter: url(#...)`, so the compositor does all of it. A white veil and a sheen lie over it (`.lg-plate` in
+`globals.css`). Chromium only: Safari and Firefox cannot bend a backdrop and show the same plate with a plain blur. Until 2026-12-23 the same
+optics ran in WebGL, which had to paint a picture of the page on the main thread (a 1.1 s freeze in the first scroll); see git history.
 
 | Piece | File | Notes |
 | --- | --- | --- |
-| Plate | `components/glass-plate.tsx` | `<Plate />` fills its parent, which sets the shape (border radius). |
+| Plate (client) | `components/glass-plate.tsx` | `<Plate />` fills its parent, which sets the shape (border radius); it draws its map once per size. `behind={copy}` for a piece that lies still on a picture: the lens bends the copy, drawn once, free while scrolling. |
+| Still plate | the same file | `<StillPlate />`: no lens, for a piece on the plain white page (back button, dots, slide arrows). |
 | Surface | `components/glass-surface.tsx` | `<GlassSurface className contentClassName>`: host + plate + `.lg-content`, for the floating pieces. |
 | Follow | `components/use-follow.ts` | `useFollow(ref, offsetX, offsetY)`: a fixed element trails the pointer (smoothed `translate`, flips at the edges). |
 
-Used by: story chips and dots (`story-carousel.tsx`), the case study's back button and info pill (`case-study/glass-bar.tsx`), the back
-button of /work and the projects, the slide arrows, the cursor pill, the roles tooltip, the poster caption.
+Used by: story chips (`story-carousel.tsx`: `behind` at rest, the live lens while the card turns through its pictures), the case study's
+back button and info pill (`case-study/glass-bar.tsx`), the cursor pill, the roles tooltip, the poster caption.
 
 **Performance rules (measured with `docs/tools/scroll-fps.mjs`, do not relax):**
 
-1. Only a piece that floats over moving content has a `backdrop-filter` (`.lg-surface`, `.cs-bar`). A still piece has none: the
-   blur of the three story chips alone cost a fifth of the frames of a scroll.
+1. Only a piece that floats over moving content has a `backdrop-filter` (`.lg-surface`, `.cs-bar`): on the three story chips it cost a
+   fifth of the frames of a scroll.
 2. Never put `opacity` or `will-change: opacity` on an ancestor of a `backdrop-filter`: it cuts the filter off from the page.
    The floating pieces fade through their plate and content.
 3. The progressive blurs (`EdgeFade`, `StripFade`) are three layers each, not six: same curve, half the GPU work.
-4. No SVG filters and no backdrop blur on cards: bake frost into the picture (`docs/tools/bake-*.py`).
+4. No backdrop blur on cards: bake frost into the picture (`docs/tools/bake-*.py`).
 5. Nothing may paint, measure or read back the page in script while it scrolls.
+6. A picture has no more pixels than it shows (a half card: 640px): uploading them to the GPU is what a first scroll waits for.
 
 ## Motion
 
-- **Reveal** (`components/reveal.tsx`, client): `<Reveal targets="selector" />` once per page. Pieces below the first screen rise 20px and
-  fade in over 0.9 s the first time they are scrolled to, 80 ms apart when they arrive together; once only, never on the way up,
-  and what a jump passes is simply there. Opacity and `translate` through the Web Animations API. Home and /work only:
-  **not** on project, mentoring or slide detail pages (owner, 2026-12-23). Off without script and with reduced motion.
+- **Reveal** (`components/reveal.tsx`, client): `<Reveal targets="selector" />` once per page. Pieces below the first screen rise 28px the
+  first time they are scrolled to; text also fades in, **a piece with pictures only moves** (a picture that fades in looks like one
+  that loads late: the first version made 13% of a fast scroll look unloaded). A fast scroll finds everything in place, nothing
+  replays on the way up. Home and /work only: **not** on project, mentoring or slide detail pages (owner, 2026-12-23). Off without
+  script and with reduced motion.
 - **Story pictures** (`components/story-frames.tsx`, client): while a story card is hovered with a mouse, or its link has keyboard
   focus, its `frames` (three per story, `lib/content.ts`) fade in one after another (first after 0.28 s, then every 1.5 s), come back to
   the cover and go round. The files load at the first hover and are decoded before they show. Off with reduced motion.
-- **WarmImages** (`components/warm-images.tsx`, client): after the first sign of a visitor, in idle time, the remaining lazy pictures are
-  fetched, so a fast scroll or a scroll up after a reload never meets an empty card. Skipped with data saver.
+  The crops are in `docs/tools/story-frames/`; faces must be clear and not under the logo chip (owner).
+- **WarmImages** (`components/warm-images.tsx`, client): once the page has loaded, its lazy pictures are fetched and decoded in idle
+  time, so no scroll meets one that is still loading. Touch screens wait for the first scroll; data saver turns it off.
 - There are **no sounds** on the site (removed 2026-12-23, owner's call).
 
 ## Home page (`app/page.tsx`)
@@ -95,8 +100,8 @@ Data lives in `lib/content.ts` (`experiments`, `writings`, `communities`, `speak
 `lib/site.ts` (URL, name, roles, about; the only place of the production URL). Story cards use
 `<image>-cover-240|480.avif|webp` (the foot is baked in; regenerate with
 `python3 docs/tools/bake-story-cards.py <image>-480.webp <image>`), and keep the clean `<image>-480.webp` for JSON-LD.
-The `frames` of a story use the same names and recipe, baked with the script's `[top]` argument (the photo whole, its foot filled
-with its reflection). Card copy limits: title ≤ 40 characters, text ≤ 64, both fit two lines.
+The `frames` of a story use the same names and recipe, baked from `docs/tools/story-frames/` with
+the script's `[top]` 0 (the photo whole, its foot filled with its reflection). Card copy limits: title ≤ 40 characters, text ≤ 64, both fit two lines.
 
 ## BRI case study (`/mentoring/bri`)
 
