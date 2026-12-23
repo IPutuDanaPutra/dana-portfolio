@@ -64,11 +64,12 @@ back button and info pill (`case-study/glass-bar.tsx`), the cursor pill, the rol
 
 ## Motion
 
-- **Reveal** (`components/reveal.tsx`, client): `<Reveal targets="selector" />` once per page. Pieces below the first screen rise 28px the
-  first time they are scrolled to; text also fades in, **a piece with pictures only moves** (a picture that fades in looks like one
-  that loads late: the first version made 13% of a fast scroll look unloaded). A fast scroll finds everything in place, nothing
-  replays on the way up. Home and /work only: **not** on project, mentoring or slide detail pages (owner, 2026-12-23). Off without
-  script and with reduced motion.
+- **Reveal** (CSS only, `reveal-text` / `reveal-picture` in `globals.css`): pieces of the home page (`main.home`) and /work rise into place as
+  they come up from the lower edge, tied to the scroll position (`animation-timeline: view()`) and run by the compositor. Text rises 40px and
+  fades in over the first 160px; **a piece with pictures only moves** (80px over 320px; the second card of a row over 440px), because a picture
+  that fades in looks like one that loads late. Two scripted versions (IntersectionObserver) were dropped: when the machine is busy the main
+  thread is late, so headings came in after their cards. **Not** on project, mentoring or slide detail pages (owner, 2026-12-23). Firefox and
+  reduced motion: everything is simply there. A new kind of piece joins by its selector in that block.
 - **Story pictures** (`components/story-frames.tsx`, client): while a story card is hovered with a mouse, or its link has keyboard
   focus, its `frames` (three per story, `lib/content.ts`) fade in one after another (first after 0.28 s, then every 1.5 s), come back to
   the cover and go round. The files load at the first hover and are decoded before they show. Off with reduced motion.

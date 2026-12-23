@@ -596,10 +596,40 @@ section {
 .story-frame[data-state="on"] {
   z-index: 1;
 }
-/* Pieces still below the screen (components/reveal.tsx sets and removes the attribute). */
-@media screen {
-  [data-reveal] {
+/* Reveal: pieces of the home page and /work rise into place as they come up from the lower edge. It is tied to the scroll
+   position (a view timeline) and run by the compositor, so it cannot fall behind the scroll, however busy the machine is.
+   Text also fades in; a piece with pictures only moves, because a picture that fades in looks like one that loads late.
+   Where the browser has no view timelines (Firefox) and with reduced motion, everything is simply there. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home > section > :is(.section-head, .trusted-logos, .item, .section-note, .work-all),
+    .work-section-head {
+      animation: reveal-text ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+    .home > section > :is(.marquee, .stories),
+    :is(.home, .work-page) .work-grid > li,
+    .work-closing {
+      animation: reveal-picture ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 320px;
+    }
+    /* the second card of a row follows the first */
+    :is(.home, .work-page) .work-grid > li:nth-child(even) {
+      animation-range: entry 0px entry 440px;
+    }
+  }
+}
+@keyframes reveal-text {
+  from {
     opacity: 0;
+    translate: 0 calc(var(--spacing) * 10);
+  }
+}
+@keyframes reveal-picture {
+  from {
+    translate: 0 calc(var(--spacing) * 20);
   }
 }
 /* Liquid Glass, one recipe for every piece of it: the story chips and dots, the case study's top bar, the

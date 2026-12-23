@@ -6,9 +6,8 @@ import {
   gemastikPhotos,
 } from "@/lib/gemastik-case-study";
 import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED, samsungPhotos } from "@/lib/samsung-case-study";
-import { speaking } from "@/lib/content";
 import { DS_FRAMEWORK_PATH } from "@/lib/farmacare-pages";
-import { SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import { deckCover, deckUrl, slideDecks, slideImage } from "@/lib/slide-decks";
 import { publishedWork, WORK_PATH, workCover, workUrl } from "@/lib/work";
 
@@ -18,8 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/`,
       // Evaluated at build, and every content change is a deploy, so this is the real last change.
       lastModified: new Date(),
-      // The posters on the page, for image search.
-      images: speaking.map((poster) => `${SITE_URL}/assets/speaking/${poster.slug}-512.webp`),
+      // The page's own picture alone. This used to list the talk posters, and Google showed one beside the result.
+      images: [`${SITE_URL}${OG_IMAGE.url}`],
     },
     // /work is there only when at least one project is published.
     ...(publishedWork().length

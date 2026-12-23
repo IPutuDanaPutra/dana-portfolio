@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CursorLabel } from "@/components/cursor-label";
 import { EdgeFade } from "@/components/edge-fade";
-import { Reveal } from "@/components/reveal";
 import { WarmImages } from "@/components/warm-images";
 import { Icon } from "@/components/icon";
 import { SiteFooter } from "@/components/site-footer";
@@ -118,7 +117,6 @@ export default function WorkPage() {
 
         <SiteFooter />
         <CursorLabel />
-        <Reveal targets=".work-section-head, .work-grid > li, .work-closing" />
         <WarmImages />
       </main>
       <WorkJsonLd projects={projects} />

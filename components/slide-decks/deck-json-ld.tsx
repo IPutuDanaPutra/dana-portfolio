@@ -42,17 +42,10 @@ export function DeckJsonLd({ deck }: { deck: SlideDeck }) {
           contentUrl: `${SITE_URL}${deckPdf(deck)}`,
           encodingFormat: "application/pdf",
         },
-        about: {
-          "@type": "Event",
-          name: deck.event,
-          startDate: deck.date,
-          eventAttendanceMode: online
-            ? "https://schema.org/OnlineEventAttendanceMode"
-            : "https://schema.org/OfflineEventAttendanceMode",
-          location: online
-            ? { "@type": "VirtualLocation", name: "Online" }
-            : { "@type": "Place", name: deck.place },
-        },
+        // the talk it was made for: a Thing, since `Event` is for events people can still attend
+        about: { "@type": "Thing", name: deck.event },
+        temporalCoverage: deck.date,
+        ...(online ? {} : { spatialCoverage: { "@type": "Place", name: deck.place } }),
         mentions: deck.mentions.map((name) => ({
           "@type": "Organization",
           name,

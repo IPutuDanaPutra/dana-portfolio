@@ -6,7 +6,6 @@ import { Icon } from "@/components/icon";
 import { JsonLd } from "@/components/json-ld";
 import { OrgLogos } from "@/components/org-logos";
 import { PosterCaption } from "@/components/poster-caption";
-import { Reveal } from "@/components/reveal";
 import { RolesTooltip } from "@/components/roles-tooltip";
 import { SectionHeader } from "@/components/section-header";
 import { DeckCard } from "@/components/slide-decks/deck-card";
@@ -34,17 +33,13 @@ import { ABOUT, PERSON_NAME, ROLES } from "@/lib/site";
 import { SLIDES_DESCRIPTION, SLIDES_TITLE, slideDecks } from "@/lib/slide-decks";
 import { featuredWork, WORK_DESCRIPTION, WORK_PATH, WORK_SIZES, WORK_TITLE } from "@/lib/work";
 
-/** What rises into place on the first scroll to it, in page order (components/reveal.tsx). */
-const REVEAL =
-  ".section-head, .trusted-logos, .marquee, .stories, .item, .section-note, .work-grid > li, .work-all";
-
 export default function Home() {
   const selectedWork = featuredWork(); // empty (no section) until three projects are published
   return (
     <>
       <EdgeFade edge="top" />
       <EdgeFade edge="bottom" />
-      <main>
+      <main className="home">
         <header className="intro">
           <Avatar />
           <div>
@@ -156,7 +151,6 @@ export default function Home() {
 
         <CursorLabel />
         <PosterCaption />
-        <Reveal targets={REVEAL} />
         <WarmImages />
       </main>
       <JsonLd />
