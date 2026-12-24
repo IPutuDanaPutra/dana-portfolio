@@ -1320,6 +1320,7 @@ section {
   text-decoration: none;
   display: block;
   width: fit-content;
+  text-wrap: balance; /* two even lines, no "one)" alone on the second */
 }
 .item .item-desc {
   margin: calc(var(--spacing) * 1) 0 0;
