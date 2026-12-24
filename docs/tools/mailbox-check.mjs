@@ -63,6 +63,8 @@ async function letter() {
   check("the poster strip stands still", still);
   await v.key("ArrowRight", 39);
   await sleep(1100);
+  const bent = await v.ev(`[...${S}.querySelectorAll("img")].filter((i) => i.offsetWidth && i.naturalWidth && !i.matches(".stamp") && Math.abs(i.offsetWidth / i.offsetHeight / (i.naturalWidth / i.naturalHeight) - 1) > 0.04).map((i) => i.className + " " + i.offsetWidth + "x" + i.offsetHeight)`);
+  check("no picture is squeezed", bent.length === 0, bent);
   check("an arrow key turns it over", (await v.ev(`${S}.querySelector("#cue").hidden`)) === true);
   const [x, y] = await v.middle(".stage");
   await v.mouse("mousePressed", x + 100, y);
@@ -117,26 +119,30 @@ async function still() {
   v.close();
 }
 async function phone() {
-  const v = await visit({ width: 390, height: 844, mobile: true, path: "/work/sipeta" });
-  // scrolls, and says whether the box ends up as it should: there (1) or gone (0)
-  const at = async (y, want) => {
-    await v.ev(`scrollTo({ top: ${y}, behavior: "instant" })`);
-    let seen;
-    for (let i = 0; i < 40 && seen !== want; i++, await sleep(100)) seen = await v.ev(`+getComputedStyle(${S}.querySelector("#mailDock")).opacity`);
-    return seen === want;
-  };
-  const seen = [await at(0, 0), await at(900, 0), await at(1e6, 1)];
-  check("a phone: only under the footer of a page", seen.every(Boolean), seen);
-  await v.ev(`document.querySelector('main a.work-card').click()`);
-  for (let i = 0; i < 50 && (await v.ev("location.pathname")) === "/work/sipeta"; i++) await sleep(100);
-  const next = [await v.ev("location.pathname !== '/work/sipeta'"), await at(0, 0), await at(1e6, 1)];
-  check("a phone: and on the next page", next.every(Boolean), next);
-  await v.send("Page.navigate", { url: BASE + "/" });
+  // on a narrow page the box stands on the page: in the header at home, under the footer elsewhere, on nobody's toes
+  const clear = `(() => { const d = ${S}.querySelector("#mailDock").getBoundingClientRect(); const hit = []; const walk = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT); const range = document.createRange();
+    const test = (b, what) => { if (b.width && b.right > d.left && b.left < d.right && b.bottom > d.top && b.top < d.bottom) hit.push(what); };
+    while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (!walk.currentNode.data.trim() || !e.checkVisibility({ opacityProperty: true }) || e.closest(".roles-tip, .cursor-label, .poster-caption, .org-tip, .sr-only")) continue; range.selectNodeContents(walk.currentNode); for (const b of range.getClientRects()) test(b, walk.currentNode.data.slice(0, 30)); }
+    for (const e of document.querySelectorAll("main img, main svg, main a, main button")) if (e.checkVisibility() && !e.closest(".cursor-label, .roles-tip, .poster-caption")) test(e.getBoundingClientRect(), e.tagName + " " + e.className);
+    if (d.width < 60 || d.left < 0 || d.right > innerWidth || d.bottom + scrollY > document.documentElement.scrollHeight) hit.push("off the page " + [d.left, d.top, d.right, d.bottom].map(Math.round)); return hit; })()`;
+  const v = await visit({ width: 390, height: 844, mobile: true });
+  for (const [path, width] of [["/", 320], ["/", 390], ["/", 768], ["/work", 390], ["/work/sipeta", 390], ["/work/sipeta", 768], ["/mentoring/bri", 390], ["/slides/genius-needs-a-brief", 390]]) {
+    await v.send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 1, mobile: true });
+    await v.send("Page.navigate", { url: BASE + path });
+    await sleep(500);
+    await v.until("profile");
+    await sleep(600);
+    const hit = await v.ev(clear);
+    check(`${width}px ${path}: the box stands clear of everything`, hit.length === 0, hit);
+  }
+  await v.send("Page.navigate", { url: BASE + "/work/sipeta" });
   await sleep(500);
   await v.until("profile");
-  await sleep(900);
-  const home = [await at(0, 1), await at(900, 0), await at(500, 0), await at(0, 1)];
-  check("a phone: and when the home page opens", home.every(Boolean), home);
+  await v.ev(`document.querySelector('main a.work-card').click()`);
+  for (let i = 0; i < 80 && (await v.ev("location.pathname")) === "/work/sipeta"; i++) await sleep(100);
+  await sleep(1500);
+  const hit = await v.ev(clear);
+  check("and after a page change", hit.length === 0, hit);
   v.close();
 }
 async function sizes() {
@@ -146,7 +152,7 @@ for (const [width, height] of [[390, 844], [320, 568], [844, 390], [568, 320], [
   await v.until("desk");
   const inside = (sel) =>
     v.ev(`${S}.querySelector("${sel}") && [...${S}.querySelectorAll("${sel}")].every((e) => { const b = e.getBoundingClientRect(); return b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight; })`);
-  const desk = await inside(".stage, .actions, .tools button");
+  const desk = await inside(".stage, .actions, #exit");
   await v.click("#cue");
   await v.until("reading");
   await sleep(500);

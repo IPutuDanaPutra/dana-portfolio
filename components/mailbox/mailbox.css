@@ -7,18 +7,22 @@
   right: 0;
   width: 0;
   height: 0;
-  z-index: var(--dana-mail-layer, 1000);
+  z-index: 45; /* over the page, under the pill that trails the pointer (50) */
   pointer-events: none;
 }
+/* on a narrow page the box scrolls with the page (`stand`, controller.ts) */
+:host([data-standing]) {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
 #surface {
-  color: #24221f;
-  font: 16px/normal var(--sf);
+  color: var(--color-ink);
+  font: 16px/normal var(--font-system);
   -webkit-font-smoothing: antialiased;
   color-scheme: light;
   text-align: left;
 }
 #mailDock,
-#restore,
 #desk,
 dialog {
   pointer-events: auto;
@@ -27,8 +31,8 @@ dialog {
   position: fixed;
   inset: 0;
   background: rgba(255, 255, 255, 0.54);
-  backdrop-filter: blur(3.4px);
-  -webkit-backdrop-filter: blur(3.4px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -39,6 +43,7 @@ dialog {
 #surface:not([data-scene="profile"]) .veil {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transition: opacity 0.45s;
 }
 #surface[data-scene="reading"] .veil {
@@ -47,8 +52,6 @@ dialog {
 #surface {
   --env: min(630px, 72vw, 80svh);
   --ease: cubic-bezier(0.2, 0.74, 0.23, 1);
-  --sf:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif;
   --grain: url(/assets/mailbox/paper-cotton.webp);
   --ink: #000;
   --air: #f8f6f1;
@@ -76,17 +79,12 @@ button {
 }
 button:focus-visible,
 article:focus-visible {
-  outline: 2px solid #8c491d;
-  outline-offset: 4px;
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
 }
-svg.lucide {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* a click puts the focus on the envelope too, but only the keyboard needs to see it */
+#surface:not(.keys) #envelope:focus-visible {
+  outline: none;
 }
 img {
   display: block;
@@ -96,6 +94,9 @@ h1,
 h2 {
   margin: 0;
 }
+dialog::backdrop {
+  background: none; /* the veil is there already */
+}
 #desk {
   position: fixed;
   inset: 0;
@@ -104,47 +105,6 @@ h2 {
   background: transparent;
   overflow: hidden;
   z-index: 3;
-}
-.tools {
-  position: absolute;
-  top: clamp(32px, 5vh, 56px);
-  right: clamp(14px, 2.7vw, 46px);
-  display: flex;
-  gap: 10px;
-  z-index: 4;
-}
-.tools button,
-#close {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #ffffffb8;
-  border: 1px solid #201a150f;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 2px 10px #1f1b160c;
-  transition:
-    background 0.25s,
-    transform 0.25s;
-}
-.tools button:hover,
-#close:hover {
-  background: #ffffffcb;
-  transform: scale(1.05);
-}
-#sound[aria-pressed="false"] .lucide-volume-2,
-#sound[aria-pressed="true"] .lucide-volume-x {
-  display: none;
-}
-#exit svg,
-#close svg {
-  width: 21px;
-  height: 21px;
-}
-#flip svg {
-  transition: transform 0.5s var(--ease);
-}
-#flip:hover svg {
-  transform: rotateY(180deg);
 }
 .stage {
   position: relative;
@@ -371,11 +331,6 @@ dialog {
   background: none;
   overflow: hidden;
 }
-dialog::backdrop {
-  background: transparent;
-  backdrop-filter: blur(2.4px);
-  animation: appear 0.65s both;
-}
 @keyframes appear {
   from {
     opacity: 0;
@@ -383,13 +338,6 @@ dialog::backdrop {
   to {
     opacity: 1;
   }
-}
-#close {
-  position: fixed;
-  z-index: 5;
-  top: calc(env(safe-area-inset-top) + 30px);
-  right: clamp(16px, 2.7vw, 46px);
-  animation: appear 0.38s 0.5s both;
 }
 .scroll {
   display: flex;
@@ -544,20 +492,8 @@ article p {
   #surface {
     --env: min(84vw, 78svh);
   }
-  .tools {
-    gap: 7px;
-  }
-  .tools button {
-    width: 40px;
-    height: 40px;
-  }
   .stage {
     top: -1.6svh;
-  }
-
-  #close {
-    top: calc(env(safe-area-inset-top) + 8px);
-    right: 11px;
   }
   .scroll {
     top: calc(env(safe-area-inset-top) + 61px);
@@ -603,8 +539,7 @@ article p {
 @media (prefers-reduced-motion: reduce) {
   *,
   *:before,
-  *:after,
-  dialog::backdrop {
+  *:after {
     transition: none !important;
     animation: none !important;
   }
@@ -613,10 +548,7 @@ article p {
   }
 }
 
-[data-scene="closing"] .object,
-[data-scene="closing"] .tools,
-[data-scene="closing"] #flip,
-[data-scene="closing"] #cue {
+[data-scene="closing"] .object {
   visibility: hidden;
 }
 
@@ -727,6 +659,7 @@ article {
 }
 .mark {
   width: 26.5%;
+  height: auto;
   top: 15%;
   right: 14.4%;
   opacity: 0.75;
@@ -744,66 +677,7 @@ article {
     z-index: 2;
   }
 }
-.actions {
-  position: absolute;
-  top: calc(100% + clamp(42px, 8svh, 75px));
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  transition: opacity 0.25s;
-  border-radius: 99px;
-  box-shadow:
-    0 1px 3px #19120b0c,
-    0 4px 16px #19120b0a;
-  background: #ffffffdf;
-  border: 1px solid #2926200f;
-  backdrop-filter: blur(20px);
-}
-.actions button {
-  font-size: 14.4px;
-  color: #373633;
-  border-radius: 28px;
-  height: 44px;
-  transition: background 0.3s;
-  padding: 0 18px;
-}
-.actions button:hover {
-  background: #2221;
-}
-#flip {
-  gap: 7px;
-  position: relative;
-}
-#flip:before {
-  content: "";
-  position: absolute;
-  width: 1px;
-  height: 16px;
-  background: #29231524;
-  left: 0;
-}
-#cue[hidden] + #flip:before {
-  display: none;
-}
-[data-scene="opening"] .actions,
-[data-scene="reading"] :is(.actions, .tools),
-[data-scene="closing"] .actions {
-  opacity: 0;
-  pointer-events: none;
-}
 @media (max-width: 690px) {
-  .tools {
-    top: 34px;
-  }
-  .actions {
-    top: calc(100% + 38px);
-  }
-  .actions button {
-    padding: 0 13px;
-    font-size: 13.76px;
-  }
   .front .postage {
     width: 20%;
     inset: 8% 5% auto auto;
@@ -812,23 +686,6 @@ article {
     width: 30%;
     top: 16%;
     right: 16%;
-  }
-}
-@media (max-width: 350px) {
-  .actions button {
-    font-size: 13.12px;
-    padding: 0 10px;
-  }
-}
-@media (max-height: 540px) {
-  .actions {
-    top: calc(100% + 10px);
-  }
-  .tools {
-    top: 13px;
-  }
-  #close {
-    top: 8px;
   }
 }
 /* Measure the available viewport inside safe areas, including after rotation. */
@@ -877,16 +734,6 @@ article .signed {
 .middle .recto {
   min-height: var(--mid, 0px);
 }
-dialog.closing::backdrop {
-  opacity: 1;
-  animation: none;
-}
-dialog.closing #close {
-  display: flex;
-  pointer-events: none;
-  opacity: 0;
-  animation: none;
-}
 dialog.closing .signed {
   animation: none;
   clip-path: none;
@@ -896,10 +743,6 @@ dialog.closing .signed {
     top: calc(env(safe-area-inset-top) + 60px);
     bottom: calc(env(safe-area-inset-bottom) + 14px);
   }
-  #close {
-    top: calc(env(safe-area-inset-top) + 8px);
-    right: 12px;
-  }
   article {
     width: min(565px, 100%);
     --pad: clamp(18px, 6.8vw, 42px);
@@ -907,9 +750,6 @@ dialog.closing .signed {
   article .dateline {
     font-size: 0.84em;
     top: 1.86em;
-  }
-  .tools {
-    top: 44px;
   }
 }
 @media (max-height: 745px) {
@@ -947,18 +787,6 @@ dialog.closing .signed {
   .scroll {
     inset: 12px max(63px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom))
       max(15px, env(safe-area-inset-left));
-  }
-  #close {
-    top: 10px;
-    right: max(9px, env(safe-area-inset-right));
-  }
-  .tools {
-    right: 12px;
-    top: 46px;
-    flex-direction: column;
-  }
-  .actions {
-    top: calc(100% + 18px);
   }
   article {
     width: min(100%, 960px);
@@ -1000,22 +828,48 @@ dialog.closing .signed {
   }
 }
 /* Both photos and the paper use the same 900 × 600 plane. */
-#mailDock,
-#restore {
+#mailDock {
   position: fixed;
-  right: max(calc(env(safe-area-inset-right) + 9px), 2.5vw);
+  right: max(env(safe-area-inset-right) + var(--spacing) * 2, 2.5vw);
   bottom: -1px;
   z-index: 2;
-  color: #454649;
-}
-#mailDock {
-  width: clamp(102px, 12vw, 179px);
+  width: clamp(99px, 12vw, 179px);
   aspect-ratio: 1.5;
   transform-origin: 62% bottom;
   transition:
-    scale 0.35s var(--ease),
     translate 0.42s var(--ease),
     opacity 0.32s;
+}
+/* A narrow page has no room beside its column, so there the box is a thing on the page: it stands in a mound of snow at
+   the right of the home page's header or under the footer, and scrolls away with it. */
+:host([data-standing]) #mailDock {
+  position: absolute;
+  right: auto;
+  bottom: auto;
+  width: calc(var(--spacing) * 24);
+}
+.mound {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: -7%;
+  width: 46%;
+  translate: -50% 0;
+}
+:host([data-standing]) .mound {
+  display: block;
+}
+:host([data-standing]) .post::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  bottom: -9%;
+  width: 64%;
+  height: 9%;
+  background: radial-gradient(closest-side, rgb(22 22 22 / 0.16), transparent);
+}
+:host([data-standing]) .mail-art {
+  animation-name: appear;
 }
 #mailbox,
 .mail-art,
@@ -1051,6 +905,14 @@ dialog.closing .signed {
 .post {
   container-type: inline-size;
   transform-origin: right bottom;
+}
+/* Drawn at the size it grows to and shown small (`grow`, controller.ts): then growing it only moves what is drawn. */
+.grown .post {
+  inset: auto 0 0 auto;
+  width: var(--big);
+  height: calc(var(--big) / 1.5);
+  transform: scale(var(--small));
+  will-change: transform;
 }
 .box {
   width: 100%;
@@ -1216,78 +1078,7 @@ dialog.closing .signed {
     transform: rotate(calc(var(--arc) * 0.3));
   }
 }
-#minimize,
-#restore {
-  min-height: 44px;
-  min-width: 44px;
-  touch-action: manipulation;
-}
-#minimize svg,
-#restore svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#minimize {
-  position: absolute;
-  top: 43%;
-  right: 100%;
-  transform: translateY(-50%);
-  color: #57585c;
-  transition: opacity 0.2s;
-}
-#minimize svg {
-  background: #fffffff2;
-  box-shadow:
-    0 1px 5px #18181810,
-    inset 0 0 0 1px #13131312;
-  width: 26px;
-  height: 26px;
-  padding: 5px;
-  border-radius: 50%;
-}
-#restore {
-  bottom: max(12px, env(safe-area-inset-bottom));
-  display: flex;
-  gap: 4px;
-  padding: 0 12px;
-  background: #fffffff7;
-  box-shadow:
-    0 3px 12px #12121210,
-    inset 0 0 0 1px #14141416;
-  border-radius: 24px;
-  animation: appear 0.27s both;
-}
-#restore svg + svg {
-  width: 13px;
-}
-#restore.fresh:after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #b7221a;
-}
-@media (hover: hover) and (pointer: fine) and (min-width: 921px) {
-  #mailDock:not(:hover):not(:focus-within) #minimize {
-    opacity: 0;
-    pointer-events: none;
-  }
-  #minimize:hover svg,
-  #restore:hover {
-    background: #f3f3f3;
-  }
-}
-#mailDock.tucked,
-#surface[data-scene="profile"].away
-  :is(#mailDock, #restore):not(:focus-visible, :has(:focus-visible)) {
+#mailDock.tucked {
   translate: 0 200%;
   opacity: 0;
   pointer-events: none;
@@ -1295,22 +1086,12 @@ dialog.closing .signed {
 #surface:not([data-scene="profile"]) #mailDock {
   pointer-events: none;
 }
-#surface:not([data-scene="profile"]) :is(#restore, #minimize) {
-  visibility: hidden;
-}
 #surface:is([data-scene="desk"], [data-scene="opening"], [data-scene="reading"]) #mailbox {
   opacity: 0;
-}
-#surface:is([data-scene="dispatch"], [data-scene="return"]) :is(.stage, .tools) {
-  pointer-events: none;
 }
 #surface:is([data-scene="dispatch"], [data-scene="return"]) .object {
   will-change: transform;
   transform: none;
-}
-dialog.closing::backdrop {
-  backdrop-filter: none;
-  transition: backdrop-filter 0.45s 0.48s;
 }
 [data-scene="closing"] #mailbox,
 [data-scene="return"] #mailbox {
@@ -1318,43 +1099,6 @@ dialog.closing::backdrop {
 }
 [data-scene="dispatch"] #mailbox {
   transition: none;
-}
-@media (min-width: 921px) and (max-width: 1279px) {
-  #mailDock {
-    right: max(8px, env(safe-area-inset-right));
-    width: clamp(99px, 10.8vw, 139px);
-  }
-  #minimize {
-    right: 0;
-    top: -14px;
-  }
-}
-@media (max-width: 920px) {
-  #mailDock {
-    width: clamp(83px, 23.5vw, 112px);
-    right: max(10px, calc(6px + env(safe-area-inset-right)));
-  }
-  #surface[data-scene="profile"] #mailDock:not(.tucked):before {
-    content: "";
-    position: absolute;
-    inset: -42% -50% 0 -110%;
-    background: radial-gradient(ellipse at 57% 64%, #fff 38%, #ffffffe0 47%, transparent 72%);
-    pointer-events: none;
-  }
-}
-/* at the end of the page it has a place of its own under the footer (`body` in globals.css): nothing to veil */
-#surface[data-scene="profile"].landed #mailDock:before {
-  display: none;
-}
-@media (max-height: 520px) and (orientation: landscape) {
-  #mailDock {
-    width: clamp(71px, 19svh, 90px);
-    right: max(9px, calc(6px + env(safe-area-inset-right)));
-  }
-  #minimize {
-    right: 0;
-    top: -14px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .lights {
@@ -1387,6 +1131,18 @@ dialog.closing::backdrop {
   border-radius: 50% 50% 1.4% 1.4% / 45.6% 45.6% 1.4% 1.4%;
   transform: translateZ(var(--z));
   background: linear-gradient(117deg, #83878c, #fff 23%, #a6a9ac 42%, #dadddf 70%, #727680 96%);
+}
+/* Shut and at rest the door needs no depth: the same drawing in the plane (the third column of the matrix is where depth
+   goes on the screen), one layer for the graphics card instead of seventeen. */
+#mailbox:not(.grown) .lid {
+  transform: matrix(1, 0.043, 0, 1, 0, 0);
+  transform-style: flat;
+}
+#mailbox:not(.grown) .lid > * {
+  transform: translate(calc(var(--z) * -0.75), calc(var(--z) * 0.18725));
+}
+#mailbox:not(.grown) .door {
+  --z: 1.1cqw;
 }
 .lid-edge:first-child {
   background: #585e61;
@@ -1549,10 +1305,6 @@ dialog.closing::backdrop {
 #surface[data-scene="closing"] .object {
   visibility: visible;
 }
-#surface[data-scene="closing"] .tools,
-#surface[data-scene="closing"] .actions {
-  visibility: hidden;
-}
 #surface:is(
     [data-scene="opening"],
     [data-scene="closing"],
@@ -1579,10 +1331,6 @@ dialog.closing::backdrop {
 #surface[data-scene="closing"] .seal {
   opacity: 0;
 }
-dialog.closing::backdrop {
-  backdrop-filter: none;
-  transition: backdrop-filter 0.32s 0.38s;
-}
 /* Once aligned with the reader, release the turntable so its edge cannot
    clip the raised flap or the protruding end of the letter in WebKit. */
 #surface:is([data-scene="opening"], [data-scene="closing"]) :is(.turn, #envelope, .face.back) {
@@ -1599,14 +1347,6 @@ dialog.closing::backdrop {
 #surface:is([data-scene="opening"], [data-scene="closing"]) .perspective {
   perspective: none;
 }
-#desk.resealed :is(.actions, .tools) {
-  visibility: hidden;
-}
-#surface[data-scene="opening"] .tools {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s;
-}
 #surface[data-scene="return"] .turn {
   transition-duration: 0.58s;
 }
@@ -1614,27 +1354,205 @@ dialog.closing::backdrop {
   transition: none;
 }
 
-#mailDock,
-#restore {
-  margin-bottom: var(--dana-mail-bottom, 0px);
-  margin-right: var(--dana-mail-right, 0px);
-}
-#surface:not([data-scene="profile"]) #restore {
-  pointer-events: none;
-}
-#surface:is([data-scene="opening"], [data-scene="return"], [data-scene="dispatch"])
-  :is(.tools, .actions) {
-  pointer-events: none;
-}
 /* drawn, but not seen (`rehearse`, controller.ts) */
-#desk.rehearsing {
+#desk.rehearsing,
+#surface:has(#desk.rehearsing) .veil {
+  visibility: visible;
   opacity: 0.001;
   pointer-events: none;
+  transition: none;
 }
 /* The garland rests, and the graphics card with it, while nobody sees it (a letter is out, the box is put away) and
    while the page scrolls (`still`, controller.ts). */
-#surface:is([data-scene="desk"], [data-scene="opening"], [data-scene="reading"])
-  :is(.lights, .bauble),
-:is(.tucked, .away, .still) :is(.lights, .bauble) {
+#surface:not([data-scene="profile"]) :is(.lights, .bauble),
+:is(.tucked, .still) :is(.lights, .bauble) {
   animation-play-state: paused;
+}
+/* Until it opens, the envelope is two flat faces, each painted once with all its paper, folds and shadows: turning and
+   flying it moves two layers instead of twenty. The flap gets its depth when it lifts. */
+#surface:not([data-scene="opening"], [data-scene="closing"]) :is(.flap, .flap .outer) {
+  transform: none;
+  transform-style: flat;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+#surface:not([data-scene="opening"], [data-scene="closing"]) .flap .inner {
+  display: none;
+}
+
+/* The controls, in the site's own language: the round glass button of the case studies, the ink pill of the slide decks
+   (`.deck-btn`), Lucide at a 1.8 stroke, SF Pro 14/500, Apple blue under the pointer. The glass is
+   components/glass/plate.css; nothing moves behind these pieces, so it is the still plate. */
+.icon {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 5);
+  height: calc(var(--spacing) * 5);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.round,
+.pill {
+  position: relative;
+  height: calc(var(--spacing) * 11);
+  color: var(--color-ink);
+  pointer-events: auto;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.25s ease;
+}
+.round {
+  width: calc(var(--spacing) * 11);
+  border-radius: 50%;
+}
+.pill {
+  gap: calc(var(--spacing) * 2);
+  padding: 0 calc(var(--spacing) * 5) 0 calc(var(--spacing) * 4);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pill .icon {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+.pill .label {
+  position: relative;
+}
+#cue {
+  background: var(--color-ink);
+  color: #fff;
+}
+#cue:focus-visible {
+  background: var(--color-link);
+}
+@media (hover: hover) {
+  :is(.round, .pill):hover {
+    color: var(--color-link);
+  }
+  #cue:hover {
+    background: var(--color-link);
+    color: #fff;
+  }
+}
+.actions {
+  position: absolute;
+  top: calc(100% + var(--spacing) * 12);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+  transition: opacity 0.25s;
+}
+/* one place for the cross, whether the envelope or the letter is out */
+#exit,
+#close {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + var(--spacing) * 6);
+  right: calc(env(safe-area-inset-right) + var(--spacing) * 6);
+  z-index: 5;
+}
+#close {
+  animation: appear 0.38s 0.5s both;
+}
+dialog.closing #close {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+#surface:not([data-scene="desk"]) :is(#exit, .actions, .actions *) {
+  pointer-events: none;
+}
+#surface[data-scene="opening"] :is(#exit, .actions) {
+  opacity: 0;
+}
+#surface:is([data-scene="reading"], [data-scene="closing"]) :is(#exit, .actions),
+#desk.resealed :is(#exit, .actions) {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  #exit,
+  #close {
+    top: calc(env(safe-area-inset-top) + var(--spacing) * 3);
+    right: calc(env(safe-area-inset-right) + var(--spacing) * 4);
+  }
+  .actions {
+    top: calc(100% + var(--spacing) * 8);
+  }
+}
+@media (max-width: 370px) {
+  .pill {
+    padding: 0 calc(var(--spacing) * 3);
+  }
+  #cue .icon {
+    display: none;
+  }
+}
+@media (max-height: 540px) {
+  #exit,
+  #close {
+    top: calc(env(safe-area-inset-top) + var(--spacing) * 2);
+    right: calc(env(safe-area-inset-right) + var(--spacing) * 2);
+  }
+  .actions {
+    top: calc(100% + var(--spacing) * 4);
+  }
+}
+/* putting the box away, and back: only where it is always there */
+#minimize {
+  position: absolute;
+  top: 40%;
+  right: calc(100% + var(--spacing) * 1);
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+}
+#minimize .icon {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+/* a 44px target that also bridges the gap to the box */
+#minimize::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--spacing) * -1.5);
+}
+@media (max-width: 1279px) {
+  #minimize {
+    top: auto;
+    right: 0;
+    bottom: calc(100% + var(--spacing) * 1);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  #mailDock:not(:hover, :focus-within) #minimize {
+    opacity: 0;
+  }
+}
+#restore {
+  position: fixed;
+  right: calc(env(safe-area-inset-right) + var(--spacing) * 6);
+  bottom: calc(env(safe-area-inset-bottom) + var(--spacing) * 6);
+  z-index: 2;
+  animation: appear 0.27s both;
+}
+#restore.fresh::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--color-link);
+}
+:host([data-standing]) #minimize,
+#surface:not([data-scene="profile"]) :is(#restore, #minimize) {
+  display: none;
 }

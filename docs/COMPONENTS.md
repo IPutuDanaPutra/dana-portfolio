@@ -38,7 +38,7 @@ glass or stacked shadows in illustrations. Real Liquid Glass for floating contro
 One recipe for every piece of glass on the site. Do not add a second look. The lens is real: an SVG displacement map
 (`components/glass/lens.ts`, the bezel optics of Glisse, MIT, see `LICENSE` there) bends, frosts and splits the colours of the live page
 at the rim, as a `backdrop-filter: url(#...)`, so the compositor does all of it. A white veil and a sheen lie over it (`.lg-plate` in
-`globals.css`). Chromium only: Safari and Firefox cannot bend a backdrop and show the same plate with a plain blur. Until 2026-12-23 the same
+`components/glass/plate.css`). Chromium only: Safari and Firefox cannot bend a backdrop and show the same plate with a plain blur. Until 2026-12-23 the same
 optics ran in WebGL, which had to paint a picture of the page on the main thread (a 1.1 s freeze in the first scroll); see git history.
 
 | Piece | File | Notes |
@@ -59,7 +59,8 @@ back button and info pill (`case-study/glass-bar.tsx`), the cursor pill, the rol
    The floating pieces fade through their plate and content.
 3. The progressive blurs (`EdgeFade`, `StripFade`) are three layers each, not six: same curve, half the GPU work.
 4. No backdrop blur on cards: bake frost into the picture (`docs/tools/bake-*.py`).
-5. Nothing may paint, measure or read back the page in script while it scrolls.
+5. Nothing may paint, measure or read back the page in script while it scrolls. The lens map itself is drawn on a canvas in memory
+   (`willReadFrequently`): on the graphics card, reading it back froze the page for 500 ms at the first glass pill of a size.
 6. A picture has no more pixels than it shows (a half card: 640px): uploading them to the GPU is what a first scroll waits for.
 
 ## Motion
@@ -76,7 +77,7 @@ back button and info pill (`case-study/glass-bar.tsx`), the cursor pill, the rol
   The crops are in `docs/tools/story-frames/`; faces must be clear and not under the logo chip (owner).
 - **WarmImages** (`components/warm-images.tsx`, client): once the page has loaded, its lazy pictures are fetched and decoded in idle
   time, so no scroll meets one that is still loading. Touch screens wait for the first scroll; data saver turns it off.
-- There are **no sounds** on the site (removed 2026-12-23, owner's call), with one exception: the rustle of paper in the mailbox, off until the visitor turns it on there.
+- There are **no sounds** on the site (removed 2026-12-23, owner's call; the mailbox's paper sound went too, 2026-12-24).
 
 ## Home page (`app/page.tsx`)
 
@@ -112,13 +113,23 @@ The owner's design of 2026-12-24 (`Dana-Mailbox-Paradev.zip`): a metal box in th
 |---|---|
 | The letters | `lib/mailbox.ts`: add an entry with its own `id` and name it in `ACTIVE_LETTER` (a new `id` makes it unread for everyone). `theme` `christmas` (snow, garland) or `base` (plain metal). The date on the postmark is in its picture: `docs/tools/postmark.svg`, then `bake-postmark.mjs` |
 | Loader (client) | `components/mailbox/mailbox.tsx`, in the root layout: after `load` and an idle moment it imports `mount.ts`, a chunk of its own, so a page's own loading pays nothing. `mount.ts` waits for the stylesheet and the pictures of the box, so it arrives in one piece |
-| Element | `<dana-mailbox>`, a shadow root: its CSS (`mailbox.css`, a hashed file, so the CSP holds) and the site's never meet. `markup.ts`, `pictures.ts`, `garland.ts` (lights and baubles), `rustle.ts` (the optional sound) |
+| Element | `<dana-mailbox>`, a shadow root: its CSS (`mailbox.css`, a hashed file, so the CSP holds) and the site's never meet, except the custom properties and `components/glass/plate.css`, which it loads too. `markup.ts`, `pictures.ts`, `garland.ts` (lights and baubles) |
+| Controls | The site's own: `.round` (the glass button of the case studies, 44px) and `.pill` (14/500; `#cue` is the ink pill of the slide decks), Lucide at a 1.8 stroke, SF Pro, Apple blue on hover, focus and the unread dot. The site's glass pill names the box at the pointer (`name()` in `controller.ts` tells `CursorLabel`, which only sees the host). Only the letter itself is in handwriting |
 | Scenes | `controller.ts`: `profile` (box at rest), `dispatch`, `desk` (envelope), `opening`, `reading`, `closing`, `return`; Web Animations; the letter is a native `<dialog>`. Escape goes home from anywhere. Reduced motion: no flights, everything is simply there |
-| The page behind | is `inert`, does not scroll, and rests: its running animations are paused and `document` gets a `"mailbox"` event (the poster strip listens, `marquee-drive.tsx`); a blur over moving pictures is what costs frames |
-| Where it stands | Wider than 920px: always, beside the column. Up to 920px it would stand on the content, so it is only there when the home page opens and under the footer of every page (`settle()`; `body` has 24px more room at its foot for it). It can be put away (a small pill brings it back); that lasts for the tab |
+| The page behind | does not scroll and rests (`createPageLock`, `mount.ts`): its running animations are paused, its edge blurs hidden and `document` gets a `"mailbox"` event (the poster strip listens, `marquee-drive.tsx`). It becomes `inert` only when the envelope has landed: that restyles every element, 170 ms at the click |
+| Where it stands | Wider than 920px: fixed in the corner, beside the column; it can be put away (a round button brings it back), for the tab. Up to 920px there is no room beside the column, so it is a thing on the page and scrolls with it (`stand()`): in a mound of snow at the right of the signature on the home page, under the footer on the others. Never fixed on a phone: on iOS 26 the page shows under Safari's toolbar and its post hung in the air over the logos |
 | Pictures | `public/assets/mailbox/` from `docs/tools/bake-mailbox.py`: about 110 KB for the box at rest, about 290 KB more (papers, stamp, font) when somebody reaches for it. Handwriting: Caveat, self-hosted, SIL OFL |
 
-Rules that cost us time: the garland's animations stop while the page scrolls and after 30 s of stillness (`still`): with them a scroll lost 56 to 58 frames, now 3 to 5 in its first moment. The lights twinkle as three groups, not one by one. The envelope is drawn once at opacity .001 while the pointer is on the box (`rehearse()`), or the flight starts with a stall. No SVG with `<text>` as an `<img>`: the browser looks its fonts up on the spot (290 ms). In the shadow root class names are short: check that a new one is free (a `.socket` for the lamps once painted the latch gold). After a change run `node docs/tools/mailbox-check.mjs` **and look at it**.
+Rules that cost us time:
+
+- The garland's animations stop while the page scrolls and after 30 s of stillness (`still`): with them a scroll lost 56 to 58 frames, now 3 to 5 in its first moment. The lights twinkle as three groups, not one by one.
+- What lies still is flat. The envelope is two painted faces until its flap lifts, the shut door has no depth: every piece with a 3D transform is a layer of its own for the graphics card.
+- What is about to move is drawn before (`rehearse()`, while the pointer is on the box): the box at the size it grows to, shown small (`grow()`), and the veil and the envelope at opacity .001. In a warm browser the flight shows 85 to 96% of its frames on the owner's 2020 MacBook, about 70% before; the first one ever is slower, the browser still compiles its shaders.
+- One blur over the page, the veil's; no `backdrop-filter` on the dialog or the buttons.
+- An `<img>` with `width` and `height` attributes needs `height: auto` when the CSS sets its width: the postmark was once squeezed to a sliver.
+- No SVG with `<text>` as an `<img>`: the browser looks its fonts up on the spot (290 ms).
+- Class names in the shadow root are short: check that a new one is free (a `.socket` for the lamps once painted the latch gold).
+- After a change run `node docs/tools/mailbox-check.mjs` **and look at every scene, in WebKit too** (`docs/tools/webkit-shots.m`).
 
 ## BRI case study (`/mentoring/bri`)
 

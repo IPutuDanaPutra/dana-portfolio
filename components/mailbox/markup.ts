@@ -65,30 +65,16 @@ export const markup = `<div id="surface" data-scene="profile" lang="en" dir="ltr
     <span class="pin"></span>
     <img class="clasp" src="/assets/mailbox/roof-seal.webp" width="140" height="145" alt="" draggable="false">
    </span>
-   <span class="season"><span class="garland"></span></span>
+   <span class="season"><span class="garland"></span><img class="mound" alt="" draggable="false"></span>
   </span>
  </span>
 </button>
-<button id="minimize" title="Hide mailbox" aria-label="Hide mailbox" aria-controls="mailbox">
- <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-</button>
+<button id="minimize" class="round" aria-label="Hide the mailbox" aria-controls="mailbox"><span class="lg-plate" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 </div>
-<button id="restore" title="Show mailbox" aria-label="Show mailbox" aria-controls="mailbox" hidden>
- <svg viewBox="0 0 24 24"><path d="M3 18V9a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v9H3Zm4-13a4 4 0 0 1 4 4v9M6 10h2M12 18v3"/></svg>
- <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
-</button>
+<button id="restore" class="round" aria-label="Show the mailbox" aria-controls="mailbox" hidden><span class="lg-plate" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8Z"/><polyline points="15,9 18,9 18,11"/><path d="M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"/><line x1="6" x2="7" y1="10" y2="10"/></svg></button>
 <div id="desk" hidden role="dialog" aria-modal="true" aria-label="A holiday letter from Dana Putra">
 
- <div class="tools">
-   <button id="sound" aria-label="Sound" aria-pressed="false" title="Turn sound on">
-<svg class="lucide lucide-volume-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><line x1="22" x2="16" y1="9" y2="15" /><line x1="16" x2="22" y1="9" y2="15" /></svg>
-
-<svg class="lucide lucide-volume-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg>
-</button>
-   <button id="exit" aria-label="Close and view the portfolio" title="View the portfolio">
-<svg class="lucide lucide-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
-</button>
- </div>
+ <button id="exit" class="round" aria-label="Put the letter back"><span class="lg-plate" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
  <div class="stage">
   <div class="object">
     <div class="perspective"><button id="envelope" aria-label="Open the letter">
@@ -111,16 +97,14 @@ export const markup = `<div id="surface" data-scene="profile" lang="en" dir="ltr
      </span>
     </button></div>
   </div>
-  <div class="actions"><button id="cue">Press the seal to open</button>
- <button id="flip">
-<svg class="lucide lucide-rotate-3d" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" /><path d="m15.194 13.707 3.814 1.86-1.86 3.814" /><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" /></svg>
-<span>Turn over</span></button></div>
+  <div class="actions">
+   <button id="cue" class="pill"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></svg><span class="label">Press the seal to open</span></button>
+   <button id="flip" class="pill"><span class="lg-plate" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"/><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"/></svg><span class="label">Turn over</span></button>
+  </div>
  </div>
 </div>
 <dialog aria-labelledby="greeting">
- <button id="close" aria-label="Close letter" autofocus>
-<svg class="lucide lucide-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
-</button>
+ <button id="close" class="round" aria-label="Close the letter" autofocus><span class="lg-plate" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
  <div class="scroll"><article tabindex="0">
  <section class="panel first"><div class="recto stock"><div class="dateline"></div><h2 id="greeting"></h2></div><div class="verso stock" aria-hidden="true"></div></section>
  <section class="panel middle"><div class="recto stock"></div><div class="verso stock" aria-hidden="true"></div></section>

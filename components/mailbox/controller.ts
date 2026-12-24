@@ -1,7 +1,6 @@
 import type { Letter } from "@/lib/mailbox";
 import { hangGarlands } from "./garland";
 import { boxPicture, picture } from "./pictures";
-import { createRustle } from "./rustle";
 
 /** Where the letter is: in the box ("profile", the page is free), flying out, on the desk, being opened, being read,
  *  being folded, flying back. */
@@ -44,7 +43,7 @@ export function start({
 }: {
   root: ShadowRoot;
   letter: Letter;
-  lockPage: (lock: boolean) => void;
+  lockPage: (hold: "none" | "rest" | "inert") => void;
   signal: AbortSignal;
 }) {
   const $ = <T extends Element = HTMLElement>(selector: string) => {
@@ -53,6 +52,7 @@ export function start({
     return el;
   };
 
+  const host = root.host as HTMLElement;
   const surface = $("#surface");
   const dock = $("#mailDock");
   const mailbox = $<HTMLButtonElement>("#mailbox");
@@ -68,8 +68,7 @@ export function start({
   const turn = $(".turn");
   const cue = $<HTMLButtonElement>("#cue");
   const flip = $<HTMLButtonElement>("#flip");
-  const flipLabel = $("#flip span");
-  const sound = $<HTMLButtonElement>("#sound");
+  const flipLabel = $("#flip .label");
   const insert = $(".insert");
   const dialog = $<HTMLDialogElement>("dialog");
   const scrollArea = $(".scroll");
@@ -88,10 +87,10 @@ export function start({
   let read = recall(() => localStorage, readKey);
   let front = false; // the stamp side is up
   let spin = 0;
+  let tucked = recall(() => sessionStorage, tuckedKey);
   let closeRequested = false; // Escape or the cross during a movement: carried out when it ends
   let timers: number[] = [];
   let animations: Animation[] = [];
-  const paper = createRustle();
 
   // ---- the letter's text
 
@@ -120,6 +119,7 @@ export function start({
   // ---- the box
 
   $<HTMLImageElement>(".box").src = boxPicture(mail);
+  $<HTMLImageElement>(".mound").src = picture("snow-mound");
   if (mail.theme === "christmas") hangGarlands($(".garland"));
   for (let i = 0; i < 14; i++) {
     // the thickness of the door: its rolled edge
@@ -129,12 +129,22 @@ export function start({
     door.insertBefore(edge, door.querySelector(".door"));
   }
 
-  /** Draws the envelope unseen while the pointer is on the box, so the graphics card has prepared it when it flies: the
-   *  very first opening is the one people see. */
+  /** Draws the box at the size it will grow to, and shows it as small as it is. */
+  function grow(on: boolean) {
+    if (on) {
+      const { width } = flight();
+      post.style.setProperty("--big", `${width}px`);
+      post.style.setProperty("--small", String(dock.offsetWidth / width));
+    }
+    mailbox.classList.toggle("grown", on);
+  }
+  /** Draws all that is about to move while the pointer is on the box: the box at its full size, and unseen the veil and
+   *  the envelope. So the graphics card is ready when it is pressed; the very first opening is the one people see. */
   function rehearse(on: boolean) {
     if (scene !== "profile") return;
     desk.classList.toggle("rehearsing", on);
     desk.hidden = !on;
+    grow(on && !reduce.matches);
   }
   /** The envelope and the letter load when a visitor reaches for the mailbox; the door takes 1.6 s to give them out. */
   let warmed = false;
@@ -194,7 +204,7 @@ export function start({
   function setScene(next: Scene) {
     const home = next === "profile";
     surface.dataset.scene = scene = next;
-    lockPage(!home);
+    lockPage(home ? "none" : next === "dispatch" ? "rest" : "inert");
     mailbox.tabIndex = minimize.tabIndex = home ? 0 : -1;
     mailbox.setAttribute("aria-hidden", String(!home));
     mailbox.setAttribute("aria-expanded", String(!home));
@@ -202,25 +212,37 @@ export function start({
     labels();
   }
 
-  // ---- the dock: hidden by its owner's choice, or out of the way on a narrow page
+  // ---- where the box stands: in the corner, put away by the visitor, or on the page itself where that is narrow
 
-  function tuck(hidden: boolean, focus = true) {
-    dock.classList.toggle("tucked", hidden);
-    dock.inert = hidden;
-    restore.hidden = !hidden;
-    restore.classList.toggle("fresh", !read);
-    if (!focus) return;
-    (hidden ? restore : mailbox).focus({ preventScroll: true });
-    remember(() => sessionStorage, tuckedKey, hidden);
-  }
-  /** Beside the column there is room for the box. On a narrow page it would stand on the content, so it is there where
-   *  nothing is under it: when the site opens (the home page, over the logo wall) and under the footer of every page. */
   function settle() {
     if (scene !== "profile") return;
-    const bottom = document.documentElement.scrollHeight - innerHeight - scrollY < 28;
-    const opening = location.pathname === "/" && scrollY < 24;
-    surface.classList.toggle("landed", bottom);
-    surface.classList.toggle("away", narrow.matches && !bottom && !opening);
+    const standing = narrow.matches;
+    const put = tucked && !standing;
+    host.toggleAttribute("data-standing", standing);
+    dock.classList.toggle("tucked", put);
+    dock.inert = put;
+    restore.hidden = !put;
+    restore.classList.toggle("fresh", !read);
+    dock.hidden = false;
+    dock.style.left = dock.style.top = "";
+    if (standing) stand();
+  }
+  /** On the line of the signature at the top of the home page, or under the footer of any other page; at the right of
+   *  the column. */
+  function stand() {
+    const signature = document.querySelector(".intro h1");
+    const footer = document.querySelector("main footer")?.getBoundingClientRect();
+    dock.hidden = !footer;
+    if (!footer) return;
+    const foot = signature?.getBoundingClientRect().bottom ?? footer.bottom + 80;
+    dock.style.left = `${footer.right + scrollX - dock.offsetWidth}px`;
+    dock.style.top = `${foot + scrollY - dock.offsetHeight}px`;
+  }
+  function tuck(hidden: boolean) {
+    tucked = hidden;
+    settle();
+    (hidden ? restore : mailbox).focus({ preventScroll: true });
+    remember(() => sessionStorage, tuckedKey, hidden);
   }
 
   /** The garland lives while the page lies still: moving, it costs a scroll some of its frames, and after half a minute
@@ -295,12 +317,15 @@ export function start({
     const box = mailbox.getBoundingClientRect();
     const width = Math.min(392, (box.right - 10) * 0.7, innerHeight * 0.85);
     const unit = width / 900; // the photo's own pixels
+    // grown from its lower right corner, the box needs this much room above it and must stand on the screen
+    const bottom = Math.min(innerHeight, Math.max(box.bottom, width * 0.76 + 8));
     return {
       width,
-      zoom: `scale(${width / box.width})`,
+      rest: `scale(${box.width / width})`,
+      zoom: `translateY(${bottom - box.bottom}px)`,
       scale: (397.28689 * unit) / from.width,
       dx: box.right - width + 77.5 * unit - from.left - from.width / 2,
-      dy: box.bottom - 147 * unit - from.top - from.height / 2,
+      dy: bottom - 147 * unit - from.top - from.height / 2,
     };
   }
   type Flight = ReturnType<typeof flight>;
@@ -340,14 +365,15 @@ export function start({
     setScene("dispatch");
     mailbox.classList.add("delivering");
     const path = flight();
-    motion(post, [{ transform: "scale(1)" }, { transform: path.zoom }], 490);
+    grow(true);
+    motion(post, [{ transform: path.rest }, { transform: `${path.zoom} scale(1)` }], 490);
     slideSeal(false, 145);
     hingeDoor(false, 530);
     after(1070, () => parcel.classList.add("fore"));
     slideParcel(false, 1150);
     motion(parcel, [{ opacity: 1 }, { opacity: 0 }], 50, 1665);
     fly(path, false, 1640, 850);
-    motion(".tools", [{ opacity: 0 }, { opacity: 1 }], 255, 2220);
+    motion("#exit", [{ opacity: 0 }, { opacity: 1 }], 255, 2220);
     motion(".actions", [{ opacity: 0 }, { opacity: 1 }], 240, 2250);
     motion(mailbox, [{ opacity: 1 }, { opacity: 0 }], 330, 1850);
     after(2500, () => {
@@ -371,7 +397,12 @@ export function start({
     mailbox.classList.add("delivering");
     parcel.classList.add("fore");
     motion(mailbox, [{ opacity: 0 }, { opacity: 1 }], 290);
-    motion(post, [{ transform: path.zoom }, { transform: "scale(1)" }], 415, handoff + 1060);
+    motion(
+      post,
+      [{ transform: `${path.zoom} scale(1)` }, { transform: path.rest }],
+      415,
+      handoff + 1060,
+    );
     hingeDoor(true, handoff + 450);
     slideSeal(true, handoff + 955);
     fly(path, true, 0, 785);
@@ -382,6 +413,7 @@ export function start({
       clean();
       setScene("profile");
       desk.hidden = true;
+      settle();
       (dock.inert ? restore : mailbox).focus({ preventScroll: true });
     });
   }
@@ -394,7 +426,7 @@ export function start({
     resetTilt();
     setScene("return");
     motion(".actions", [{ opacity: 1 }, { opacity: 0 }], 130);
-    motion(".tools", [{ opacity: 1 }, { opacity: 0 }], 130);
+    motion("#exit", [{ opacity: 1 }, { opacity: 0 }], 130);
     returnToBox();
   }
   function requestReturn() {
@@ -416,7 +448,6 @@ export function start({
     spin += direction * 180;
     resetTilt();
     labels();
-    paper.rustle(0.68, 1970, 0.15);
     if (!reduce.matches) {
       object.animate(
         [{ translate: "0 0" }, { translate: "0 -24px", offset: 0.43 }, { translate: "0 0" }],
@@ -518,7 +549,6 @@ export function start({
     if (front) return rotate();
     resetTilt();
     setScene("opening");
-    paper.rustle(0.14, 790, 0.24);
     const spot = pocket();
     motion(
       ".seal",
@@ -549,8 +579,6 @@ export function start({
       680,
       "cubic-bezier(.45,.03,.25,1)",
     );
-    after(265, () => paper.rustle(0.63, 2660, 0.17));
-    after(715, () => paper.rustle(0.75, 1910, 0.17));
     after(1275, () => {
       if (scene !== "opening") return;
       unfold();
@@ -675,10 +703,11 @@ export function start({
     sheet.style.setProperty("--shade", "0");
     after(405, () => {
       setScene("reading");
-      sheet.style.setProperty("--shade", "1");
-      paper.rustle(0.56, 3100, 0.095);
     });
-    after(885, () => sheet.classList.add("signing"));
+    after(885, () => {
+      sheet.style.setProperty("--shade", "1"); // not before the last fold is down: it would frame an empty place
+      sheet.classList.add("signing");
+    });
   }
   function closeLetter() {
     if (scene === "closing" || !dialog.open) return;
@@ -763,12 +792,11 @@ export function start({
       2105,
       "ease-in-out",
     );
-    after(245, () => paper.rustle(0.5, 2400, 0.1));
-    after(1180, () => paper.rustle(0.47, 1700, 0.14));
-    after(1700, () => paper.rustle(0.38, 2050, 0.09));
     after(2410, () => {
       if (scene !== "closing") return;
       dialog.close();
+      animations.forEach((a) => a.cancel()); // everything is back where it started
+      animations = [];
       desk.classList.add("resealed");
       setScene("return");
       returnToBox();
@@ -777,6 +805,7 @@ export function start({
   /** Everything back to rest, without a transition. */
   function clean() {
     clear();
+    grow(false);
     closeRequested = false;
     front = false;
     spin = 0;
@@ -794,7 +823,10 @@ export function start({
 
   // ---- controls
 
-  mailbox.onclick = dispatch;
+  mailbox.onclick = (e) => {
+    surface.classList.toggle("keys", !e.detail);
+    dispatch();
+  };
   mailbox.onpointerenter = () => {
     warm();
     enliven();
@@ -806,12 +838,28 @@ export function start({
   restore.onclick = () => tuck(false);
   cue.onclick = open;
   flip.onclick = () => rotate();
-  sound.onclick = async () => {
-    const on = await paper.toggle();
-    sound.setAttribute("aria-pressed", String(on));
-    sound.title = on ? "Turn sound off" : "Turn sound on";
-    paper.rustle(0.28, 2900, 0.09);
+  // the glass pill that names every link of the site under the mouse (cursor-label.tsx) names these three as well; it
+  // listens on the document, where all that happens in here looks like the host
+  const name = (text = "", e?: PointerEvent) => {
+    if (text) host.dataset.cursorText = text;
+    host.dispatchEvent(
+      new PointerEvent(text ? "pointerover" : "pointerout", {
+        bubbles: true,
+        pointerType: e?.pointerType,
+        clientX: e?.clientX,
+        clientY: e?.clientY,
+      }),
+    );
+    if (!text) delete host.dataset.cursorText;
   };
+  for (const [button, text] of [
+    [mailbox, "Open the letter"],
+    [minimize, "Hide the mailbox"],
+    [restore, "Show the mailbox"],
+  ] as const) {
+    button.addEventListener("pointerenter", (e) => name(text, e));
+    for (const end of ["pointerleave", "click"]) button.addEventListener(end, () => name());
+  }
   $("#exit").onclick = requestReturn;
   $("#close").onclick = closeLetter;
   desk.onclick = (e) => {
@@ -829,10 +877,14 @@ export function start({
     (e) => {
       if (dialog.open || e.defaultPrevented) return;
       if (scene === "profile") {
-        if (e.key === "Escape" && !dock.inert && dock.contains(root.activeElement)) tuck(true);
+        if (e.key === "Escape" && !narrow.matches && dock.contains(root.activeElement)) tuck(true);
         return;
       }
       const arrow = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+      if (e.key === "Tab") {
+        surface.classList.add("keys");
+        if (scene === "dispatch") e.preventDefault(); // the page behind is not inert yet
+      }
       if (e.key !== "Escape" && !arrow) return;
       e.preventDefault();
       e.stopPropagation(); // the page's own arrow keys (slides, stories) stay quiet
@@ -842,14 +894,7 @@ export function start({
     },
     { signal, capture: true },
   );
-  addEventListener(
-    "scroll",
-    () => {
-      hush();
-      settle();
-    },
-    { passive: true, signal },
-  );
+  addEventListener("scroll", hush, { passive: true, signal });
   narrow.addEventListener("change", settle, { signal });
   const resized = new ResizeObserver(fitPaper);
   resized.observe(scrollArea);
@@ -857,10 +902,6 @@ export function start({
   turned.observe(document.body);
 
   desk.inert = true;
-  tuck(
-    recall(() => sessionStorage, tuckedKey),
-    false,
-  );
   settle();
   enliven();
   labels();
@@ -870,6 +911,5 @@ export function start({
     turned.disconnect();
     clearTimeout(calm);
     clean();
-    paper.close();
   };
 }

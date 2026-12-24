@@ -38,7 +38,7 @@ export function MarqueeDrive() {
     const mouse = matchMedia("(hover: hover) and (pointer: fine)");
     const wantsStop = () =>
       held ||
-      !!marquee.closest("[inert]") || // a letter from the mailbox is open over the page
+      !!document.querySelector("dana-mailbox[data-open]") || // a letter from the mailbox is open over the page
       (mouse.matches && marquee.matches(":hover")) ||
       marquee.matches(":focus-visible, :has(:focus-visible)");
 
