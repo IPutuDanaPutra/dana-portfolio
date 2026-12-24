@@ -1059,11 +1059,6 @@
   }
 }
 
-/* the footer's gray is #9a9a9a on the home page (owner's pick); here it takes the page's secondary ink for contrast */
-.cs footer {
-  color: var(--color-ink-soft);
-}
-
 /* phones */
 @media (max-width: 600px) {
   .cs-board {

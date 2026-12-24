@@ -20,7 +20,7 @@ to use it again, and what already cost us time. Keep it in step with the code (s
 - Page width: every page's content is the home page's 644px column (`main` 692px with 24px side padding): project
   pages, /work, case studies and slide decks, figures and the deck viewer included. Nothing breaks out of it.
 - Colors: ink `#161616`, `--color-ink-soft` `#5c5c5c` for secondary text (contrast 6:1), `--color-ink-faint`
-  `#9a9a9a` only where the owner chose it (home rows; fails 4.5:1, a known accepted finding), `--color-rule`
+  `#6e6e6e` for descriptions, small lines and the footer (5.1:1; was `#9a9a9a`, 2.8:1, until 2026-12-24), `--color-rule`
   hairlines, `--color-link` Apple blue `#0066cc`.
 - Assets are self-hosted under `public/assets/`, with descriptive names (`<subject>-<width>.avif|webp`), AVIF +
   WebP, explicit `width`/`height`, `loading="lazy"` below the fold, one eager high-priority image at most.

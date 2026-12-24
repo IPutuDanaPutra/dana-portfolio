@@ -38,7 +38,7 @@
   line-height: calc(var(--spacing) * 4);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
-  color: #0a8a3f; /* 4.5:1 on white; the brand green #00ba4a is only 2.4:1 */
+  color: #0a863d; /* 4.7:1 on white; the brand green #00ba4a is only 2.4:1 */
 }
 .sp-step {
   margin: calc(var(--spacing) * 1) 0 0;

@@ -2,7 +2,7 @@
 // "Measuring"). Node 22+ (global WebSocket and fetch). macOS Chrome by default; set CHROME for another path.
 // Leftover Chromes make the machine slow and every number noisy: `pkill -f "user-data-dir=.*prof-"`.
 import { spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 
 export const BASE = process.env.BASE ?? "http://localhost:3000";
@@ -62,6 +62,7 @@ export async function launch({ width = 1280, height = 900, dpr = 2, mobile = fal
     try {
       ws.close();
     } catch {}
+    proc.once("exit", () => rmSync(dir, { recursive: true, force: true, maxRetries: 5 })); // 20 to 50 MB each: they once filled the disk
     proc.kill();
   };
   return { send, ev, shot, metrics, mouse, close, listeners };
