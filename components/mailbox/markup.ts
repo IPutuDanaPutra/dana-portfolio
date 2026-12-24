@@ -2,6 +2,13 @@
  *  `data-src` pictures load when a visitor reaches for the mailbox. Icons: Lucide (see LICENSE). */
 export const markup = `<div id="surface" data-scene="profile" lang="en" dir="ltr">
 <div class="veil"></div>
+<div id="wall"><canvas class="fall" aria-hidden="true"></canvas>
+<div id="carriage"><span class="halo"></span><div id="assembly">
+<div class="carriage-base" aria-hidden="true">
+ <span class="wall-plate"><i></i><i></i><img class="drift" alt="" draggable="false"></span>
+ <span class="piston"><i></i><span class="rime"></span></span>
+ <span class="channel"><i></i><img class="ice" alt="" draggable="false"></span>
+</div>
 <div id="mailDock">
 <button id="mailbox" aria-controls="desk" aria-expanded="false" aria-label="Open mailbox">
  <span class="mail-art" aria-hidden="true">
@@ -65,13 +72,14 @@ export const markup = `<div id="surface" data-scene="profile" lang="en" dir="ltr
     <span class="pin"></span>
     <img class="clasp" src="/assets/mailbox/roof-seal.webp" width="140" height="145" alt="" draggable="false">
    </span>
-   <span class="season"><span class="garland"></span><img class="mound" alt="" draggable="false"></span>
+   <span class="season"><span class="garland"></span></span>
   </span>
  </span>
 </button>
-<button id="minimize" class="round" aria-label="Hide the mailbox" aria-controls="mailbox"><span class="lg-plate" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 </div>
-<button id="restore" class="round" aria-label="Show the mailbox" aria-controls="mailbox" hidden><span class="lg-plate" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8Z"/><polyline points="15,9 18,9 18,11"/><path d="M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"/><line x1="6" x2="7" y1="10" y2="10"/></svg></button>
+<button type="button" id="toggle" aria-label="Hide the mailbox" aria-controls="mailDock" aria-expanded="true"></button>
+</div></div>
+</div>
 <div id="desk" hidden role="dialog" aria-modal="true" aria-label="A holiday letter from Dana Putra">
 
  <button id="exit" class="round" aria-label="Put the letter back"><span class="lg-plate" aria-hidden="true"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>

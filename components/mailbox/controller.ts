@@ -1,6 +1,7 @@
 import type { Letter } from "@/lib/mailbox";
 import { hangGarlands } from "./garland";
 import { boxPicture, picture } from "./pictures";
+import { createRunner } from "./runner";
 
 /** Where the letter is: in the box ("profile", the page is free), flying out, on the desk, being opened, being read,
  *  being folded, flying back. */
@@ -56,9 +57,9 @@ export function start({
   const surface = $("#surface");
   const dock = $("#mailDock");
   const mailbox = $<HTMLButtonElement>("#mailbox");
-  const minimize = $<HTMLButtonElement>("#minimize");
-  const restore = $<HTMLButtonElement>("#restore");
-  const post = $(".post");
+  const carriage = $("#carriage");
+  const assembly = $("#assembly");
+  const toggle = $<HTMLButtonElement>("#toggle");
   const parcel = $<SVGElement>(".parcel");
   const door = $(".lid");
   const desk = $("#desk");
@@ -87,7 +88,6 @@ export function start({
   let read = recall(() => localStorage, readKey);
   let front = false; // the stamp side is up
   let spin = 0;
-  let tucked = recall(() => sessionStorage, tuckedKey);
   let closeRequested = false; // Escape or the cross during a movement: carried out when it ends
   let timers: number[] = [];
   let animations: Animation[] = [];
@@ -119,8 +119,13 @@ export function start({
   // ---- the box
 
   $<HTMLImageElement>(".box").src = boxPicture(mail);
-  $<HTMLImageElement>(".mound").src = picture("snow-mound");
-  if (mail.theme === "christmas") hangGarlands($(".garland"));
+  const snowy = mail.theme === "christmas";
+  $("#wall").classList.toggle("plain", !snowy);
+  if (snowy) {
+    for (const piece of ["ice", "drift"])
+      $<HTMLImageElement>(`.${piece}`).src = picture(`bracket-${piece}`);
+  }
+  if (snowy) hangGarlands($(".garland"));
   for (let i = 0; i < 14; i++) {
     // the thickness of the door: its rolled edge
     const edge = document.createElement("span");
@@ -129,19 +134,27 @@ export function start({
     door.insertBefore(edge, door.querySelector(".door"));
   }
 
-  /** Draws the box at the size it will grow to, and shows it as small as it is. */
+  /** Draws the bracket and the box at the size they will grow to, and shows them as small as they are. */
   function grow(on: boolean) {
-    if (on) {
-      const { width } = flight();
-      post.style.setProperty("--big", `${width}px`);
-      post.style.setProperty("--small", String(dock.offsetWidth / width));
-    }
-    mailbox.classList.toggle("grown", on);
+    const { size, margin, thick } = runner.dimensions;
+    const times = on ? flight().width / size : 1;
+    for (const [name, value] of Object.entries({
+      "--big": size * times,
+      "--big-reach": margin * times,
+      "--big-thick": thick * times,
+      // the point it grows from, on the screen's edge at the height of the rail, stays where it is
+      "--big-left": (size + margin) * (1 - times),
+      "--big-top": ((size * 2) / 3) * 0.8 * (1 - times),
+    }))
+      assembly.style.setProperty(name, `${value}px`);
+    assembly.style.setProperty("--small", String(1 / times));
+    carriage.classList.toggle("grown", on);
+    runner.grow(times);
   }
   /** Draws all that is about to move while the pointer is on the box: the box at its full size, and unseen the veil and
    *  the envelope. So the graphics card is ready when it is pressed; the very first opening is the one people see. */
   function rehearse(on: boolean) {
-    if (scene !== "profile") return;
+    if (scene !== "profile" || (on && !runner.ready)) return;
     desk.classList.toggle("rehearsing", on);
     desk.hidden = !on;
     grow(on && !reduce.matches);
@@ -205,56 +218,100 @@ export function start({
     const home = next === "profile";
     surface.dataset.scene = scene = next;
     lockPage(home ? "none" : next === "dispatch" ? "rest" : "inert");
-    mailbox.tabIndex = minimize.tabIndex = home ? 0 : -1;
+    mailbox.tabIndex = toggle.tabIndex = home ? 0 : -1;
+    toggle.inert = !home;
     mailbox.setAttribute("aria-hidden", String(!home));
     mailbox.setAttribute("aria-expanded", String(!home));
     desk.inert = next !== "desk";
     labels();
   }
 
-  // ---- where the box stands: in the corner, put away by the visitor, or on the page itself where that is narrow
+  // ---- the box on its rail: out, or put away so that only its door looks out
 
+  const runner = createRunner({ find: $, reduce, narrow, snowy, signal });
+  let away = recall(() => sessionStorage, tuckedKey); // the visitor's choice, for the tab
+  let called = false; // a narrow page: the visitor brought it out, over the content, until the page moves on
+  let pivot = scrollY;
+
+  function show(out: boolean, how?: Parameters<typeof runner.to>[1]) {
+    if (!out) rehearse(false);
+    dock.inert = !out;
+    carriage.classList.toggle("parked", !out);
+    toggle.setAttribute("aria-label", out ? "Hide the mailbox" : "Show the mailbox");
+    toggle.setAttribute("aria-expanded", String(out));
+    runner.to(out ? 0 : 1, how);
+  }
+  /** Beside the column there is room for the box. On a narrow page it would stand on the content (nothing on this site
+   *  may), so there it is out only where nothing is under it, below the footer, or when it is called. */
   function settle() {
-    if (scene !== "profile") return;
-    const standing = narrow.matches;
-    const put = tucked && !standing;
-    host.toggleAttribute("data-standing", standing);
-    dock.classList.toggle("tucked", put);
-    dock.inert = put;
-    restore.hidden = !put;
-    restore.classList.toggle("fresh", !read);
-    dock.hidden = false;
-    dock.style.left = dock.style.top = "";
-    if (standing) stand();
+    if (scene !== "profile" || grip) return;
+    const landed =
+      narrow.matches && document.documentElement.scrollHeight - innerHeight - scrollY < 28;
+    surface.classList.toggle("landed", landed);
+    if (Math.abs(scrollY - pivot) > 14) {
+      pivot = scrollY;
+      called = false;
+    }
+    const out = !away && (!narrow.matches || landed || called);
+    if (out === dock.inert) show(out);
   }
-  /** On the line of the signature at the top of the home page, or under the footer of any other page; at the right of
-   *  the column. */
-  function stand() {
-    const signature = document.querySelector(".intro h1");
-    const footer = document.querySelector("main footer")?.getBoundingClientRect();
-    dock.hidden = !footer;
-    if (!footer) return;
-    const foot = signature?.getBoundingClientRect().bottom ?? footer.bottom + 80;
-    dock.style.left = `${footer.right + scrollX - dock.offsetWidth}px`;
-    dock.style.top = `${foot + scrollY - dock.offsetHeight}px`;
+  function put(aside: boolean) {
+    away = aside;
+    called = !aside;
+    pivot = scrollY;
+    remember(() => sessionStorage, tuckedKey, aside);
+    show(!aside);
+    (aside ? toggle : mailbox).focus({ preventScroll: true });
   }
-  function tuck(hidden: boolean) {
-    tucked = hidden;
-    settle();
-    (hidden ? restore : mailbox).focus({ preventScroll: true });
-    remember(() => sessionStorage, tuckedKey, hidden);
+
+  // the box, or its bracket, can be pushed along the rail
+  let grip: { id: number; x: number; from: number; moved: boolean } | undefined;
+  let pushed = false; // the click that ends a push does not open the letter
+  for (const handle of [toggle, mailbox]) {
+    handle.addEventListener("pointerdown", (e) => {
+      if (scene !== "profile" || !e.isPrimary || e.button !== 0 || grip) return;
+      pushed = false;
+      grip = { id: e.pointerId, x: e.clientX, from: runner.travel, moved: false };
+      handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener("pointermove", (e) => {
+      if (grip?.id !== e.pointerId) return;
+      const dx = e.clientX - grip.x;
+      if (!grip.moved && Math.abs(dx) < 5) return;
+      if (!grip.moved) {
+        rehearse(false);
+        name();
+      }
+      grip.moved = true;
+      runner.to(Math.max(0, Math.min(1, grip.from + dx / runner.way)), { byHand: true });
+    });
+    const release = (e: PointerEvent) => {
+      if (grip?.id !== e.pointerId) return;
+      const { x, from, moved } = grip;
+      grip = undefined;
+      if (!moved) return;
+      pushed = true;
+      if (e.type !== "pointerup") return show(!dock.inert);
+      const dx = e.clientX - x;
+      const aside = Math.abs(dx) > runner.way * 0.28 ? dx > 0 : from + dx / runner.way > 0.5;
+      if (aside === dock.inert) show(!aside);
+      else put(aside);
+    };
+    handle.addEventListener("pointerup", release);
+    handle.addEventListener("pointercancel", release);
+    handle.addEventListener("lostpointercapture", release);
   }
 
   /** The garland lives while the page lies still: moving, it costs a scroll some of its frames, and after half a minute
    *  without a scroll it would only drain a battery. A mouse over the box wakes it. */
   let calm = 0;
   function enliven() {
-    dock.classList.remove("still");
+    carriage.classList.remove("still");
     clearTimeout(calm);
-    calm = window.setTimeout(() => dock.classList.add("still"), 30_000);
+    calm = window.setTimeout(() => carriage.classList.add("still"), 30_000);
   }
   function hush() {
-    dock.classList.add("still");
+    carriage.classList.add("still");
     clearTimeout(calm);
     calm = window.setTimeout(enliven, 160);
   }
@@ -315,17 +372,26 @@ export function start({
   function flight() {
     const from = stage.getBoundingClientRect();
     const box = mailbox.getBoundingClientRect();
-    const width = Math.min(392, (box.right - 10) * 0.7, innerHeight * 0.85);
+    const edge = document.documentElement.clientWidth;
+    const gap = edge - box.right; // the bracket between the box and the edge of the screen
+    const rail = box.bottom - 0.2 * box.height;
+    // room for the opened door on the left, for the raised seal above and the folded door below
+    const width = Math.min(
+      382,
+      (edge - 12) / (1.39 + gap / box.width),
+      (innerHeight - 16) / 0.93,
+      (rail - 8) / 0.65,
+    );
+    const times = width / box.width;
     const unit = width / 900; // the photo's own pixels
-    // grown from its lower right corner, the box needs this much room above it and must stand on the screen
-    const bottom = Math.min(innerHeight, Math.max(box.bottom, width * 0.76 + 8));
+    const lift = Math.max(0, rail + width * 0.28 + 6 - innerHeight);
     return {
       width,
-      rest: `scale(${box.width / width})`,
-      zoom: `translateY(${bottom - box.bottom}px)`,
+      rest: `scale(${1 / times})`,
+      zoom: `translateY(${-lift}px)`,
       scale: (397.28689 * unit) / from.width,
-      dx: box.right - width + 77.5 * unit - from.left - from.width / 2,
-      dy: bottom - 147 * unit - from.top - from.height / 2,
+      dx: edge - gap * times - width + 77.5 * unit - from.left - from.width / 2,
+      dy: rail - lift - 27 * unit - from.top - from.height / 2,
     };
   }
   type Flight = ReturnType<typeof flight>;
@@ -360,13 +426,14 @@ export function start({
     enliven();
     desk.classList.remove("rehearsing");
     desk.hidden = false;
-    dock.getAnimations().forEach((a) => a.finish());
+    grip = undefined;
+    runner.to(0, { instant: true });
     mailbox.blur();
     setScene("dispatch");
     mailbox.classList.add("delivering");
     const path = flight();
     grow(true);
-    motion(post, [{ transform: path.rest }, { transform: `${path.zoom} scale(1)` }], 490);
+    motion(assembly, [{ transform: path.rest }, { transform: `${path.zoom} scale(1)` }], 490);
     slideSeal(false, 145);
     hingeDoor(false, 530);
     after(1070, () => parcel.classList.add("fore"));
@@ -375,7 +442,7 @@ export function start({
     fly(path, false, 1640, 850);
     motion("#exit", [{ opacity: 0 }, { opacity: 1 }], 255, 2220);
     motion(".actions", [{ opacity: 0 }, { opacity: 1 }], 240, 2250);
-    motion(mailbox, [{ opacity: 1 }, { opacity: 0 }], 330, 1850);
+    motion(assembly, [{ opacity: 1 }, { opacity: 0 }], 330, 1850);
     after(2500, () => {
       if (scene !== "dispatch") return;
       setScene("desk");
@@ -392,13 +459,14 @@ export function start({
   // ---- back into the box
 
   function returnToBox() {
+    grow(true); // again: the window may have changed while the letter was out
     const path = flight();
     const handoff = 750; // the envelope meets the tray
     mailbox.classList.add("delivering");
     parcel.classList.add("fore");
-    motion(mailbox, [{ opacity: 0 }, { opacity: 1 }], 290);
+    motion(assembly, [{ opacity: 0 }, { opacity: 1 }], 290);
     motion(
-      post,
+      assembly,
       [{ transform: `${path.zoom} scale(1)` }, { transform: path.rest }],
       415,
       handoff + 1060,
@@ -414,7 +482,7 @@ export function start({
       setScene("profile");
       desk.hidden = true;
       settle();
-      (dock.inert ? restore : mailbox).focus({ preventScroll: true });
+      (dock.inert ? toggle : mailbox).focus({ preventScroll: true });
     });
   }
   function putBack() {
@@ -824,6 +892,7 @@ export function start({
   // ---- controls
 
   mailbox.onclick = (e) => {
+    if (pushed && e.detail) return;
     surface.classList.toggle("keys", !e.detail);
     dispatch();
   };
@@ -834,11 +903,17 @@ export function start({
   };
   mailbox.onpointerleave = () => rehearse(false);
   mailbox.onfocus = warm;
-  minimize.onclick = () => tuck(true);
-  restore.onclick = () => tuck(false);
+  toggle.onclick = (e) => {
+    if (!(pushed && e.detail)) put(!dock.inert);
+  };
+  toggle.onkeydown = (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    put(e.key === "ArrowRight");
+  };
   cue.onclick = open;
   flip.onclick = () => rotate();
-  // the glass pill that names every link of the site under the mouse (cursor-label.tsx) names these three as well; it
+  // the glass pill that names every link of the site under the mouse (cursor-label.tsx) names these two as well; it
   // listens on the document, where all that happens in here looks like the host
   const name = (text = "", e?: PointerEvent) => {
     if (text) host.dataset.cursorText = text;
@@ -853,11 +928,10 @@ export function start({
     if (!text) delete host.dataset.cursorText;
   };
   for (const [button, text] of [
-    [mailbox, "Open the letter"],
-    [minimize, "Hide the mailbox"],
-    [restore, "Show the mailbox"],
+    [mailbox, () => "Open the letter"],
+    [toggle, () => (dock.inert ? "Show the mailbox" : "Hide the mailbox")],
   ] as const) {
-    button.addEventListener("pointerenter", (e) => name(text, e));
+    button.addEventListener("pointerenter", (e) => name(text(), e));
     for (const end of ["pointerleave", "click"]) button.addEventListener(end, () => name());
   }
   $("#exit").onclick = requestReturn;
@@ -877,7 +951,7 @@ export function start({
     (e) => {
       if (dialog.open || e.defaultPrevented) return;
       if (scene === "profile") {
-        if (e.key === "Escape" && !narrow.matches && dock.contains(root.activeElement)) tuck(true);
+        if (e.key === "Escape" && dock.contains(root.activeElement)) put(true);
         return;
       }
       const arrow = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
@@ -894,7 +968,14 @@ export function start({
     },
     { signal, capture: true },
   );
-  addEventListener("scroll", hush, { passive: true, signal });
+  addEventListener(
+    "scroll",
+    () => {
+      hush();
+      settle();
+    },
+    { passive: true, signal },
+  );
   narrow.addEventListener("change", settle, { signal });
   const resized = new ResizeObserver(fitPaper);
   resized.observe(scrollArea);
@@ -902,6 +983,7 @@ export function start({
   turned.observe(document.body);
 
   desk.inert = true;
+  show(false, { instant: true }); // it comes sliding out of the wall
   settle();
   enliven();
   labels();

@@ -10,11 +10,6 @@
   z-index: 45; /* over the page, under the pill that trails the pointer (50) */
   pointer-events: none;
 }
-/* on a narrow page the box scrolls with the page (`stand`, controller.ts) */
-:host([data-standing]) {
-  position: absolute;
-  inset: 0 auto auto 0;
-}
 #surface {
   color: var(--color-ink);
   font: 16px/normal var(--font-system);
@@ -827,49 +822,246 @@ dialog.closing .signed {
     --wash: linear-gradient(90deg, #e0dcd5, #fffef9 12%, #fff);
   }
 }
-/* Both photos and the paper use the same 900 × 600 plane. */
-#mailDock {
+/* The wall bracket and the box on its rail, the owner's design of 2026-12-24 (v6). Everything is measured in --size, the
+   width of the box; what moves is moved by runner.ts. Both photos and the paper use the same 900 x 600 plane. */
+#wall {
+  --size: clamp(122px, 11.5vw, 172px);
+  --inset: env(safe-area-inset-right, 0px);
+  --reach: calc(var(--size) * 0.119 + var(--inset));
+  --thick: clamp(5px, calc(var(--size) * 0.05), 9px);
   position: fixed;
-  right: max(env(safe-area-inset-right) + var(--spacing) * 2, 2.5vw);
-  bottom: -1px;
+  right: 0;
+  bottom: 0;
   z-index: 2;
-  width: clamp(99px, 12vw, 179px);
-  aspect-ratio: 1.5;
-  transform-origin: 62% bottom;
-  transition:
-    translate 0.42s var(--ease),
-    opacity 0.32s;
+  width: calc(var(--size) + var(--reach));
+  height: calc(
+    var(--size) * 2 / 3 + max(35px, var(--size) * 0.18) + env(safe-area-inset-bottom, 0px)
+  );
+  clip-path: inset(-110vh 0 0 -110vw);
+  pointer-events: none;
+  animation: appear 0.4s both;
 }
-/* A narrow page has no room beside its column, so there the box is a thing on the page: it stands in a mound of snow at
-   the right of the home page's header or under the footer, and scrolls away with it. */
-:host([data-standing]) #mailDock {
+#carriage,
+#assembly,
+#mailDock,
+.carriage-base {
   position: absolute;
-  right: auto;
-  bottom: auto;
-  width: calc(var(--spacing) * 24);
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: calc(var(--size) * 2 / 3);
 }
-.mound {
-  display: none;
-  position: absolute;
-  left: 50%;
-  bottom: -7%;
-  width: 46%;
-  translate: -50% 0;
+#assembly {
+  transform-origin: calc(100% + var(--reach)) 80%;
 }
-:host([data-standing]) .mound {
-  display: block;
-}
-:host([data-standing]) .post::before {
+/* the rail's inner runner and its pads, directly under the box */
+#mailDock::before {
   content: "";
   position: absolute;
-  left: 18%;
-  bottom: -9%;
-  width: 64%;
-  height: 9%;
-  background: radial-gradient(closest-side, rgb(22 22 22 / 0.16), transparent);
+  top: 77.2%;
+  left: 12%;
+  width: 82%;
+  height: 3.6%;
+  border-radius: 1px;
+  background: linear-gradient(#101114 0 29%, #787d82 32%, #474a4d 55%, #171719 78%);
+  pointer-events: none;
 }
-:host([data-standing]) .mail-art {
-  animation-name: appear;
+#surface:not([data-scene="profile"]) #mailDock {
+  z-index: 4;
+}
+.carriage-base {
+  width: calc(100% + var(--reach));
+  clip-path: inset(-40% 0 -50% -22%);
+}
+.wall-plate,
+.piston,
+.channel {
+  display: block;
+  position: absolute;
+  background: linear-gradient(#a4a8b0 1%, #52555b 14%, #313439 48%, #25272d 76%, #0e1014 83%);
+  box-shadow: inset 0 0 0 0.55px #111419;
+}
+.wall-plate {
+  right: -1px;
+  top: 66%;
+  width: calc(1.25 * var(--thick));
+  height: 49%;
+  border-radius: 11% 0 0 10%;
+  background: linear-gradient(90deg, #1a1b1e, #656a70 20%, #2a2d32 61%, #16171a 68%, #26282e);
+}
+.wall-plate i,
+.piston::before,
+.piston::after,
+.channel::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: calc(var(--thick) * 0.48);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #101116 20%, transparent 23%),
+    linear-gradient(145deg, #fff, #818890 49%, #33343b 52%, #bfbdc0);
+  box-shadow: 0 0.3px 0.5px 0.5px #111214;
+}
+.wall-plate i {
+  top: 10%;
+  left: 21%;
+}
+.wall-plate i + i {
+  top: 83%;
+}
+.piston {
+  top: calc(80% + var(--size) * 0.155);
+  right: calc(var(--thick) * 0.75);
+  height: calc(0.74 * var(--thick));
+  border-radius: 1px;
+  background: linear-gradient(#464b50, #f3f4f9 22%, #a5abb0 38%, #414449 59%, #696b72 78%, #101115);
+  transform-origin: 100% 50%;
+}
+.piston i {
+  position: absolute;
+  right: -2%;
+  top: -14%;
+  width: 68%;
+  height: 128%;
+  border-left: calc(0.32 * var(--thick)) solid #202328;
+  border-radius: 1px;
+  background: linear-gradient(#191b1f, #888c92 14%, #51545a 28%, #292c31 75%, #0c0d0e 81%);
+}
+.piston::before,
+.piston::after {
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  box-shadow: 0 0 0 calc(0.24 * var(--thick)) #21242a;
+}
+.piston::after {
+  left: 100%;
+}
+.channel {
+  top: 79%;
+  left: calc(var(--size) * 0.17);
+  width: calc(var(--size) * 0.95);
+  height: var(--thick);
+  border-top: 0.6px solid #15171a;
+  border-radius: calc(0.42 * var(--thick)) 0 0 calc(0.42 * var(--thick));
+}
+.channel::before {
+  top: 18%;
+  left: 6%;
+}
+.channel i {
+  position: absolute;
+  top: 18%;
+  left: 10%;
+  right: 0;
+  height: 41%;
+  border-radius: 1px;
+  background: linear-gradient(#16181b, #80848c 30%, #3f4247);
+}
+/* winter: ice under the rail, snow on the plate and on the arm */
+.ice,
+.drift,
+.rime {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 0.4px 0.34px #4e658578);
+  user-select: none;
+}
+.ice {
+  top: -33%;
+  left: 0;
+  width: 100%;
+}
+.drift {
+  top: calc(var(--thick) * -0.36);
+  right: -5%;
+  width: 210%;
+}
+.rime {
+  left: 4%;
+  bottom: 43%;
+  width: 90%;
+  height: 146%;
+  background: url(/assets/mailbox/bracket-rime.webp) 0 0 / 100% 100%; /* it stretches with the arm */
+}
+.channel::after {
+  content: "";
+  position: absolute;
+  top: -23%;
+  left: 88%;
+  right: 0;
+  height: 45%;
+  background: #d5dfeb;
+}
+.fall {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
+}
+#wall.plain :is(.ice, .drift, .rime, .fall),
+#wall.plain .channel::after,
+.halo {
+  display: none;
+}
+/* The bracket hides the box and brings it back; put away, the door that still looks out does. 44px for a finger. */
+#mailbox,
+#toggle {
+  touch-action: pan-y;
+  user-select: none;
+}
+#toggle {
+  position: absolute;
+  top: 103%;
+  left: 72%;
+  z-index: 5;
+  width: max(48%, 44px);
+  height: 44px;
+  border-radius: calc(var(--spacing) * 3);
+  translate: -50% -50%;
+  outline-offset: -2px;
+  pointer-events: auto;
+}
+.parked #toggle {
+  top: 43%;
+  left: calc(100% + var(--reach) - var(--inset) - 22px);
+  width: 44px;
+  height: max(44px, 86%);
+}
+.parked #mailDock,
+#surface:not([data-scene="profile"]) :is(#mailDock, #toggle) {
+  pointer-events: none;
+}
+/* No room beside the column: the box stays put away and comes out under the footer, or when it is called; then the page
+   behind it fades a little. */
+@media (max-width: 920px) {
+  #wall {
+    --size: clamp(86px, 24vw, 113px);
+  }
+  #surface[data-scene="profile"]:not(.landed) .halo {
+    display: block;
+    position: absolute;
+    inset: -48% -22% -58% -29%;
+    background: radial-gradient(ellipse, #fff 21%, #fffd 44%, #fff0 72%);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #wall {
+    --size: clamp(76px, 21svh, 93px);
+  }
+}
+/* Drawn at the size it grows to and shown small (`grow`, controller.ts): then growing it only moves what is drawn. */
+.grown #assembly {
+  --size: var(--big);
+  --reach: var(--big-reach);
+  --thick: var(--big-thick);
+  top: var(--big-top);
+  left: var(--big-left);
+  transform: scale(var(--small));
+  will-change: transform;
 }
 #mailbox,
 .mail-art,
@@ -887,34 +1079,18 @@ dialog.closing .signed {
 }
 #mailbox {
   outline-offset: 2px;
-  transition: opacity 0.3s;
 }
 .mail-art {
   user-select: none;
   pointer-events: none;
-  animation: arrive 0.6s var(--ease) both;
-}
-@keyframes arrive {
-  from {
-    translate: 0 110%;
-  }
-  to {
-    translate: 0 0;
-  }
 }
 .post {
   container-type: inline-size;
   transform-origin: right bottom;
 }
-/* Drawn at the size it grows to and shown small (`grow`, controller.ts): then growing it only moves what is drawn. */
-.grown .post {
-  inset: auto 0 0 auto;
-  width: var(--big);
-  height: calc(var(--big) / 1.5);
-  transform: scale(var(--small));
-  will-change: transform;
-}
+/* without the post it once stood on */
 .box {
+  clip-path: polygon(0 0, 100% 0, 100% 79%, 60% 79%, 60% 78.7%, 44% 78.7%, 44% 80.7%, 0 80.7%);
   width: 100%;
   height: auto;
 }
@@ -1078,27 +1254,18 @@ dialog.closing .signed {
     transform: rotate(calc(var(--arc) * 0.3));
   }
 }
-#mailDock.tucked {
-  translate: 0 200%;
-  opacity: 0;
-  pointer-events: none;
-}
-#surface:not([data-scene="profile"]) #mailDock {
-  pointer-events: none;
-}
-#surface:is([data-scene="desk"], [data-scene="opening"], [data-scene="reading"]) #mailbox {
+#surface:is(
+    [data-scene="desk"],
+    [data-scene="opening"],
+    [data-scene="reading"],
+    [data-scene="closing"]
+  )
+  #assembly {
   opacity: 0;
 }
 #surface:is([data-scene="dispatch"], [data-scene="return"]) .object {
   will-change: transform;
   transform: none;
-}
-[data-scene="closing"] #mailbox,
-[data-scene="return"] #mailbox {
-  opacity: 1;
-}
-[data-scene="dispatch"] #mailbox {
-  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .lights {
@@ -1134,14 +1301,14 @@ dialog.closing .signed {
 }
 /* Shut and at rest the door needs no depth: the same drawing in the plane (the third column of the matrix is where depth
    goes on the screen), one layer for the graphics card instead of seventeen. */
-#mailbox:not(.grown) .lid {
+#carriage:not(.grown) .lid {
   transform: matrix(1, 0.043, 0, 1, 0, 0);
   transform-style: flat;
 }
-#mailbox:not(.grown) .lid > * {
+#carriage:not(.grown) .lid > * {
   transform: translate(calc(var(--z) * -0.75), calc(var(--z) * 0.18725));
 }
-#mailbox:not(.grown) .door {
+#carriage:not(.grown) .door {
   --z: 1.1cqw;
 }
 .lid-edge:first-child {
@@ -1324,9 +1491,6 @@ dialog.closing .signed {
   .postage {
   pointer-events: none !important;
 }
-#surface[data-scene="closing"] #mailbox {
-  opacity: 0;
-}
 #surface[data-scene="closing"] .flap-shadow,
 #surface[data-scene="closing"] .seal {
   opacity: 0;
@@ -1365,7 +1529,7 @@ dialog.closing .signed {
 /* The garland rests, and the graphics card with it, while nobody sees it (a letter is out, the box is put away) and
    while the page scrolls (`still`, controller.ts). */
 #surface:not([data-scene="profile"]) :is(.lights, .bauble),
-:is(.tucked, .still) :is(.lights, .bauble) {
+:is(.parked, .still) :is(.lights, .bauble) {
   animation-play-state: paused;
 }
 /* Until it opens, the envelope is two flat faces, each painted once with all its paper, folds and shadows: turning and
@@ -1503,56 +1667,4 @@ dialog.closing #close {
   .actions {
     top: calc(100% + var(--spacing) * 4);
   }
-}
-/* putting the box away, and back: only where it is always there */
-#minimize {
-  position: absolute;
-  top: 40%;
-  right: calc(100% + var(--spacing) * 1);
-  width: calc(var(--spacing) * 8);
-  height: calc(var(--spacing) * 8);
-}
-#minimize .icon {
-  width: calc(var(--spacing) * 4);
-  height: calc(var(--spacing) * 4);
-}
-/* a 44px target that also bridges the gap to the box */
-#minimize::after {
-  content: "";
-  position: absolute;
-  inset: calc(var(--spacing) * -1.5);
-}
-@media (max-width: 1279px) {
-  #minimize {
-    top: auto;
-    right: 0;
-    bottom: calc(100% + var(--spacing) * 1);
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  #mailDock:not(:hover, :focus-within) #minimize {
-    opacity: 0;
-  }
-}
-#restore {
-  position: fixed;
-  right: calc(env(safe-area-inset-right) + var(--spacing) * 6);
-  bottom: calc(env(safe-area-inset-bottom) + var(--spacing) * 6);
-  z-index: 2;
-  animation: appear 0.27s both;
-}
-#restore.fresh::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: calc(var(--spacing) * 3);
-  height: calc(var(--spacing) * 3);
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: var(--color-link);
-}
-:host([data-standing]) #minimize,
-#surface:not([data-scene="profile"]) :is(#restore, #minimize) {
-  display: none;
 }

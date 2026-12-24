@@ -93,7 +93,7 @@ back button and info pill (`case-study/glass-bar.tsx`), the cursor pill, the rol
 | `WorkItem` | `components/work-item.tsx` | Row of Experiments, Writings, Communities: glyph or photo tile, title, one-liner, link over the row. |
 | `CursorLabel` (client) | `components/cursor-label.tsx` | Glass pill trailing the mouse over any link with `data-cursor-text="…"`. |
 | `SiteFooter` | `components/site-footer.tsx` | © + three icon links with hover pills. |
-| `EdgeFade` | `components/edge-fade.tsx` | Progressive blur at the top and bottom viewport edges (three masked layers). |
+| `EdgeFade` | `components/edge-fade.tsx` | Progressive blur at the top and bottom viewport edges (three masked layers). The upper one comes in with the first 64px of a scroll (scroll-driven CSS): at the very top it only smeared what stands high on the page. |
 | `IconSprite`, `Icon` | `icon-sprite.tsx`, `icon.tsx` | Lucide glyphs as an SVG sprite (`<Icon name="…" />`). Brand icons are copied from Lucide 0.469 (later versions dropped them). |
 | `JsonLd` | `components/json-ld.tsx` | The home `@graph` (WebSite, ProfilePage, Person, speaking and stories ItemLists, communities). Rendered by the home page, not the layout. |
 | `Analytics` | `components/analytics.tsx` | Umami through our own `/stats` path (cookieless). |
@@ -107,7 +107,7 @@ the script's `[top]` 0 (the photo whole, its foot filled with its reflection). C
 
 ## The mailbox (every page, lower right corner)
 
-The owner's design of 2026-12-24 (`Dana-Mailbox-Paradev.zip`): a metal box in the snow with a wax seal. A click lifts the seal, the door opens, an envelope flies out and can be turned over (drag, arrow keys, button; the Bali stamp and the postmark are on the other side); a press on it unfolds a letter in three panels, in handwriting, and the signature draws itself. Closing plays it all backwards. Timings and values are the owner's; do not retune them.
+The owner's design of 2026-12-24 (`Dana-Mailbox-Paradev-v6.zip`): a metal box in the snow with a wax seal, on a bracket at the right edge of the screen. A click lifts the seal, the door opens, an envelope flies out and can be turned over (drag, arrow keys, button; the Bali stamp and the postmark are on the other side); a press on it unfolds a letter in three panels, in handwriting, and the signature draws itself. Closing plays it all backwards. Timings and values are the owner's; do not retune them.
 
 | Part | Where |
 |---|---|
@@ -117,14 +117,19 @@ The owner's design of 2026-12-24 (`Dana-Mailbox-Paradev.zip`): a metal box in th
 | Controls | The site's own: `.round` (the glass button of the case studies, 44px) and `.pill` (14/500; `#cue` is the ink pill of the slide decks), Lucide at a 1.8 stroke, SF Pro, Apple blue on hover, focus and the unread dot. The site's glass pill names the box at the pointer (`name()` in `controller.ts` tells `CursorLabel`, which only sees the host). Only the letter itself is in handwriting |
 | Scenes | `controller.ts`: `profile` (box at rest), `dispatch`, `desk` (envelope), `opening`, `reading`, `closing`, `return`; Web Animations; the letter is a native `<dialog>`. Escape goes home from anywhere. Reduced motion: no flights, everything is simply there |
 | The page behind | does not scroll and rests (`createPageLock`, `mount.ts`): its running animations are paused, its edge blurs hidden and `document` gets a `"mailbox"` event (the poster strip listens, `marquee-drive.tsx`). It becomes `inert` only when the envelope has landed: that restyles every element, 170 ms at the click |
-| Where it stands | Wider than 920px: fixed in the corner, beside the column; it can be put away (a round button brings it back), for the tab. Up to 920px there is no room beside the column, so it is a thing on the page and scrolls with it (`stand()`): in a mound of snow at the right of the signature on the home page, under the footer on the others. Never fixed on a phone: on iOS 26 the page shows under Safari's toolbar and its post hung in the air over the logos |
-| Pictures | `public/assets/mailbox/` from `docs/tools/bake-mailbox.py`: about 110 KB for the box at rest, about 290 KB more (papers, stamp, font) when somebody reaches for it. Handwriting: Caveat, self-hosted, SIL OFL |
+| The rail | `runner.ts`: the box slides along the bracket into the screen's edge until only its door and seal look out, on a critically damped spring; `snow.ts`: the snow it sheds on the way, up to 88 flakes for less than a second. Push or pull the box, press the bracket (`#toggle`, 44px), arrow keys or Escape on the keyboard. Put away it stays so for the tab |
+| Where it is out | Wider than 920px: always, beside the column. Up to 920px it would stand on the content, so it looks out by 22px, in the empty margin beside the text, and comes out under the footer (`body` has 40px more room there) or when it is called; the next scroll sends it back (`settle()`). The package brings it out at the top and on every scroll up as well: it stood on logos, pictures and buttons |
+| Pictures | `public/assets/mailbox/` from `docs/tools/bake-mailbox.py`: about 125 KB for the box and bracket at rest, about 290 KB more (papers, stamp, font) when somebody reaches for it. Handwriting: Caveat, self-hosted, SIL OFL |
+
+**The Santa hat** (`components/hat/`, on `Avatar` while the active letter's theme is `christmas`): `santa-hat.tsx` places a canvas on the upper right corner of the portrait's frame (`.santa-hat` in `globals.css`: the owner's place, size and 32deg tilt; it stays put while the head turns), `hat.worker.ts` lets the wind sway it and `hat.ts` draws the felt, a lit mesh of 2,800 triangles, 24 times a second. In a worker, because on the main thread that was 200 ms of work in every second at the top of the page (now 15). It freezes out of sight and behind an open letter, comes to rest after 30 s without a movement, and hangs still with reduced motion.
 
 Rules that cost us time:
 
 - The garland's animations stop while the page scrolls and after 30 s of stillness (`still`): with them a scroll lost 56 to 58 frames, now 3 to 5 in its first moment. The lights twinkle as three groups, not one by one.
 - What lies still is flat. The envelope is two painted faces until its flap lifts, the shut door has no depth: every piece with a 3D transform is a layer of its own for the graphics card.
-- What is about to move is drawn before (`rehearse()`, while the pointer is on the box): the box at the size it grows to, shown small (`grow()`), and the veil and the envelope at opacity .001. In a warm browser the flight shows 85 to 96% of its frames on the owner's 2020 MacBook, about 70% before; the first one ever is slower, the browser still compiles its shaders.
+- What is about to move is drawn before (`rehearse()`, while the pointer is on the box): the box at the size it grows to, shown small (`grow()`), and the veil and the envelope at opacity .001. The very first flight in a fresh browser shows 92 to 96% of its frames on the owner's 2020 MacBook (46 to 62% before).
+- Moving pieces get their `transform` directly (`runner.ts`), not through a custom property above them: that restyles all of the box in every frame (sliding: 205 ms of work a second instead of 525).
+- DevTools counts a frame as dropped when only the garland or the hat moved: count `Display::DrawAndSwap` in a trace instead (60 a second at rest and while sliding).
 - One blur over the page, the veil's; no `backdrop-filter` on the dialog or the buttons.
 - An `<img>` with `width` and `height` attributes needs `height: auto` when the CSS sets its width: the postmark was once squeezed to a sliver.
 - No SVG with `<text>` as an `<img>`: the browser looks its fonts up on the spot (290 ms).

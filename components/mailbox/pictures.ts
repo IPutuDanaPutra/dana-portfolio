@@ -10,6 +10,13 @@ export const dockPictures = (letter: Letter) => [
   boxPicture(letter),
   picture("roof-seal"),
   ...(letter.theme === "christmas"
-    ? ["bauble-ruby", "bauble-gold", "bauble-star", "snow-mound"].map(picture)
+    ? [
+        "bauble-ruby",
+        "bauble-gold",
+        "bauble-star",
+        "bracket-ice",
+        "bracket-drift",
+        "bracket-rime",
+      ].map(picture)
     : []),
 ];

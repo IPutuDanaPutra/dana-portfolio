@@ -46,6 +46,8 @@ async function visit({ path = "/", reduced = false, ...size }) {
 async function letter() {
   const v = await visit({});
   check("the box arrives", v.ready);
+  for (let i = 0; i < 50 && !(await v.ev('document.querySelector(".santa-hat")?.dataset.ready === "true"')); i++) await sleep(100);
+  check("the hat is on the portrait", await v.ev('document.querySelector(".santa-hat")?.dataset.ready === "true"'));
   await sleep(900);
   await v.ev("scrollTo(0, 300)");
   await sleep(400);
@@ -90,16 +92,37 @@ async function letter() {
   await sleep(500);
   await v.key("Escape", 27);
   check("Escape on the way out brings it home", (await v.until("return")) && (await v.until("profile")), await v.scene());
-  await v.click("#minimize");
-  await sleep(500);
-  check("it can be put away", (await v.focus()) === "restore");
+  const away = () => v.ev(`${S}.querySelector("#mailDock").inert`);
+  // px between the box and the edge of the screen it slides into
+  const out = () => v.ev(`Math.round(innerWidth - ${S}.querySelector("#mailDock").getBoundingClientRect().left)`);
+  const settled = async () => { for (let a = -1, b = await out(); a !== b; ) { a = b; await sleep(250); b = await out(); } return out(); };
+  const full = await settled();
+  const push = async (sel, by) => {
+    const [x, y] = await v.middle(sel);
+    await v.mouse("mouseMoved", x, y);
+    await v.mouse("mousePressed", x, y, { clickCount: 1 });
+    for (let i = 1; i <= 8; i++) await v.mouse("mouseMoved", x + (by * i) / 8, y);
+    await v.mouse("mouseReleased", x + by, y, { clickCount: 1 });
+    return settled();
+  };
+  await v.click("#toggle");
+  const peek = await settled();
+  check("the bracket puts it away, its door looks out", (await away()) && peek > 24 && peek < full / 2.5, [peek, full]);
+  check("focus is on what brings it back", (await v.focus()) === "toggle", await v.focus());
   await v.send("Page.reload");
   await sleep(500);
   await v.until("profile", 20000);
-  check("and stays away after a reload", await v.ev(`${S}.querySelector("#mailDock").inert`));
-  await v.click("#restore");
-  await sleep(600);
-  check("and comes back", !(await v.ev(`${S}.querySelector("#mailDock").inert`)));
+  check("and stays away after a reload", (await settled()) === peek && (await away()), await out());
+  await v.click("#toggle");
+  check("and comes back", (await settled()) === full && !(await away()), await out());
+  check("a small push springs back", (await push("#mailbox", 12)) === full && (await v.scene()) === "profile", await out());
+  check("a push to the right puts it away and opens nothing", (await push("#mailbox", 90)) === peek && (await v.scene()) === "profile", await out());
+  check("a pull to the left brings it back", (await push("#toggle", -90)) === full, await out());
+  await v.ev(`${S}.querySelector("#toggle").focus()`);
+  await v.key("ArrowRight", 39);
+  check("the right arrow puts it away", (await settled()) === peek, await out());
+  await v.key("ArrowLeft", 37);
+  check("the left arrow brings it back", (await settled()) === full, await out());
   await v.ev(`document.querySelector('a[href="/work"]').click()`);
   await sleep(2500);
   check("one box after a page change", (await v.ev("location.pathname")) === "/work" && (await v.ev('document.querySelectorAll("dana-mailbox").length')) === 1);
@@ -119,35 +142,44 @@ async function still() {
   v.close();
 }
 async function phone() {
-  // on a narrow page the box stands on the page: in the header at home, under the footer elsewhere, on nobody's toes
-  const clear = `(() => { const d = ${S}.querySelector("#mailDock").getBoundingClientRect(); const hit = []; const walk = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT); const range = document.createRange();
+  // on a narrow page the box looks out from the empty margin, and comes out under the footer: never over the content
+  const clear = `(() => { const b = ${S}.querySelector("#mailDock").getBoundingClientRect(); const d = { left: b.left + b.width * 0.04, right: innerWidth, top: b.top, bottom: b.bottom }; const hit = []; const walk = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT); const range = document.createRange();
     const test = (b, what) => { if (b.width && b.right > d.left && b.left < d.right && b.bottom > d.top && b.top < d.bottom) hit.push(what); };
-    while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (!walk.currentNode.data.trim() || !e.checkVisibility({ opacityProperty: true }) || e.closest(".roles-tip, .cursor-label, .poster-caption, .org-tip, .sr-only")) continue; range.selectNodeContents(walk.currentNode); for (const b of range.getClientRects()) test(b, walk.currentNode.data.slice(0, 30)); }
-    for (const e of document.querySelectorAll("main img, main svg, main a, main button")) if (e.checkVisibility() && !e.closest(".cursor-label, .roles-tip, .poster-caption")) test(e.getBoundingClientRect(), e.tagName + " " + e.className);
-    if (d.width < 60 || d.left < 0 || d.right > innerWidth || d.bottom + scrollY > document.documentElement.scrollHeight) hit.push("off the page " + [d.left, d.top, d.right, d.bottom].map(Math.round)); return hit; })()`;
+    while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (!walk.currentNode.data.trim() || !e.checkVisibility({ opacityProperty: true }) || e.closest(".roles-tip, .cursor-label, .poster-caption, .org-tip, .sr-only, .stories, .marquee, [aria-hidden=true]")) continue; range.selectNodeContents(walk.currentNode); for (const b of range.getClientRects()) test(b, walk.currentNode.data.slice(0, 30)); }
+    for (const e of document.querySelectorAll("main img, main svg, main a, main button")) if (e.checkVisibility() && !e.closest(".cursor-label, .roles-tip, .poster-caption, .stories, .marquee")) test(e.getBoundingClientRect(), e.tagName + " " + e.className);
+    return hit; })()`;
   const v = await visit({ width: 390, height: 844, mobile: true });
+  const inert = () => v.ev(`${S}.querySelector("#mailDock").inert`);
+  const go = async (y) => {
+    await v.ev(`scrollTo({ top: ${y}, behavior: "instant" })`);
+    for (let i = 0; i < 40 && (await inert()) !== y < 1e6; i++) await sleep(100);
+    const at = () => v.ev(`${S}.querySelector("#mailDock").getBoundingClientRect().left`);
+    for (let a = -1, b = NaN; a !== b; b = await at()) { a = b; await sleep(180); }
+  };
   for (const [path, width] of [["/", 320], ["/", 390], ["/", 768], ["/work", 390], ["/work/sipeta", 390], ["/work/sipeta", 768], ["/mentoring/bri", 390], ["/slides/genius-needs-a-brief", 390]]) {
     await v.send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 1, mobile: true });
     await v.send("Page.navigate", { url: BASE + path });
     await sleep(500);
     await v.until("profile");
-    await sleep(600);
-    const hit = await v.ev(clear);
-    check(`${width}px ${path}: the box stands clear of everything`, hit.length === 0, hit);
+    const seen = [];
+    for (const y of [0, 700, 1e6]) {
+      await go(y);
+      seen.push(...(await v.ev(clear)), ...((await inert()) === y < 1e6 ? [] : [`${y}: ${y < 1e6 ? "out" : "away"}`]));
+    }
+    check(`${width}px ${path}: clear of the content, out under the footer`, seen.length === 0, seen);
   }
-  await v.send("Page.navigate", { url: BASE + "/work/sipeta" });
-  await sleep(500);
-  await v.until("profile");
-  await v.ev(`document.querySelector('main a.work-card').click()`);
-  for (let i = 0; i < 80 && (await v.ev("location.pathname")) === "/work/sipeta"; i++) await sleep(100);
-  await sleep(1500);
-  const hit = await v.ev(clear);
-  check("and after a page change", hit.length === 0, hit);
+  await go(600);
+  await v.click("#toggle");
+  await sleep(1200);
+  const called = !(await inert());
+  await go(700);
+  check("called on a phone it comes, and leaves with the next scroll", called && (await inert()), called);
   v.close();
 }
 async function sizes() {
 for (const [width, height] of [[390, 844], [320, 568], [844, 390], [568, 320], [768, 1024], [1920, 1080]]) {
   const v = await visit({ width, height, mobile: width < 900, reduced: true });
+  if (await v.ev(`${S}.querySelector("#mailDock").inert`)) await v.click("#toggle");
   await v.click("#mailbox");
   await v.until("desk");
   const inside = (sel) =>
