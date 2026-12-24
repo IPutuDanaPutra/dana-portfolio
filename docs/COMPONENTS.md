@@ -76,7 +76,7 @@ back button and info pill (`case-study/glass-bar.tsx`), the cursor pill, the rol
   The crops are in `docs/tools/story-frames/`; faces must be clear and not under the logo chip (owner).
 - **WarmImages** (`components/warm-images.tsx`, client): once the page has loaded, its lazy pictures are fetched and decoded in idle
   time, so no scroll meets one that is still loading. Touch screens wait for the first scroll; data saver turns it off.
-- There are **no sounds** on the site (removed 2026-12-23, owner's call).
+- There are **no sounds** on the site (removed 2026-12-23, owner's call), with one exception: the rustle of paper in the mailbox, off until the visitor turns it on there.
 
 ## Home page (`app/page.tsx`)
 
@@ -103,6 +103,22 @@ Data lives in `lib/content.ts` (`experiments`, `writings`, `communities`, `speak
 `python3 docs/tools/bake-story-cards.py <image>-480.webp <image>`), and keep the clean `<image>-480.webp` for JSON-LD.
 The `frames` of a story use the same names and recipe, baked from `docs/tools/story-frames/` with
 the script's `[top]` 0 (the photo whole, its foot filled with its reflection). Card copy limits: title ≤ 40 characters, text ≤ 64, both fit two lines.
+
+## The mailbox (every page, lower right corner)
+
+The owner's design of 2026-12-24 (`Dana-Mailbox-Paradev.zip`): a metal box in the snow with a wax seal. A click lifts the seal, the door opens, an envelope flies out and can be turned over (drag, arrow keys, button; the Bali stamp and the postmark are on the other side); a press on it unfolds a letter in three panels, in handwriting, and the signature draws itself. Closing plays it all backwards. Timings and values are the owner's; do not retune them.
+
+| Part | Where |
+|---|---|
+| The letters | `lib/mailbox.ts`: add an entry with its own `id` and name it in `ACTIVE_LETTER` (a new `id` makes it unread for everyone). `theme` `christmas` (snow, garland) or `base` (plain metal). The date on the postmark is in its picture: `docs/tools/postmark.svg`, then `bake-postmark.mjs` |
+| Loader (client) | `components/mailbox/mailbox.tsx`, in the root layout: after `load` and an idle moment it imports `mount.ts`, a chunk of its own, so a page's own loading pays nothing. `mount.ts` waits for the stylesheet and the pictures of the box, so it arrives in one piece |
+| Element | `<dana-mailbox>`, a shadow root: its CSS (`mailbox.css`, a hashed file, so the CSP holds) and the site's never meet. `markup.ts`, `pictures.ts`, `garland.ts` (lights and baubles), `rustle.ts` (the optional sound) |
+| Scenes | `controller.ts`: `profile` (box at rest), `dispatch`, `desk` (envelope), `opening`, `reading`, `closing`, `return`; Web Animations; the letter is a native `<dialog>`. Escape goes home from anywhere. Reduced motion: no flights, everything is simply there |
+| The page behind | is `inert`, does not scroll, and rests: its running animations are paused and `document` gets a `"mailbox"` event (the poster strip listens, `marquee-drive.tsx`); a blur over moving pictures is what costs frames |
+| Where it stands | Wider than 920px: always, beside the column. Up to 920px it would stand on the content, so it is only there when the home page opens and under the footer of every page (`settle()`; `body` has 24px more room at its foot for it). It can be put away (a small pill brings it back); that lasts for the tab |
+| Pictures | `public/assets/mailbox/` from `docs/tools/bake-mailbox.py`: about 110 KB for the box at rest, about 290 KB more (papers, stamp, font) when somebody reaches for it. Handwriting: Caveat, self-hosted, SIL OFL |
+
+Rules that cost us time: the garland's animations stop while the page scrolls and after 30 s of stillness (`still`): with them a scroll lost 56 to 58 frames, now 3 to 5 in its first moment. The lights twinkle as three groups, not one by one. The envelope is drawn once at opacity .001 while the pointer is on the box (`rehearse()`), or the flight starts with a stall. No SVG with `<text>` as an `<img>`: the browser looks its fonts up on the spot (290 ms). In the shadow root class names are short: check that a new one is free (a `.socket` for the lamps once painted the latch gold). After a change run `node docs/tools/mailbox-check.mjs` **and look at it**.
 
 ## BRI case study (`/mentoring/bri`)
 
@@ -258,6 +274,7 @@ Tools in `docs/tools/` (Node 22+, local Chrome on macOS; `BASE` and `CHROME` env
 
 - `node docs/tools/scroll-fps.mjs / [warm] [css]` – dropped and half-drawn frames of a fast scroll down and up on the real GPU; the third argument hides a suspect.
 - `node docs/tools/follow-fps.mjs` – tooltip, cursor pill and poster caption while the mouse moves.
+- `node docs/tools/mailbox-check.mjs` – goes through the mailbox like a visitor and says what does not hold.
 - `printf %s "$PW" | node docs/tools/hash-password.mjs` – the `DS_PASSWORD_HASH` value for the Design System gate (see "The gate" above; run it as `read -s PW; ...; unset PW`).
 - Contrast of text over a picture or gradient: hide the text (`color: transparent` through `Page.setBypassCSP`),
   screenshot, sample the pixels under each text box, contrast = (1.05)/(L+0.05) against white; ≥ 4.5 small, ≥ 3 large.

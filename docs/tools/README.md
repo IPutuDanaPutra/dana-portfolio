@@ -17,6 +17,8 @@ Each script's header documents its arguments; this is the index.
 | `bake-work-cards.py`    | The work cards and /work tiles: the cover at several widths plus the baked frost                |
 | `bake-story-cards.py`   | The frosted foot of a home-page story card (the hover pictures' crops are in `story-frames/`)     |
 | `bake-said-frost.py`    | The frosted melt under each testimonial screenshot on the framework page                       |
+| `bake-mailbox.py`       | The mailbox's pictures, from the owner's originals (not in the repo)                           |
+| `bake-postmark.mjs`     | The postmark on the envelope, from `postmark.svg` (its date is in there)                       |
 
 Public pictures go to `public/assets/work/`. Name each one for what it shows, and give a changed picture a new name.
 
@@ -27,6 +29,7 @@ Public pictures go to `public/assets/work/`. Name each one for what it shows, an
 | `scroll-fps.mjs`  | Dropped and half-drawn frames of a fast scroll down and up, on the real GPU       | `node docs/tools/scroll-fps.mjs / [warm] [css]`  |
 | `spill.mjs`       | Text or icons that stick out of their own box, on every page                      | `BASE=... node docs/tools/spill.mjs 390`          |
 | `follow-fps.mjs`  | Frame times of the pieces of glass that follow the mouse                          | `node docs/tools/follow-fps.mjs`                 |
+| `mailbox-check.mjs` | Whether the mailbox behaves: click, turn, open, close, focus, Escape, sizes, reduced motion | `node docs/tools/mailbox-check.mjs` |
 
 `cdp.mjs` is the small Chrome DevTools Protocol driver they share.
 

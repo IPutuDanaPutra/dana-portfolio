@@ -23,6 +23,12 @@
   font-display: swap;
   src: url(/assets/fonts/inter.woff2) format("woff2");
 }
+/* the handwriting of the mailbox's letter; fetched when a visitor reaches for the mailbox */
+@font-face {
+  font-family: "Caveat";
+  font-display: swap;
+  src: url(/assets/fonts/caveat.woff2) format("woff2");
+}
 * {
   box-sizing: border-box;
 }
@@ -51,6 +57,12 @@ main {
   max-width: 692px;
   margin: 0 auto;
   padding: calc(var(--spacing) * 16) calc(var(--spacing) * 6) calc(var(--spacing) * 24);
+}
+/* the mailbox stands under the footer where there is no room for it beside the column */
+@media (max-width: 920px) {
+  body {
+    padding-bottom: calc(var(--spacing) * 6 + env(safe-area-inset-bottom));
+  }
 }
 /* header */
 .intro {
@@ -1510,6 +1522,11 @@ footer {
   bottom: 0;
   height: calc(var(--height) + env(safe-area-inset-bottom));
   --dir: to top;
+}
+/* a letter from the mailbox is open and blurs the whole page itself: no need to blur its edges as well */
+.edge-fade[inert] {
+  visibility: hidden;
+  transition: visibility 0s 0.45s;
 }
 .edge-fade i {
   position: absolute;

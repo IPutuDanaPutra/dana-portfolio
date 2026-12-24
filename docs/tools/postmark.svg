@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 160" fill="none" stroke="#423729" stroke-width="2.7">
+<defs>
+<path id="top" d="M23 80a55 55 0 1 1 110 0"/>
+<path id="base" d="M13 80a65 65 0 0 0 130 0"/>
+<path id="wave" d="M159 41c52 -18 64 19 139 -3"/>
+<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".33" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<g filter="url(#rough)">
+<use href="#wave"/><use href="#wave" y="15" x="4"/><use href="#wave" y="30" x="7"/><use href="#wave" y="45" x="6"/><use href="#wave" y="60" x="3"/><use href="#wave" y="75"/>
+<circle cx="78" cy="80" r="73"/><circle cx="78" cy="80" r="48" stroke-width="1.6"/>
+<path d="M29 65h98M29 95h98" stroke-width="1.8"/>
+<g fill="#423729" stroke="none" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
+<text font-size="19" letter-spacing="4"><textPath href="#top" startOffset="50%">BALI</textPath></text>
+<text font-size="17" letter-spacing="3"><textPath href="#base" startOffset="50%">INDONESIA</textPath></text>
+<text x="78" y="87" font-size="18" letter-spacing=".45">DEC 2026</text>
+<text x="18" y="85" font-size="17">★</text><text x="138" y="85" font-size="17">★</text>
+</g></g></svg>

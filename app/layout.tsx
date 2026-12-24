@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Analytics } from "@/components/analytics";
 import { IconSprite } from "@/components/icon-sprite";
+import { Mailbox } from "@/components/mailbox/mailbox";
 import {
   OG_IMAGE,
   PERSON_NAME,
@@ -81,6 +82,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <IconSprite />
         {children}
+        <Mailbox />
         <Analytics nonce={nonce} />
       </body>
     </html>
