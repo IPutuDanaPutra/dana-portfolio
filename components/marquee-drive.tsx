@@ -38,6 +38,7 @@ export function MarqueeDrive() {
     const mouse = matchMedia("(hover: hover) and (pointer: fine)");
     const wantsStop = () =>
       held ||
+      !!document.querySelector("dana-mailbox[data-open]") || // a letter from the mailbox is open over the page
       (mouse.matches && marquee.matches(":hover")) ||
       marquee.matches(":focus-visible, :has(:focus-visible)");
 
@@ -108,6 +109,7 @@ export function MarqueeDrive() {
     marquee.addEventListener("pointerup", touchUp);
     marquee.addEventListener("pointercancel", touchCancel);
     document.addEventListener("visibilitychange", go);
+    document.addEventListener("mailbox", go);
 
     return () => {
       stop();
@@ -119,6 +121,7 @@ export function MarqueeDrive() {
       marquee.removeEventListener("pointerup", touchUp);
       marquee.removeEventListener("pointercancel", touchCancel);
       document.removeEventListener("visibilitychange", go);
+      document.removeEventListener("mailbox", go);
       delete marquee.dataset.drive;
       track.style.transform = "";
     };

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const later = (run: () => void) =>
+export const later = (run: () => void) =>
   "requestIdleCallback" in window
     ? requestIdleCallback(run, { timeout: 1500 })
     : setTimeout(run, 200);

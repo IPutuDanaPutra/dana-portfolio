@@ -27,7 +27,8 @@ export function lensOf(width: number, height: number, radius: number): Lens | nu
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const context = canvas.getContext("2d");
+  // kept in memory: on the graphics card, reading the map back below stopped the page for half a second (Iris Plus)
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context || !width || !height) return null;
   const depth = Math.min(DEPTH * Math.min(width, height), MAX_DEPTH);
   const band = depth * BAND;
