@@ -25,6 +25,7 @@ Public pictures go to `public/assets/work/`. Name each one for what it shows, an
 | Script            | Measures                                                                          | Run                                              |
 | ----------------- | --------------------------------------------------------------------------------- | ------------------------------------------------ |
 | `scroll-fps.mjs`  | Dropped and half-drawn frames of a fast scroll down and up, on the real GPU       | `node docs/tools/scroll-fps.mjs / [warm] [css]`  |
+| `spill.mjs`       | Text or icons that stick out of their own box, on every page                      | `BASE=... node docs/tools/spill.mjs 390`          |
 | `follow-fps.mjs`  | Frame times of the pieces of glass that follow the mouse                          | `node docs/tools/follow-fps.mjs`                 |
 
 `cdp.mjs` is the small Chrome DevTools Protocol driver they share.

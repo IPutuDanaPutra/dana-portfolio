@@ -3,7 +3,7 @@
 @theme {
   --color-ink: #161616;
   --color-ink-soft: #5c5c5c;
-  --color-ink-faint: #9a9a9a;
+  --color-ink-faint: #6e6e6e; /* the lightest gray text may have: 5.1:1 on white, 4.6:1 on the gray cards */
   --color-link: #0066cc; /* Apple link blue, the hover response on tooltip links */
   --color-rule: #e6e4e0;
   /* SF Pro cannot be self-hosted (Apple's license), so use the system font: SF Pro on Apple
