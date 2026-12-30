@@ -1,3 +1,4 @@
+import { nameAtPointer } from "@/components/pointer-name";
 import type { Letter } from "@/lib/mailbox";
 import { hangGarlands } from "./garland";
 import { boxPicture, picture } from "./pictures";
@@ -280,7 +281,7 @@ export function start({
       if (!grip.moved && Math.abs(dx) < 5) return;
       if (!grip.moved) {
         rehearse(false);
-        name();
+        forgetName.forEach((forget) => forget());
       }
       grip.moved = true;
       runner.to(Math.max(0, Math.min(1, grip.from + dx / runner.way)), { byHand: true });
@@ -913,27 +914,10 @@ export function start({
   };
   cue.onclick = open;
   flip.onclick = () => rotate();
-  // the glass pill that names every link of the site under the mouse (cursor-label.tsx) names these two as well; it
-  // listens on the document, where all that happens in here looks like the host
-  const name = (text = "", e?: PointerEvent) => {
-    if (text) host.dataset.cursorText = text;
-    host.dispatchEvent(
-      new PointerEvent(text ? "pointerover" : "pointerout", {
-        bubbles: true,
-        pointerType: e?.pointerType,
-        clientX: e?.clientX,
-        clientY: e?.clientY,
-      }),
-    );
-    if (!text) delete host.dataset.cursorText;
-  };
-  for (const [button, text] of [
-    [mailbox, () => "Open the letter"],
-    [toggle, () => (dock.inert ? "Show the mailbox" : "Hide the mailbox")],
-  ] as const) {
-    button.addEventListener("pointerenter", (e) => name(text(), e));
-    for (const end of ["pointerleave", "click"]) button.addEventListener(end, () => name());
-  }
+  const forgetName = [
+    nameAtPointer(host, mailbox, () => "Open the letter"),
+    nameAtPointer(host, toggle, () => (dock.inert ? "Show the mailbox" : "Hide the mailbox")),
+  ];
   $("#exit").onclick = requestReturn;
   $("#close").onclick = closeLetter;
   desk.onclick = (e) => {

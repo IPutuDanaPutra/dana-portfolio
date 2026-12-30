@@ -1,3 +1,5 @@
+import { SEASON } from "./season";
+
 /** The letters of the mailbox (components/mailbox). To send a new one: add an entry with its own `id` (the read and
  *  hidden marks are kept per id, so everyone gets it unread) and name it in ACTIVE_LETTER. Plain text, each part at
  *  least one paragraph and about as long as these, so it still fits a small phone. The postmark has its own
@@ -54,6 +56,7 @@ const letters = {
   },
 } satisfies Record<string, Letter>;
 
-const ACTIVE_LETTER: keyof typeof letters = "holiday";
+/** The letter outside the Christmas season (lib/season.ts). */
+const ACTIVE_LETTER: Exclude<keyof typeof letters, "holiday"> = "portfolio";
 
-export const letter: Letter = letters[ACTIVE_LETTER];
+export const letter: Letter = letters[SEASON === "christmas" ? "holiday" : ACTIVE_LETTER];
