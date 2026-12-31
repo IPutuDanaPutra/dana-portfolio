@@ -694,6 +694,10 @@
   align-items: center;
   min-height: calc(var(--spacing) * 6);
 }
+/* a filled label needs more air to the title than a line of text */
+.cs-meta:has(.cs-chip) {
+  margin-bottom: var(--spacing);
+}
 .cs-step h3 {
   margin: 0;
   font-size: 0.9375rem;
