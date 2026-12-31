@@ -6,6 +6,11 @@ import type { SkyMessage, SkyNews } from "./sky.worker";
 const SLEEP = 30_000; // ms without a movement of the visitor: the fuse goes down to an ember
 const PATIENCE = 3300; // ms a tube that was called on a narrow page waits before it goes back
 
+const DAYLIGHT = "#ffffff"; // themeColor in app/layout.tsx
+const DAY = [255, 255, 255];
+const NIGHT = [1, 5, 23];
+const EDGE = 12; // px the sky stays clear of the screen's upper and lower edge on touch screens
+
 const markup = `<canvas class="sky" aria-hidden="true"></canvas>
 <button type="button"><span class="arm"><canvas class="wick" aria-hidden="true"></canvas><canvas class="surface" aria-hidden="true"></canvas><i class="tip"></i><i class="base"></i></span></button>
 <span class="status" role="status"></span>`;
@@ -80,6 +85,11 @@ function start(host: HTMLElement, root: ShadowRoot, worker: Worker, signal: Abor
   // no room for the hand beside the column
   const compact = matchMedia("(max-width: 1060px), (max-height: 520px)");
   const send = (message: SkyMessage) => worker.postMessage(message);
+
+  // On a touch screen the page itself goes dark instead of being covered: iOS 26 Safari carries the page on under its
+  // toolbar and behind the clock, but cuts everything fixed off above and below them, so a dark cover ended in two white bars.
+  const touch = matchMedia("(pointer: coarse)");
+  let level = 0; // of the night, 0 to 1
 
   let press: { x: number; y: number; id: number; aiming: boolean; push: boolean } | undefined;
   let angle = 0;
@@ -242,11 +252,27 @@ function start(host: HTMLElement, root: ShadowRoot, worker: Worker, signal: Abor
       { duration: 438, easing: "ease-in-out" },
     );
   }
+  function fallNight() {
+    const color = `rgb(${DAY.map((v, i) => Math.round(v + ((NIGHT[i] ?? 0) - v) * level)).join(" ")})`;
+    // the bars of other browsers; looked up anew, because another page brings its own
+    const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (theme) theme.content = level ? color : DAYLIGHT;
+    if (!touch.matches && !document.body.style.backgroundColor) return;
+    // both: beyond the end of a page and behind the clock Safari shows the root's colour
+    for (const { style } of [document.documentElement, document.body])
+      style.backgroundColor = level ? color : "";
+    for (const el of document.body.children)
+      if (el !== host && el instanceof HTMLElement)
+        el.style.opacity = level ? String(1 - level) : "";
+  }
   worker.onmessage = ({ data }: MessageEvent<SkyNews>) => {
     if (data === "fire") fire();
     else if (typeof data !== "object") return;
     else if ("said" in data) status.textContent = data.said;
-    else {
+    else if ("night" in data) {
+      level = data.night;
+      fallNight();
+    } else {
       sky.classList.toggle("lit", data.lit);
       coverPage(host, data.lit);
     }
@@ -344,11 +370,13 @@ function start(host: HTMLElement, root: ShadowRoot, worker: Worker, signal: Abor
   // ---- the page around it
 
   const measure = () => {
+    sky.classList.toggle("bare", touch.matches);
     send({
       do: "resize",
       width: innerWidth,
       height: innerHeight,
       density: devicePixelRatio,
+      edge: touch.matches ? EDGE : 0,
       hand: button.clientWidth,
     });
     if (keys || press) release();
@@ -365,7 +393,12 @@ function start(host: HTMLElement, root: ShadowRoot, worker: Worker, signal: Abor
   reduce.addEventListener("change", () => (breathe(), mood()), { signal });
   const turned = new ResizeObserver(settle); // another page has another height
   turned.observe(document.body);
+  const arrived = new MutationObserver(() => level && fallNight()); // a page that comes in the night is dark too
+  arrived.observe(document.body, { childList: true });
   signal.addEventListener("abort", () => {
+    level = 0;
+    fallNight();
+    arrived.disconnect();
     turned.disconnect();
     cancelAnimationFrame(tracking);
     for (const timer of [hold, returning, leaving, asleep]) clearTimeout(timer);

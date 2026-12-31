@@ -28,6 +28,14 @@
 .sky.lit {
   pointer-events: auto;
 }
+/* on a touch screen the page itself goes dark (launcher.ts); the lights fade out before the edges, where Safari would cut
+   them off */
+.sky.bare {
+  inset: 12px 0;
+  height: calc(100% - 24px);
+  mask-image: linear-gradient(transparent, #000 80px, #000 calc(100% - 96px), transparent);
+  touch-action: none;
+}
 button {
   position: absolute;
   right: -1px;

@@ -1,6 +1,7 @@
 // Photographs a page in WebKit, the engine of Safari, on a Mac without Xcode: what headless Chrome cannot tell about Safari.
 //   clang -fobjc-arc -framework WebKit -framework AppKit docs/tools/webkit-shots.m -o /tmp/webkit-shots
 //   /tmp/webkit-shots <url> <width> <height> <output prefix> "<ms>:<js>"...   runs the js, waits, takes a picture; per step
+// INIT="<js>" runs before the page does.
 // It photographs its own window: takeSnapshot draws neither backdrop blur nor hidden backs of 3D pieces. It waits for the guest of the season (lib/season.ts) first.
 #import <WebKit/WebKit.h>
 #import <AppKit/AppKit.h>
@@ -9,6 +10,7 @@ static void pump(double s){[[NSRunLoop mainRunLoop] runUntilDate:[NSDate dateWit
 int main(int n,char**a){@autoreleasepool{
  [NSApplication sharedApplication]; [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
  double w=atof(a[2]),h=atof(a[3]); WKWebViewConfiguration*c=[WKWebViewConfiguration new]; c.websiteDataStore=[WKWebsiteDataStore nonPersistentDataStore];
+ if(getenv("INIT"))[c.userContentController addUserScript:[[WKUserScript alloc]initWithSource:@(getenv("INIT")) injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:YES]];
  WKWebView*v=[[WKWebView alloc]initWithFrame:NSMakeRect(0,0,w,h) configuration:c];
  NSWindow*win=[[NSWindow alloc]initWithContentRect:v.frame styleMask:0 backing:NSBackingStoreBuffered defer:NO]; win.contentView=v; [win setFrameOrigin:NSMakePoint(40,40)]; [win orderFrontRegardless];
  [v loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@(a[1])]]];

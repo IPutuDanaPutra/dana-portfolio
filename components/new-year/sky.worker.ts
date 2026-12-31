@@ -12,7 +12,7 @@ export type SkyMessage =
       wick: OffscreenCanvas;
       still: boolean;
     }
-  | { do: "resize"; width: number; height: number; density: number; hand: number }
+  | { do: "resize"; width: number; height: number; density: number; edge: number; hand: number }
   | { do: "aim"; origin: Origin | null }
   /** light the fuse; when it has burned down the page hears "fire" and answers with "launch" */
   | { do: "ignite" }
@@ -20,7 +20,7 @@ export type SkyMessage =
   | { do: "reset" }
   /** how much the fuse burns: 1 throws sparks, 0 is an ember. `awake` false: it goes down to the ember and all rests */
   | { do: "mood"; glow: number; awake: boolean; still: boolean };
-export type SkyNews = "ready" | "fire" | { said: string } | { lit: boolean };
+export type SkyNews = "ready" | "fire" | { said: string } | { lit: boolean } | { night: number };
 
 const tell = (news: SkyNews) => self.postMessage(news);
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
@@ -42,6 +42,7 @@ let painted = false; // the hand shows some light and has to be painted again
 let handAt = -1e5;
 let settling = 0;
 let lit = false;
+let dark = 0;
 let frame = 0;
 let before = 0;
 const began = performance.now();
@@ -63,12 +64,12 @@ function draw(now: number) {
     tell("fire");
   }
   const age = (now - shot) / 1000;
-  const { dark, color, shine } = fireworks.light(now);
+  const { dark: shade, color, shine } = fireworks.light(now);
   const flash = still ? 0 : clamp(1 - age / 0.37) ** 1.6;
   const power = flash + 0.39 * level ** 2;
-  const light = !!(dark || power || shine);
+  const light = !!(shade || power || shine);
   if (light || painted || now - handAt > 500) {
-    torch.paintHand(dark, power, color, shine);
+    torch.paintHand(shade, power, color, shine);
     handAt = now;
   }
   painted = light;
@@ -85,6 +86,7 @@ function draw(now: number) {
     glow,
   });
   if (fireworks.active) fireworks.draw(now);
+  if (fireworks.darkness !== dark) tell({ night: (dark = fireworks.darkness) });
   if (fireworks.active !== lit) tell({ lit: (lit = fireworks.active) });
 
   if (
@@ -115,7 +117,7 @@ self.onmessage = async ({ data }: MessageEvent<SkyMessage>) => {
     }
     case "resize":
       hand = data.hand;
-      fireworks?.resize(data.width, data.height, data.density);
+      fireworks?.resize(data.width, data.height, data.density, data.edge);
 
       break;
     case "aim":

@@ -94,15 +94,22 @@ export function createFireworks(canvas: OffscreenCanvas) {
   let preview: (Origin & ReturnType<typeof destination>) | null = null;
   let dusk = 0; // the night that falls while somebody takes aim
   let stamp = 0;
+  let darkness = 0; // how far the night has fallen, 0 to 1
+  let inset = 0;
+  let bare = false;
   let pressure = 0; // frames are being missed: secondary sparks are shed, never the flight, the shape or the timing
 
-  function resize(width: number, height: number, density: number) {
+  /** `bare`: the page itself goes dark (launcher.ts), the canvas only holds the lights and stays `edge` px clear of the
+   *  upper and lower edge of the screen. */
+  function resize(width: number, height: number, density: number, edge: number) {
+    inset = edge;
+    bare = edge > 0;
     scale = Math.min(density, 2, Math.sqrt(1_600_000 / (width * height)));
     W = width;
     H = height;
     canvas.width = W * scale;
-    canvas.height = H * scale;
-    c.setTransform(scale, 0, 0, scale, 0, 0);
+    canvas.height = (H - 2 * inset) * scale;
+    c.setTransform(scale, 0, 0, scale, 0, -inset * scale);
   }
 
   function destination({ x, y, tilt, dir }: Origin, aimed: boolean) {
@@ -249,14 +256,15 @@ export function createFireworks(canvas: OffscreenCanvas) {
   /** The page goes dark under the sky: an ellipse of deep blue, lighter toward the upper middle. */
   function night(opacity: number) {
     if (opacity <= 0) return;
-    const rx = W * 0.5 * Math.SQRT2;
-    const ry = H * 0.62 * Math.SQRT2;
+    const rx = W * (bare ? 0.7 : 0.5 * Math.SQRT2);
+    const ry = H * (bare ? 0.5 : 0.62 * Math.SQRT2);
     c.save();
     c.translate(W * 0.5, H * 0.38);
     c.scale(rx, ry);
     const sky = c.createRadialGradient(0, 0, 0, 0, 0, 1);
-    sky.addColorStop(0, "#090f21");
-    sky.addColorStop(1, "#010517");
+    // bare, only what is lighter than the dark of the page, down to nothing before the edges
+    sky.addColorStop(0, bare ? "#253a4a38" : "#090f21");
+    sky.addColorStop(1, bare ? "#253a4a00" : "#010517");
     c.globalAlpha = Math.min(1, opacity);
     c.fillStyle = sky;
     c.fillRect(-1, -1, 2, 2);
@@ -528,12 +536,16 @@ export function createFireworks(canvas: OffscreenCanvas) {
       }
       return { dark, shine, color };
     },
+    /** How dark the page is, 0 to 1. */
+    get darkness() {
+      return darkness;
+    },
     get active() {
       return !!preview || shots.length > 0 || dusk > 0;
     },
     /** One frame. */
     draw(now: number) {
-      c.setTransform(scale, 0, 0, scale, 0, 0);
+      c.setTransform(scale, 0, 0, scale, 0, -inset * scale);
       c.clearRect(0, 0, W, H);
       c.lineCap = "round";
       shots = shots.filter((s) => (now - s.born) / 1000 < s.duration + s.fly);
@@ -544,16 +556,17 @@ export function createFireworks(canvas: OffscreenCanvas) {
       const lean = pressure >= 5 || shots.length > 2;
       dusk = preview ? Math.min(1, dusk + passed * 4.2) : Math.max(0, dusk - passed * 2.18);
       if (!this.active) {
-        pressure = stamp = 0;
+        pressure = stamp = darkness = 0;
         return;
       }
-      let darkness = 0;
+      darkness = 0;
       for (const s of shots) {
         s.time = Math.max(0, (now - s.born) / 1000);
         s.fade = clamp((s.duration + s.fly - s.time) / 0.78);
         darkness = Math.max(darkness, clamp(s.dusk * 0.92 + s.time / 0.42) * s.fade);
       }
-      night(Math.max(darkness * 0.99, dusk * 0.94));
+      darkness = Math.max(darkness * 0.99, dusk * 0.94);
+      night(darkness);
       if (preview) crosshair(preview, now);
       c.globalCompositeOperation = "lighter";
       for (const s of shots) {
