@@ -11,7 +11,7 @@ const check = (name, ok, seen = "") => {
 const S = 'document.querySelector("dana-new-year")?.shadowRoot';
 const B = `${S}?.querySelector("button")`;
 
-async function visit({ path = "/", reduced = false, ...size }) {
+async function visit({ path = "/", reduced = false, touch = false, ...size }) {
   const c = await launch({ width: 1280, height: 800, dpr: 1, port: 9400 + Math.floor(Math.random() * 500), ...size });
   const errors = [];
   c.listeners.push((m) => {
@@ -19,6 +19,7 @@ async function visit({ path = "/", reduced = false, ...size }) {
     if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errors.push(m.params.entry.text);
   });
   await c.send("Log.enable");
+  if (touch) await c.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   if (reduced) await c.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   /** Waits until an expression is true, and says whether it came true. */
   const until = async (expression, ms = 8000) => {
@@ -160,6 +161,35 @@ async function pages() {
   check("called on a phone it comes and fires", came && (await v.until(v.dark, 2000)), came);
   check("and goes again by itself", await v.until(v.away, 7000));
   v.close();
+  // on a touch screen the page itself is the night: iOS cuts a fixed cover off above and below its bars
+  const t = await visit({ width: 390, height: 740, mobile: true, touch: true });
+  const page = () => t.ev('JSON.stringify([getComputedStyle(document.documentElement).backgroundColor, getComputedStyle(document.body).backgroundColor, getComputedStyle(document.querySelector("main")).opacity, document.querySelector("meta[name=theme-color]").content])');
+  await t.until(t.away);
+  await sleep(600);
+  const day = await page();
+  const night = 'getComputedStyle(document.body).backgroundColor === getComputedStyle(document.documentElement).backgroundColor && parseInt(getComputedStyle(document.body).backgroundColor.slice(4)) < 8 && getComputedStyle(document.querySelector("main")).opacity < 0.05 && document.querySelector("meta[name=theme-color]").content !== "#ffffff"';
+  await t.press();
+  await t.until(`!${t.away}`);
+  await sleep(600);
+  await t.press();
+  check("on a touch screen the whole page goes dark", await t.until(night, 3000), await page());
+  await t.until(`!${t.dark}`, 5000);
+  await sleep(100);
+  check("and is as it was in the morning", (await page()) === day, [day, await page()]);
+  await t.go("/work");
+  await t.ev('scrollTo({ top: 1e6, behavior: "instant" })');
+  await t.until(`!${t.away}`);
+  await sleep(700);
+  await t.press();
+  await t.until(night, 3000);
+  await t.ev(`document.querySelector('main a[href^="/work/"]').click()`);
+  await t.until('location.pathname !== "/work"');
+  await sleep(100);
+  check("a page that comes in the night is dark too", await t.ev(night), await page());
+  await t.until(`!${t.dark}`, 6000);
+  await sleep(100);
+  check("and light in the morning", (await page()) === day, [day, await page()]);
+  t.close();
   const r = await visit({ reduced: true });
   await r.press();
   check("reduced motion: one still picture", await r.until(r.dark, 1500));
@@ -167,7 +197,6 @@ async function pages() {
   check("no errors", r.errors.length === 0 && v.errors.length === 0, [...r.errors, ...v.errors]);
   r.close();
 }
-await desk();
-await pages();
+await Promise.all([desk(), pages()]);
 console.log(failed ? `${failed} failed` : "all good");
 process.exit(failed ? 1 : 0);
