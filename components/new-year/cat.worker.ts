@@ -17,6 +17,7 @@ let cat: ReturnType<typeof createCat> | undefined;
 let mood = { run: true, awake: true, covered: false, still: false };
 let frame = 0;
 let before = 0;
+let settling = 0; // drawn for a while after each change of the page, see sky.worker.ts
 
 function draw(now: number) {
   frame = 0;
@@ -25,7 +26,7 @@ function draw(now: number) {
   if (!cat.lively && now - before < 30) return next();
   before = now;
   cat.draw(now);
-  if (cat.lively || (mood.awake && !mood.still && !cat.hidden)) next();
+  if (cat.lively || (mood.awake && !mood.still && !cat.hidden) || now < settling) next();
 }
 function next() {
   frame ||= requestAnimationFrame(draw);
@@ -55,5 +56,6 @@ self.onmessage = async ({ data }: MessageEvent<CatMessage>) => {
   else if (data.do === "grab") cat?.grab();
   else if (data.do === "letGo") cat?.letGo();
   else if (data.do === "play") cat?.play(performance.now());
+  if (data.do === "start" || data.do === "mood") settling = performance.now() + 3000;
   next();
 };

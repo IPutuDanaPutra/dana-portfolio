@@ -31,6 +31,7 @@ Public pictures go to `public/assets/work/`. Name each one for what it shows, an
 | `spill.mjs`       | Text or icons that stick out of their own box, on every page                      | `BASE=... node docs/tools/spill.mjs 390`          |
 | `follow-fps.mjs`  | Frame times of the pieces of glass that follow the mouse                          | `node docs/tools/follow-fps.mjs`                 |
 | `mailbox-check.mjs` | Whether the mailbox behaves (click, turn, open, close, focus, Escape, reduced motion), fits every size and stands clear of the content | `node docs/tools/mailbox-check.mjs` |
+| `last-changed.mjs` | The day each page last changed, for the sitemap (writes `lib/last-changed.json`)  | `node docs/tools/last-changed.mjs`               |
 | `new-year-check.mjs` | The same for the hand with the Roman candle and the cat | `node docs/tools/new-year-check.mjs` |
 | `webkit-shots.m`  | Pictures of a page in Safari's engine, step by step                               | see its first lines                              |
 

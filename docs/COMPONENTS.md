@@ -68,7 +68,7 @@ back button and info pill (`case-study/glass-bar.tsx`), the cursor pill, the rol
 - **Reveal** (CSS only, `reveal-text` / `reveal-picture` in `globals.css`): pieces of the home page (`main.home`) and /work rise into place as
   they come up from the lower edge, tied to the scroll position (`animation-timeline: view()`) and run by the compositor. Text rises 40px and
   fades in over the first 160px; **a piece with pictures only moves** (80px over 320px; the second card of a row over 440px), because a picture
-  that fades in looks like one that loads late. Two scripted versions (IntersectionObserver) were dropped: when the machine is busy the main
+  that fades in looks like one that loads late. The text of the first two sections of the home page only moves too: it can be on the first screen, where a half-faded line would be too pale to read (contrast 4:1). Two scripted versions (IntersectionObserver) were dropped: when the machine is busy the main
   thread is late, so headings came in after their cards. **Not** on project, mentoring or slide detail pages (owner, 2026-12-23). Firefox and
   reduced motion: everything is simply there. A new kind of piece joins by its selector in that block.
 - **Story pictures** (`components/story-frames.tsx`, client): while a story card is hovered with a mouse, or its link has keyboard
@@ -125,7 +125,7 @@ What cost us time:
 
 - All drawing is in two workers: on the main thread the prototype took 67 to 194 ms of every second, now 1 to 7.
 - The cat's canvas is drawn by the processor (`willReadFrequently`), 2 ms a frame: its 788 fine hairs cost the graphics card of the Intel MacBook 350 to 500 ms a second and gaps of 50 to 200 ms. Gathering the hairs into a few long paths made it worse.
-- Safari drops what a worker draws on a canvas before the canvas can be seen: paint again once it is shown (`resize` in `sky.worker.ts`). Until then only the sparks were there, without a hand.
+- Safari now and then drops the first pictures a worker draws on a canvas (once in about twenty visits), and a canvas painted once stays empty: only the sparks were there, without a hand. The hand is painted anew every half second while anything is drawn, and hand and cat are drawn for 3 s after every change of the page (`settling`).
 - A picture is decoded (`createImageBitmap`) before it goes into a sprite: the prototype sometimes kept an empty one, and the hat was a floating pompom.
 - After a change run `node docs/tools/new-year-check.mjs` and look at it in WebKit too.
 
@@ -301,6 +301,8 @@ Rules: no `style=""` (progress is a native `<progress>`), no global key handler,
 - Per page: `metadata` (title, description, canonical, robots, OG/Twitter) + JSON-LD component + sitemap entry (with
   images) + `public/llms.txt` line (hand-written). Layout metadata is shallow-merged: a page that sets `openGraph`
   must set all of it.
+- Sitemap dates are the days the words of a page last changed, `lib/last-changed.json`: after a change of content run
+  `node docs/tools/last-changed.mjs` and commit it (a new page: add its files there). Never the day of the deploy.
 - `app/robots.ts`, `app/sitemap.ts`, `public/llms.txt`, `public/google…html` (never delete: Search Console).
 - Static files: `next.config.ts` sets `Cache-Control` for `/assets/*` (a week + a day of stale-while-revalidate; fonts a year, immutable). Files are not hashed: rename a file (or add `?v=`) when it must change sooner.
 - Case studies carry `datePublished` (`*_CASE_PUBLISHED_ON`) in the Article and `article:published_time`.

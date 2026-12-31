@@ -699,6 +699,10 @@ section {
       animation-timeline: view();
       animation-range: entry 0px entry 160px;
     }
+    /* the first two sections can be on the first screen: their text only moves, so none of it is pale before a scroll */
+    .home > section:nth-of-type(-n + 2) > * {
+      animation-name: reveal-rise;
+    }
     .home > section > :is(.marquee, .stories),
     :is(.home, .work-page) .work-grid > li,
     .work-closing {
@@ -715,6 +719,11 @@ section {
 @keyframes reveal-text {
   from {
     opacity: 0;
+    translate: 0 calc(var(--spacing) * 10);
+  }
+}
+@keyframes reveal-rise {
+  from {
     translate: 0 calc(var(--spacing) * 10);
   }
 }
