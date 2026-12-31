@@ -68,7 +68,7 @@ back button and info pill (`case-study/glass-bar.tsx`), the cursor pill, the rol
 - **Reveal** (CSS only, `reveal-text` / `reveal-picture` in `globals.css`): pieces of the home page (`main.home`) and /work rise into place as
   they come up from the lower edge, tied to the scroll position (`animation-timeline: view()`) and run by the compositor. Text rises 40px and
   fades in over the first 160px; **a piece with pictures only moves** (80px over 320px; the second card of a row over 440px), because a picture
-  that fades in looks like one that loads late. Two scripted versions (IntersectionObserver) were dropped: when the machine is busy the main
+  that fades in looks like one that loads late. The text of the first two sections of the home page only moves too: it can be on the first screen, where a half-faded line would be too pale to read (contrast 4:1). Two scripted versions (IntersectionObserver) were dropped: when the machine is busy the main
   thread is late, so headings came in after their cards. **Not** on project, mentoring or slide detail pages (owner, 2026-12-23). Firefox and
   reduced motion: everything is simply there. A new kind of piece joins by its selector in that block.
 - **Story pictures** (`components/story-frames.tsx`, client): while a story card is hovered with a mouse, or its link has keyboard
