@@ -301,6 +301,8 @@ Rules: no `style=""` (progress is a native `<progress>`), no global key handler,
 - Per page: `metadata` (title, description, canonical, robots, OG/Twitter) + JSON-LD component + sitemap entry (with
   images) + `public/llms.txt` line (hand-written). Layout metadata is shallow-merged: a page that sets `openGraph`
   must set all of it.
+- Sitemap dates are the days the words of a page last changed, `lib/last-changed.json`: after a change of content run
+  `node docs/tools/last-changed.mjs` and commit it (a new page: add its files there). Never the day of the deploy.
 - `app/robots.ts`, `app/sitemap.ts`, `public/llms.txt`, `public/google…html` (never delete: Search Console).
 - Static files: `next.config.ts` sets `Cache-Control` for `/assets/*` (a week + a day of stale-while-revalidate; fonts a year, immutable). Files are not hashed: rename a file (or add `?v=`) when it must change sooner.
 - Case studies carry `datePublished` (`*_CASE_PUBLISHED_ON`) in the Article and `article:published_time`.

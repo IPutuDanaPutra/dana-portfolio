@@ -7,16 +7,19 @@ import {
 } from "@/lib/gemastik-case-study";
 import { SAMSUNG_CASE_PATH, SAMSUNG_CASE_PUBLISHED, samsungPhotos } from "@/lib/samsung-case-study";
 import { DS_FRAMEWORK_PATH } from "@/lib/farmacare-pages";
+import lastChanged from "@/lib/last-changed.json";
 import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import { deckCover, deckUrl, slideDecks, slideImage } from "@/lib/slide-decks";
 import { publishedWork, WORK_PATH, workCover, workUrl } from "@/lib/work";
 
+/** The day the words of a page last changed (docs/tools/last-changed.mjs). It used to be the day of the deploy, for every
+ *  page, and Google stops listening to dates that are not true. */
+const changed: Partial<Record<string, string>> = lastChanged;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const pages: Omit<MetadataRoute.Sitemap[number], "lastModified">[] = [
     {
       url: `${SITE_URL}/`,
-      // Evaluated at build, and every content change is a deploy, so this is the real last change.
-      lastModified: new Date(),
       // The page's own picture alone. This used to list the talk posters, and Google showed one beside the result.
       images: [`${SITE_URL}${OG_IMAGE.url}`],
     },
@@ -25,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             url: `${SITE_URL}${WORK_PATH}`,
-            lastModified: new Date(),
             images: publishedWork().map((p) => `${SITE_URL}${workCover(p.art, "16x9")}`),
           },
         ]
@@ -35,12 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((p) => p.kind === "case")
       .map((p) => ({
         url: workUrl(p),
-        lastModified: new Date(),
         images: [`${SITE_URL}${workCover(p.art, "16x9")}`],
       })),
     {
       url: `${SITE_URL}${DS_FRAMEWORK_PATH}`,
-      lastModified: new Date(),
       images: [`${SITE_URL}/assets/work/design-system-framework-cover-16x9-1920.webp`],
     },
     // The case study stays out until it is published (see BRI_CASE_PUBLISHED).
@@ -48,7 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             url: `${SITE_URL}${BRI_CASE_PATH}`,
-            lastModified: new Date(),
             images: briPhotos.map(
               (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
             ),
@@ -60,7 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             url: `${SITE_URL}${GEMASTIK_CASE_PATH}`,
-            lastModified: new Date(),
             images: gemastikPhotos.map(
               (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
             ),
@@ -72,7 +70,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             url: `${SITE_URL}${SAMSUNG_CASE_PATH}`,
-            lastModified: new Date(),
             images: samsungPhotos.map(
               (photo) => `${SITE_URL}/assets/mentoring/${photo.file}-${photo.widths[1]}.webp`,
             ),
@@ -82,10 +79,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The slide decks: the cover and every slide, for image search.
     ...slideDecks.map((deck) => ({
       url: deckUrl(deck),
-      lastModified: new Date(),
       images: [deckCover(deck), ...deck.alts.map((_, i) => slideImage(deck, i + 1))].map(
         (src) => `${SITE_URL}${src}`,
       ),
     })),
   ];
+  return pages.map((page) => ({ ...page, lastModified: changed[new URL(page.url).pathname] }));
 }
