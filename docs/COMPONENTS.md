@@ -125,7 +125,7 @@ What cost us time:
 
 - All drawing is in two workers: on the main thread the prototype took 67 to 194 ms of every second, now 1 to 7.
 - The cat's canvas is drawn by the processor (`willReadFrequently`), 2 ms a frame: its 788 fine hairs cost the graphics card of the Intel MacBook 350 to 500 ms a second and gaps of 50 to 200 ms. Gathering the hairs into a few long paths made it worse.
-- Safari drops what a worker draws on a canvas before the canvas can be seen: paint again once it is shown (`resize` in `sky.worker.ts`). Until then only the sparks were there, without a hand.
+- Safari now and then drops the first pictures a worker draws on a canvas (once in about twenty visits), and a canvas painted once stays empty: only the sparks were there, without a hand. The hand is painted anew every half second while anything is drawn, and hand and cat are drawn for 3 s after every change of the page (`settling`).
 - A picture is decoded (`createImageBitmap`) before it goes into a sprite: the prototype sometimes kept an empty one, and the hat was a floating pompom.
 - After a change run `node docs/tools/new-year-check.mjs` and look at it in WebKit too.
 

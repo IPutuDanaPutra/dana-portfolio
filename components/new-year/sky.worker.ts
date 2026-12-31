@@ -37,6 +37,10 @@ let jobs = 0; // shots in the queue
 let lighted = 0; // when the fuse of the first of them was lit
 let shot = -1e5; // when the last one left
 let painted = false; // the hand shows some light and has to be painted again
+// Safari now and then drops the first pictures of a canvas, and one that is painted once stays empty. So the hand is
+// painted anew every half second while anything is drawn, and drawing goes on for a while after each change of the page.
+let handAt = -1e5;
+let settling = 0;
 let lit = false;
 let frame = 0;
 let before = 0;
@@ -63,7 +67,10 @@ function draw(now: number) {
   const flash = still ? 0 : clamp(1 - age / 0.37) ** 1.6;
   const power = flash + 0.39 * level ** 2;
   const light = !!(dark || power || shine);
-  if (light || painted) torch.paintHand(dark, power, color, shine);
+  if (light || painted || now - handAt > 500) {
+    torch.paintHand(dark, power, color, shine);
+    handAt = now;
+  }
   painted = light;
 
   glow += (wanted - glow) * (1 - Math.exp(-passed / 160));
@@ -80,7 +87,14 @@ function draw(now: number) {
   if (fireworks.active) fireworks.draw(now);
   if (fireworks.active !== lit) tell({ lit: (lit = fireworks.active) });
 
-  if (busy || fireworks.active || glow !== wanted || (awake && glow > 0 && !still)) next();
+  if (
+    busy ||
+    fireworks.active ||
+    glow !== wanted ||
+    (awake && glow > 0 && !still) ||
+    now < settling
+  )
+    next();
 }
 function next() {
   frame ||= requestAnimationFrame(draw);
@@ -102,7 +116,7 @@ self.onmessage = async ({ data }: MessageEvent<SkyMessage>) => {
     case "resize":
       hand = data.hand;
       fireworks?.resize(data.width, data.height, data.density);
-      painted = true; // the page measures once the hand can be seen; Safari drops what was drawn before
+
       break;
     case "aim":
       aiming = !!data.origin;
@@ -124,5 +138,7 @@ self.onmessage = async ({ data }: MessageEvent<SkyMessage>) => {
       wanted = awake ? data.glow : 0;
       break;
   }
+  if (data.do === "start" || data.do === "resize" || data.do === "mood")
+    settling = performance.now() + 3000;
   next();
 };
