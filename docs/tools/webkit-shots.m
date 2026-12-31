@@ -1,7 +1,7 @@
 // Photographs a page in WebKit, the engine of Safari, on a Mac without Xcode: what headless Chrome cannot tell about Safari.
 //   clang -fobjc-arc -framework WebKit -framework AppKit docs/tools/webkit-shots.m -o /tmp/webkit-shots
 //   /tmp/webkit-shots <url> <width> <height> <output prefix> "<ms>:<js>"...   runs the js, waits, takes a picture; per step
-// It photographs its own window: takeSnapshot draws neither backdrop blur nor hidden backs of 3D pieces. It waits for the mailbox first.
+// It photographs its own window: takeSnapshot draws neither backdrop blur nor hidden backs of 3D pieces. It waits for the guest of the season (lib/season.ts) first.
 #import <WebKit/WebKit.h>
 #import <AppKit/AppKit.h>
 #include <dlfcn.h>
@@ -12,7 +12,7 @@ int main(int n,char**a){@autoreleasepool{
  WKWebView*v=[[WKWebView alloc]initWithFrame:NSMakeRect(0,0,w,h) configuration:c];
  NSWindow*win=[[NSWindow alloc]initWithContentRect:v.frame styleMask:0 backing:NSBackingStoreBuffered defer:NO]; win.contentView=v; [win setFrameOrigin:NSMakePoint(40,40)]; [win orderFrontRegardless];
  [v loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@(a[1])]]];
- __block BOOL up=NO; for(int k=0;k<300&&!up;k++){pump(.1);[v evaluateJavaScript:@"!!document.querySelector('dana-mailbox')?.shadowRoot.querySelector('#surface')" completionHandler:^(id o,NSError*e){up=[o respondsToSelector:@selector(boolValue)]&&[o boolValue];}];}
+ __block BOOL up=NO; for(int k=0;k<300&&!up;k++){pump(.1);[v evaluateJavaScript:@"!!document.querySelector('dana-mailbox, dana-new-year')?.shadowRoot.querySelector('#surface, button[aria-label]')" completionHandler:^(id o,NSError*e){up=[o respondsToSelector:@selector(boolValue)]&&[o boolValue];}];}
  for(int i=5;i<n;i++){NSString*s=@(a[i]); NSRange r=[s rangeOfString:@":"]; double ms=[[s substringToIndex:r.location]doubleValue]; NSString*js=[s substringFromIndex:r.location+1]; __block BOOL done=js.length==0;
   if(js.length)[v evaluateJavaScript:js completionHandler:^(id o,NSError*e){ if(e||o)printf("%d %s\n",i-5,[[(e?:o) description]UTF8String]); done=YES;}];
   while(!done)pump(.02); pump(ms/1000); done=NO;

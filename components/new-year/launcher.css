@@ -1,0 +1,163 @@
+/* Scoped to the launcher's shadow root. The hand and the tube are one square picture that comes in at the right edge;
+   the owner's design (Dana-New-Year-2027-Paradev-v8.1). */
+:host {
+  all: initial;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 45; /* over the page, under the pill that trails the pointer (50) */
+  display: block;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+/* until it is dressed and drawn (launcher.ts) */
+:host([hidden]) {
+  display: none;
+}
+* {
+  box-sizing: border-box;
+}
+.sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* while it is night nobody presses a link they cannot see */
+.sky.lit {
+  pointer-events: auto;
+}
+button {
+  position: absolute;
+  right: -1px;
+  bottom: calc(21px + env(safe-area-inset-bottom, 0px));
+  display: block;
+  width: clamp(194px, 16.2vw, 252px);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  appearance: none;
+  overflow: visible;
+  translate: 12% 0;
+  transition: translate 0.46s cubic-bezier(0.22, 0.82, 0.25, 1);
+  animation: appear 0.4s both;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.arm {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 68% 79%;
+  transition: transform 0.38s cubic-bezier(0.22, 0.75, 0.35, 1);
+  will-change: transform;
+}
+/* what can be pressed: the tube, the glove and the sleeve, not the empty corners of the square */
+.arm::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    -10% -10%,
+    19% -10%,
+    55% 64%,
+    100% 59%,
+    100% 90%,
+    78% 90%,
+    75% 100%,
+    47% 100%,
+    -10% 20%
+  );
+  cursor: pointer;
+  pointer-events: auto;
+}
+.surface,
+.wick {
+  position: absolute;
+}
+.surface {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wick {
+  top: -50.46%;
+  left: -49.64%;
+  z-index: 1;
+  width: 108%;
+  height: 108%;
+}
+/* the middle of the mouth and of the lower end of the tube: where a shot starts, and which way it points */
+.tip,
+.base {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.tip {
+  top: 11.54%;
+  left: 4.36%;
+}
+.base {
+  top: 95.35654%;
+  left: 65.92937%;
+}
+.pressed .arm::after {
+  cursor: crosshair;
+}
+button:focus-visible .arm {
+  filter: drop-shadow(0 0 2px var(--color-link)) drop-shadow(0 0 1px var(--color-link));
+}
+/* put away: only the mouth of the tube looks out */
+.away {
+  translate: calc(100% - 25px) 0;
+}
+.away .arm::after {
+  pointer-events: none;
+}
+.away::after {
+  content: "";
+  position: absolute;
+  top: calc(11.54% - 24px);
+  left: -20px;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 1060px), (max-height: 520px) {
+  button {
+    bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+    width: clamp(137px, 35vw, 173px);
+  }
+  /* in the empty margin beside the text */
+  .away {
+    translate: calc(100% - 20px) 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .arm {
+    transition: none;
+    animation: none;
+  }
+}

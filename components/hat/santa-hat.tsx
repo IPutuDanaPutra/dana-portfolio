@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { onPageCovered, pageIsCovered } from "@/components/over-page";
 import { later } from "@/components/warm-images";
 import type { HatMessage, HatMood } from "./hat.worker";
 
@@ -8,7 +9,7 @@ import type { HatMessage, HatMood } from "./hat.worker";
 const SIZE = { width: 280, height: 212 };
 const SLEEP = 30_000; // ms without a movement of the visitor, like the mailbox's garland
 
-/** The Santa hat on the corner of the portrait's frame while the holiday letter is out (lib/mailbox.ts). It comes once
+/** The Santa hat on the corner of the portrait's frame in the Christmas season (lib/season.ts). It comes once
  *  the page has loaded, stays put while the head turns, and is drawn by a worker (`hat.worker.ts`). Still with reduced
  *  motion; a browser that cannot draw in a worker shows no hat. */
 export function SantaHat() {
@@ -35,9 +36,8 @@ export function SantaHat() {
         let asleep = 0;
         let mood: HatMood = "stop";
         const settle = (calm = false) => {
-          const letterOut = document.querySelector("dana-mailbox[data-open]");
           const next =
-            !inView || document.hidden || letterOut
+            !inView || document.hidden || pageIsCovered()
               ? "stop"
               : calm || reduce.matches
                 ? "calm"
@@ -59,8 +59,8 @@ export function SantaHat() {
         watch.observe(span);
         for (const event of ["scroll", "pointermove"])
           addEventListener(event, stir, { passive: true, signal });
-        for (const event of ["mailbox", "visibilitychange"])
-          document.addEventListener(event, stir, { signal });
+        document.addEventListener("visibilitychange", stir, { signal });
+        onPageCovered(stir, signal);
         reduce.addEventListener("change", stir, { signal });
         signal.addEventListener("abort", () => {
           clearTimeout(asleep);

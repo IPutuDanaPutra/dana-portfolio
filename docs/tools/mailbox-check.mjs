@@ -1,4 +1,4 @@
-// Goes through the mailbox like a visitor, with real mouse and key events, and says what does not hold. About a minute.
+// Goes through the mailbox (lib/season.ts: "christmas" or "everyday") like a visitor, with real mouse and key events, and says what does not hold. About a minute.
 //   BASE=http://localhost:3000 node docs/tools/mailbox-check.mjs
 import { BASE, launch, sleep } from "./cdp.mjs";
 
@@ -46,8 +46,11 @@ async function visit({ path = "/", reduced = false, ...size }) {
 async function letter() {
   const v = await visit({});
   check("the box arrives", v.ready);
-  for (let i = 0; i < 50 && !(await v.ev('document.querySelector(".santa-hat")?.dataset.ready === "true"')); i++) await sleep(100);
-  check("the hat is on the portrait", await v.ev('document.querySelector(".santa-hat")?.dataset.ready === "true"'));
+  if (await v.ev('document.body.dataset.season === "christmas"')) {
+    const hat = () => v.ev('document.querySelector(".santa-hat")?.dataset.ready === "true"');
+    for (let i = 0; i < 50 && !(await hat()); i++) await sleep(100);
+    check("the hat is on the portrait", await hat());
+  }
   await sleep(900);
   await v.ev("scrollTo(0, 300)");
   await sleep(400);

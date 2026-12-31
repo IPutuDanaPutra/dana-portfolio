@@ -105,23 +105,47 @@ Data lives in `lib/content.ts` (`experiments`, `writings`, `communities`, `speak
 The `frames` of a story use the same names and recipe, baked from `docs/tools/story-frames/` with
 the script's `[top]` 0 (the photo whole, its foot filled with its reflection). Card copy limits: title ≤ 40 characters, text ≤ 64, both fit two lines.
 
+## Seasons (`lib/season.ts`)
+
+One switch, `SEASON`, for everything that comes and goes with the year: `christmas` (the mailbox in the snow with the holiday letter, the Santa hat), `new-year` (the Roman candle and the cat), `everyday` (the plain mailbox with the letter named in `lib/mailbox.ts`). `components/season.tsx` in the root layout brings the guest at the right edge (`SeasonGuest`), `Avatar` the one on the portrait, `body[data-season]` the room they need (`globals.css`). Shared by all of them: `when-idle.ts` (mounted after `load` and an idle moment, from a chunk of its own), `over-page.ts` (`coverPage`: something lies over the page, so the poster strip, the hat and the cat rest) and `pointer-name.ts` (the glass pill at the pointer for a button in a shadow root).
+
+## The New Year (home page and right edge)
+
+The owner's design of 2026-12-30 (`Dana-New-Year-2027-Paradev-v8.1.zip`). A gloved hand holds a Roman candle at the right edge of every page: a press lights the fuse and sends a firework up over a night that falls on the page (eight shapes, the seventh is "2027", the eighth a frangipani), a longer press or the arrow keys take aim, a push to the right or Escape puts it away. On the home page a party hat stands on the portrait's frame; a cat peeps out from behind it, watches a mouse that comes near and fixes the hat in three scenes when it is pressed or pulled. Shapes, colours, timing and paint are the owner's; do not retune them.
+
+| Part | Where (`components/new-year/`) |
+|---|---|
+| The hand | `launcher.ts` (`<dana-new-year>`, a shadow root with `launcher.css`): pointer, keyboard, pose, breath. `sky.worker.ts` draws in one frame the fireworks (`fireworks.ts`), the light on the glove and the fuse (`torch.ts`) |
+| Where it is out | Wider than 1060px: always. Narrower, or lower than 520px: put away in the empty margin with an ember for a fuse; out under the footer (`body` has 128px more room), or for 3.3 s when it is called (`settle()`). The package brought it out at the top and on every scroll up: it stood on logos and text |
+| The cat | `party-cat.tsx` (the hat's button, and what the page tells the cat), `cat.worker.ts`, `cat.ts` (the scene), `curiosity.ts` (what it does by itself), `poses.ts` (key frames), `face.ts` and `coat.ts` (the head: 6,400 triangles with painted fur) |
+| Pictures | `public/assets/new-year/` from `docs/tools/bake-new-year.py`: 180 KB, the package's 720 KB at the sizes that are really drawn |
+| Rest | The fuse goes down to an ember after 30 s without a movement, the cat stays behind the frame after 45 s, and nothing is drawn; both stop out of sight. At rest they draw 30 pictures a second, 60 when something moves. Reduced motion: still pictures, for a moment |
+
+What cost us time:
+
+- All drawing is in two workers: on the main thread the prototype took 67 to 194 ms of every second, now 1 to 7.
+- The cat's canvas is drawn by the processor (`willReadFrequently`), 2 ms a frame: its 788 fine hairs cost the graphics card of the Intel MacBook 350 to 500 ms a second and gaps of 50 to 200 ms. Gathering the hairs into a few long paths made it worse.
+- Safari drops what a worker draws on a canvas before the canvas can be seen: paint again once it is shown (`resize` in `sky.worker.ts`). Until then only the sparks were there, without a hand.
+- A picture is decoded (`createImageBitmap`) before it goes into a sprite: the prototype sometimes kept an empty one, and the hat was a floating pompom.
+- After a change run `node docs/tools/new-year-check.mjs` and look at it in WebKit too.
+
 ## The mailbox (every page, lower right corner)
 
 The owner's design of 2026-12-24 (`Dana-Mailbox-Paradev-v6.zip`): a metal box in the snow with a wax seal, on a bracket at the right edge of the screen. A click lifts the seal, the door opens, an envelope flies out and can be turned over (drag, arrow keys, button; the Bali stamp and the postmark are on the other side); a press on it unfolds a letter in three panels, in handwriting, and the signature draws itself. Closing plays it all backwards. Timings and values are the owner's; do not retune them.
 
 | Part | Where |
 |---|---|
-| The letters | `lib/mailbox.ts`: add an entry with its own `id` and name it in `ACTIVE_LETTER` (a new `id` makes it unread for everyone). `theme` `christmas` (snow, garland) or `base` (plain metal). The date on the postmark is in its picture: `docs/tools/postmark.svg`, then `bake-postmark.mjs` |
-| Loader (client) | `components/mailbox/mailbox.tsx`, in the root layout: after `load` and an idle moment it imports `mount.ts`, a chunk of its own, so a page's own loading pays nothing. `mount.ts` waits for the stylesheet and the pictures of the box, so it arrives in one piece |
+| The letters | `lib/mailbox.ts`: `holiday` goes with the Christmas season; for any other time add an entry with its own `id` and name it in `ACTIVE_LETTER` (a new `id` makes it unread for everyone). `theme` `christmas` (snow, garland) or `base` (plain metal). The date on the postmark is in its picture: `docs/tools/postmark.svg`, then `bake-postmark.mjs` |
+| Loader (client) | `components/season.tsx` (see Seasons) imports `mount.ts`, which waits for the stylesheet and the pictures of the box, so it arrives in one piece |
 | Element | `<dana-mailbox>`, a shadow root: its CSS (`mailbox.css`, a hashed file, so the CSP holds) and the site's never meet, except the custom properties and `components/glass/plate.css`, which it loads too. `markup.ts`, `pictures.ts`, `garland.ts` (lights and baubles) |
-| Controls | The site's own: `.round` (the glass button of the case studies, 44px) and `.pill` (14/500; `#cue` is the ink pill of the slide decks), Lucide at a 1.8 stroke, SF Pro, Apple blue on hover, focus and the unread dot. The site's glass pill names the box at the pointer (`name()` in `controller.ts` tells `CursorLabel`, which only sees the host). Only the letter itself is in handwriting |
+| Controls | The site's own: `.round` (the glass button of the case studies, 44px) and `.pill` (14/500; `#cue` is the ink pill of the slide decks), Lucide at a 1.8 stroke, SF Pro, Apple blue on hover, focus and the unread dot. The site's glass pill names the box at the pointer (`nameAtPointer`). Only the letter itself is in handwriting |
 | Scenes | `controller.ts`: `profile` (box at rest), `dispatch`, `desk` (envelope), `opening`, `reading`, `closing`, `return`; Web Animations; the letter is a native `<dialog>`. Escape goes home from anywhere. Reduced motion: no flights, everything is simply there |
-| The page behind | does not scroll and rests (`createPageLock`, `mount.ts`): its running animations are paused, its edge blurs hidden and `document` gets a `"mailbox"` event (the poster strip listens, `marquee-drive.tsx`). It becomes `inert` only when the envelope has landed: that restyles every element, 170 ms at the click |
+| The page behind | does not scroll and rests (`createPageLock`, `mount.ts`): its running animations are paused, its edge blurs hidden and what moves by script is told (`coverPage`). It becomes `inert` only when the envelope has landed: that restyles every element, 170 ms at the click |
 | The rail | `runner.ts`: the box slides along the bracket into the screen's edge until only its door and seal look out, on a critically damped spring; `snow.ts`: the snow it sheds on the way, up to 88 flakes for less than a second. Push or pull the box, press the bracket (`#toggle`, 44px), arrow keys or Escape on the keyboard. Put away it stays so for the tab |
 | Where it is out | Wider than 920px: always, beside the column. Up to 920px it would stand on the content, so it looks out by 22px, in the empty margin beside the text, and comes out under the footer (`body` has 40px more room there) or when it is called; the next scroll sends it back (`settle()`). The package brings it out at the top and on every scroll up as well: it stood on logos, pictures and buttons |
 | Pictures | `public/assets/mailbox/` from `docs/tools/bake-mailbox.py`: about 125 KB for the box and bracket at rest, about 290 KB more (papers, stamp, font) when somebody reaches for it. Handwriting: Caveat, self-hosted, SIL OFL |
 
-**The Santa hat** (`components/hat/`, on `Avatar` while the active letter's theme is `christmas`): `santa-hat.tsx` places a canvas on the upper right corner of the portrait's frame (`.santa-hat` in `globals.css`: the owner's place, size and 32deg tilt; it stays put while the head turns), `hat.worker.ts` lets the wind sway it and `hat.ts` draws the felt, a lit mesh of 2,800 triangles, 24 times a second. In a worker, because on the main thread that was 200 ms of work in every second at the top of the page (now 15). It freezes out of sight and behind an open letter, comes to rest after 30 s without a movement, and hangs still with reduced motion.
+**The Santa hat** (`components/hat/`, on `Avatar` in the Christmas season): `santa-hat.tsx` places a canvas on the upper right corner of the portrait's frame (`.santa-hat` in `globals.css`: the owner's place, size and 32deg tilt; it stays put while the head turns), `hat.worker.ts` lets the wind sway it and `hat.ts` draws the felt, a lit mesh of 2,800 triangles, 24 times a second. In a worker, because on the main thread that was 200 ms of work in every second at the top of the page (now 15). It freezes out of sight and behind an open letter, comes to rest after 30 s without a movement, and hangs still with reduced motion.
 
 Rules that cost us time:
 
@@ -290,7 +314,7 @@ Tools in `docs/tools/` (Node 22+, local Chrome on macOS; `BASE` and `CHROME` env
 
 - `node docs/tools/scroll-fps.mjs / [warm] [css]` – dropped and half-drawn frames of a fast scroll down and up on the real GPU; the third argument hides a suspect.
 - `node docs/tools/follow-fps.mjs` – tooltip, cursor pill and poster caption while the mouse moves.
-- `node docs/tools/mailbox-check.mjs` – goes through the mailbox like a visitor and says what does not hold.
+- `node docs/tools/mailbox-check.mjs` and `new-year-check.mjs` – go through the guest of the season like a visitor and say what does not hold.
 - `printf %s "$PW" | node docs/tools/hash-password.mjs` – the `DS_PASSWORD_HASH` value for the Design System gate (see "The gate" above; run it as `read -s PW; ...; unset PW`).
 - Contrast of text over a picture or gradient: hide the text (`color: transparent` through `Page.setBypassCSP`),
   screenshot, sample the pixels under each text box, contrast = (1.05)/(L+0.05) against white; ≥ 4.5 small, ≥ 3 large.

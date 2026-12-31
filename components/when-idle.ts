@@ -1,18 +1,17 @@
-"use client";
-
 import { useEffect } from "react";
 import { later } from "@/components/warm-images";
 
-/** The mailbox in the lower right corner with a letter from Dana (lib/mailbox.ts). It arrives once the page has loaded
- *  and the browser is idle, in a chunk of its own, so it costs the page's own loading nothing. */
-export function Mailbox() {
+/** Mounts something that is not the page itself once the page has loaded and the browser is idle, from a chunk of its
+ *  own, so it costs the page's loading nothing. `load` imports the chunk and gives its mount function, which returns
+ *  the removal. It has to stay the same function. */
+export function useWhenIdle(load: () => Promise<() => () => void>) {
   useEffect(() => {
     let live = true;
     let remove: (() => void) | undefined;
     const start = () =>
       later(() => {
-        void import("./mount").then(({ mountMailbox }) => {
-          if (live) remove = mountMailbox();
+        void load().then((mount) => {
+          if (live) remove = mount();
         });
       });
     if (document.readyState === "complete") start();
@@ -22,6 +21,5 @@ export function Mailbox() {
       removeEventListener("load", start);
       remove?.();
     };
-  }, []);
-  return null;
+  }, [load]);
 }

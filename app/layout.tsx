@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { Analytics } from "@/components/analytics";
 import { IconSprite } from "@/components/icon-sprite";
-import { Mailbox } from "@/components/mailbox/mailbox";
+import { SEASON } from "@/lib/season";
+import { SeasonGuest } from "@/components/season";
 import {
   OG_IMAGE,
   PERSON_NAME,
@@ -79,10 +80,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           crossOrigin="anonymous"
         />
       </head>
-      <body>
+      <body data-season={SEASON}>
         <IconSprite />
         {children}
-        <Mailbox />
+        <SeasonGuest />
         <Analytics nonce={nonce} />
       </body>
     </html>

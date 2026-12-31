@@ -1,3 +1,4 @@
+import { coverPage } from "@/components/over-page";
 import { letter } from "@/lib/mailbox";
 import { start } from "./controller";
 import { markup } from "./markup";
@@ -25,17 +26,15 @@ function createPageLock(host: HTMLElement) {
       const edges = document.querySelectorAll<HTMLElement>(".edge-fade");
       moving.forEach((a) => a.pause());
       edges.forEach((el) => (el.dataset.rest = ""));
-      host.dataset.open = "";
       style.overflow = "hidden";
       style.scrollbarGutter = "stable"; // a classic scrollbar keeps its room, so the page does not jump sideways
       wake = () => {
         moving.forEach((a) => a.play());
         edges.forEach((el) => delete el.dataset.rest);
-        delete host.dataset.open;
         style.overflow = "";
         style.scrollbarGutter = "";
       };
-      document.dispatchEvent(new Event("mailbox")); // the drifting strips stop and go with it (marquee-drive.tsx)
+      coverPage(host, true);
     }
     if (hold === "inert" && !free) {
       const rest = [...document.body.children].filter(
@@ -52,7 +51,7 @@ function createPageLock(host: HTMLElement) {
       free?.();
       wake();
       free = wake = undefined;
-      document.dispatchEvent(new Event("mailbox"));
+      coverPage(host, false);
     }
   };
 }

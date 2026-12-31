@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { letter } from "@/lib/mailbox";
+import { SEASON } from "@/lib/season";
 import { SantaHat } from "./hat/santa-hat";
+import { PartyCat } from "./new-year/party-cat";
 
 const FRAMES = [
   "Center",
@@ -84,7 +85,8 @@ export function Avatar() {
           alt="Portrait of I Putu Dana Putra"
         />
       </div>
-      {letter.theme === "christmas" ? <SantaHat /> : null}
+      {SEASON === "christmas" ? <SantaHat /> : null}
+      {SEASON === "new-year" ? <PartyCat /> : null}
     </div>
   );
 }
