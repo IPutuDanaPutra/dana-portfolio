@@ -157,9 +157,9 @@ button:focus-visible .arm {
     bottom: calc(13px + env(safe-area-inset-bottom, 0px));
     width: clamp(137px, 35vw, 173px);
   }
-  /* in the empty margin beside the text */
+  /* in the empty margin beside the text, its curled fuse clear of the cards' edge */
   .away {
-    translate: calc(100% - 20px) 0;
+    translate: calc(100% - 16px) 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
